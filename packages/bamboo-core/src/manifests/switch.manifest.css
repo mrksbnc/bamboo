@@ -1,6 +1,6 @@
 @layer components {
 	.bo-switch {
-		@apply flex items-start gap-2.5;
+		@apply flex items-start gap-2;
 	}
 
 	.bo-switch[data-orientation='vertical'] {
@@ -8,48 +8,60 @@
 	}
 
 	.bo-switch__control {
-		@apply inline-flex shrink-0 cursor-pointer items-center rounded-full border border-transparent bg-neutral-300 shadow-xs transition-colors disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-blue-600 dark:bg-neutral-700 dark:data-[state=checked]:bg-blue-600;
+		@apply inline-flex h-[1.15rem] w-8 shrink-0 cursor-pointer items-center rounded-full border border-transparent bg-bo-input shadow-xs transition-[color,box-shadow,background-color] outline-none;
 	}
 
-	.bo-switch__control {
-		@apply h-[1.15rem] w-8 focus-visible:outline-none;
+	.dark .bo-switch__control {
+		@apply bg-bo-input/80;
+	}
+
+	.bo-switch__control[data-state='checked'],
+	.dark .bo-switch__control[data-state='checked'] {
+		@apply bg-bo-primary;
 	}
 
 	.bo-switch__control:focus-visible {
-		@apply border-blue-500;
-		@apply ring-3 ring-blue-500/50;
+		@apply border-bo-ring ring-[3px] ring-bo-ring/50;
 	}
 
-	.dark .bo-switch__control:focus-visible {
-		@apply border-blue-400;
-		@apply ring-3 ring-blue-400/50;
-	}
-
-	.bo-switch__thumb {
-		@apply block rounded-full bg-white shadow-sm transition-transform dark:bg-neutral-100;
+	.bo-switch__control:disabled {
+		@apply cursor-not-allowed opacity-50;
 	}
 
 	.bo-switch__thumb {
-		@apply size-[0.875rem] data-[state=checked]:translate-x-4;
+		@apply pointer-events-none block size-4 translate-x-0 rounded-full bg-bo-background ring-0 transition-transform;
+	}
+
+	.bo-switch__thumb[data-state='checked'] {
+		@apply translate-x-[calc(100%-2px)];
+	}
+
+	.dark .bo-switch__thumb {
+		@apply bg-bo-foreground;
+	}
+
+	.dark .bo-switch__thumb[data-state='checked'] {
+		@apply bg-bo-primary-foreground;
 	}
 
 	.bo-switch__label-group {
-		@apply flex flex-col gap-0.5;
+		@apply flex min-w-0 flex-col gap-1.5 text-sm text-bo-foreground;
 	}
 
+	.bo-switch:has(.bo-switch__control:disabled) .bo-switch__label-group {
+		@apply opacity-50;
+	}
+
+	/* The 1.15rem line height centres a one-line label on the track. */
 	.bo-switch__label {
-		@apply text-sm font-medium select-none text-neutral-900;
+		@apply text-sm leading-[1.15rem] font-medium text-bo-foreground select-none;
+	}
+
+	.bo-switch:has(.bo-switch__control:not(:disabled)) .bo-switch__label {
+		@apply cursor-pointer;
 	}
 
 	.bo-switch__description {
-		@apply text-sm text-neutral-500;
-	}
-
-	.dark .bo-switch__label {
-		@apply text-neutral-100;
-	}
-
-	.dark .bo-switch__description {
-		@apply text-neutral-400;
+		@apply text-sm text-bo-muted-foreground;
 	}
 }

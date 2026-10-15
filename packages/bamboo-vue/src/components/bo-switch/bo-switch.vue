@@ -8,9 +8,9 @@
 			:id="id"
 			:type="'button'"
 			:aria-checked="isChecked ? 'true' : 'false'"
-			:aria-label="ariaLabel ?? (!label ? undefined : label)"
+			:aria-label="ariaLabel"
 			:aria-labelledby="ariaLabel ? undefined : ariaLabelledBy || (label ? labelId : undefined)"
-			:aria-describedby="ariaDescribedBy || (description ? descriptionId : undefined)"
+			:aria-describedby="describedBy"
 			:disabled="disabled"
 			:aria-disabled="disabled ? 'true' : undefined"
 			:aria-required="required ? 'true' : undefined"
@@ -34,13 +34,13 @@
 			v-if="label || description || $slots['default']"
 			:class="SWITCH_MANIFEST.styles.labelGroup"
 		>
-			<bo-text v-if="label" :id="labelId" :class="SWITCH_MANIFEST.styles.label">{{
+			<label v-if="label" :id="labelId" :for="id" :class="SWITCH_MANIFEST.styles.label">{{
 				label
-			}}</bo-text>
-			<bo-text v-if="description" :id="descriptionId" :class="SWITCH_MANIFEST.styles.description">
+			}}</label>
+			<span v-if="description" :id="descriptionId" :class="SWITCH_MANIFEST.styles.description">
 				{{ description }}
-			</bo-text>
-			<slot />
+			</span>
+			<span v-if="$slots['default']"><slot /></span>
 		</span>
 	</div>
 </template>
@@ -54,7 +54,6 @@ import {
 import type { BoSwitchProps } from '@workspace/bamboo-core';
 import { SWITCH_MANIFEST } from '@workspace/bamboo-core';
 import { computed, getCurrentInstance, ref, type StyleValue } from 'vue';
-import { BoText } from '../bo-text';
 
 const props = withDefaults(defineProps<BoSwitchProps>(), {
 	id: () => generateComponentId('switch'),
@@ -66,12 +65,22 @@ const props = withDefaults(defineProps<BoSwitchProps>(), {
 const model = defineModel<boolean>();
 const instance = getCurrentInstance();
 const uncontrolledValue = ref(props.defaultValue ?? false);
-const isControlled = computed(() => {
-	const componentProps = instance?.vnode.props;
-	return componentProps !== null && componentProps !== undefined && 'modelValue' in componentProps;
-});
+/**
+ * The switch is controlled when the parent passes a model value, through `v-model`,
+ * `:modelValue` or `:model-value`. Vue keeps the key as the parent wrote it.
+ */
+function isControlled(): boolean {
+	const rawProps = instance?.vnode.props;
+	return (
+		!!rawProps &&
+		(('modelValue' in rawProps && rawProps['modelValue'] !== undefined) ||
+			('model-value' in rawProps && rawProps['model-value'] !== undefined))
+	);
+}
 const isChecked = computed(() => {
-	return isControlled.value ? (props.modelValue ?? false) : uncontrolledValue.value;
+	// Read the prop first, so that the computed tracks it in both modes.
+	const modelValue = props.modelValue;
+	return isControlled() ? !!modelValue : uncontrolledValue.value;
 });
 const labelId = computed(() => {
 	return `${props.id}-label`;
@@ -79,14 +88,19 @@ const labelId = computed(() => {
 const descriptionId = computed(() => {
 	return `${props.id}-description`;
 });
+const describedBy = computed(() => {
+	const ids = [props.ariaDescribedBy, props.description ? descriptionId.value : undefined];
+	return ids.filter(Boolean).join(' ') || undefined;
+});
 const controlStyleValues = computed<StyleValue>(() => {
 	const customColor = props.customColor;
 	if (!customColor) {
 		return {};
 	}
 
+	// A single colour replaces the checked track colour, like the primary token does.
 	if (typeof customColor === 'string') {
-		return { backgroundColor: getValidOrFallbackColorFromStr(customColor) };
+		return isChecked.value ? { backgroundColor: getValidOrFallbackColorFromStr(customColor) } : {};
 	}
 
 	const background = isChecked.value
@@ -124,7 +138,7 @@ function toggle(): void {
 	}
 
 	const nextValue = !isChecked.value;
-	if (!isControlled.value) {
+	if (!isControlled()) {
 		uncontrolledValue.value = nextValue;
 	}
 	model.value = nextValue;

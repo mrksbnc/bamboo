@@ -1,5 +1,6 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
+import { defineComponent, h } from 'vue';
 import BoSwitch from './bo-switch.vue';
 
 describe('BoSwitch', () => {
@@ -52,5 +53,49 @@ describe('BoSwitch', () => {
 		await wrapper.find('button').trigger('click');
 
 		expect(wrapper.emitted('update:modelValue')).toBeUndefined();
+	});
+
+	it('renders a one-way model-value written in kebab case as checked', () => {
+		const Parent = defineComponent({
+			render: () => h(BoSwitch, { 'model-value': true, label: 'Wi-Fi' }),
+		});
+		const wrapper = mount(Parent);
+
+		expect(wrapper.find('button').attributes('aria-checked')).toBe('true');
+		expect(wrapper.find('button').attributes('data-state')).toBe('checked');
+	});
+
+	it('keeps a one-way model-value controlled', async () => {
+		const wrapper = mount(BoSwitch, { props: { modelValue: true } });
+
+		await wrapper.find('button').trigger('click');
+
+		expect(wrapper.emitted('update:modelValue')).toEqual([[false]]);
+		expect(wrapper.find('button').attributes('aria-checked')).toBe('true');
+	});
+
+	it('follows model-value changes from the parent', async () => {
+		const wrapper = mount(BoSwitch, { props: { modelValue: false } });
+
+		await wrapper.setProps({ modelValue: true });
+
+		expect(wrapper.find('button').attributes('aria-checked')).toBe('true');
+	});
+
+	it('labels the control with a native label', () => {
+		const wrapper = mount(BoSwitch, {
+			props: { id: 'wifi', label: 'Wi-Fi', description: 'Connect automatically' },
+		});
+		const label = wrapper.find('label');
+
+		expect(label.attributes('for')).toBe('wifi');
+		expect(wrapper.find('button').attributes('aria-labelledby')).toBe('wifi-label');
+		expect(wrapper.find('button').attributes('aria-describedby')).toBe('wifi-description');
+	});
+
+	it('applies a string custom color to the checked track only', () => {
+		const wrapper = mount(BoSwitch, { props: { modelValue: false, customColor: '#123456' } });
+
+		expect((wrapper.find('button').element as HTMLButtonElement).style.backgroundColor).toBe('');
 	});
 });
