@@ -219,9 +219,13 @@ export {
 	type SliderManifest,
 
 	// Table
+	type BoTableAlign,
 	type BoTableColumn,
 	type BoTableAction,
 	type BoTableProps,
+	type BoTableRowKey,
+	type BoTableSort,
+	type BoTableSortDirection,
 	type BoTableStyleManifest,
 	type TableManifest,
 
