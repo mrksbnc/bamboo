@@ -3,10 +3,6 @@
 		@apply box-border inline-flex shrink-0 items-center justify-center;
 	}
 
-	.bo-icon--cursor-auto {
-		@apply cursor-auto;
-	}
-
 	.bo-icon > svg {
 		@apply size-full;
 	}

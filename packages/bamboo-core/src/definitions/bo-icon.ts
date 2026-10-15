@@ -5,15 +5,15 @@ import { BoCursor } from './component-types.js';
 export type BoIconSize = 'xs' | 'sm' | 'default' | 'lg' | 'xl' | number;
 
 export type BoIconVariant =
-	/** blue-500 | dark:blue-400 */
+	/** blue-600 | dark:blue-400 */
 	| 'primary'
 	/** neutral-500 | dark:neutral-400 */
 	| 'secondary'
-	/** green-500 | dark:green-400 */
+	/** green-700 | dark:green-400 */
 	| 'success'
-	/** orange-500 | dark:orange-400 */
+	/** yellow-700 | dark:yellow-400 */
 	| 'warning'
-	/** red-500 | dark:red-400 */
+	/** red-600 | dark:red-400 */
 	| 'destructive'
 	/** white */
 	| 'white'
@@ -46,7 +46,7 @@ export interface BoIconProps {
 	 */
 	size?: BoIconSize;
 	/**
-	 * The color of the icon defined by the enum BoIconColor
+	 * The color of the icon.
 	 * @default 'current'
 	 */
 	variant?: BoIconVariant;
@@ -55,22 +55,25 @@ export interface BoIconProps {
 	 */
 	customColor?: string;
 	/**
-	 * Cursor type of the element. This must be a valid tailwind
-	 * cursor value.
-	 *
-	 * @default 'cursor-auto'
+	 * The cursor that appears over the icon, as a Tailwind cursor class.
+	 * If you don't set it, the icon uses the cursor of its parent.
 	 */
 	cursor?: BoCursor;
-	/** The accessible title of the icon. */
+	/**
+	 * The tooltip text of the icon. If you don't set `ariaLabel`, the title
+	 * is also the accessible name of the icon.
+	 */
 	title?: HTMLAttributes['title'];
+	/** The accessible name of the icon. If you set it, the icon isn't decorative. */
+	ariaLabel?: HTMLAttributes['aria-label'];
 	/**
 	 * The accessibility role of the icon.
 	 * @default 'img'
 	 */
 	role?: HTMLAttributes['role'];
 	/**
-	 * Whether the icon is decorative which means that the icon is not
-	 * a part of the UI and is only used to convey information.
+	 * If `true`, hides the icon from assistive technologies. The default is
+	 * `true`, unless you set `title` or `ariaLabel`.
 	 */
 	decorative?: boolean;
 }
@@ -3188,9 +3191,6 @@ type BoIconVariantStyleMap = Record<BoIconVariant, string>;
 
 interface BoIconStyleManifest {
 	base: string;
-	cursor: {
-		default: string;
-	};
 	size: BoIconSizeStyleMap;
 	variant: BoIconVariantStyleMap;
 }

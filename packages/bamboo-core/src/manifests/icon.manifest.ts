@@ -7,9 +7,6 @@ export const ICON_MANIFEST = {
 	},
 	styles: {
 		base: 'bo-icon',
-		cursor: {
-			default: 'bo-icon--cursor-auto',
-		},
 		size: {
 			xs: 'bo-icon--xs',
 			sm: 'bo-icon--sm',
