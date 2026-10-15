@@ -36,6 +36,24 @@
 			<span class="text-xs text-neutral-500">and extra slot content</span>
 		</bo-checkbox>
 	</fixture-row>
+	<fixture-row title="select all (indeterminate follows the model)" class="items-start">
+		<div class="flex flex-col gap-3">
+			<bo-checkbox
+				:model-value="allSelected"
+				:indeterminate="someSelected"
+				label="Select all"
+				@update:model-value="selectAll"
+			/>
+			<div class="flex flex-col gap-3 ps-7">
+				<bo-checkbox
+					v-for="item in items"
+					:key="item.label"
+					v-model="item.checked"
+					:label="item.label"
+				/>
+			</div>
+		</div>
+	</fixture-row>
 	<fixture-row title="long label wrapping">
 		<div class="w-80">
 			<bo-checkbox
@@ -49,7 +67,7 @@
 
 <script setup lang="ts">
 import type { BoCheckboxSize } from '@workspace/bamboo-core';
-import { ref } from 'vue';
+import { computed, reactive, ref } from 'vue';
 import { BoCheckbox } from '../../src/index.js';
 import FixtureRow from '../fixture-row.vue';
 
@@ -57,6 +75,20 @@ const unchecked = ref(false);
 const checked = ref(true);
 const unchecked2 = ref(false);
 const checked2 = ref(true);
+
+const items = reactive([
+	{ label: 'Inbox', checked: true },
+	{ label: 'Drafts', checked: false },
+	{ label: 'Archive', checked: true },
+]);
+const allSelected = computed(() => items.every((item) => item.checked));
+const someSelected = computed(() => !allSelected.value && items.some((item) => item.checked));
+
+function selectAll(value: boolean): void {
+	items.forEach((item) => {
+		item.checked = value;
+	});
+}
 
 const sizes: BoCheckboxSize[] = ['sm', 'default', 'lg'];
 </script>
