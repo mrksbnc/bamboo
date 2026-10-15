@@ -3,7 +3,8 @@ import { ComponentManifest } from '../manifests/types.js';
 
 export type BoSelectSize = 'sm' | 'default' | 'lg';
 
-export interface BoSelectOption {
+/** One entry of the `options` prop of `BoSelect`. */
+export interface BoSelectOptionItem {
 	value: string | number;
 	label: string;
 	description?: string;
@@ -14,7 +15,7 @@ export interface BoSelectProps {
 	id?: HTMLElement['id'];
 	dataTestId?: string;
 	modelValue?: string | number;
-	options?: BoSelectOption[];
+	options?: BoSelectOptionItem[];
 	placeholder?: string;
 	label?: string;
 	description?: string;

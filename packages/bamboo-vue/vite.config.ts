@@ -1,8 +1,40 @@
+import { cpSync, existsSync } from 'node:fs';
+import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
 import vue from '@vitejs/plugin-vue';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import dts from 'vite-plugin-dts';
+
+const distDir = fileURLToPath(new URL('./dist', import.meta.url));
+const coreTypesSourceDir = fileURLToPath(new URL('../bamboo-core/dist', import.meta.url));
+/** Core is private and bundled into the JS, so its declarations ship inside this package. */
+const coreTypesDir = resolve(distDir, 'core');
+const coreSpecifierPattern = /(['"])@workspace\/bamboo-core\1/g;
+
+function toCoreTypesSpecifier(filePath: string): string {
+	const specifier = relative(dirname(filePath), resolve(coreTypesDir, 'index.js')).replaceAll(
+		'\\',
+		'/',
+	);
+	return specifier.startsWith('.') ? specifier : `./${specifier}`;
+}
+
+function copyCoreTypes(): Plugin {
+	return {
+		name: 'bamboo:copy-core-types',
+		apply: 'build',
+		closeBundle() {
+			if (!existsSync(coreTypesSourceDir)) {
+				throw new Error('[bamboo] build @workspace/bamboo-core before @mrksbnc/bamboo-vue');
+			}
+			cpSync(coreTypesSourceDir, coreTypesDir, {
+				recursive: true,
+				filter: (source) => !/\.(js|map)$/.test(source),
+			});
+		},
+	};
+}
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -13,7 +45,15 @@ export default defineConfig({
 		dts({
 			exclude: ['**/*.test.ts'],
 			tsconfigPath: './tsconfig.app.json',
+			beforeWriteFile: (filePath, content) => ({
+				filePath,
+				content: content.replace(
+					coreSpecifierPattern,
+					(_match, quote: string) => `${quote}${toCoreTypesSpecifier(filePath)}${quote}`,
+				),
+			}),
 		}),
+		copyCoreTypes(),
 	],
 	build: {
 		minify: true,

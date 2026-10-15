@@ -22,13 +22,13 @@
 
 <script setup lang="ts">
 import { generateComponentId, generateDataTestId, mergeTwClasses } from '@workspace/bamboo-core';
-import type { BoSelectOption } from '@workspace/bamboo-core';
+import type { BoSelectOptionItem } from '@workspace/bamboo-core';
 import { SELECT_MANIFEST } from '@workspace/bamboo-core';
 import { computed, inject } from 'vue';
 import { BoIcon } from '../bo-icon';
 import { selectContextKey } from './keys.js';
 
-interface BoSelectOptionProps extends BoSelectOption {
+interface BoSelectOptionProps extends BoSelectOptionItem {
 	id?: string;
 	dataTestId?: string;
 }
