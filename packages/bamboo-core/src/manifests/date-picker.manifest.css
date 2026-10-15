@@ -1,20 +1,44 @@
 @layer components {
 	.bo-date-picker,
 	.bo-date-range-picker {
-		@apply relative inline-flex;
+		@apply relative inline-flex max-w-full;
 	}
 
-	.bo-date-picker__trigger,
-	.bo-date-range-picker__trigger {
-		@apply inline-flex min-w-44 items-center justify-between rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900 shadow-sm transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:pointer-events-none disabled:opacity-50;
+	/*
+	 * Outline select-trigger look. The root class raises the specificity above the popover
+	 * trigger rule, whatever order the stylesheets load in.
+	 */
+	.bo-date-picker .bo-date-picker__trigger,
+	.bo-date-range-picker .bo-date-range-picker__trigger {
+		@apply inline-flex h-9 w-full min-w-60 items-center justify-start gap-2 rounded-bo-md border border-bo-input bg-bo-background px-3 py-2 text-start text-sm font-normal whitespace-nowrap text-bo-foreground shadow-xs transition-[color,box-shadow] outline-none hover:bg-bo-accent hover:text-bo-accent-foreground focus-visible:border-bo-ring focus-visible:ring-[3px] focus-visible:ring-bo-ring/50 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-bo-input/30 dark:hover:bg-bo-input/50;
 	}
 
-	.dark .bo-date-picker__trigger,
-	.dark .bo-date-range-picker__trigger {
-		@apply border-neutral-700 bg-neutral-900 text-neutral-100 hover:bg-neutral-800;
+	.bo-date-picker .bo-date-picker__icon,
+	.bo-date-range-picker .bo-date-range-picker__icon {
+		@apply pointer-events-none size-4 shrink-0 text-bo-muted-foreground;
 	}
 
-	.bo-range-calendar {
-		@apply flex flex-wrap gap-4;
+	.bo-date-picker__value,
+	.bo-date-range-picker__value {
+		@apply min-w-0 truncate;
+	}
+
+	.bo-date-picker__value--placeholder,
+	.bo-date-range-picker__value--placeholder {
+		@apply text-bo-muted-foreground;
+	}
+
+	/*
+	 * The popover keeps its border, background and shadow; the calendar inside drops its own.
+	 * The doubled class wins over the popover content rule, whatever order the stylesheets load in.
+	 */
+	.bo-date-picker__content.bo-date-picker__content,
+	.bo-date-range-picker__content.bo-date-range-picker__content {
+		@apply w-auto p-0;
+	}
+
+	.bo-date-picker__content .bo-calendar,
+	.bo-date-range-picker__content .bo-calendar {
+		@apply border-0 bg-transparent shadow-none;
 	}
 }

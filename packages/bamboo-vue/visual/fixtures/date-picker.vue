@@ -32,6 +32,17 @@
 	<fixture-row title="range calendar (inline): min 5 and max 25 March 2026, no selection">
 		<bo-range-calendar v-model="inlineEmpty" :min-date="minDate" :max-date="maxDate" />
 	</fixture-row>
+	<fixture-row
+		title="range calendar (inline): range across months (25 March - 8 April), start only (9 March)"
+	>
+		<bo-range-calendar v-model="acrossMonths" />
+		<bo-range-calendar v-model="inlineStartOnly" />
+	</fixture-row>
+	<fixture-row
+		title="range calendar (inline): model in another year opens on its month (June 2027)"
+	>
+		<bo-range-calendar v-model="otherYear" />
+	</fixture-row>
 </template>
 
 <script setup lang="ts">
@@ -55,6 +66,9 @@ const range = ref<DateRange>({ start: new Date(2026, 2, 9), end: new Date(2026, 
 const startOnly = ref<DateRange>({ start: new Date(2026, 2, 9) });
 const inlineRange = ref<DateRange>({ start: new Date(2026, 2, 9), end: new Date(2026, 2, 20) });
 const inlineEmpty = ref<DateRange>({});
+const acrossMonths = ref<DateRange>({ start: new Date(2026, 2, 25), end: new Date(2026, 3, 8) });
+const inlineStartOnly = ref<DateRange>({ start: new Date(2026, 2, 9) });
+const otherYear = ref<DateRange>({ start: new Date(2027, 5, 14), end: new Date(2027, 5, 18) });
 
 const minDate = new Date(2026, 2, 5);
 const maxDate = new Date(2026, 2, 25);

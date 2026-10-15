@@ -1,16 +1,16 @@
 <template>
 	<div :id="id" :data-testid="dataTestId" :class="DATE_PICKER_MANIFEST.styles.base">
-		<bo-popover :open="open" placement="bottom-start" @update:open="setOpen">
+		<bo-popover v-model:open="open" placement="bottom-start">
 			<bo-popover-trigger :class="DATE_PICKER_MANIFEST.styles.trigger" :disabled="disabled">
-				{{ formattedValue || placeholder }}
-				<span aria-hidden="true">▾</span>
+				<bo-icon icon="calendar" :class="DATE_PICKER_MANIFEST.styles.icon" />
+				<span :class="valueClasses">{{ formattedValue || placeholder }}</span>
 			</bo-popover-trigger>
-			<bo-popover-content class="w-auto border-0 p-0 shadow-none">
+			<bo-popover-content :class="DATE_PICKER_MANIFEST.styles.content">
 				<bo-calendar
 					:model-value="model"
 					:locale="locale"
 					@update:model-value="setDate"
-					@select="setOpen(false)"
+					@select="open = false"
 				/>
 			</bo-popover-content>
 		</bo-popover>
@@ -24,36 +24,34 @@ import {
 	generateComponentId,
 	generateDataTestId,
 } from '@workspace/bamboo-core';
-import { computed, ref } from 'vue';
+import { computed } from 'vue';
 import { BoCalendar } from '../bo-calendar';
+import { BoIcon } from '../bo-icon';
 import { BoPopover, BoPopoverContent, BoPopoverTrigger } from '../bo-popover';
 
 const props = withDefaults(defineProps<BoDatePickerProps>(), {
 	id: () => generateComponentId('date-picker'),
 	dataTestId: () => generateDataTestId('date-picker'),
-	placeholder: 'Select date',
-	locale: 'en-US',
-	disabled: false,
+	placeholder: DATE_PICKER_MANIFEST.defaults.placeholder,
+	locale: DATE_PICKER_MANIFEST.defaults.locale,
+	disabled: DATE_PICKER_MANIFEST.defaults.disabled,
 });
 
 const model = defineModel<Date | undefined>({ default: undefined });
+/** Whether the calendar popover is open. Bind it with `v-model:open`. */
+const open = defineModel<boolean>('open', { default: false });
 
-const open = ref(false);
-const id = computed(() => {
-	return props.id;
-});
-const dataTestId = computed(() => {
-	return props.dataTestId;
-});
 const formattedValue = computed(() => {
 	return model.value
 		? new Intl.DateTimeFormat(props.locale, { dateStyle: 'medium' }).format(model.value)
 		: '';
 });
-
-function setOpen(value: boolean): void {
-	open.value = value;
-}
+const valueClasses = computed(() => {
+	return [
+		DATE_PICKER_MANIFEST.styles.value,
+		formattedValue.value ? '' : DATE_PICKER_MANIFEST.styles.placeholder,
+	];
+});
 
 function setDate(value: Date | undefined): void {
 	model.value = value;

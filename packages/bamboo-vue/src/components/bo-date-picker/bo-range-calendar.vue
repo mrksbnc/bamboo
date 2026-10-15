@@ -1,71 +1,48 @@
 <template>
-	<div :id="id" :data-testid="dataTestId" :class="RANGE_CALENDAR_MANIFEST.styles.base">
-		<bo-calendar
-			:model-value="start"
-			:locale="locale"
-			:min-date="minDate"
-			:max-date="maxDate"
-			@update:model-value="setStart"
-		/>
-		<bo-calendar
-			:model-value="end"
-			:locale="locale"
-			:min-date="start || minDate"
-			:max-date="maxDate"
-			@update:model-value="setEnd"
-		/>
-	</div>
+	<bo-calendar-view
+		:id="id"
+		:data-test-id="dataTestId"
+		:class="RANGE_CALENDAR_MANIFEST.styles.base"
+		mode="range"
+		:range="model"
+		:number-of-months="numberOfMonths"
+		:min-date="minDate"
+		:max-date="maxDate"
+		:locale="locale"
+		@pick="pick"
+	/>
 </template>
 
 <script setup lang="ts">
-import type { BoRangeCalendarProps } from '@workspace/bamboo-core';
+import type { BoDateRange, BoRangeCalendarProps } from '@workspace/bamboo-core';
 import {
 	generateComponentId,
 	generateDataTestId,
 	RANGE_CALENDAR_MANIFEST,
 } from '@workspace/bamboo-core';
-import { computed } from 'vue';
-import { BoCalendar } from '../bo-calendar';
+import BoCalendarView from '../bo-calendar/bo-calendar-view.vue';
 
-const props = withDefaults(defineProps<BoRangeCalendarProps>(), {
+withDefaults(defineProps<BoRangeCalendarProps>(), {
 	id: () => generateComponentId('range-calendar'),
 	dataTestId: () => generateDataTestId('range-calendar'),
-	locale: 'en-US',
+	locale: RANGE_CALENDAR_MANIFEST.defaults.locale,
+	numberOfMonths: RANGE_CALENDAR_MANIFEST.defaults.numberOfMonths,
 });
 
-const model = defineModel<{ start?: Date; end?: Date }>({
+const model = defineModel<BoDateRange>({
 	default: () => ({}),
 });
 
-const id = computed(() => {
-	return props.id;
-});
-const dataTestId = computed(() => {
-	return props.dataTestId;
-});
-const start = computed({
-	get: () => model.value.start,
-	set: (value) => {
-		model.value = { ...model.value, start: value };
-	},
-});
-const end = computed({
-	get: () => model.value.end,
-	set: (value) => {
-		model.value = { ...model.value, end: value };
-	},
-});
-
-function setStart(value: Date | undefined): void {
-	start.value = value;
-}
-
-function setEnd(value: Date | undefined): void {
-	end.value = value;
+/**
+ * The first pick starts a new range. The second pick ends it, or starts it again when it's
+ * earlier than the start.
+ */
+function pick(date: Date): void {
+	const { start, end } = model.value;
+	if (!start || end || date < start) {
+		model.value = { start: date };
+		return;
+	}
+	model.value = { start, end: date };
 }
 </script>
-
-<style>
-@reference '../../lib.css';
-@import '@workspace/bamboo-core/manifests/date-picker.manifest.css';
-</style>
