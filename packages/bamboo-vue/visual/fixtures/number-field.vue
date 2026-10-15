@@ -28,6 +28,9 @@
 		<div class="w-64">
 			<bo-number-field v-model="invalid" label="Seats" error="Choose at least 1 seat." min="1" />
 		</div>
+		<div class="w-64">
+			<bo-number-field v-model="invalid" label="Invalid" aria-invalid="true" />
+		</div>
 		<div class="w-64"><bo-number-field v-model="quantity" label="Disabled" disabled /></div>
 		<div class="w-64"><bo-number-field v-model="quantity" label="Read-only" read-only /></div>
 	</fixture-row>

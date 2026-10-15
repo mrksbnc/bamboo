@@ -1,10 +1,14 @@
 <template>
-	<div ref="rootRef" :id="id" :data-testid="dataTestId" :class="PIN_INPUT_MANIFEST.styles.base">
-		<div v-if="label || required" :class="PIN_INPUT_MANIFEST.styles.labels.container">
-			<label :for="inputId(0)" :class="PIN_INPUT_MANIFEST.styles.labels.label">
-				{{ label }}<span v-if="required" :class="PIN_INPUT_MANIFEST.styles.labels.required">*</span>
-			</label>
-		</div>
+	<div ref="rootRef" :data-testid="dataTestId" :class="PIN_INPUT_MANIFEST.styles.base">
+		<bo-label
+			v-if="label || required"
+			:for="inputId(0)"
+			:required="required"
+			:disabled="disabled"
+			:class="PIN_INPUT_MANIFEST.styles.label"
+		>
+			{{ label }}
+		</bo-label>
 
 		<div
 			:class="PIN_INPUT_MANIFEST.styles.group"
@@ -34,7 +38,7 @@
 				:autofocus="index === 1 && autofocus"
 				:aria-label="`${ariaLabel || label || 'PIN'} digit ${index} of ${inputCount}`"
 				:aria-describedby="describedBy"
-				:aria-invalid="error ? 'true' : undefined"
+				:aria-invalid="invalid ? 'true' : undefined"
 				:class="PIN_INPUT_MANIFEST.styles.input"
 				@input="onInput(index - 1, $event)"
 				@keydown="onKeydown(index - 1, $event)"
@@ -65,6 +69,7 @@ import type { BoPinInputProps } from '@workspace/bamboo-core';
 import { PIN_INPUT_MANIFEST } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId } from '@workspace/bamboo-core';
 import { computed, nextTick, onMounted, ref } from 'vue';
+import { BoLabel } from '../bo-label';
 
 const props = withDefaults(defineProps<BoPinInputProps>(), {
 	id: () => generateComponentId('pin-input'),
@@ -73,7 +78,7 @@ const props = withDefaults(defineProps<BoPinInputProps>(), {
 	type: () => PIN_INPUT_MANIFEST.defaults.type,
 	inputMode: () => PIN_INPUT_MANIFEST.defaults.inputMode,
 	pattern: () => PIN_INPUT_MANIFEST.defaults.pattern,
-	role: 'group',
+	role: () => PIN_INPUT_MANIFEST.defaults.role,
 });
 
 const emit = defineEmits<{ complete: [value: string]; focus: []; blur: [event: FocusEvent] }>();
@@ -81,14 +86,20 @@ const model = defineModel<string>({ default: '' });
 const rootRef = ref<HTMLElement | null>(null);
 const inputCount = computed(() => Math.max(1, props.length || PIN_INPUT_MANIFEST.defaults.length));
 const helperTextId = computed(() => `${props.id}-helper`);
+const invalid = computed<boolean>(() => {
+	const ariaInvalid = props.ariaInvalid;
+	return Boolean(props.error) || (Boolean(ariaInvalid) && ariaInvalid !== 'false');
+});
 const describedBy = computed(
 	() =>
 		props.ariaDescribedBy ||
 		(props.description || props.error || props.hint ? helperTextId.value : undefined),
 );
 
+// The first cell carries `id` itself, so a `<label for>` outside the component (a form field)
+// targets it.
 function inputId(index: number): string {
-	return `${props.id}-${index + 1}`;
+	return index === 0 ? props.id : `${props.id}-${index + 1}`;
 }
 function characterAt(index: number): string {
 	return model.value.charAt(index);
@@ -110,11 +121,13 @@ function validCharacters(value: string): string {
 	}
 }
 function updateValue(index: number, value: string): void {
-	const nextValue = model.value.split('');
-	nextValue.splice(index, 1, ...validCharacters(value).slice(0, inputCount.value - index));
-	model.value = nextValue.slice(0, inputCount.value).join('');
-	if (model.value.length === inputCount.value) {
-		emit('complete', model.value);
+	const characters = model.value.split('');
+	characters.splice(index, 1, ...validCharacters(value).slice(0, inputCount.value - index));
+	// Check the local value: with `v-model`, `model.value` only changes after the parent re-renders.
+	const nextValue = characters.slice(0, inputCount.value).join('');
+	model.value = nextValue;
+	if (nextValue.length === inputCount.value) {
+		emit('complete', nextValue);
 	}
 }
 function onInput(index: number, event: Event): void {

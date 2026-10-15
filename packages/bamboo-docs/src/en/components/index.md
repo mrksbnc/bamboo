@@ -41,14 +41,17 @@ The following component families are currently exported by `@mrksbnc/bamboo-vue`
 | [`bo-icon`](./icon)                       | SVG icon with size and color support.                          |
 | [`bo-input`](./input)                     | Text, password, email, and other native input types.           |
 | [`bo-input-otp`](./input-otp)             | Segmented one-time-password input.                             |
+| [`bo-label`](./label)                     | Accessible label for a form control.                           |
 | [`bo-loading-pulse`](./loading-pulse)     | Compact pulsing loading indicator.                             |
 | [`bo-loading-spinner`](./loading-spinner) | Rotating loading indicator.                                    |
 | [`bo-loading-ring`](./loading-ring)       | Intersecting-ring loading indicator.                           |
 | [`bo-menubar`](./menubar)                 | Horizontal menu bar with keyboard navigation.                  |
 | [`bo-modal`](./modal)                     | Imperative or declarative modal overlay.                       |
+| [`bo-native-select`](./native-select)     | Styled browser select with options and groups.                 |
 | [`bo-navbar`](./navbar)                   | Top-to-bottom responsive navigation shell.                     |
 | [`bo-number-field`](./number-field)       | Numeric input with increment and decrement controls.           |
 | [`bo-pagination`](./pagination)           | Page navigation control.                                       |
+| [`bo-pin-input`](./pin-input)             | Short PIN or code entry in separate cells.                     |
 | [`bo-popover`](./popover)                 | Positioned arbitrary content surface.                          |
 | [`bo-progress`](./progress)               | Determinate progress indicator.                                |
 | [`bo-radio-group`](./radio-group)         | Single-choice radio group.                                     |

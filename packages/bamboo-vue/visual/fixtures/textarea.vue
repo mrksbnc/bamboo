@@ -77,7 +77,26 @@
 		</div>
 		<div class="w-48"><bo-textarea v-model="long" :max-height="120" aria-label="Max height" /></div>
 	</fixture-row>
-	<fixture-row title="long text (wrapping and growth)">
+	<fixture-row title="rows 2 and 6 are honoured, auto-resize grows with content">
+		<div class="w-48">
+			<bo-textarea v-model="filled" :rows="2" label="Two rows" />
+		</div>
+		<div class="w-48">
+			<bo-textarea v-model="filled" :rows="6" label="Six rows" />
+		</div>
+		<div class="w-48">
+			<bo-textarea v-model="long" auto-resize label="Auto-resize" />
+		</div>
+	</fixture-row>
+	<fixture-row title="error without invalid state, invalid through aria-invalid">
+		<div class="w-80">
+			<bo-textarea v-model="filled" label="Error only" error="Bio is too long." />
+		</div>
+		<div class="w-80">
+			<bo-textarea v-model="filled" label="aria-invalid" aria-invalid="true" />
+		</div>
+	</fixture-row>
+	<fixture-row title="long text (wrapping and scrolling)">
 		<div class="w-80"><bo-textarea v-model="long" label="Long content" /></div>
 	</fixture-row>
 </template>

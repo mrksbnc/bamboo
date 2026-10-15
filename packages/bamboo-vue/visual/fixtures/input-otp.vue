@@ -39,6 +39,14 @@
 		<div class="w-96"><bo-input-otp v-model="complete" label="Disabled" disabled /></div>
 		<div class="w-96"><bo-input-otp v-model="complete" label="Read-only" read-only /></div>
 	</fixture-row>
+	<fixture-row title="groups of 3 with a separator, invalid through aria-invalid">
+		<div class="w-96">
+			<bo-input-otp v-model="partial" :group-size="3" label="Grouped code" />
+		</div>
+		<div class="w-96">
+			<bo-input-otp v-model="wrong" label="Invalid" aria-invalid="true" />
+		</div>
+	</fixture-row>
 	<fixture-row title="alphanumeric pattern">
 		<div class="w-96">
 			<bo-input-otp

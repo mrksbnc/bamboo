@@ -119,6 +119,7 @@ export { HOVER_CARD_MANIFEST } from './hover-card.manifest';
 export { LABEL_MANIFEST } from './label.manifest';
 export { MARKER_MANIFEST } from './marker.manifest';
 export { NAVIGATION_MENU_MANIFEST } from './navigation-menu.manifest';
+export { NATIVE_SELECT_MANIFEST } from './native-select.manifest';
 export { PIN_INPUT_MANIFEST } from './pin-input.manifest';
 export { SELECT_MANIFEST } from './select.manifest';
 export { SHEET_MANIFEST } from './sheet.manifest';

@@ -4,12 +4,10 @@ export const INPUT_OTP_MANIFEST = {
 	meta: { name: 'Input OTP', version: '1.0.0' },
 	styles: {
 		base: 'bo-input-otp',
-		labels: {
-			container: 'bo-input-otp__label-container',
-			label: 'bo-input-otp__label',
-			required: 'bo-input-otp__required',
-		},
+		label: 'bo-input-otp__label',
 		group: 'bo-input-otp__group',
+		slots: 'bo-input-otp__slots',
+		separator: 'bo-input-otp__separator',
 		input: 'bo-input-otp__input',
 		helpers: {
 			container: 'bo-input-otp__helpers',

@@ -1,6 +1,6 @@
 @layer components {
 	.bo-input {
-		@apply relative flex w-full flex-col gap-1.5;
+		@apply relative flex w-full min-w-0 flex-col gap-2;
 	}
 
 	.bo-input--full-width {
@@ -8,142 +8,65 @@
 	}
 
 	.bo-input__label-container {
-		@apply flex items-center justify-between;
-	}
-
-	.bo-input__label {
-		@apply flex items-center text-sm font-medium text-neutral-900;
-	}
-
-	.dark .bo-input__label {
-		@apply text-neutral-100;
-	}
-
-	.bo-input__required {
-		@apply ms-1 text-sm font-medium text-red-500;
-	}
-
-	.dark .bo-input__required {
-		@apply text-red-400;
+		@apply flex items-center justify-between gap-2;
 	}
 
 	.bo-input__container {
-		@apply relative flex h-9 w-full items-center rounded-md border px-3 py-1.5 text-sm shadow-xs transition-[color,box-shadow] outline-none;
-		@apply border-neutral-300 bg-transparent;
-	}
-
-	.dark .bo-input__container {
-		@apply border-neutral-700;
-	}
-
-	.bo-input__container:hover {
-		@apply border-neutral-400;
-	}
-
-	.dark .bo-input__container:hover {
-		@apply border-neutral-600;
+		@apply relative flex h-9 w-full min-w-0 items-center gap-2 rounded-bo-md border border-bo-input bg-transparent px-3 py-1 text-bo-foreground shadow-xs transition-[color,box-shadow] outline-none;
+		@apply dark:bg-bo-input/30;
 	}
 
 	.bo-input__container:focus-within {
-		@apply border-blue-500 ring-[3px];
-		@apply ring-3 ring-blue-500/50;
-	}
-
-	.dark .bo-input__container:focus-within {
-		@apply border-blue-400;
-		@apply ring-3 ring-blue-400/50;
+		@apply border-bo-ring ring-[3px] ring-bo-ring/50;
 	}
 
 	.bo-input__container--valid {
-		@apply border-green-500;
+		@apply border-bo-success;
 	}
 
 	.bo-input__container--valid:focus-within {
-		@apply border-green-500;
-		@apply ring-3 ring-green-500/50;
-	}
-
-	.dark .bo-input__container--valid {
-		@apply border-green-400;
-	}
-
-	.dark .bo-input__container--valid:focus-within {
-		@apply border-green-400;
-		@apply ring-3 ring-green-400/50;
+		@apply border-bo-success ring-bo-success/20 dark:ring-bo-success/40;
 	}
 
 	.bo-input__container--invalid {
-		@apply border-red-500;
+		@apply border-bo-destructive ring-bo-destructive/20 dark:ring-bo-destructive/40;
 	}
 
 	.bo-input__container--invalid:focus-within {
-		@apply border-red-500;
-		@apply ring-3 ring-red-500/20;
+		@apply border-bo-destructive ring-bo-destructive/20 dark:ring-bo-destructive/40;
 	}
 
-	.dark .bo-input__container--invalid {
-		@apply border-red-400;
-	}
-
-	.dark .bo-input__container--invalid:focus-within {
-		@apply border-red-400;
-		@apply ring-3 ring-red-400/40;
+	.bo-input__container--disabled {
+		@apply pointer-events-none cursor-not-allowed opacity-50;
 	}
 
 	.bo-input__field {
-		@apply min-w-0 flex-1 border-none bg-transparent text-sm text-neutral-900 outline-none;
-	}
-
-	.dark .bo-input__field {
-		@apply text-neutral-100;
+		@apply h-full min-w-0 flex-1 border-none bg-transparent p-0 text-base text-bo-foreground outline-none md:text-sm;
+		@apply selection:bg-bo-primary selection:text-bo-primary-foreground;
+		@apply file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-bo-foreground;
 	}
 
 	.bo-input__field::placeholder {
-		@apply text-neutral-500;
-	}
-
-	.dark .bo-input__field::placeholder {
-		@apply text-neutral-400;
-	}
-
-	.bo-input__field::selection {
-		@apply bg-blue-600 text-white;
-	}
-
-	.dark .bo-input__field::selection {
-		@apply bg-blue-700;
+		@apply text-bo-muted-foreground;
 	}
 
 	.bo-input__field:disabled {
 		@apply pointer-events-none cursor-not-allowed;
 	}
 
-	.bo-input__container--disabled {
-		@apply pointer-events-none border-neutral-200 bg-neutral-50 opacity-50;
-	}
-
-	.dark .bo-input__container--disabled {
-		@apply border-neutral-700 bg-neutral-800;
-	}
-
-	.bo-input__prefix-icon {
-		@apply me-2 flex items-center justify-center text-neutral-500;
-	}
-
-	.dark .bo-input__prefix-icon {
-		@apply text-neutral-400;
-	}
-
+	.bo-input__prefix-icon,
 	.bo-input__suffix-icon {
-		@apply ms-2 flex cursor-pointer items-center justify-center text-neutral-500;
+		@apply flex shrink-0 items-center justify-center text-bo-muted-foreground;
+	}
+
+	.bo-input__prefix-icon .bo-icon,
+	.bo-input__suffix-icon .bo-icon {
+		@apply size-4;
 	}
 
 	.bo-input__password-toggle {
-		@apply flex cursor-pointer items-center justify-center;
-	}
-
-	.dark .bo-input__suffix-icon {
-		@apply text-neutral-400;
+		@apply flex cursor-pointer items-center justify-center rounded-bo-sm text-bo-muted-foreground transition-[color,box-shadow] outline-none;
+		@apply hover:text-bo-foreground focus-visible:ring-[3px] focus-visible:ring-bo-ring/50;
 	}
 
 	.bo-input__helpers {
@@ -151,18 +74,10 @@
 	}
 
 	.bo-input__error {
-		@apply flex items-center gap-2 text-sm text-red-600;
-	}
-
-	.dark .bo-input__error {
-		@apply text-red-400;
+		@apply text-sm text-bo-destructive;
 	}
 
 	.bo-input__hint {
-		@apply text-sm text-neutral-500;
-	}
-
-	.dark .bo-input__hint {
-		@apply text-neutral-400;
+		@apply text-sm text-bo-muted-foreground;
 	}
 }

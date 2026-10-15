@@ -52,4 +52,41 @@ describe('BoInputOtp', () => {
 		expect(document.activeElement).toBe(inputs[1].element);
 		wrapper.unmount();
 	});
+
+	it('emits complete when used with v-model', async () => {
+		const wrapper = mount(BoInputOtp, {
+			props: {
+				length: 3,
+				modelValue: '',
+				'onUpdate:modelValue': (value: string) => wrapper.setProps({ modelValue: value }),
+			},
+		});
+		const inputs = wrapper.findAll('input');
+		await inputs[0].setValue('1');
+		await inputs[1].setValue('2');
+		await inputs[2].setValue('3');
+		expect(wrapper.props('modelValue')).toBe('123');
+		expect(wrapper.emitted('complete')).toEqual([['123']]);
+	});
+
+	it('gives the first cell the component id', () => {
+		const wrapper = mount(BoInputOtp, { props: { id: 'otp', length: 2, label: 'Code' } });
+		const inputs = wrapper.findAll('input');
+		expect(inputs[0].attributes('id')).toBe('otp');
+		expect(inputs[1].attributes('id')).toBe('otp-2');
+		expect(wrapper.find('label').attributes('for')).toBe('otp');
+	});
+
+	it('splits the cells into groups with separators', () => {
+		const wrapper = mount(BoInputOtp, { props: { length: 6, groupSize: 3 } });
+		expect(wrapper.findAll('.bo-input-otp__slots')).toHaveLength(2);
+		expect(wrapper.findAll('.bo-input-otp__separator')).toHaveLength(1);
+	});
+
+	it('marks every cell invalid when it has an error', () => {
+		const wrapper = mount(BoInputOtp, { props: { length: 2, error: 'Wrong code.' } });
+		expect(
+			wrapper.findAll('input').every((input) => input.attributes('aria-invalid') === 'true'),
+		).toBe(true);
+	});
 });

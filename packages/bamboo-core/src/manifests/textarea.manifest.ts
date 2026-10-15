@@ -20,6 +20,8 @@ export const TEXTAREA_MANIFEST = {
 			withSuffixIcon: 'bo-textarea__field--with-suffix',
 			expand: 'bo-textarea__field--expand',
 			resizable: 'bo-textarea__field--resizable',
+			autoResize: 'bo-textarea__field--auto-resize',
+			minHeight: 'bo-textarea__field--min-height',
 		},
 
 		state: {
@@ -39,18 +41,21 @@ export const TEXTAREA_MANIFEST = {
 		},
 
 		labels: {
-			container: 'bo-textarea__label-container',
 			label: 'bo-textarea__label',
-			required: 'bo-textarea__required',
-			description: 'bo-textarea__description',
-			fontSize: 'sm',
 		},
 
 		helpers: {
+			container: 'bo-textarea__helpers',
+			description: 'bo-textarea__description',
 			error: 'bo-textarea__error',
 			hint: 'bo-textarea__hint',
-			fontSize: 'sm',
 		},
 	},
-	defaults: {},
+	defaults: {
+		state: 'default',
+		variant: 'default',
+		expand: false,
+		resizable: false,
+		autoResize: false,
+	},
 } as const satisfies TextareaManifest;

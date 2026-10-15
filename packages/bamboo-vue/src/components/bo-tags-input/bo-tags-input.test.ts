@@ -24,4 +24,34 @@ describe('BoTagsInput', () => {
 		await input.trigger('keydown', { key: 'Enter' });
 		expect(wrapper.emitted('update:modelValue')).toBeUndefined();
 	});
+
+	it('renders a plain text box inside a labelled group', () => {
+		const wrapper = mount(BoTagsInput, { props: { id: 'tags', label: 'Tags' } });
+		const input = wrapper.find('input');
+		expect(input.attributes('role')).toBeUndefined();
+		expect(input.attributes('aria-expanded')).toBeUndefined();
+		expect(input.attributes('id')).toBe('tags');
+		const group = wrapper.find('[role="group"]');
+		expect(group.attributes('aria-labelledby')).toBe(wrapper.find('label').attributes('id'));
+	});
+
+	it('removes tags with a named icon button', () => {
+		const wrapper = mount(BoTagsInput, { props: { modelValue: ['vue'] } });
+		const button = wrapper.find('.bo-tags-input__remove');
+		expect(button.attributes('aria-label')).toBe('Remove vue');
+		expect(button.text()).toBe('');
+		expect(button.find('.bo-icon').exists()).toBe(true);
+	});
+
+	it('adds every delimited tag when used with v-model', async () => {
+		const wrapper = mount(BoTagsInput, {
+			props: {
+				modelValue: [],
+				'onUpdate:modelValue': (value: string[]) => wrapper.setProps({ modelValue: value }),
+			},
+		});
+		await wrapper.find('input').setValue('vue,react,svelte');
+		expect(wrapper.props('modelValue')).toEqual(['vue', 'react']);
+		expect((wrapper.find('input').element as HTMLInputElement).value).toBe('svelte');
+	});
 });

@@ -1,59 +1,27 @@
 @layer components {
 	.bo-tags-input {
-		@apply flex w-full flex-col gap-2;
-	}
-
-	.bo-tags-input__label-container {
-		@apply flex items-center justify-between;
-	}
-
-	.bo-tags-input__label {
-		@apply text-sm font-medium text-neutral-900;
-	}
-
-	.dark .bo-tags-input__label {
-		@apply text-neutral-100;
-	}
-
-	.bo-tags-input__required {
-		@apply ms-1 text-red-600;
+		@apply flex w-full min-w-0 flex-col gap-2;
 	}
 
 	.bo-tags-input__container {
-		@apply box-border flex min-h-10 w-full min-w-0 max-w-full flex-wrap items-center gap-1.5 overflow-hidden rounded-md border px-2 py-1 shadow-xs transition-[color,box-shadow];
-		@apply border-neutral-300;
-	}
-
-	.bo-tags-input__container:hover {
-		@apply border-neutral-400;
-	}
-
-	.dark .bo-tags-input__container:hover {
-		@apply border-neutral-600;
+		@apply flex min-h-9 w-full max-w-full min-w-0 flex-wrap items-center gap-1.5 rounded-bo-md border border-bo-input bg-transparent px-2 py-1 text-bo-foreground shadow-xs transition-[color,box-shadow] outline-none;
+		@apply dark:bg-bo-input/30;
 	}
 
 	.bo-tags-input__container:focus-within {
-		@apply border-blue-500;
-		@apply ring-3 ring-blue-500/50;
-	}
-
-	.dark .bo-tags-input__container:focus-within {
-		@apply border-blue-400;
-		@apply ring-3 ring-blue-400/50;
+		@apply border-bo-ring ring-[3px] ring-bo-ring/50;
 	}
 
 	.bo-tags-input__container--invalid {
-		@apply border-red-500;
+		@apply border-bo-destructive ring-bo-destructive/20 dark:ring-bo-destructive/40;
 	}
 
-	.bo-tags-input__container--invalid:hover,
 	.bo-tags-input__container--invalid:focus-within {
-		@apply border-red-500;
-		@apply ring-3 ring-red-500/20;
+		@apply border-bo-destructive ring-bo-destructive/20 dark:ring-bo-destructive/40;
 	}
 
-	.dark .bo-tags-input__container--invalid {
-		@apply border-red-400;
+	.bo-tags-input__container--disabled {
+		@apply cursor-not-allowed opacity-50;
 	}
 
 	.bo-tags-input__tags {
@@ -61,68 +29,55 @@
 	}
 
 	.bo-tags-input__tag {
-		@apply inline-flex min-w-0 max-w-[calc(100%-0.375rem)] shrink-0 items-center gap-1 break-all rounded border border-neutral-200 bg-neutral-100 px-2 py-0.5 text-sm text-neutral-700;
+		@apply inline-flex h-6 max-w-full min-w-0 items-center gap-1 rounded-bo-sm bg-bo-secondary ps-2 pe-1 text-sm font-medium text-bo-secondary-foreground;
+	}
+
+	.bo-tags-input__tag-text {
+		@apply min-w-0 truncate;
 	}
 
 	.bo-tags-input__remove {
-		@apply inline-flex h-4 w-4 items-center justify-center rounded-full text-xs;
+		@apply inline-flex size-4 shrink-0 items-center justify-center rounded-bo-sm text-bo-muted-foreground transition-[color,box-shadow] outline-none;
 	}
 
-	.bo-tags-input__remove:hover {
-		@apply bg-neutral-200;
+	.bo-tags-input__remove .bo-icon {
+		@apply size-3;
+	}
+
+	.bo-tags-input__remove:hover:not(:disabled) {
+		@apply bg-bo-foreground/10 text-bo-foreground;
+	}
+
+	.bo-tags-input__remove:focus-visible {
+		@apply ring-[3px] ring-bo-ring/50;
+	}
+
+	.bo-tags-input__remove:disabled {
+		@apply pointer-events-none;
 	}
 
 	.bo-tags-input__input {
-		@apply h-7 w-0 min-w-32 max-w-full flex-1 border-none bg-transparent px-1 py-0.5 text-sm text-neutral-900 outline-none;
+		@apply h-6 w-0 max-w-full min-w-16 flex-1 border-none bg-transparent px-1 text-base text-bo-foreground outline-none md:text-sm;
+	}
+
+	.bo-tags-input__input::placeholder {
+		@apply text-bo-muted-foreground;
 	}
 
 	.bo-tags-input__input:disabled {
-		@apply cursor-not-allowed opacity-50;
+		@apply pointer-events-none cursor-not-allowed;
 	}
 
 	.bo-tags-input__helpers {
-		@apply flex flex-col gap-1 text-sm;
+		@apply flex flex-col gap-1;
 	}
 
 	.bo-tags-input__description,
 	.bo-tags-input__hint {
-		@apply text-neutral-500;
+		@apply text-sm text-bo-muted-foreground;
 	}
 
 	.bo-tags-input__error {
-		@apply text-red-600;
-	}
-
-	.dark .bo-tags-input__label,
-	.dark .bo-tags-input__input {
-		@apply text-neutral-100;
-	}
-
-	.dark .bo-tags-input__container {
-		@apply border-neutral-700;
-	}
-
-	.dark .bo-tags-input__container--invalid,
-	.dark .bo-tags-input__container--invalid:hover,
-	.dark .bo-tags-input__container--invalid:focus-within {
-		@apply border-red-400;
-		@apply ring-3 ring-red-400/20;
-	}
-
-	.dark .bo-tags-input__tag {
-		@apply border-neutral-700 bg-neutral-800 text-neutral-200;
-	}
-
-	.dark .bo-tags-input__remove:hover {
-		@apply bg-neutral-700;
-	}
-
-	.dark .bo-tags-input__description,
-	.dark .bo-tags-input__hint {
-		@apply text-neutral-400;
-	}
-
-	.dark .bo-tags-input__error {
-		@apply text-red-400;
+		@apply text-sm text-bo-destructive;
 	}
 }

@@ -1,6 +1,6 @@
 import { HTMLAttributes } from 'vue';
 import { ComponentManifest } from '../manifests/types.js';
-import { BoFontSize, Icon } from './index.js';
+import { Icon } from './index.js';
 
 export type BoTextareaState = 'default' | 'valid' | 'invalid';
 
@@ -27,7 +27,10 @@ export interface BoTextareaProps {
 	label?: string;
 	/** Description displayed below the textarea. */
 	description?: string;
-	/** Error message to display when in invalid state. */
+	/**
+	 * The error message shown below the textarea. If you set it, the textarea
+	 * is marked invalid even when `state` isn't `'invalid'`.
+	 */
 	error?: string;
 	/** Hint message to display below the textarea. */
 	hint?: string;
@@ -35,25 +38,46 @@ export interface BoTextareaProps {
 	required?: boolean;
 	/** The name of the textarea. */
 	name?: HTMLTextAreaElement['name'];
-	/** Whether the textarea is disabled. */
-	disabled?: HTMLTextAreaElement['disabled'];
-	/** Whether the textarea is read-only. */
-	readOnly?: HTMLTextAreaElement['readOnly'];
+	/**
+	 * If `true`, the textarea can't be focused or edited, and it and its label are dimmed.
+	 * @default false
+	 */
+	disabled?: boolean;
+	/**
+	 * If `true`, the user can select but not edit the text.
+	 * @default false
+	 */
+	readOnly?: boolean;
 	/** Whether the textarea is full width or not. */
 	fullWidth?: boolean;
 	/** The prefix icon to render. */
 	prefixIcon?: Icon;
 	/** The suffix icon to render. */
 	suffixIcon?: Icon;
-	/** Number of rows for the textarea. */
-	rows?: HTMLTextAreaElement['rows'];
-	/** Whether the textarea should be resizable. */
+	/**
+	 * The number of visible text lines. If you set it, the textarea is exactly
+	 * that tall; otherwise it's at least 4rem tall.
+	 */
+	rows?: number;
+	/**
+	 * If `true`, the user can drag the textarea to change its height.
+	 * @default false
+	 */
 	resizable?: boolean;
+	/**
+	 * If `true`, the textarea grows with its content (`field-sizing: content`)
+	 * instead of using `rows`.
+	 * @default false
+	 */
+	autoResize?: boolean;
 	/** Maximum length of the textarea. */
-	maxLength?: HTMLTextAreaElement['maxLength'];
-	/** Whether the textarea should autofocus. */
-	autofocus?: HTMLTextAreaElement['autofocus'];
-	/** Whether the textarea should expand to fill available space. */
+	maxLength?: number;
+	/** If `true`, the textarea receives focus on mount. */
+	autofocus?: boolean;
+	/**
+	 * If `true`, the textarea grows to fill the available space.
+	 * @default false
+	 */
 	expand?: boolean;
 	/** Explicit CSS height. Numeric values are interpreted as pixels. */
 	height?: number | string;
@@ -65,22 +89,15 @@ export interface BoTextareaProps {
 	ariaLabel?: HTMLAttributes['aria-label'];
 	/** Identifies supporting text for the textarea. */
 	ariaDescribedBy?: HTMLAttributes['aria-describedby'];
-	/** Overrides the computed invalid state. */
+	/**
+	 * Marks the textarea invalid. If you set it, the textarea renders the
+	 * invalid border and `aria-invalid`, for example when a form field passes it.
+	 */
 	ariaInvalid?: HTMLAttributes['aria-invalid'];
 }
 
-type BoTextareaManifestDefaults = Pick<
-	BoTextareaProps,
-	| 'state'
-	| 'variant'
-	| 'rows'
-	| 'disabled'
-	| 'readOnly'
-	| 'required'
-	| 'autofocus'
-	| 'expand'
-	| 'maxLength'
-	| 'resizable'
+type BoTextareaManifestDefaults = Required<
+	Pick<BoTextareaProps, 'state' | 'variant' | 'expand' | 'resizable' | 'autoResize'>
 >;
 
 type BoTextareaStateStyleMap = Record<BoTextareaState, string>;
@@ -99,6 +116,8 @@ interface BoTextareaStyleManifest {
 		withSuffixIcon: string;
 		expand: string;
 		resizable: string;
+		autoResize: string;
+		minHeight: string;
 	};
 	state: BoTextareaStateStyleMap;
 	variant: BoTextareaVariantStyleMap;
@@ -107,16 +126,13 @@ interface BoTextareaStyleManifest {
 		suffix: string;
 	};
 	labels: {
-		container: string;
 		label: string;
-		required: string;
-		description: string;
-		fontSize: BoFontSize;
 	};
 	helpers: {
+		container: string;
+		description: string;
 		error: string;
 		hint: string;
-		fontSize: BoFontSize;
 	};
 }
 

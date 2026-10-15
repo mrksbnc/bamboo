@@ -54,7 +54,10 @@ export interface BoInputProps {
 	label?: string;
 	/** Description for the input. */
 	description?: string;
-	/** Error message to display when in invalid state. */
+	/**
+	 * The error message shown below the input. If you set it, the input is
+	 * marked invalid even when `state` isn't `'invalid'`.
+	 */
 	error?: string;
 	/** Hint message to display below the input. */
 	hint?: string;
@@ -78,17 +81,23 @@ export interface BoInputProps {
 	autofocus?: boolean;
 	/** Whether to show toggle button for password input */
 	revealPassword?: boolean;
-	/** The role of the element. */
+	/**
+	 * The ARIA role of the native input. Leave it unset so the input keeps
+	 * the implicit role of its `type`.
+	 */
 	role?: string;
 	/** Defines a string value that labels the current element. */
 	ariaLabel?: string;
 	/** Identifies supporting text for the input. */
 	ariaDescribedBy?: string;
-	/** Overrides the computed invalid state. */
+	/**
+	 * Marks the input invalid. If you set it, the input renders the invalid
+	 * border and `aria-invalid`, for example when a form field passes it.
+	 */
 	ariaInvalid?: boolean | 'true' | 'false' | 'grammar' | 'spelling';
 }
 
-type BoInputManifestDefaults = Pick<BoInputProps, 'state' | 'type' | 'role'>;
+type BoInputManifestDefaults = Pick<BoInputProps, 'state' | 'type'>;
 
 type BoInputStateStyleMap = Record<BoInputState, string>;
 
@@ -114,7 +123,6 @@ interface BoInputStyleManifest {
 	labels: {
 		container: string;
 		label: string;
-		required: string;
 	};
 	helpers: {
 		container: string;

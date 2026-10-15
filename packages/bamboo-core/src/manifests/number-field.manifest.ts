@@ -4,12 +4,12 @@ export const NUMBER_FIELD_MANIFEST = {
 	meta: { name: 'Number Field', version: '1.0.0' },
 	styles: {
 		base: 'bo-number-field',
-		labels: {
-			container: 'bo-number-field__label-container',
-			label: 'bo-number-field__label',
-			required: 'bo-number-field__required',
+		label: 'bo-number-field__label',
+		container: {
+			base: 'bo-number-field__container',
+			invalid: 'bo-number-field__container--invalid',
+			disabled: 'bo-number-field__container--disabled',
 		},
-		container: 'bo-number-field__container',
 		input: 'bo-number-field__input',
 		button: 'bo-number-field__button',
 		buttons: {
@@ -24,5 +24,5 @@ export const NUMBER_FIELD_MANIFEST = {
 			hint: 'bo-number-field__hint',
 		},
 	},
-	defaults: {},
+	defaults: { inputMode: 'decimal', role: 'spinbutton', allowExponent: false },
 } as const satisfies NumberFieldManifest;

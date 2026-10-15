@@ -49,4 +49,25 @@ describe('BoNumberField', () => {
 		await wrapper.find('input').trigger('focus');
 		expect(focus).toHaveBeenCalledOnce();
 	});
+
+	it('renders the invalid border for an error or ariaInvalid', async () => {
+		const wrapper = mount(BoNumberField, { props: { error: 'Too many.' } });
+		expect(wrapper.find('.bo-number-field__container').classes()).toContain(
+			'bo-number-field__container--invalid',
+		);
+		expect(wrapper.find('input').attributes('aria-invalid')).toBe('true');
+
+		await wrapper.setProps({ error: undefined, ariaInvalid: 'true' });
+		expect(wrapper.find('.bo-number-field__container').classes()).toContain(
+			'bo-number-field__container--invalid',
+		);
+	});
+
+	it('renders icon stepper buttons with accessible names', () => {
+		const wrapper = mount(BoNumberField);
+		const buttons = wrapper.findAll('button');
+		expect(buttons[0].attributes('aria-label')).toBe('Decrease value');
+		expect(buttons[0].find('.bo-icon').exists()).toBe(true);
+		expect(buttons[1].text()).toBe('');
+	});
 });

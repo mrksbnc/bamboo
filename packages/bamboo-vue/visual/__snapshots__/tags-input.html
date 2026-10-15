@@ -2,11 +2,11 @@
   <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">empty with placeholder</h2>
   <div class="flex flex-wrap items-start gap-4">
     <div class="w-80">
-      <div id="tags-input-v-0" data-testid="data-testid-tags-input-v-1" class="bo-tags-input">
+      <div data-testid="data-testid-tags-input-v-1" class="bo-tags-input">
         <!--v-if-->
-        <div class="bo-tags-input__container">
+        <div role="group" aria-label="Tags" class="bo-tags-input__container">
           <!--v-if-->
-          <!--v-if--><input id="tags-input-v-0-input" data-testid="data-testid-tags-input-v-1-input" placeholder="Add a tag..." inputmode="text" role="combobox" aria-label="Tags" aria-expanded="false" class="bo-tags-input__input" value="">
+          <!--v-if--><input id="tags-input-v-0" data-testid="data-testid-tags-input-v-1-input" type="text" placeholder="Add a tag..." inputmode="text" aria-label="Tags" class="bo-tags-input__input" value="">
         </div>
         <!--v-if-->
       </div>
@@ -17,11 +17,11 @@
   <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">with tags</h2>
   <div class="flex flex-wrap items-start gap-4">
     <div class="w-80">
-      <div id="tags-input-v-2" data-testid="data-testid-tags-input-v-3" class="bo-tags-input">
+      <div data-testid="data-testid-tags-input-v-3" class="bo-tags-input">
         <!--v-if-->
-        <div class="bo-tags-input__container">
+        <div role="group" aria-label="Frameworks" class="bo-tags-input__container">
           <!--v-if-->
-          <div class="bo-tags-input__tags"><span class="bo-tags-input__tag">Vue <button type="button" class="bo-tags-input__remove" aria-label="Remove Vue"> x </button></span><span class="bo-tags-input__tag">React <button type="button" class="bo-tags-input__remove" aria-label="Remove React"> x </button></span><span class="bo-tags-input__tag">Svelte <button type="button" class="bo-tags-input__remove" aria-label="Remove Svelte"> x </button></span></div><input id="tags-input-v-2-input" data-testid="data-testid-tags-input-v-3-input" placeholder="Add framework" inputmode="text" role="combobox" aria-label="Frameworks" aria-expanded="false" class="bo-tags-input__input" value="">
+          <div class="bo-tags-input__tags"><span class="bo-tags-input__tag"><span class="bo-tags-input__tag-text">Vue</span><button type="button" class="bo-tags-input__remove" aria-label="Remove Vue"><span id="icon-v-4" data-testid="data-testid-icon-v-5" class="bo-icon bo-icon--current bo-icon--default" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-x"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button></span><span class="bo-tags-input__tag"><span class="bo-tags-input__tag-text">React</span><button type="button" class="bo-tags-input__remove" aria-label="Remove React"><span id="icon-v-6" data-testid="data-testid-icon-v-7" class="bo-icon bo-icon--current bo-icon--default" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-x"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button></span><span class="bo-tags-input__tag"><span class="bo-tags-input__tag-text">Svelte</span><button type="button" class="bo-tags-input__remove" aria-label="Remove Svelte"><span id="icon-v-8" data-testid="data-testid-icon-v-9" class="bo-icon bo-icon--current bo-icon--default" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-x"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button></span></div><input id="tags-input-v-2" data-testid="data-testid-tags-input-v-3-input" type="text" placeholder="Add framework" inputmode="text" aria-label="Frameworks" class="bo-tags-input__input" value="">
         </div>
         <!--v-if-->
       </div>
@@ -32,25 +32,23 @@
   <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">label, required and description</h2>
   <div class="flex flex-wrap items-start gap-4">
     <div class="w-80">
-      <div id="tags-input-v-4" data-testid="data-testid-tags-input-v-5" class="bo-tags-input">
-        <div class="bo-tags-input__label-container"><label for="tags-input-v-4-input" class="bo-tags-input__label">Frameworks<span class="bo-tags-input__required">*</span></label></div>
-        <div class="bo-tags-input__container">
+      <div data-testid="data-testid-tags-input-v-11" class="bo-tags-input"><label id="tags-input-v-10-label" data-testid="data-testid-label-v-12" for="tags-input-v-10" class="bo-label bo-label--default bo-tags-input__label">Frameworks<span class="bo-label__required bo-label__required--after-content" aria-hidden="true">*</span></label>
+        <div role="group" aria-labelledby="tags-input-v-10-label" class="bo-tags-input__container">
           <!--v-if-->
-          <div class="bo-tags-input__tags"><span class="bo-tags-input__tag">Vue <button type="button" class="bo-tags-input__remove" aria-label="Remove Vue"> x </button></span><span class="bo-tags-input__tag">React <button type="button" class="bo-tags-input__remove" aria-label="Remove React"> x </button></span><span class="bo-tags-input__tag">Svelte <button type="button" class="bo-tags-input__remove" aria-label="Remove Svelte"> x </button></span></div><input id="tags-input-v-4-input" data-testid="data-testid-tags-input-v-5-input" placeholder="Add framework" inputmode="text" role="combobox" aria-describedby="tags-input-v-4-helper" aria-expanded="false" class="bo-tags-input__input" value="">
+          <div class="bo-tags-input__tags"><span class="bo-tags-input__tag"><span class="bo-tags-input__tag-text">Vue</span><button type="button" class="bo-tags-input__remove" aria-label="Remove Vue"><span id="icon-v-13" data-testid="data-testid-icon-v-14" class="bo-icon bo-icon--current bo-icon--default" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-x"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button></span><span class="bo-tags-input__tag"><span class="bo-tags-input__tag-text">React</span><button type="button" class="bo-tags-input__remove" aria-label="Remove React"><span id="icon-v-15" data-testid="data-testid-icon-v-16" class="bo-icon bo-icon--current bo-icon--default" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-x"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button></span><span class="bo-tags-input__tag"><span class="bo-tags-input__tag-text">Svelte</span><button type="button" class="bo-tags-input__remove" aria-label="Remove Svelte"><span id="icon-v-17" data-testid="data-testid-icon-v-18" class="bo-icon bo-icon--current bo-icon--default" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-x"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button></span></div><input id="tags-input-v-10" data-testid="data-testid-tags-input-v-11-input" type="text" placeholder="Add framework" inputmode="text" aria-describedby="tags-input-v-10-helper" class="bo-tags-input__input" value="">
         </div>
-        <div class="bo-tags-input__helpers"><span id="tags-input-v-4-helper" class="bo-tags-input__description">Press Enter or type a comma to add a tag.</span></div>
+        <div class="bo-tags-input__helpers"><span id="tags-input-v-10-helper" class="bo-tags-input__description">Press Enter or type a comma to add a tag.</span></div>
       </div>
     </div>
     <div class="w-80">
-      <div id="tags-input-v-6" data-testid="data-testid-tags-input-v-7" class="bo-tags-input">
-        <div class="bo-tags-input__label-container"><label for="tags-input-v-6-input" class="bo-tags-input__label">Keywords
-            <!--v-if-->
-          </label></div>
-        <div class="bo-tags-input__container">
+      <div data-testid="data-testid-tags-input-v-20" class="bo-tags-input"><label id="tags-input-v-19-label" data-testid="data-testid-label-v-21" for="tags-input-v-19" class="bo-label bo-label--default bo-tags-input__label">Keywords
           <!--v-if-->
-          <!--v-if--><input id="tags-input-v-6-input" data-testid="data-testid-tags-input-v-7-input" placeholder="Add keyword" inputmode="text" role="combobox" aria-describedby="tags-input-v-6-helper" aria-expanded="false" class="bo-tags-input__input" value="">
+        </label>
+        <div role="group" aria-labelledby="tags-input-v-19-label" class="bo-tags-input__container">
+          <!--v-if-->
+          <!--v-if--><input id="tags-input-v-19" data-testid="data-testid-tags-input-v-20-input" type="text" placeholder="Add keyword" inputmode="text" aria-describedby="tags-input-v-19-helper" class="bo-tags-input__input" value="">
         </div>
-        <div class="bo-tags-input__helpers"><span id="tags-input-v-6-helper" class="bo-tags-input__hint">Up to 5 keywords.</span></div>
+        <div class="bo-tags-input__helpers"><span id="tags-input-v-19-helper" class="bo-tags-input__hint">Up to 5 keywords.</span></div>
       </div>
     </div>
   </div>
@@ -59,15 +57,30 @@
   <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">error</h2>
   <div class="flex flex-wrap items-start gap-4">
     <div class="w-80">
-      <div id="tags-input-v-8" data-testid="data-testid-tags-input-v-9" class="bo-tags-input">
-        <div class="bo-tags-input__label-container"><label for="tags-input-v-8-input" class="bo-tags-input__label">Frameworks
-            <!--v-if-->
-          </label></div>
-        <div data-invalid="true" class="bo-tags-input__container bo-tags-input__container--invalid">
+      <div data-testid="data-testid-tags-input-v-23" class="bo-tags-input"><label id="tags-input-v-22-label" data-testid="data-testid-label-v-24" for="tags-input-v-22" class="bo-label bo-label--default bo-tags-input__label">Frameworks
           <!--v-if-->
-          <div class="bo-tags-input__tags"><span class="bo-tags-input__tag">Vue <button type="button" class="bo-tags-input__remove" aria-label="Remove Vue"> x </button></span><span class="bo-tags-input__tag">React <button type="button" class="bo-tags-input__remove" aria-label="Remove React"> x </button></span><span class="bo-tags-input__tag">Svelte <button type="button" class="bo-tags-input__remove" aria-label="Remove Svelte"> x </button></span></div><input id="tags-input-v-8-input" data-testid="data-testid-tags-input-v-9-input" placeholder="Add framework" inputmode="text" role="combobox" aria-describedby="tags-input-v-8-helper" aria-invalid="true" aria-expanded="false" class="bo-tags-input__input" value="">
+        </label>
+        <div role="group" aria-labelledby="tags-input-v-22-label" data-invalid="true" class="bo-tags-input__container bo-tags-input__container--invalid">
+          <!--v-if-->
+          <div class="bo-tags-input__tags"><span class="bo-tags-input__tag"><span class="bo-tags-input__tag-text">Vue</span><button type="button" class="bo-tags-input__remove" aria-label="Remove Vue"><span id="icon-v-25" data-testid="data-testid-icon-v-26" class="bo-icon bo-icon--current bo-icon--default" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-x"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button></span><span class="bo-tags-input__tag"><span class="bo-tags-input__tag-text">React</span><button type="button" class="bo-tags-input__remove" aria-label="Remove React"><span id="icon-v-27" data-testid="data-testid-icon-v-28" class="bo-icon bo-icon--current bo-icon--default" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-x"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button></span><span class="bo-tags-input__tag"><span class="bo-tags-input__tag-text">Svelte</span><button type="button" class="bo-tags-input__remove" aria-label="Remove Svelte"><span id="icon-v-29" data-testid="data-testid-icon-v-30" class="bo-icon bo-icon--current bo-icon--default" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-x"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button></span></div><input id="tags-input-v-22" data-testid="data-testid-tags-input-v-23-input" type="text" placeholder="Add framework" inputmode="text" aria-describedby="tags-input-v-22-helper" aria-invalid="true" class="bo-tags-input__input" value="">
         </div>
-        <div class="bo-tags-input__helpers"><span id="tags-input-v-8-helper" class="bo-tags-input__error">Remove at least one framework.</span></div>
+        <div class="bo-tags-input__helpers"><span id="tags-input-v-22-helper" class="bo-tags-input__error">Remove at least one framework.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">invalid through aria-invalid</h2>
+  <div class="flex flex-wrap items-start gap-4">
+    <div class="w-80">
+      <div data-testid="data-testid-tags-input-v-32" class="bo-tags-input"><label id="tags-input-v-31-label" data-testid="data-testid-label-v-33" for="tags-input-v-31" class="bo-label bo-label--default bo-tags-input__label">Invalid
+          <!--v-if-->
+        </label>
+        <div role="group" aria-labelledby="tags-input-v-31-label" data-invalid="true" class="bo-tags-input__container bo-tags-input__container--invalid">
+          <!--v-if-->
+          <div class="bo-tags-input__tags"><span class="bo-tags-input__tag"><span class="bo-tags-input__tag-text">Vue</span><button type="button" class="bo-tags-input__remove" aria-label="Remove Vue"><span id="icon-v-34" data-testid="data-testid-icon-v-35" class="bo-icon bo-icon--current bo-icon--default" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-x"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button></span><span class="bo-tags-input__tag"><span class="bo-tags-input__tag-text">React</span><button type="button" class="bo-tags-input__remove" aria-label="Remove React"><span id="icon-v-36" data-testid="data-testid-icon-v-37" class="bo-icon bo-icon--current bo-icon--default" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-x"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button></span><span class="bo-tags-input__tag"><span class="bo-tags-input__tag-text">Svelte</span><button type="button" class="bo-tags-input__remove" aria-label="Remove Svelte"><span id="icon-v-38" data-testid="data-testid-icon-v-39" class="bo-icon bo-icon--current bo-icon--default" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-x"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button></span></div><input id="tags-input-v-31" data-testid="data-testid-tags-input-v-32-input" type="text" inputmode="text" aria-invalid="true" class="bo-tags-input__input" value="">
+        </div>
+        <!--v-if-->
       </div>
     </div>
   </div>
@@ -76,25 +89,23 @@
   <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">disabled and read-only</h2>
   <div class="flex flex-wrap items-start gap-4">
     <div class="w-80">
-      <div id="tags-input-v-10" data-testid="data-testid-tags-input-v-11" class="bo-tags-input">
-        <div class="bo-tags-input__label-container"><label for="tags-input-v-10-input" class="bo-tags-input__label">Disabled
-            <!--v-if-->
-          </label></div>
-        <div class="bo-tags-input__container">
+      <div data-testid="data-testid-tags-input-v-41" class="bo-tags-input"><label id="tags-input-v-40-label" data-testid="data-testid-label-v-42" for="tags-input-v-40" class="bo-label bo-label--default bo-label--disabled bo-tags-input__label">Disabled
           <!--v-if-->
-          <div class="bo-tags-input__tags"><span class="bo-tags-input__tag">Vue <button type="button" class="bo-tags-input__remove" disabled="" aria-label="Remove Vue"> x </button></span><span class="bo-tags-input__tag">React <button type="button" class="bo-tags-input__remove" disabled="" aria-label="Remove React"> x </button></span><span class="bo-tags-input__tag">Svelte <button type="button" class="bo-tags-input__remove" disabled="" aria-label="Remove Svelte"> x </button></span></div><input id="tags-input-v-10-input" data-testid="data-testid-tags-input-v-11-input" placeholder="Disabled" inputmode="text" disabled="" role="combobox" aria-expanded="false" class="bo-tags-input__input" value="">
+        </label>
+        <div role="group" aria-labelledby="tags-input-v-40-label" aria-disabled="true" class="bo-tags-input__container bo-tags-input__container--disabled">
+          <!--v-if-->
+          <div class="bo-tags-input__tags"><span class="bo-tags-input__tag"><span class="bo-tags-input__tag-text">Vue</span><button type="button" class="bo-tags-input__remove" disabled="" aria-label="Remove Vue"><span id="icon-v-43" data-testid="data-testid-icon-v-44" class="bo-icon bo-icon--current bo-icon--default" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-x"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button></span><span class="bo-tags-input__tag"><span class="bo-tags-input__tag-text">React</span><button type="button" class="bo-tags-input__remove" disabled="" aria-label="Remove React"><span id="icon-v-45" data-testid="data-testid-icon-v-46" class="bo-icon bo-icon--current bo-icon--default" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-x"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button></span><span class="bo-tags-input__tag"><span class="bo-tags-input__tag-text">Svelte</span><button type="button" class="bo-tags-input__remove" disabled="" aria-label="Remove Svelte"><span id="icon-v-47" data-testid="data-testid-icon-v-48" class="bo-icon bo-icon--current bo-icon--default" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-x"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button></span></div><input id="tags-input-v-40" data-testid="data-testid-tags-input-v-41-input" type="text" placeholder="Disabled" inputmode="text" disabled="" class="bo-tags-input__input" value="">
         </div>
         <!--v-if-->
       </div>
     </div>
     <div class="w-80">
-      <div id="tags-input-v-12" data-testid="data-testid-tags-input-v-13" class="bo-tags-input">
-        <div class="bo-tags-input__label-container"><label for="tags-input-v-12-input" class="bo-tags-input__label">Read-only
-            <!--v-if-->
-          </label></div>
-        <div class="bo-tags-input__container">
+      <div data-testid="data-testid-tags-input-v-50" class="bo-tags-input"><label id="tags-input-v-49-label" data-testid="data-testid-label-v-51" for="tags-input-v-49" class="bo-label bo-label--default bo-tags-input__label">Read-only
           <!--v-if-->
-          <div class="bo-tags-input__tags"><span class="bo-tags-input__tag">Vue <button type="button" class="bo-tags-input__remove" disabled="" aria-label="Remove Vue"> x </button></span><span class="bo-tags-input__tag">React <button type="button" class="bo-tags-input__remove" disabled="" aria-label="Remove React"> x </button></span><span class="bo-tags-input__tag">Svelte <button type="button" class="bo-tags-input__remove" disabled="" aria-label="Remove Svelte"> x </button></span></div><input id="tags-input-v-12-input" data-testid="data-testid-tags-input-v-13-input" placeholder="Read-only" inputmode="text" readonly="" role="combobox" aria-expanded="false" class="bo-tags-input__input" value="">
+        </label>
+        <div role="group" aria-labelledby="tags-input-v-49-label" class="bo-tags-input__container">
+          <!--v-if-->
+          <div class="bo-tags-input__tags"><span class="bo-tags-input__tag"><span class="bo-tags-input__tag-text">Vue</span><button type="button" class="bo-tags-input__remove" disabled="" aria-label="Remove Vue"><span id="icon-v-52" data-testid="data-testid-icon-v-53" class="bo-icon bo-icon--current bo-icon--default" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-x"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button></span><span class="bo-tags-input__tag"><span class="bo-tags-input__tag-text">React</span><button type="button" class="bo-tags-input__remove" disabled="" aria-label="Remove React"><span id="icon-v-54" data-testid="data-testid-icon-v-55" class="bo-icon bo-icon--current bo-icon--default" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-x"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button></span><span class="bo-tags-input__tag"><span class="bo-tags-input__tag-text">Svelte</span><button type="button" class="bo-tags-input__remove" disabled="" aria-label="Remove Svelte"><span id="icon-v-56" data-testid="data-testid-icon-v-57" class="bo-icon bo-icon--current bo-icon--default" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-x"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button></span></div><input id="tags-input-v-49" data-testid="data-testid-tags-input-v-50-input" type="text" placeholder="Read-only" inputmode="text" readonly="" class="bo-tags-input__input" value="">
         </div>
         <!--v-if-->
       </div>
@@ -105,13 +116,12 @@
   <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">max tags reached</h2>
   <div class="flex flex-wrap items-start gap-4">
     <div class="w-80">
-      <div id="tags-input-v-14" data-testid="data-testid-tags-input-v-15" class="bo-tags-input">
-        <div class="bo-tags-input__label-container"><label for="tags-input-v-14-input" class="bo-tags-input__label">Max 3 tags
-            <!--v-if-->
-          </label></div>
-        <div class="bo-tags-input__container">
+      <div data-testid="data-testid-tags-input-v-59" class="bo-tags-input"><label id="tags-input-v-58-label" data-testid="data-testid-label-v-60" for="tags-input-v-58" class="bo-label bo-label--default bo-tags-input__label">Max 3 tags
           <!--v-if-->
-          <div class="bo-tags-input__tags"><span class="bo-tags-input__tag">Vue <button type="button" class="bo-tags-input__remove" aria-label="Remove Vue"> x </button></span><span class="bo-tags-input__tag">React <button type="button" class="bo-tags-input__remove" aria-label="Remove React"> x </button></span><span class="bo-tags-input__tag">Svelte <button type="button" class="bo-tags-input__remove" aria-label="Remove Svelte"> x </button></span></div><input id="tags-input-v-14-input" data-testid="data-testid-tags-input-v-15-input" placeholder="Limit reached" inputmode="text" role="combobox" aria-expanded="false" class="bo-tags-input__input" value="">
+        </label>
+        <div role="group" aria-labelledby="tags-input-v-58-label" class="bo-tags-input__container">
+          <!--v-if-->
+          <div class="bo-tags-input__tags"><span class="bo-tags-input__tag"><span class="bo-tags-input__tag-text">Vue</span><button type="button" class="bo-tags-input__remove" aria-label="Remove Vue"><span id="icon-v-61" data-testid="data-testid-icon-v-62" class="bo-icon bo-icon--current bo-icon--default" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-x"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button></span><span class="bo-tags-input__tag"><span class="bo-tags-input__tag-text">React</span><button type="button" class="bo-tags-input__remove" aria-label="Remove React"><span id="icon-v-63" data-testid="data-testid-icon-v-64" class="bo-icon bo-icon--current bo-icon--default" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-x"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button></span><span class="bo-tags-input__tag"><span class="bo-tags-input__tag-text">Svelte</span><button type="button" class="bo-tags-input__remove" aria-label="Remove Svelte"><span id="icon-v-65" data-testid="data-testid-icon-v-66" class="bo-icon bo-icon--current bo-icon--default" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-x"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button></span></div><input id="tags-input-v-58" data-testid="data-testid-tags-input-v-59-input" type="text" placeholder="Limit reached" inputmode="text" class="bo-tags-input__input" value="">
         </div>
         <!--v-if-->
       </div>
@@ -122,13 +132,12 @@
   <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">many and long tags (wrapping)</h2>
   <div class="flex flex-wrap items-start gap-4">
     <div class="w-80">
-      <div id="tags-input-v-16" data-testid="data-testid-tags-input-v-17" class="bo-tags-input">
-        <div class="bo-tags-input__label-container"><label for="tags-input-v-16-input" class="bo-tags-input__label">Recipients
-            <!--v-if-->
-          </label></div>
-        <div class="bo-tags-input__container">
+      <div data-testid="data-testid-tags-input-v-68" class="bo-tags-input"><label id="tags-input-v-67-label" data-testid="data-testid-label-v-69" for="tags-input-v-67" class="bo-label bo-label--default bo-tags-input__label">Recipients
           <!--v-if-->
-          <div class="bo-tags-input__tags"><span class="bo-tags-input__tag">olivia.martin@example.com <button type="button" class="bo-tags-input__remove" aria-label="Remove olivia.martin@example.com"> x </button></span><span class="bo-tags-input__tag">jackson.lee@example.com <button type="button" class="bo-tags-input__remove" aria-label="Remove jackson.lee@example.com"> x </button></span><span class="bo-tags-input__tag">ops <button type="button" class="bo-tags-input__remove" aria-label="Remove ops"> x </button></span><span class="bo-tags-input__tag">a-very-long-distribution-list-name-without-spaces@subsidiary.example.co.uk <button type="button" class="bo-tags-input__remove" aria-label="Remove a-very-long-distribution-list-name-without-spaces@subsidiary.example.co.uk"> x </button></span><span class="bo-tags-input__tag">design <button type="button" class="bo-tags-input__remove" aria-label="Remove design"> x </button></span><span class="bo-tags-input__tag">qa <button type="button" class="bo-tags-input__remove" aria-label="Remove qa"> x </button></span></div><input id="tags-input-v-16-input" data-testid="data-testid-tags-input-v-17-input" placeholder="Add email" inputmode="text" role="combobox" aria-expanded="false" class="bo-tags-input__input" value="">
+        </label>
+        <div role="group" aria-labelledby="tags-input-v-67-label" class="bo-tags-input__container">
+          <!--v-if-->
+          <div class="bo-tags-input__tags"><span class="bo-tags-input__tag"><span class="bo-tags-input__tag-text">olivia.martin@example.com</span><button type="button" class="bo-tags-input__remove" aria-label="Remove olivia.martin@example.com"><span id="icon-v-70" data-testid="data-testid-icon-v-71" class="bo-icon bo-icon--current bo-icon--default" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-x"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button></span><span class="bo-tags-input__tag"><span class="bo-tags-input__tag-text">jackson.lee@example.com</span><button type="button" class="bo-tags-input__remove" aria-label="Remove jackson.lee@example.com"><span id="icon-v-72" data-testid="data-testid-icon-v-73" class="bo-icon bo-icon--current bo-icon--default" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-x"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button></span><span class="bo-tags-input__tag"><span class="bo-tags-input__tag-text">ops</span><button type="button" class="bo-tags-input__remove" aria-label="Remove ops"><span id="icon-v-74" data-testid="data-testid-icon-v-75" class="bo-icon bo-icon--current bo-icon--default" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-x"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button></span><span class="bo-tags-input__tag"><span class="bo-tags-input__tag-text">a-very-long-distribution-list-name-without-spaces@subsidiary.example.co.uk</span><button type="button" class="bo-tags-input__remove" aria-label="Remove a-very-long-distribution-list-name-without-spaces@subsidiary.example.co.uk"><span id="icon-v-76" data-testid="data-testid-icon-v-77" class="bo-icon bo-icon--current bo-icon--default" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-x"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button></span><span class="bo-tags-input__tag"><span class="bo-tags-input__tag-text">design</span><button type="button" class="bo-tags-input__remove" aria-label="Remove design"><span id="icon-v-78" data-testid="data-testid-icon-v-79" class="bo-icon bo-icon--current bo-icon--default" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-x"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button></span><span class="bo-tags-input__tag"><span class="bo-tags-input__tag-text">qa</span><button type="button" class="bo-tags-input__remove" aria-label="Remove qa"><span id="icon-v-80" data-testid="data-testid-icon-v-81" class="bo-icon bo-icon--current bo-icon--default" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-x"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></button></span></div><input id="tags-input-v-67" data-testid="data-testid-tags-input-v-68-input" type="text" placeholder="Add email" inputmode="text" class="bo-tags-input__input" value="">
         </div>
         <!--v-if-->
       </div>

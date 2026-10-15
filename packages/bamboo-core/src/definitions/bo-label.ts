@@ -36,6 +36,7 @@ type BoLabelManifestDefaults = Pick<BoLabelProps, 'required' | 'disabled' | 'siz
 export interface BoLabelStyleManifest {
 	base: string;
 	required: string;
+	requiredAfterContent: string;
 	disabled: string;
 	size: Record<BoLabelSize, string>;
 }
