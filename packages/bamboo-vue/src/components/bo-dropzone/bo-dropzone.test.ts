@@ -36,4 +36,40 @@ describe('BoDropzone', () => {
 		expect(wrapper.emitted('error')?.[0]).toEqual(['One or more files are not an accepted type.']);
 		expect(wrapper.text()).toContain('not an accepted type');
 	});
+
+	it('shows files preset through v-model', async () => {
+		const report = new File(['report'], 'report.pdf', { type: 'application/pdf' });
+		const logo = new File(['logo'], 'logo.png', { type: 'image/png' });
+		const wrapper = mount(BoDropzone, { props: { multiple: true, modelValue: [report, logo] } });
+		expect(wrapper.findAll('li').map((item) => item.text())).toEqual(['report.pdf', 'logo.png']);
+
+		await wrapper.setProps({ modelValue: null });
+		expect(wrapper.find('ul').exists()).toBe(false);
+	});
+
+	it('renders the hint and links it to the input', () => {
+		const wrapper = mount(BoDropzone, {
+			props: { id: 'uploads', hint: 'PNG or JPG, up to 5 MB', description: 'Images only' },
+		});
+		expect(wrapper.find('.bo-dropzone__hint').text()).toBe('PNG or JPG, up to 5 MB');
+		expect(wrapper.find('input').attributes('aria-describedby')).toBe(
+			'uploads-description uploads-help',
+		);
+	});
+
+	it('replaces the hint with the error and marks the drop area invalid', () => {
+		const wrapper = mount(BoDropzone, {
+			props: { hint: 'Any file', error: 'A file is required.' },
+		});
+		expect(wrapper.find('.bo-dropzone__hint').exists()).toBe(false);
+		expect(wrapper.find('.bo-dropzone__error').text()).toBe('A file is required.');
+		expect(wrapper.find('[data-testid]').classes()).toContain('bo-dropzone--invalid');
+		expect(wrapper.find('input').attributes('aria-invalid')).toBe('true');
+	});
+
+	it('shows the required marker next to the label', () => {
+		const wrapper = mount(BoDropzone, { props: { label: 'Images', required: true } });
+		expect(wrapper.find('.bo-dropzone__label').text()).toBe('Images*');
+		expect(wrapper.find('.bo-dropzone__required').exists()).toBe(true);
+	});
 });

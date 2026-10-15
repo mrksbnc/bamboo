@@ -58,7 +58,7 @@
 				:key="`${file.name}-${index}`"
 				:class="FILE_INPUT_MANIFEST.styles.file"
 			>
-				<span class="min-w-0 flex-1 truncate" :title="file.name">{{ file.name }}</span
+				<span :class="FILE_INPUT_MANIFEST.styles.fileName" :title="file.name">{{ file.name }}</span
 				><button
 					type="button"
 					:class="FILE_INPUT_MANIFEST.styles.remove"
@@ -90,7 +90,7 @@ import {
 	generateDataTestId,
 	type BoFileInputProps,
 } from '@workspace/bamboo-core';
-import { computed, useTemplateRef } from 'vue';
+import { computed, useTemplateRef, watch } from 'vue';
 import { useFileSelection } from '../../composables/use-file-selection';
 import { BoIcon } from '../bo-icon';
 
@@ -104,12 +104,16 @@ const emit = defineEmits<{
 }>();
 const model = defineModel<File | File[] | null>({ default: null });
 const inputRef = useTemplateRef<HTMLInputElement>('inputRef');
-const selection = useFileSelection({
-	accept: props.accept,
-	multiple: props.multiple,
-	maxFiles: props.maxFiles,
-	maxSize: props.maxSize,
-});
+const selection = useFileSelection(
+	computed(() => ({
+		accept: props.accept,
+		multiple: props.multiple,
+		maxFiles: props.maxFiles,
+		maxSize: props.maxSize,
+	})),
+);
+// Show files that the parent passes through `v-model`, including files preset before mount.
+watch(model, (value) => selection.setFiles(value), { immediate: true });
 const selectedFiles = computed(() => {
 	return selection.files.value;
 });
@@ -128,16 +132,16 @@ const selectionError = computed(() => {
 });
 function onInputChange(event: Event): void {
 	selection.onInputChange(event);
-	model.value = props.multiple ? selection.files.value : (selection.files.value[0] ?? null);
-	emit('change', selection.files.value);
+	syncModel();
 	if (selection.error.value) {
 		emit('error', selection.error.value);
 	}
 }
 
 function syncModel(): void {
-	model.value = props.multiple ? selection.files.value : (selection.files.value[0] ?? null);
-	emit('change', selection.files.value);
+	const files = selection.files.value;
+	model.value = props.multiple ? [...files] : (files[0] ?? null);
+	emit('change', [...files]);
 }
 
 function removeFile(index: number): void {

@@ -1,44 +1,62 @@
 @layer components {
 	.bo-dropzone {
-		@apply relative flex min-h-28 w-full cursor-pointer flex-col items-center justify-center rounded-md border border-dashed border-neutral-300 bg-white p-4 text-center text-neutral-700 transition-colors hover:border-neutral-400 hover:bg-neutral-50 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:border-neutral-600 dark:hover:bg-neutral-800;
+		@apply flex w-full flex-col gap-2;
 	}
-	.bo-dropzone:has(.bo-dropzone__input:focus-visible) {
-		@apply border-blue-500 ring-3 ring-blue-500/50;
+	.bo-dropzone__area {
+		@apply relative flex min-h-32 w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-bo-lg border border-dashed border-bo-input bg-transparent p-6 text-center text-bo-foreground transition-[color,box-shadow] hover:bg-bo-accent/50 dark:bg-bo-input/30 dark:hover:bg-bo-input/50;
 	}
-	.dark .bo-dropzone:has(.bo-dropzone__input:focus-visible) {
-		@apply border-blue-400 ring-blue-400/50;
+	.bo-dropzone__area:has(.bo-dropzone__input:focus-visible) {
+		@apply border-bo-ring ring-[3px] ring-bo-ring/50;
 	}
-	.bo-dropzone--dragging {
-		@apply border-neutral-500 bg-neutral-100 dark:border-neutral-500 dark:bg-neutral-800;
+	.bo-dropzone--dragging .bo-dropzone__area {
+		@apply border-bo-primary bg-bo-primary/5 dark:bg-bo-primary/10;
 	}
-	.bo-dropzone--disabled {
-		@apply pointer-events-none cursor-not-allowed border-neutral-200 bg-neutral-50 text-neutral-400 opacity-60 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-500;
+	.bo-dropzone--invalid .bo-dropzone__area {
+		@apply border-bo-destructive ring-bo-destructive/20 dark:ring-bo-destructive/40;
+	}
+	.bo-dropzone--disabled .bo-dropzone__area {
+		@apply pointer-events-none cursor-not-allowed opacity-50;
 	}
 	.bo-dropzone__input {
 		@apply absolute inset-0 z-0 h-full w-full cursor-pointer opacity-0;
 	}
 	.bo-dropzone__content {
-		@apply relative z-10 flex flex-col items-center gap-1.5 pointer-events-none;
+		@apply pointer-events-none relative z-10 flex flex-col items-center gap-1.5 text-balance;
 	}
-	.bo-dropzone__icon {
-		@apply size-5 text-neutral-500 dark:text-neutral-400;
+	.bo-dropzone .bo-dropzone__icon {
+		@apply mb-1 size-6 text-bo-muted-foreground;
 	}
 	.bo-dropzone__label {
-		@apply text-sm font-medium text-neutral-800 dark:text-neutral-100;
+		@apply text-sm font-medium text-bo-foreground;
+	}
+	.bo-dropzone__required {
+		@apply text-bo-destructive;
 	}
 	.bo-dropzone__description {
-		@apply text-xs text-neutral-500 dark:text-neutral-400;
+		@apply text-xs text-bo-muted-foreground;
 	}
 	.bo-dropzone__file-list {
-		@apply relative z-10 mt-2 max-h-48 w-full overflow-y-auto border-t border-neutral-200 px-3 pt-2 text-start dark:border-neutral-700;
+		@apply relative z-10 max-h-48 w-full divide-y divide-bo-border overflow-y-auto rounded-bo-md border border-bo-border bg-bo-background text-start;
 	}
 	.bo-dropzone__file {
-		@apply flex min-w-0 items-center justify-between gap-2 py-1 text-sm font-medium text-neutral-700 dark:text-neutral-300;
+		@apply flex min-w-0 items-center justify-between gap-2 py-1 ps-3 pe-1 text-sm text-bo-foreground;
+	}
+	.bo-dropzone__file-name {
+		@apply min-w-0 flex-1 truncate;
 	}
 	.bo-dropzone__remove {
-		@apply inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md p-1 text-neutral-400 transition-colors hover:bg-red-50 hover:text-red-600 dark:text-neutral-500 dark:hover:bg-red-950/40 dark:hover:text-red-400;
+		@apply inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-bo-md text-bo-muted-foreground transition-[color,box-shadow] outline-none hover:bg-bo-destructive/10 hover:text-bo-destructive focus-visible:ring-[3px] focus-visible:ring-bo-ring/50 dark:hover:bg-bo-destructive/20;
+	}
+	.bo-dropzone__remove .bo-icon {
+		@apply size-4;
+	}
+	.bo-dropzone__helpers {
+		@apply flex flex-col gap-1;
 	}
 	.bo-dropzone__error {
-		@apply relative z-10 mt-2 text-xs text-red-600 dark:text-red-400;
+		@apply text-sm text-bo-destructive;
+	}
+	.bo-dropzone__hint {
+		@apply text-sm text-bo-muted-foreground;
 	}
 }

@@ -45,4 +45,32 @@ describe('useFileSelection', () => {
 		selection.selectFiles([first, second]);
 		expect(selection.files.value).toEqual([first, second]);
 	});
+
+	it('replaces the selection with preset files and keeps errors for unchanged files', () => {
+		const selection = useFileSelection({ multiple: true, accept: '.txt' });
+		const first = new File(['a'], 'first.txt', { type: 'text/plain' });
+		const second = new File(['b'], 'second.txt', { type: 'text/plain' });
+
+		selection.setFiles([first, second]);
+		expect(selection.files.value).toEqual([first, second]);
+
+		selection.selectFiles([new File(['x'], 'image.png', { type: 'image/png' })]);
+		expect(selection.error.value).toBe('One or more files are not an accepted type.');
+		selection.setFiles([first, second]);
+		expect(selection.error.value).toBe('One or more files are not an accepted type.');
+
+		selection.setFiles(first);
+		expect(selection.files.value).toEqual([first]);
+		expect(selection.error.value).toBeUndefined();
+		selection.setFiles(null);
+		expect(selection.files.value).toEqual([]);
+	});
+
+	it('keeps only the first preset file when multiple is off', () => {
+		const selection = useFileSelection({ multiple: false });
+		const first = new File(['a'], 'first.txt', { type: 'text/plain' });
+		const second = new File(['b'], 'second.txt', { type: 'text/plain' });
+		selection.setFiles([first, second]);
+		expect(selection.files.value).toEqual([first]);
+	});
 });
