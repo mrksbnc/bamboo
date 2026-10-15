@@ -16,6 +16,7 @@ The following component families are currently exported by `@mrksbnc/bamboo-vue`
 | ----------------------------------------- | -------------------------------------------------------------- |
 | [`bo-accordion`](./accordion)             | Single or multiple expandable sections.                        |
 | [`bo-alert`](./alert)                     | Contextual feedback and temporary notifications.               |
+| [`bo-alert-dialog`](./alert-dialog)       | Confirmation window that needs a response.                     |
 | [`bo-aspect-ratio`](./aspect-ratio)       | Container that preserves a configurable aspect ratio.          |
 | [`bo-avatar`](./avatar)                   | User image, initials, indicator, size, and shape presentation. |
 | [`bo-badge`](./badge)                     | Compact status, tag, and label treatment.                      |
@@ -31,7 +32,7 @@ The following component families are currently exported by `@mrksbnc/bamboo-vue`
 | [`bo-context-menu`](./context-menu)       | Pointer and keyboard context menu.                             |
 | [`bo-date-picker`](./date-picker)         | Single date, range calendar, and range picker primitives.      |
 | [`bo-dialog`](./dialog)                   | Modal dialog surface.                                          |
-| [`bo-drawer`](./drawer)                   | Responsive side or bottom overlay surface.                     |
+| [`bo-drawer`](./drawer)                   | Panel that slides in from any edge, bottom by default.         |
 | [`bo-dropdown`](./dropdown)               | Action menu with groups, separators, and destructive items.    |
 | [`bo-dropzone`](./dropzone)               | Drag-and-drop file selection.                                  |
 | [`bo-empty`](./empty)                     | Empty-state layout with media and actions.                     |
@@ -55,6 +56,7 @@ The following component families are currently exported by `@mrksbnc/bamboo-vue`
 | [`bo-scroll-area`](./scroll-area)         | Scrollable content region.                                     |
 | [`bo-select`](./select)                   | Single-value picker with a list of options.                    |
 | [`bo-separator`](./separator)             | Visual or semantic content separator.                          |
+| [`bo-sheet`](./sheet)                     | Panel attached to an edge of the screen.                       |
 | [`bo-skeleton`](./skeleton)               | Loading placeholder surface.                                   |
 | [`bo-slider`](./slider)                   | Keyboard-accessible range slider.                              |
 | [`bo-switch`](./switch)                   | Boolean switch control.                                        |

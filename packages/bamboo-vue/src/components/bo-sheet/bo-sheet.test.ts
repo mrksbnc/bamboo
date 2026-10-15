@@ -19,4 +19,18 @@ describe('BoSheet', () => {
 		expect(wrapper.emitted('update:open')?.[0]).toEqual([false]);
 		wrapper.unmount();
 	});
+
+	it.each(['top', 'bottom', 'left', 'right'] as const)('applies the %s side class', (side) => {
+		const wrapper = mount(BoSheet, {
+			props: { open: true, side, title: 'Sheet' },
+			global: { components: { BoButton, BoText } },
+		});
+
+		expect(
+			document.body
+				.querySelector('[data-slot="sheet-content"]')
+				?.classList.contains(`bo-sheet-panel--${side}`),
+		).toBe(true);
+		wrapper.unmount();
+	});
 });
