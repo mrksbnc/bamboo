@@ -55,12 +55,17 @@
 		"prepublishOnly": "pnpm build",
 		"purge": "rm -rf dist .turbo coverage",
 		"test": "vitest --coverage",
-		"type-check": "vue-tsc --noEmit"
+		"type-check": "vue-tsc --noEmit",
+		"visual:dev": "vite --config visual/vite.config.ts",
+		"visual:build": "vite build --config visual/vite.config.ts",
+		"test:visual": "pnpm visual:build && ./visual/run.sh"
 	},
 	"dependencies": {
 		"@vueuse/core": "^14.4.0"
 	},
 	"devDependencies": {
+		"@fontsource-variable/inter": "^5.3.0",
+		"@playwright/test": "1.64.1",
 		"@vitejs/plugin-vue": "6.0.5",
 		"@vue/server-renderer": "^3.5.42",
 		"@vue/tsconfig": "^0.9.1",

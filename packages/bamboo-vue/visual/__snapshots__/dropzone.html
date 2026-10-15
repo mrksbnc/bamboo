@@ -1,0 +1,89 @@
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">default (no props)</h2>
+  <div class="flex flex-wrap items-start gap-4">
+    <div class="w-96">
+      <div id="dropzone-v-0" data-testid="data-testid-dropzone-v-1" class="bo-dropzone"><input class="bo-dropzone__input" type="file">
+        <div class="bo-dropzone__content"><span id="icon-v-2" data-testid="data-testid-icon-v-3" class="bo-icon bo-icon--current bo-icon--default bo-dropzone__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-upload"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg></span><span class="bo-dropzone__label">Drop files here or click to browse</span>
+          <!--v-if-->
+        </div>
+        <!--v-if-->
+        <!--v-if-->
+      </div>
+    </div>
+  </div>
+</section>
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">label and description, multiple with accept and max files</h2>
+  <div class="flex flex-wrap items-start gap-4">
+    <div class="w-96">
+      <div id="dropzone-v-4" data-testid="data-testid-dropzone-v-5" class="bo-dropzone"><input accept=".pdf" multiple="" aria-label="Upload documents" class="bo-dropzone__input" type="file">
+        <div class="bo-dropzone__content"><span id="icon-v-6" data-testid="data-testid-icon-v-7" class="bo-icon bo-icon--current bo-icon--default bo-dropzone__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-upload"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg></span><span class="bo-dropzone__label">Upload documents</span><span class="bo-dropzone__description">PDF files up to 5 MB</span></div>
+        <!--v-if-->
+        <!--v-if-->
+      </div>
+    </div>
+  </div>
+</section>
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">hint and required</h2>
+  <div class="flex flex-wrap items-start gap-4">
+    <div class="w-96">
+      <div id="dropzone-v-8" data-testid="data-testid-dropzone-v-9" class="bo-dropzone"><input accept="image/*" required="" aria-label="Images" class="bo-dropzone__input" type="file">
+        <div class="bo-dropzone__content"><span id="icon-v-10" data-testid="data-testid-icon-v-11" class="bo-icon bo-icon--current bo-icon--default bo-dropzone__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-upload"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg></span><span class="bo-dropzone__label">Images</span>
+          <!--v-if-->
+        </div>
+        <!--v-if-->
+        <!--v-if-->
+      </div>
+    </div>
+  </div>
+</section>
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">error</h2>
+  <div class="flex flex-wrap items-start gap-4">
+    <div class="w-96">
+      <div id="dropzone-v-12" data-testid="data-testid-dropzone-v-13" class="bo-dropzone"><input aria-label="Upload documents" class="bo-dropzone__input" type="file">
+        <div class="bo-dropzone__content"><span id="icon-v-14" data-testid="data-testid-icon-v-15" class="bo-icon bo-icon--current bo-icon--default bo-dropzone__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-upload"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg></span><span class="bo-dropzone__label">Upload documents</span><span class="bo-dropzone__description">PDF files up to 5 MB</span></div>
+        <!--v-if--><span class="bo-dropzone__error">A project document is required.</span>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">disabled</h2>
+  <div class="flex flex-wrap items-start gap-4">
+    <div class="w-96">
+      <div id="dropzone-v-16" data-testid="data-testid-dropzone-v-17" class="bo-dropzone bo-dropzone--disabled"><input disabled="" aria-label="Uploads are paused" class="bo-dropzone__input" type="file">
+        <div class="bo-dropzone__content"><span id="icon-v-18" data-testid="data-testid-icon-v-19" class="bo-icon bo-icon--current bo-icon--default bo-dropzone__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-upload"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg></span><span class="bo-dropzone__label">Uploads are paused</span><span class="bo-dropzone__description">Try again later.</span></div>
+        <!--v-if-->
+        <!--v-if-->
+      </div>
+    </div>
+  </div>
+</section>
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">v-model preset with two files</h2>
+  <div class="flex flex-wrap items-start gap-4">
+    <div class="w-96">
+      <div id="dropzone-v-20" data-testid="data-testid-dropzone-v-21" class="bo-dropzone"><input multiple="" aria-label="Attachments" class="bo-dropzone__input" type="file">
+        <div class="bo-dropzone__content"><span id="icon-v-22" data-testid="data-testid-icon-v-23" class="bo-icon bo-icon--current bo-icon--default bo-dropzone__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-upload"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg></span><span class="bo-dropzone__label">Attachments</span>
+          <!--v-if-->
+        </div>
+        <!--v-if-->
+        <!--v-if-->
+      </div>
+    </div>
+  </div>
+</section>
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">long label and description</h2>
+  <div class="flex flex-wrap items-start gap-4">
+    <div class="w-96">
+      <div id="dropzone-v-24" data-testid="data-testid-dropzone-v-25" class="bo-dropzone"><input aria-label="Drop the signed contract, the onboarding questionnaire and every supporting document here" class="bo-dropzone__input" type="file">
+        <div class="bo-dropzone__content"><span id="icon-v-26" data-testid="data-testid-icon-v-27" class="bo-icon bo-icon--current bo-icon--default bo-dropzone__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-upload"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg></span><span class="bo-dropzone__label">Drop the signed contract, the onboarding questionnaire and every supporting document here</span><span class="bo-dropzone__description">Accepted formats are PDF, DOCX and PNG. Each file can be up to 25 MB and you can upload up to ten files at a time.</span></div>
+        <!--v-if-->
+        <!--v-if-->
+      </div>
+    </div>
+  </div>
+</section>

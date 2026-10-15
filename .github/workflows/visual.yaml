@@ -1,0 +1,66 @@
+name: 'visual tests'
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'packages/bamboo-core/**'
+      - 'packages/bamboo-vue/**'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/visual.yaml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'packages/bamboo-core/**'
+      - 'packages/bamboo-vue/**'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/visual.yaml'
+
+permissions:
+  contents: read
+
+jobs:
+  playwright:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # The same image renders the committed baselines, so fonts and anti-aliasing match.
+    container:
+      image: mcr.microsoft.com/playwright:v1.64.1-noble
+      options: --ipc=host --shm-size=2g
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup LTS Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 'lts/*'
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build the fixture app
+        run: |
+          pnpm exec turbo run build --filter=@workspace/bamboo-core
+          pnpm --filter @mrksbnc/bamboo-vue visual:build
+
+      - name: Run the visual tests
+        working-directory: packages/bamboo-vue/visual
+        env:
+          HOME: /root
+        run: npx playwright test
+
+      - name: Upload the report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-report
+          path: |
+            packages/bamboo-vue/visual/playwright-report
+            packages/bamboo-vue/visual/test-results
+          retention-days: 7

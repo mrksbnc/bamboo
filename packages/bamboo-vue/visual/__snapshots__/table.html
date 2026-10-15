@@ -1,0 +1,507 @@
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">default: alignments, widths and badge cell slot</h2>
+  <div class="flex flex-wrap items-start gap-4 flex-col">
+    <div id="table-v-0" data-testid="data-testid-table-v-1" data-striped="false" data-bordered="false" aria-describedby="table-v-0-caption" aria-rowcount="6" aria-colcount="5" role="table" class="bo-table">
+      <div class="bo-table__wrapper">
+        <div id="table-v-0-caption" role="caption" class="bo-table__caption">Invoices</div>
+        <div role="rowgroup" class="bo-table__head">
+          <div role="row" aria-rowindex="1" class="bo-table__row" style="grid-template-columns: 20% minmax(0, 1fr) 18% 18% 16%;">
+            <div role="columnheader" aria-colindex="1" class="bo-table__header" style="text-align: start; justify-content: flex-start;">Invoice</div>
+            <div role="columnheader" aria-colindex="2" class="bo-table__header" style="text-align: start; justify-content: flex-start;">Customer</div>
+            <div role="columnheader" aria-colindex="3" class="bo-table__header" style="text-align: center; justify-content: center;">Status</div>
+            <div role="columnheader" aria-colindex="4" class="bo-table__header" style="text-align: start; justify-content: flex-start;">Method</div>
+            <div role="columnheader" aria-colindex="5" class="bo-table__header" style="text-align: end; justify-content: flex-end;">Amount</div>
+            <!--v-if-->
+          </div>
+        </div>
+        <div role="rowgroup" class="bo-table__body">
+          <div role="row" aria-rowindex="2" class="bo-table__row" style="grid-template-columns: 20% minmax(0, 1fr) 18% 18% 16%;">
+            <div role="cell" aria-colindex="1" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">INV-001</div>
+            <div role="cell" aria-colindex="2" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">Olivia Martin</div>
+            <div role="cell" aria-colindex="3" class="bo-table__cell" style="text-align: center; justify-content: center;"><span id="badge-v-2" data-testid="data-testid-badge-v-3" class="cursor-auto bo-badge bo-badge--shape-pill bo-badge--sm bo-badge--filled-success"><!--v-if--><span id="text-v-4" data-testid="data-testid-text-v-5" role="paragraph" class="cursor-auto bo-text--line-clamp-none bo-text bo-text--variant-inherit bo-text--align-left bo-text--xs bo-text--whitespace-normal bo-text--font-sans bo-text--semibold bo-text--transform-none">Paid</span>
+              <!--v-if--></span>
+            </div>
+            <div role="cell" aria-colindex="4" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">Credit card</div>
+            <div role="cell" aria-colindex="5" class="bo-table__cell" style="text-align: end; justify-content: flex-end;">$250.00</div>
+            <!--v-if-->
+          </div>
+          <div role="row" aria-rowindex="3" class="bo-table__row" style="grid-template-columns: 20% minmax(0, 1fr) 18% 18% 16%;">
+            <div role="cell" aria-colindex="1" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">INV-002</div>
+            <div role="cell" aria-colindex="2" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">Jackson Lee</div>
+            <div role="cell" aria-colindex="3" class="bo-table__cell" style="text-align: center; justify-content: center;"><span id="badge-v-6" data-testid="data-testid-badge-v-7" class="cursor-auto bo-badge bo-badge--shape-pill bo-badge--sm bo-badge--filled-warning"><!--v-if--><span id="text-v-8" data-testid="data-testid-text-v-9" role="paragraph" class="cursor-auto bo-text--line-clamp-none bo-text bo-text--variant-inherit bo-text--align-left bo-text--xs bo-text--whitespace-normal bo-text--font-sans bo-text--semibold bo-text--transform-none">Pending</span>
+              <!--v-if--></span>
+            </div>
+            <div role="cell" aria-colindex="4" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">PayPal</div>
+            <div role="cell" aria-colindex="5" class="bo-table__cell" style="text-align: end; justify-content: flex-end;">$150.00</div>
+            <!--v-if-->
+          </div>
+          <div role="row" aria-rowindex="4" class="bo-table__row" style="grid-template-columns: 20% minmax(0, 1fr) 18% 18% 16%;">
+            <div role="cell" aria-colindex="1" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">INV-003</div>
+            <div role="cell" aria-colindex="2" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">Isabella Nguyen</div>
+            <div role="cell" aria-colindex="3" class="bo-table__cell" style="text-align: center; justify-content: center;"><span id="badge-v-10" data-testid="data-testid-badge-v-11" class="cursor-auto bo-badge bo-badge--shape-pill bo-badge--sm bo-badge--filled-destructive"><!--v-if--><span id="text-v-12" data-testid="data-testid-text-v-13" role="paragraph" class="cursor-auto bo-text--line-clamp-none bo-text bo-text--variant-inherit bo-text--align-left bo-text--xs bo-text--whitespace-normal bo-text--font-sans bo-text--semibold bo-text--transform-none">Unpaid</span>
+              <!--v-if--></span>
+            </div>
+            <div role="cell" aria-colindex="4" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">Bank transfer</div>
+            <div role="cell" aria-colindex="5" class="bo-table__cell" style="text-align: end; justify-content: flex-end;">$350.00</div>
+            <!--v-if-->
+          </div>
+          <div role="row" aria-rowindex="5" class="bo-table__row" style="grid-template-columns: 20% minmax(0, 1fr) 18% 18% 16%;">
+            <div role="cell" aria-colindex="1" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">INV-004</div>
+            <div role="cell" aria-colindex="2" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">William Kim</div>
+            <div role="cell" aria-colindex="3" class="bo-table__cell" style="text-align: center; justify-content: center;"><span id="badge-v-14" data-testid="data-testid-badge-v-15" class="cursor-auto bo-badge bo-badge--shape-pill bo-badge--sm bo-badge--filled-success"><!--v-if--><span id="text-v-16" data-testid="data-testid-text-v-17" role="paragraph" class="cursor-auto bo-text--line-clamp-none bo-text bo-text--variant-inherit bo-text--align-left bo-text--xs bo-text--whitespace-normal bo-text--font-sans bo-text--semibold bo-text--transform-none">Paid</span>
+              <!--v-if--></span>
+            </div>
+            <div role="cell" aria-colindex="4" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">Credit card</div>
+            <div role="cell" aria-colindex="5" class="bo-table__cell" style="text-align: end; justify-content: flex-end;">$450.00</div>
+            <!--v-if-->
+          </div>
+          <div role="row" aria-rowindex="6" class="bo-table__row" style="grid-template-columns: 20% minmax(0, 1fr) 18% 18% 16%;">
+            <div role="cell" aria-colindex="1" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">INV-005</div>
+            <div role="cell" aria-colindex="2" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">Sofia Davis</div>
+            <div role="cell" aria-colindex="3" class="bo-table__cell" style="text-align: center; justify-content: center;"><span id="badge-v-18" data-testid="data-testid-badge-v-19" class="cursor-auto bo-badge bo-badge--shape-pill bo-badge--sm bo-badge--filled-secondary"><!--v-if--><span id="text-v-20" data-testid="data-testid-text-v-21" role="paragraph" class="cursor-auto bo-text--line-clamp-none bo-text bo-text--variant-inherit bo-text--align-left bo-text--xs bo-text--whitespace-normal bo-text--font-sans bo-text--semibold bo-text--transform-none">Refunded</span>
+              <!--v-if--></span>
+            </div>
+            <div role="cell" aria-colindex="4" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">PayPal</div>
+            <div role="cell" aria-colindex="5" class="bo-table__cell" style="text-align: end; justify-content: flex-end;">$550.00</div>
+            <!--v-if-->
+          </div>
+          <!--v-if-->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">striped</h2>
+  <div class="flex flex-wrap items-start gap-4 flex-col">
+    <div id="table-v-22" data-testid="data-testid-table-v-23" data-striped="true" data-bordered="false" aria-describedby="table-v-22-caption" aria-rowcount="6" aria-colcount="5" role="table" class="bo-table">
+      <div class="bo-table__wrapper">
+        <div id="table-v-22-caption" role="caption" class="bo-table__caption">Striped invoices</div>
+        <div role="rowgroup" class="bo-table__head">
+          <div role="row" aria-rowindex="1" class="bo-table__row" style="grid-template-columns: 20% minmax(0, 1fr) 18% 18% 16%;">
+            <div role="columnheader" aria-colindex="1" class="bo-table__header" style="text-align: start; justify-content: flex-start;">Invoice</div>
+            <div role="columnheader" aria-colindex="2" class="bo-table__header" style="text-align: start; justify-content: flex-start;">Customer</div>
+            <div role="columnheader" aria-colindex="3" class="bo-table__header" style="text-align: center; justify-content: center;">Status</div>
+            <div role="columnheader" aria-colindex="4" class="bo-table__header" style="text-align: start; justify-content: flex-start;">Method</div>
+            <div role="columnheader" aria-colindex="5" class="bo-table__header" style="text-align: end; justify-content: flex-end;">Amount</div>
+            <!--v-if-->
+          </div>
+        </div>
+        <div role="rowgroup" class="bo-table__body">
+          <div role="row" aria-rowindex="2" class="bo-table__row" style="grid-template-columns: 20% minmax(0, 1fr) 18% 18% 16%;">
+            <div role="cell" aria-colindex="1" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">INV-001</div>
+            <div role="cell" aria-colindex="2" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">Olivia Martin</div>
+            <div role="cell" aria-colindex="3" class="bo-table__cell" style="text-align: center; justify-content: center;">Paid</div>
+            <div role="cell" aria-colindex="4" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">Credit card</div>
+            <div role="cell" aria-colindex="5" class="bo-table__cell" style="text-align: end; justify-content: flex-end;">$250.00</div>
+            <!--v-if-->
+          </div>
+          <div role="row" aria-rowindex="3" class="bo-table__row" style="grid-template-columns: 20% minmax(0, 1fr) 18% 18% 16%;">
+            <div role="cell" aria-colindex="1" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">INV-002</div>
+            <div role="cell" aria-colindex="2" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">Jackson Lee</div>
+            <div role="cell" aria-colindex="3" class="bo-table__cell" style="text-align: center; justify-content: center;">Pending</div>
+            <div role="cell" aria-colindex="4" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">PayPal</div>
+            <div role="cell" aria-colindex="5" class="bo-table__cell" style="text-align: end; justify-content: flex-end;">$150.00</div>
+            <!--v-if-->
+          </div>
+          <div role="row" aria-rowindex="4" class="bo-table__row" style="grid-template-columns: 20% minmax(0, 1fr) 18% 18% 16%;">
+            <div role="cell" aria-colindex="1" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">INV-003</div>
+            <div role="cell" aria-colindex="2" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">Isabella Nguyen</div>
+            <div role="cell" aria-colindex="3" class="bo-table__cell" style="text-align: center; justify-content: center;">Unpaid</div>
+            <div role="cell" aria-colindex="4" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">Bank transfer</div>
+            <div role="cell" aria-colindex="5" class="bo-table__cell" style="text-align: end; justify-content: flex-end;">$350.00</div>
+            <!--v-if-->
+          </div>
+          <div role="row" aria-rowindex="5" class="bo-table__row" style="grid-template-columns: 20% minmax(0, 1fr) 18% 18% 16%;">
+            <div role="cell" aria-colindex="1" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">INV-004</div>
+            <div role="cell" aria-colindex="2" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">William Kim</div>
+            <div role="cell" aria-colindex="3" class="bo-table__cell" style="text-align: center; justify-content: center;">Paid</div>
+            <div role="cell" aria-colindex="4" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">Credit card</div>
+            <div role="cell" aria-colindex="5" class="bo-table__cell" style="text-align: end; justify-content: flex-end;">$450.00</div>
+            <!--v-if-->
+          </div>
+          <div role="row" aria-rowindex="6" class="bo-table__row" style="grid-template-columns: 20% minmax(0, 1fr) 18% 18% 16%;">
+            <div role="cell" aria-colindex="1" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">INV-005</div>
+            <div role="cell" aria-colindex="2" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">Sofia Davis</div>
+            <div role="cell" aria-colindex="3" class="bo-table__cell" style="text-align: center; justify-content: center;">Refunded</div>
+            <div role="cell" aria-colindex="4" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">PayPal</div>
+            <div role="cell" aria-colindex="5" class="bo-table__cell" style="text-align: end; justify-content: flex-end;">$550.00</div>
+            <!--v-if-->
+          </div>
+          <!--v-if-->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">bordered</h2>
+  <div class="flex flex-wrap items-start gap-4 flex-col">
+    <div id="table-v-24" data-testid="data-testid-table-v-25" data-striped="false" data-bordered="true" aria-describedby="table-v-24-caption" aria-rowcount="6" aria-colcount="5" role="table" class="bo-table">
+      <div class="bo-table__wrapper">
+        <div id="table-v-24-caption" role="caption" class="bo-table__caption">Bordered invoices</div>
+        <div role="rowgroup" class="bo-table__head">
+          <div role="row" aria-rowindex="1" class="bo-table__row" style="grid-template-columns: 20% minmax(0, 1fr) 18% 18% 16%;">
+            <div role="columnheader" aria-colindex="1" class="bo-table__header" style="text-align: start; justify-content: flex-start;">Invoice</div>
+            <div role="columnheader" aria-colindex="2" class="bo-table__header" style="text-align: start; justify-content: flex-start;">Customer</div>
+            <div role="columnheader" aria-colindex="3" class="bo-table__header" style="text-align: center; justify-content: center;">Status</div>
+            <div role="columnheader" aria-colindex="4" class="bo-table__header" style="text-align: start; justify-content: flex-start;">Method</div>
+            <div role="columnheader" aria-colindex="5" class="bo-table__header" style="text-align: end; justify-content: flex-end;">Amount</div>
+            <!--v-if-->
+          </div>
+        </div>
+        <div role="rowgroup" class="bo-table__body">
+          <div role="row" aria-rowindex="2" class="bo-table__row" style="grid-template-columns: 20% minmax(0, 1fr) 18% 18% 16%;">
+            <div role="cell" aria-colindex="1" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">INV-001</div>
+            <div role="cell" aria-colindex="2" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">Olivia Martin</div>
+            <div role="cell" aria-colindex="3" class="bo-table__cell" style="text-align: center; justify-content: center;">Paid</div>
+            <div role="cell" aria-colindex="4" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">Credit card</div>
+            <div role="cell" aria-colindex="5" class="bo-table__cell" style="text-align: end; justify-content: flex-end;">$250.00</div>
+            <!--v-if-->
+          </div>
+          <div role="row" aria-rowindex="3" class="bo-table__row" style="grid-template-columns: 20% minmax(0, 1fr) 18% 18% 16%;">
+            <div role="cell" aria-colindex="1" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">INV-002</div>
+            <div role="cell" aria-colindex="2" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">Jackson Lee</div>
+            <div role="cell" aria-colindex="3" class="bo-table__cell" style="text-align: center; justify-content: center;">Pending</div>
+            <div role="cell" aria-colindex="4" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">PayPal</div>
+            <div role="cell" aria-colindex="5" class="bo-table__cell" style="text-align: end; justify-content: flex-end;">$150.00</div>
+            <!--v-if-->
+          </div>
+          <div role="row" aria-rowindex="4" class="bo-table__row" style="grid-template-columns: 20% minmax(0, 1fr) 18% 18% 16%;">
+            <div role="cell" aria-colindex="1" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">INV-003</div>
+            <div role="cell" aria-colindex="2" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">Isabella Nguyen</div>
+            <div role="cell" aria-colindex="3" class="bo-table__cell" style="text-align: center; justify-content: center;">Unpaid</div>
+            <div role="cell" aria-colindex="4" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">Bank transfer</div>
+            <div role="cell" aria-colindex="5" class="bo-table__cell" style="text-align: end; justify-content: flex-end;">$350.00</div>
+            <!--v-if-->
+          </div>
+          <div role="row" aria-rowindex="5" class="bo-table__row" style="grid-template-columns: 20% minmax(0, 1fr) 18% 18% 16%;">
+            <div role="cell" aria-colindex="1" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">INV-004</div>
+            <div role="cell" aria-colindex="2" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">William Kim</div>
+            <div role="cell" aria-colindex="3" class="bo-table__cell" style="text-align: center; justify-content: center;">Paid</div>
+            <div role="cell" aria-colindex="4" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">Credit card</div>
+            <div role="cell" aria-colindex="5" class="bo-table__cell" style="text-align: end; justify-content: flex-end;">$450.00</div>
+            <!--v-if-->
+          </div>
+          <div role="row" aria-rowindex="6" class="bo-table__row" style="grid-template-columns: 20% minmax(0, 1fr) 18% 18% 16%;">
+            <div role="cell" aria-colindex="1" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">INV-005</div>
+            <div role="cell" aria-colindex="2" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">Sofia Davis</div>
+            <div role="cell" aria-colindex="3" class="bo-table__cell" style="text-align: center; justify-content: center;">Refunded</div>
+            <div role="cell" aria-colindex="4" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">PayPal</div>
+            <div role="cell" aria-colindex="5" class="bo-table__cell" style="text-align: end; justify-content: flex-end;">$550.00</div>
+            <!--v-if-->
+          </div>
+          <!--v-if-->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">striped and bordered with row actions</h2>
+  <div class="flex flex-wrap items-start gap-4 flex-col">
+    <div id="table-v-26" data-testid="data-testid-table-v-27" data-striped="true" data-bordered="true" aria-describedby="table-v-26-caption" aria-rowcount="6" aria-colcount="6" role="table" class="bo-table">
+      <div class="bo-table__wrapper">
+        <div id="table-v-26-caption" role="caption" class="bo-table__caption">Invoices with actions</div>
+        <div role="rowgroup" class="bo-table__head">
+          <div role="row" aria-rowindex="1" class="bo-table__row" style="grid-template-columns: 20% minmax(0, 1fr) 18% 18% 16% auto;">
+            <div role="columnheader" aria-colindex="1" class="bo-table__header" style="text-align: start; justify-content: flex-start;">Invoice</div>
+            <div role="columnheader" aria-colindex="2" class="bo-table__header" style="text-align: start; justify-content: flex-start;">Customer</div>
+            <div role="columnheader" aria-colindex="3" class="bo-table__header" style="text-align: center; justify-content: center;">Status</div>
+            <div role="columnheader" aria-colindex="4" class="bo-table__header" style="text-align: start; justify-content: flex-start;">Method</div>
+            <div role="columnheader" aria-colindex="5" class="bo-table__header" style="text-align: end; justify-content: flex-end;">Amount</div>
+            <div role="columnheader" aria-colindex="6" class="bo-table__header min-w-max whitespace-nowrap" style="text-align: end; justify-content: flex-end;">Invoice actions</div>
+          </div>
+        </div>
+        <div role="rowgroup" class="bo-table__body">
+          <div role="row" aria-rowindex="2" class="bo-table__row" style="grid-template-columns: 20% minmax(0, 1fr) 18% 18% 16% auto;">
+            <div role="cell" aria-colindex="1" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">INV-001</div>
+            <div role="cell" aria-colindex="2" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">Olivia Martin</div>
+            <div role="cell" aria-colindex="3" class="bo-table__cell" style="text-align: center; justify-content: center;">Paid</div>
+            <div role="cell" aria-colindex="4" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">Credit card</div>
+            <div role="cell" aria-colindex="5" class="bo-table__cell" style="text-align: end; justify-content: flex-end;">$250.00</div>
+            <div role="cell" aria-colindex="6" class="bo-table__cell min-w-max whitespace-nowrap" style="justify-content: flex-end;">
+              <div class="bo-table__actions">
+                <div id="dropdown-v-28" data-testid="data-testid-dropdown-v-29" class="bo-dropdown"><button type="button" class="bo-dropdown__trigger" aria-label="Invoice actions for row 1" aria-expanded="false"><span id="icon-v-30" data-testid="data-testid-icon-v-31" class="bo-icon bo-icon--current bo-icon--sm" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-more-vertical"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg></span></button>
+                  <!--v-if-->
+                </div>
+              </div>
+            </div>
+          </div>
+          <div role="row" aria-rowindex="3" class="bo-table__row" style="grid-template-columns: 20% minmax(0, 1fr) 18% 18% 16% auto;">
+            <div role="cell" aria-colindex="1" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">INV-002</div>
+            <div role="cell" aria-colindex="2" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">Jackson Lee</div>
+            <div role="cell" aria-colindex="3" class="bo-table__cell" style="text-align: center; justify-content: center;">Pending</div>
+            <div role="cell" aria-colindex="4" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">PayPal</div>
+            <div role="cell" aria-colindex="5" class="bo-table__cell" style="text-align: end; justify-content: flex-end;">$150.00</div>
+            <div role="cell" aria-colindex="6" class="bo-table__cell min-w-max whitespace-nowrap" style="justify-content: flex-end;">
+              <div class="bo-table__actions">
+                <div id="dropdown-v-32" data-testid="data-testid-dropdown-v-33" class="bo-dropdown"><button type="button" class="bo-dropdown__trigger" aria-label="Invoice actions for row 2" aria-expanded="false"><span id="icon-v-34" data-testid="data-testid-icon-v-35" class="bo-icon bo-icon--current bo-icon--sm" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-more-vertical"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg></span></button>
+                  <!--v-if-->
+                </div>
+              </div>
+            </div>
+          </div>
+          <div role="row" aria-rowindex="4" class="bo-table__row" style="grid-template-columns: 20% minmax(0, 1fr) 18% 18% 16% auto;">
+            <div role="cell" aria-colindex="1" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">INV-003</div>
+            <div role="cell" aria-colindex="2" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">Isabella Nguyen</div>
+            <div role="cell" aria-colindex="3" class="bo-table__cell" style="text-align: center; justify-content: center;">Unpaid</div>
+            <div role="cell" aria-colindex="4" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">Bank transfer</div>
+            <div role="cell" aria-colindex="5" class="bo-table__cell" style="text-align: end; justify-content: flex-end;">$350.00</div>
+            <div role="cell" aria-colindex="6" class="bo-table__cell min-w-max whitespace-nowrap" style="justify-content: flex-end;">
+              <div class="bo-table__actions">
+                <div id="dropdown-v-36" data-testid="data-testid-dropdown-v-37" class="bo-dropdown"><button type="button" class="bo-dropdown__trigger" aria-label="Invoice actions for row 3" aria-expanded="false"><span id="icon-v-38" data-testid="data-testid-icon-v-39" class="bo-icon bo-icon--current bo-icon--sm" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-more-vertical"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg></span></button>
+                  <!--v-if-->
+                </div>
+              </div>
+            </div>
+          </div>
+          <div role="row" aria-rowindex="5" class="bo-table__row" style="grid-template-columns: 20% minmax(0, 1fr) 18% 18% 16% auto;">
+            <div role="cell" aria-colindex="1" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">INV-004</div>
+            <div role="cell" aria-colindex="2" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">William Kim</div>
+            <div role="cell" aria-colindex="3" class="bo-table__cell" style="text-align: center; justify-content: center;">Paid</div>
+            <div role="cell" aria-colindex="4" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">Credit card</div>
+            <div role="cell" aria-colindex="5" class="bo-table__cell" style="text-align: end; justify-content: flex-end;">$450.00</div>
+            <div role="cell" aria-colindex="6" class="bo-table__cell min-w-max whitespace-nowrap" style="justify-content: flex-end;">
+              <div class="bo-table__actions">
+                <div id="dropdown-v-40" data-testid="data-testid-dropdown-v-41" class="bo-dropdown"><button type="button" class="bo-dropdown__trigger" aria-label="Invoice actions for row 4" aria-expanded="false"><span id="icon-v-42" data-testid="data-testid-icon-v-43" class="bo-icon bo-icon--current bo-icon--sm" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-more-vertical"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg></span></button>
+                  <!--v-if-->
+                </div>
+              </div>
+            </div>
+          </div>
+          <div role="row" aria-rowindex="6" class="bo-table__row" style="grid-template-columns: 20% minmax(0, 1fr) 18% 18% 16% auto;">
+            <div role="cell" aria-colindex="1" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">INV-005</div>
+            <div role="cell" aria-colindex="2" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">Sofia Davis</div>
+            <div role="cell" aria-colindex="3" class="bo-table__cell" style="text-align: center; justify-content: center;">Refunded</div>
+            <div role="cell" aria-colindex="4" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">PayPal</div>
+            <div role="cell" aria-colindex="5" class="bo-table__cell" style="text-align: end; justify-content: flex-end;">$550.00</div>
+            <div role="cell" aria-colindex="6" class="bo-table__cell min-w-max whitespace-nowrap" style="justify-content: flex-end;">
+              <div class="bo-table__actions">
+                <div id="dropdown-v-44" data-testid="data-testid-dropdown-v-45" class="bo-dropdown"><button type="button" class="bo-dropdown__trigger" aria-label="Invoice actions for row 5" aria-expanded="false"><span id="icon-v-46" data-testid="data-testid-icon-v-47" class="bo-icon bo-icon--current bo-icon--sm" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-more-vertical"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg></span></button>
+                  <!--v-if-->
+                </div>
+              </div>
+            </div>
+          </div>
+          <!--v-if-->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">actions slot</h2>
+  <div class="flex flex-wrap items-start gap-4 flex-col">
+    <div id="table-v-48" data-testid="data-testid-table-v-49" data-striped="false" data-bordered="false" aria-describedby="table-v-48-caption" aria-rowcount="4" aria-colcount="6" role="table" class="bo-table">
+      <div class="bo-table__wrapper">
+        <div id="table-v-48-caption" role="caption" class="bo-table__caption">Invoices with action slot</div>
+        <div role="rowgroup" class="bo-table__head">
+          <div role="row" aria-rowindex="1" class="bo-table__row" style="grid-template-columns: 20% minmax(0, 1fr) 18% 18% 16% auto;">
+            <div role="columnheader" aria-colindex="1" class="bo-table__header" style="text-align: start; justify-content: flex-start;">Invoice</div>
+            <div role="columnheader" aria-colindex="2" class="bo-table__header" style="text-align: start; justify-content: flex-start;">Customer</div>
+            <div role="columnheader" aria-colindex="3" class="bo-table__header" style="text-align: center; justify-content: center;">Status</div>
+            <div role="columnheader" aria-colindex="4" class="bo-table__header" style="text-align: start; justify-content: flex-start;">Method</div>
+            <div role="columnheader" aria-colindex="5" class="bo-table__header" style="text-align: end; justify-content: flex-end;">Amount</div>
+            <div role="columnheader" aria-colindex="6" class="bo-table__header min-w-max whitespace-nowrap" style="text-align: end; justify-content: flex-end;">Actions</div>
+          </div>
+        </div>
+        <div role="rowgroup" class="bo-table__body">
+          <div role="row" aria-rowindex="2" class="bo-table__row" style="grid-template-columns: 20% minmax(0, 1fr) 18% 18% 16% auto;">
+            <div role="cell" aria-colindex="1" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">INV-001</div>
+            <div role="cell" aria-colindex="2" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">Olivia Martin</div>
+            <div role="cell" aria-colindex="3" class="bo-table__cell" style="text-align: center; justify-content: center;">Paid</div>
+            <div role="cell" aria-colindex="4" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">Credit card</div>
+            <div role="cell" aria-colindex="5" class="bo-table__cell" style="text-align: end; justify-content: flex-end;">$250.00</div>
+            <div role="cell" aria-colindex="6" class="bo-table__cell min-w-max whitespace-nowrap" style="justify-content: flex-end;"><button id="button-v-50" data-testid="data-testid-button-v-51" class="bo-button bo-button--sm bo-button--shape-default bo-button--outline-primary bo-button--cursor-default" aria-label="Inspect INV-001" aria-pressed="false" aria-disabled="false" aria-expanded="false" aria-haspopup="false">
+                <!--v-if-->
+                <!--v-if--> Inspect
+                <!--v-if-->
+              </button></div>
+          </div>
+          <div role="row" aria-rowindex="3" class="bo-table__row" style="grid-template-columns: 20% minmax(0, 1fr) 18% 18% 16% auto;">
+            <div role="cell" aria-colindex="1" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">INV-002</div>
+            <div role="cell" aria-colindex="2" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">Jackson Lee</div>
+            <div role="cell" aria-colindex="3" class="bo-table__cell" style="text-align: center; justify-content: center;">Pending</div>
+            <div role="cell" aria-colindex="4" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">PayPal</div>
+            <div role="cell" aria-colindex="5" class="bo-table__cell" style="text-align: end; justify-content: flex-end;">$150.00</div>
+            <div role="cell" aria-colindex="6" class="bo-table__cell min-w-max whitespace-nowrap" style="justify-content: flex-end;"><button id="button-v-52" data-testid="data-testid-button-v-53" class="bo-button bo-button--sm bo-button--shape-default bo-button--outline-primary bo-button--cursor-default" aria-label="Inspect INV-002" aria-pressed="false" aria-disabled="false" aria-expanded="false" aria-haspopup="false">
+                <!--v-if-->
+                <!--v-if--> Inspect
+                <!--v-if-->
+              </button></div>
+          </div>
+          <div role="row" aria-rowindex="4" class="bo-table__row" style="grid-template-columns: 20% minmax(0, 1fr) 18% 18% 16% auto;">
+            <div role="cell" aria-colindex="1" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">INV-003</div>
+            <div role="cell" aria-colindex="2" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">Isabella Nguyen</div>
+            <div role="cell" aria-colindex="3" class="bo-table__cell" style="text-align: center; justify-content: center;">Unpaid</div>
+            <div role="cell" aria-colindex="4" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">Bank transfer</div>
+            <div role="cell" aria-colindex="5" class="bo-table__cell" style="text-align: end; justify-content: flex-end;">$350.00</div>
+            <div role="cell" aria-colindex="6" class="bo-table__cell min-w-max whitespace-nowrap" style="justify-content: flex-end;"><button id="button-v-54" data-testid="data-testid-button-v-55" class="bo-button bo-button--sm bo-button--shape-default bo-button--outline-primary bo-button--cursor-default" aria-label="Inspect INV-003" aria-pressed="false" aria-disabled="false" aria-expanded="false" aria-haspopup="false">
+                <!--v-if-->
+                <!--v-if--> Inspect
+                <!--v-if-->
+              </button></div>
+          </div>
+          <!--v-if-->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">long cell value</h2>
+  <div class="flex flex-wrap items-start gap-4 flex-col">
+    <div id="table-v-56" data-testid="data-testid-table-v-57" data-striped="false" data-bordered="true" aria-describedby="table-v-56-caption" aria-rowcount="3" aria-colcount="5" role="table" class="bo-table">
+      <div class="bo-table__wrapper">
+        <div id="table-v-56-caption" role="caption" class="bo-table__caption">Long values</div>
+        <div role="rowgroup" class="bo-table__head">
+          <div role="row" aria-rowindex="1" class="bo-table__row" style="grid-template-columns: 20% minmax(0, 1fr) 18% 18% 16%;">
+            <div role="columnheader" aria-colindex="1" class="bo-table__header" style="text-align: start; justify-content: flex-start;">Invoice</div>
+            <div role="columnheader" aria-colindex="2" class="bo-table__header" style="text-align: start; justify-content: flex-start;">Customer</div>
+            <div role="columnheader" aria-colindex="3" class="bo-table__header" style="text-align: center; justify-content: center;">Status</div>
+            <div role="columnheader" aria-colindex="4" class="bo-table__header" style="text-align: start; justify-content: flex-start;">Method</div>
+            <div role="columnheader" aria-colindex="5" class="bo-table__header" style="text-align: end; justify-content: flex-end;">Amount</div>
+            <!--v-if-->
+          </div>
+        </div>
+        <div role="rowgroup" class="bo-table__body">
+          <div role="row" aria-rowindex="2" class="bo-table__row" style="grid-template-columns: 20% minmax(0, 1fr) 18% 18% 16%;">
+            <div role="cell" aria-colindex="1" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">INV-006</div>
+            <div role="cell" aria-colindex="2" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">Northwind Traders International Holdings, Procurement and Accounts Payable Department (EMEA region, Frankfurt office)</div>
+            <div role="cell" aria-colindex="3" class="bo-table__cell" style="text-align: center; justify-content: center;">Pending</div>
+            <div role="cell" aria-colindex="4" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">Wire transfer with a very long reference number 0042-7781-2290-5531</div>
+            <div role="cell" aria-colindex="5" class="bo-table__cell" style="text-align: end; justify-content: flex-end;">$12,345,678.90</div>
+            <!--v-if-->
+          </div>
+          <div role="row" aria-rowindex="3" class="bo-table__row" style="grid-template-columns: 20% minmax(0, 1fr) 18% 18% 16%;">
+            <div role="cell" aria-colindex="1" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">INV-007</div>
+            <div role="cell" aria-colindex="2" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">Supercalifragilisticexpialidocious-Corporation-Limited</div>
+            <div role="cell" aria-colindex="3" class="bo-table__cell" style="text-align: center; justify-content: center;">Paid</div>
+            <div role="cell" aria-colindex="4" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">Card</div>
+            <div role="cell" aria-colindex="5" class="bo-table__cell" style="text-align: end; justify-content: flex-end;">$1.00</div>
+            <!--v-if-->
+          </div>
+          <!--v-if-->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">empty (default text)</h2>
+  <div class="flex flex-wrap items-start gap-4 flex-col">
+    <div id="table-v-58" data-testid="data-testid-table-v-59" data-striped="false" data-bordered="false" data-empty="true" aria-describedby="table-v-58-caption" aria-rowcount="2" aria-colcount="5" role="table" class="bo-table">
+      <div class="bo-table__wrapper">
+        <div id="table-v-58-caption" role="caption" class="bo-table__caption">No invoices</div>
+        <div role="rowgroup" class="bo-table__head">
+          <div role="row" aria-rowindex="1" class="bo-table__row" style="grid-template-columns: 20% minmax(0, 1fr) 18% 18% 16%;">
+            <div role="columnheader" aria-colindex="1" class="bo-table__header" style="text-align: start; justify-content: flex-start;">Invoice</div>
+            <div role="columnheader" aria-colindex="2" class="bo-table__header" style="text-align: start; justify-content: flex-start;">Customer</div>
+            <div role="columnheader" aria-colindex="3" class="bo-table__header" style="text-align: center; justify-content: center;">Status</div>
+            <div role="columnheader" aria-colindex="4" class="bo-table__header" style="text-align: start; justify-content: flex-start;">Method</div>
+            <div role="columnheader" aria-colindex="5" class="bo-table__header" style="text-align: end; justify-content: flex-end;">Amount</div>
+            <!--v-if-->
+          </div>
+        </div>
+        <div role="rowgroup" class="bo-table__body">
+          <div role="row" aria-rowindex="2" class="bo-table__row" style="grid-template-columns: 20% minmax(0, 1fr) 18% 18% 16%;">
+            <div role="cell" aria-colspan="5" class="bo-table__cell" style="grid-column: 1 / -1;">
+              <div class="bo-table__empty">No results.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">empty (custom slot) with actions column</h2>
+  <div class="flex flex-wrap items-start gap-4 flex-col">
+    <div id="table-v-60" data-testid="data-testid-table-v-61" data-striped="false" data-bordered="false" data-empty="true" aria-describedby="table-v-60-caption" aria-rowcount="2" aria-colcount="6" role="table" class="bo-table">
+      <div class="bo-table__wrapper">
+        <div id="table-v-60-caption" role="caption" class="bo-table__caption">Filtered invoices</div>
+        <div role="rowgroup" class="bo-table__head">
+          <div role="row" aria-rowindex="1" class="bo-table__row" style="grid-template-columns: 20% minmax(0, 1fr) 18% 18% 16% auto;">
+            <div role="columnheader" aria-colindex="1" class="bo-table__header" style="text-align: start; justify-content: flex-start;">Invoice</div>
+            <div role="columnheader" aria-colindex="2" class="bo-table__header" style="text-align: start; justify-content: flex-start;">Customer</div>
+            <div role="columnheader" aria-colindex="3" class="bo-table__header" style="text-align: center; justify-content: center;">Status</div>
+            <div role="columnheader" aria-colindex="4" class="bo-table__header" style="text-align: start; justify-content: flex-start;">Method</div>
+            <div role="columnheader" aria-colindex="5" class="bo-table__header" style="text-align: end; justify-content: flex-end;">Amount</div>
+            <div role="columnheader" aria-colindex="6" class="bo-table__header min-w-max whitespace-nowrap" style="text-align: end; justify-content: flex-end;">Actions</div>
+          </div>
+        </div>
+        <div role="rowgroup" class="bo-table__body">
+          <div role="row" aria-rowindex="2" class="bo-table__row" style="grid-template-columns: 20% minmax(0, 1fr) 18% 18% 16% auto;">
+            <div role="cell" aria-colspan="6" class="bo-table__cell" style="grid-column: 1 / -1;">
+              <div class="bo-table__empty">No invoices match this filter.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">wide table (scrolls horizontally)</h2>
+  <div class="flex flex-wrap items-start gap-4 flex-col">
+    <div id="table-v-62" data-testid="data-testid-table-v-63" data-striped="true" data-bordered="true" aria-describedby="table-v-62-caption" aria-rowcount="4" aria-colcount="9" role="table" class="bo-table">
+      <div class="bo-table__wrapper">
+        <div id="table-v-62-caption" role="caption" class="bo-table__caption">Customers</div>
+        <div role="rowgroup" class="bo-table__head">
+          <div role="row" aria-rowindex="1" class="bo-table__row" style="grid-template-columns: 8% 18% 24% 20% 14% 12% 10% 14% 12%;">
+            <div role="columnheader" aria-colindex="1" class="bo-table__header" style="text-align: start; justify-content: flex-start;">ID</div>
+            <div role="columnheader" aria-colindex="2" class="bo-table__header" style="text-align: start; justify-content: flex-start;">Name</div>
+            <div role="columnheader" aria-colindex="3" class="bo-table__header" style="text-align: start; justify-content: flex-start;">Email</div>
+            <div role="columnheader" aria-colindex="4" class="bo-table__header" style="text-align: start; justify-content: flex-start;">Company</div>
+            <div role="columnheader" aria-colindex="5" class="bo-table__header" style="text-align: start; justify-content: flex-start;">Country</div>
+            <div role="columnheader" aria-colindex="6" class="bo-table__header" style="text-align: center; justify-content: center;">Plan</div>
+            <div role="columnheader" aria-colindex="7" class="bo-table__header" style="text-align: end; justify-content: flex-end;">Seats</div>
+            <div role="columnheader" aria-colindex="8" class="bo-table__header" style="text-align: end; justify-content: flex-end;">Signed up</div>
+            <div role="columnheader" aria-colindex="9" class="bo-table__header" style="text-align: end; justify-content: flex-end;">MRR</div>
+            <!--v-if-->
+          </div>
+        </div>
+        <div role="rowgroup" class="bo-table__body">
+          <div role="row" aria-rowindex="2" class="bo-table__row" style="grid-template-columns: 8% 18% 24% 20% 14% 12% 10% 14% 12%;">
+            <div role="cell" aria-colindex="1" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">C-1001</div>
+            <div role="cell" aria-colindex="2" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">Ava Thompson</div>
+            <div role="cell" aria-colindex="3" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">ava.thompson@example.com</div>
+            <div role="cell" aria-colindex="4" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">Acme Corporation</div>
+            <div role="cell" aria-colindex="5" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">United States</div>
+            <div role="cell" aria-colindex="6" class="bo-table__cell" style="text-align: center; justify-content: center;">Pro</div>
+            <div role="cell" aria-colindex="7" class="bo-table__cell" style="text-align: end; justify-content: flex-end;">12</div>
+            <div role="cell" aria-colindex="8" class="bo-table__cell" style="text-align: end; justify-content: flex-end;">2026-01-04</div>
+            <div role="cell" aria-colindex="9" class="bo-table__cell" style="text-align: end; justify-content: flex-end;">$1,188.00</div>
+            <!--v-if-->
+          </div>
+          <div role="row" aria-rowindex="3" class="bo-table__row" style="grid-template-columns: 8% 18% 24% 20% 14% 12% 10% 14% 12%;">
+            <div role="cell" aria-colindex="1" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">C-1002</div>
+            <div role="cell" aria-colindex="2" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">Lucas Schneider</div>
+            <div role="cell" aria-colindex="3" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">lucas.schneider@example.de</div>
+            <div role="cell" aria-colindex="4" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">Globex GmbH</div>
+            <div role="cell" aria-colindex="5" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">Germany</div>
+            <div role="cell" aria-colindex="6" class="bo-table__cell" style="text-align: center; justify-content: center;">Team</div>
+            <div role="cell" aria-colindex="7" class="bo-table__cell" style="text-align: end; justify-content: flex-end;">48</div>
+            <div role="cell" aria-colindex="8" class="bo-table__cell" style="text-align: end; justify-content: flex-end;">2025-11-19</div>
+            <div role="cell" aria-colindex="9" class="bo-table__cell" style="text-align: end; justify-content: flex-end;">$3,840.00</div>
+            <!--v-if-->
+          </div>
+          <div role="row" aria-rowindex="4" class="bo-table__row" style="grid-template-columns: 8% 18% 24% 20% 14% 12% 10% 14% 12%;">
+            <div role="cell" aria-colindex="1" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">C-1003</div>
+            <div role="cell" aria-colindex="2" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">Mei Tanaka</div>
+            <div role="cell" aria-colindex="3" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">mei.tanaka@example.jp</div>
+            <div role="cell" aria-colindex="4" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">Initech KK</div>
+            <div role="cell" aria-colindex="5" class="bo-table__cell" style="text-align: start; justify-content: flex-start;">Japan</div>
+            <div role="cell" aria-colindex="6" class="bo-table__cell" style="text-align: center; justify-content: center;">Free</div>
+            <div role="cell" aria-colindex="7" class="bo-table__cell" style="text-align: end; justify-content: flex-end;">1</div>
+            <div role="cell" aria-colindex="8" class="bo-table__cell" style="text-align: end; justify-content: flex-end;">2026-03-02</div>
+            <div role="cell" aria-colindex="9" class="bo-table__cell" style="text-align: end; justify-content: flex-end;">$0.00</div>
+            <!--v-if-->
+          </div>
+          <!--v-if-->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

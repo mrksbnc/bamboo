@@ -1,0 +1,129 @@
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">default, placeholder, empty</h2>
+  <div class="flex flex-wrap items-start gap-4">
+    <div class="w-64">
+      <div data-testid="data-testid-number-field-v-1" class="bo-number-field">
+        <!--v-if-->
+        <div class="bo-number-field__container"><input id="number-field-v-0" data-testid="data-testid-number-field-v-1-input" type="number" inputmode="decimal" step="1" role="spinbutton" aria-label="Quantity" aria-valuenow="4" class="bo-number-field__input" value="4">
+          <div class="bo-number-field__buttons"><button type="button" class="bo-number-field__button bo-number-field__button--decrement" aria-label="Decrease value"> - </button><button type="button" class="bo-number-field__button bo-number-field__button--increment" aria-label="Increase value"> + </button></div>
+        </div>
+        <!--v-if-->
+      </div>
+    </div>
+    <div class="w-64">
+      <div data-testid="data-testid-number-field-v-3" class="bo-number-field">
+        <!--v-if-->
+        <div class="bo-number-field__container"><input id="number-field-v-2" data-testid="data-testid-number-field-v-3-input" type="number" inputmode="decimal" step="1" placeholder="Enter a number" role="spinbutton" aria-label="Amount" class="bo-number-field__input" value="">
+          <div class="bo-number-field__buttons"><button type="button" class="bo-number-field__button bo-number-field__button--decrement" aria-label="Decrease value"> - </button><button type="button" class="bo-number-field__button bo-number-field__button--increment" aria-label="Increase value"> + </button></div>
+        </div>
+        <!--v-if-->
+      </div>
+    </div>
+  </div>
+</section>
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">label, required, description, hint</h2>
+  <div class="flex flex-wrap items-start gap-4">
+    <div class="w-64">
+      <div data-testid="data-testid-number-field-v-5" class="bo-number-field">
+        <div class="bo-number-field__label-container"><label for="number-field-v-4" class="bo-number-field__label">Guests<span class="bo-number-field__required">*</span></label></div>
+        <div class="bo-number-field__container"><input id="number-field-v-4" data-testid="data-testid-number-field-v-5-input" type="number" inputmode="decimal" min="1" max="12" step="1" required="" role="spinbutton" aria-describedby="number-field-v-4-helper" aria-valuemin="1" aria-valuemax="12" aria-valuenow="2" class="bo-number-field__input" value="2">
+          <div class="bo-number-field__buttons"><button type="button" class="bo-number-field__button bo-number-field__button--decrement" aria-label="Decrease value"> - </button><button type="button" class="bo-number-field__button bo-number-field__button--increment" aria-label="Increase value"> + </button></div>
+        </div>
+        <div class="bo-number-field__helpers"><span id="number-field-v-4-helper" class="bo-number-field__description">Up to 12 guests per booking.</span></div>
+      </div>
+    </div>
+    <div class="w-64">
+      <div data-testid="data-testid-number-field-v-7" class="bo-number-field">
+        <div class="bo-number-field__label-container"><label for="number-field-v-6" class="bo-number-field__label">Price
+            <!--v-if-->
+          </label></div>
+        <div class="bo-number-field__container"><input id="number-field-v-6" data-testid="data-testid-number-field-v-7-input" type="number" inputmode="decimal" step="0.01" role="spinbutton" aria-describedby="number-field-v-6-helper" aria-valuenow="19.99" class="bo-number-field__input" value="19.99">
+          <div class="bo-number-field__buttons"><button type="button" class="bo-number-field__button bo-number-field__button--decrement" aria-label="Decrease value"> - </button><button type="button" class="bo-number-field__button bo-number-field__button--increment" aria-label="Increase value"> + </button></div>
+        </div>
+        <div class="bo-number-field__helpers"><span id="number-field-v-6-helper" class="bo-number-field__hint">In euros, two decimals.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">min / max reached (stepper disabled)</h2>
+  <div class="flex flex-wrap items-start gap-4">
+    <div class="w-64">
+      <div data-testid="data-testid-number-field-v-9" class="bo-number-field">
+        <div class="bo-number-field__label-container"><label for="number-field-v-8" class="bo-number-field__label">At minimum
+            <!--v-if-->
+          </label></div>
+        <div class="bo-number-field__container"><input id="number-field-v-8" data-testid="data-testid-number-field-v-9-input" type="number" inputmode="decimal" min="0" max="10" step="1" role="spinbutton" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" class="bo-number-field__input" value="0">
+          <div class="bo-number-field__buttons"><button type="button" class="bo-number-field__button bo-number-field__button--decrement" disabled="" aria-label="Decrease value"> - </button><button type="button" class="bo-number-field__button bo-number-field__button--increment" aria-label="Increase value"> + </button></div>
+        </div>
+        <!--v-if-->
+      </div>
+    </div>
+    <div class="w-64">
+      <div data-testid="data-testid-number-field-v-11" class="bo-number-field">
+        <div class="bo-number-field__label-container"><label for="number-field-v-10" class="bo-number-field__label">At maximum
+            <!--v-if-->
+          </label></div>
+        <div class="bo-number-field__container"><input id="number-field-v-10" data-testid="data-testid-number-field-v-11-input" type="number" inputmode="decimal" min="0" max="10" step="1" role="spinbutton" aria-valuemin="0" aria-valuemax="10" aria-valuenow="10" class="bo-number-field__input" value="10">
+          <div class="bo-number-field__buttons"><button type="button" class="bo-number-field__button bo-number-field__button--decrement" aria-label="Decrease value"> - </button><button type="button" class="bo-number-field__button bo-number-field__button--increment" disabled="" aria-label="Increase value"> + </button></div>
+        </div>
+        <!--v-if-->
+      </div>
+    </div>
+  </div>
+</section>
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">error, disabled, read-only</h2>
+  <div class="flex flex-wrap items-start gap-4">
+    <div class="w-64">
+      <div data-testid="data-testid-number-field-v-13" class="bo-number-field">
+        <div class="bo-number-field__label-container"><label for="number-field-v-12" class="bo-number-field__label">Seats
+            <!--v-if-->
+          </label></div>
+        <div class="bo-number-field__container"><input id="number-field-v-12" data-testid="data-testid-number-field-v-13-input" type="number" inputmode="decimal" min="1" step="1" role="spinbutton" aria-describedby="number-field-v-12-helper" aria-invalid="true" aria-valuemin="1" aria-valuenow="0" class="bo-number-field__input" value="0">
+          <div class="bo-number-field__buttons"><button type="button" class="bo-number-field__button bo-number-field__button--decrement" disabled="" aria-label="Decrease value"> - </button><button type="button" class="bo-number-field__button bo-number-field__button--increment" aria-label="Increase value"> + </button></div>
+        </div>
+        <div class="bo-number-field__helpers"><span id="number-field-v-12-helper" class="bo-number-field__error">Choose at least 1 seat.</span></div>
+      </div>
+    </div>
+    <div class="w-64">
+      <div data-testid="data-testid-number-field-v-15" class="bo-number-field">
+        <div class="bo-number-field__label-container"><label for="number-field-v-14" class="bo-number-field__label">Disabled
+            <!--v-if-->
+          </label></div>
+        <div class="bo-number-field__container"><input id="number-field-v-14" data-testid="data-testid-number-field-v-15-input" type="number" inputmode="decimal" step="1" disabled="" role="spinbutton" aria-valuenow="4" class="bo-number-field__input" value="4">
+          <div class="bo-number-field__buttons"><button type="button" class="bo-number-field__button bo-number-field__button--decrement" disabled="" aria-label="Decrease value"> - </button><button type="button" class="bo-number-field__button bo-number-field__button--increment" disabled="" aria-label="Increase value"> + </button></div>
+        </div>
+        <!--v-if-->
+      </div>
+    </div>
+    <div class="w-64">
+      <div data-testid="data-testid-number-field-v-17" class="bo-number-field">
+        <div class="bo-number-field__label-container"><label for="number-field-v-16" class="bo-number-field__label">Read-only
+            <!--v-if-->
+          </label></div>
+        <div class="bo-number-field__container"><input id="number-field-v-16" data-testid="data-testid-number-field-v-17-input" type="number" inputmode="decimal" step="1" readonly="" role="spinbutton" aria-valuenow="4" class="bo-number-field__input" value="4">
+          <div class="bo-number-field__buttons"><button type="button" class="bo-number-field__button bo-number-field__button--decrement" disabled="" aria-label="Decrease value"> - </button><button type="button" class="bo-number-field__button bo-number-field__button--increment" disabled="" aria-label="Increase value"> + </button></div>
+        </div>
+        <!--v-if-->
+      </div>
+    </div>
+  </div>
+</section>
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">long label and description</h2>
+  <div class="flex flex-wrap items-start gap-4">
+    <div class="w-64">
+      <div data-testid="data-testid-number-field-v-19" class="bo-number-field">
+        <div class="bo-number-field__label-container"><label for="number-field-v-18" class="bo-number-field__label">Maximum number of concurrent background jobs per workspace
+            <!--v-if-->
+          </label></div>
+        <div class="bo-number-field__container"><input id="number-field-v-18" data-testid="data-testid-number-field-v-19-input" type="number" inputmode="decimal" step="1" role="spinbutton" aria-describedby="number-field-v-18-helper" aria-valuenow="1250000" class="bo-number-field__input" value="1250000">
+          <div class="bo-number-field__buttons"><button type="button" class="bo-number-field__button bo-number-field__button--decrement" aria-label="Decrease value"> - </button><button type="button" class="bo-number-field__button bo-number-field__button--increment" aria-label="Increase value"> + </button></div>
+        </div>
+        <div class="bo-number-field__helpers"><span id="number-field-v-18-helper" class="bo-number-field__description">Jobs above this limit wait in the queue until a slot frees up, which can delay scheduled exports.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
