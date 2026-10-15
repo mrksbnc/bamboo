@@ -1,6 +1,6 @@
 @layer components {
 	.bo-radio-group-item {
-		@apply flex cursor-pointer items-start gap-2.5;
+		@apply flex cursor-pointer items-start gap-3;
 	}
 
 	.bo-radio-group-item:has(.bo-radio-group-item__input:disabled) {
@@ -12,57 +12,34 @@
 	}
 
 	.bo-radio-group-item__indicator {
-		@apply flex aspect-square size-4 shrink-0 items-center justify-center rounded-full border border-neutral-300 bg-white shadow-xs transition-[color,box-shadow];
-	}
-
-	.bo-radio-group-item__input:focus-visible + .bo-radio-group-item__indicator {
-		@apply outline-none ring-[3px];
-		@apply border-blue-500;
-		@apply ring-3 ring-blue-500/50;
-	}
-
-	.dark .bo-radio-group-item__input:focus-visible + .bo-radio-group-item__indicator {
-		@apply border-blue-400;
-		@apply ring-3 ring-blue-400/50;
-	}
-
-	.bo-radio-group-item__input:checked + .bo-radio-group-item__indicator {
-		@apply border-blue-600;
-	}
-
-	.bo-radio-group-item__dot {
-		@apply size-2 scale-0 rounded-full bg-blue-600 transition-transform;
-	}
-
-	.bo-radio-group-item__label-group {
-		@apply flex flex-col gap-0.5;
-	}
-
-	.bo-radio-group-item__input:checked + .bo-radio-group-item__indicator .bo-radio-group-item__dot {
-		@apply scale-100;
-	}
-
-	.bo-radio-group-item__label {
-		@apply text-sm font-medium select-none text-neutral-900;
-	}
-
-	.bo-radio-group-item__description {
-		@apply text-sm text-neutral-500;
+		@apply relative flex aspect-square size-4 shrink-0 items-center justify-center rounded-full border border-bo-input bg-transparent text-bo-primary shadow-xs transition-[color,box-shadow] outline-none;
 	}
 
 	.dark .bo-radio-group-item__indicator {
-		@apply border-neutral-700 bg-neutral-900;
+		@apply bg-bo-input/30;
 	}
 
-	.dark .bo-radio-group-item__input:checked + .bo-radio-group-item__indicator {
-		@apply border-blue-500;
+	.bo-radio-group-item__input:focus-visible + .bo-radio-group-item__indicator {
+		@apply border-bo-ring ring-[3px] ring-bo-ring/50;
 	}
 
-	.dark .bo-radio-group-item__label {
-		@apply text-neutral-100;
+	.bo-radio-group-item__dot {
+		@apply hidden size-2 rounded-full bg-bo-primary;
 	}
 
-	.dark .bo-radio-group-item__description {
-		@apply text-neutral-400;
+	.bo-radio-group-item__input:checked + .bo-radio-group-item__indicator .bo-radio-group-item__dot {
+		@apply block;
+	}
+
+	.bo-radio-group-item__label-group {
+		@apply flex min-w-0 flex-col gap-1.5 text-sm text-bo-foreground;
+	}
+
+	.bo-radio-group-item__label {
+		@apply text-sm leading-4 font-medium text-bo-foreground select-none;
+	}
+
+	.bo-radio-group-item__description {
+		@apply text-sm text-bo-muted-foreground;
 	}
 }
