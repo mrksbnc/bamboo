@@ -3,7 +3,19 @@
 		@apply relative flex w-full items-center;
 	}
 	.bo-slider__input {
-		@apply h-5 w-full cursor-pointer appearance-none bg-transparent;
+		@apply h-5 w-full cursor-pointer appearance-none bg-transparent outline-none;
+	}
+	.bo-slider__input:focus-visible::-webkit-slider-thumb {
+		@apply ring-3 ring-blue-500/50;
+	}
+	.bo-slider__input:focus-visible::-moz-range-thumb {
+		@apply ring-3 ring-blue-500/50;
+	}
+	.dark .bo-slider__input:focus-visible::-webkit-slider-thumb {
+		@apply ring-blue-400/50;
+	}
+	.dark .bo-slider__input:focus-visible::-moz-range-thumb {
+		@apply ring-blue-400/50;
 	}
 	.bo-slider__input::-webkit-slider-runnable-track {
 		@apply h-1.5 rounded-full bg-neutral-200;

@@ -46,12 +46,12 @@
 
 	.bo-input__container:focus-within {
 		@apply border-blue-500 ring-[3px];
-		box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-blue-500) 50%, transparent);
+		@apply ring-3 ring-blue-500/50;
 	}
 
 	.dark .bo-input__container:focus-within {
 		@apply border-blue-400;
-		box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-blue-400) 50%, transparent);
+		@apply ring-3 ring-blue-400/50;
 	}
 
 	.bo-input__container--valid {
@@ -60,7 +60,7 @@
 
 	.bo-input__container--valid:focus-within {
 		@apply border-green-500;
-		box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-green-500) 50%, transparent);
+		@apply ring-3 ring-green-500/50;
 	}
 
 	.dark .bo-input__container--valid {
@@ -69,7 +69,7 @@
 
 	.dark .bo-input__container--valid:focus-within {
 		@apply border-green-400;
-		box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-green-400) 50%, transparent);
+		@apply ring-3 ring-green-400/50;
 	}
 
 	.bo-input__container--invalid {
@@ -78,7 +78,7 @@
 
 	.bo-input__container--invalid:focus-within {
 		@apply border-red-500;
-		box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-red-500) 20%, transparent);
+		@apply ring-3 ring-red-500/20;
 	}
 
 	.dark .bo-input__container--invalid {
@@ -87,7 +87,7 @@
 
 	.dark .bo-input__container--invalid:focus-within {
 		@apply border-red-400;
-		box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-red-400) 40%, transparent);
+		@apply ring-3 ring-red-400/40;
 	}
 
 	.bo-input__field {

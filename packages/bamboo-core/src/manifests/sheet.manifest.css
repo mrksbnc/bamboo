@@ -19,12 +19,12 @@
 	}
 	.bo-sheet-panel {
 		@apply relative flex w-full flex-col gap-6 overflow-hidden border bg-white shadow-lg outline-none;
-		background-color: var(--color-white);
-		border-color: var(--color-neutral-200);
+		@apply bg-white;
+		@apply border-neutral-200;
 	}
 	.dark .bo-sheet-panel {
-		background-color: var(--color-neutral-900);
-		border-color: var(--color-neutral-800);
+		@apply bg-neutral-900;
+		@apply border-neutral-800;
 	}
 	.bo-sheet-panel--top,
 	.bo-sheet-panel--bottom {
@@ -69,21 +69,21 @@
 	}
 	.bo-sheet-close {
 		@apply absolute end-4 top-4 inline-flex items-center justify-center rounded-sm opacity-70 transition-opacity hover:opacity-100;
-		color: var(--color-neutral-500);
+		@apply text-neutral-500;
 	}
 	.bo-sheet-body {
 		@apply min-h-0 overflow-y-auto overscroll-contain text-sm;
-		color: var(--color-neutral-700);
+		@apply text-neutral-700;
 	}
 	.dark .bo-sheet-body {
-		color: var(--color-neutral-300);
+		@apply text-neutral-300;
 	}
 	.bo-sheet-description {
 		@apply text-sm leading-relaxed;
-		color: var(--color-neutral-500);
+		@apply text-neutral-500;
 	}
 	.dark .bo-sheet-description {
-		color: var(--color-neutral-400);
+		@apply text-neutral-400;
 	}
 	.bo-sheet-footer {
 		@apply flex flex-col-reverse gap-2 p-6 sm:flex-row sm:justify-end;

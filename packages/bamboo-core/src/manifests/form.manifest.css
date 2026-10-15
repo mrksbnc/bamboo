@@ -46,7 +46,7 @@
 	.bo-form-field__control--invalid :where(input, textarea, select):focus,
 	.bo-form-field__control--invalid :where(input, textarea, select):focus-visible {
 		@apply border-red-500;
-		box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-red-500) 20%, transparent);
+		@apply ring-3 ring-red-500/20;
 	}
 
 	.bo-form-field__control--invalid .bo-input__container,

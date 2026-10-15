@@ -1,12 +1,12 @@
 @layer components {
 	.bo-sidebar {
 		@apply flex h-full shrink-0 flex-col gap-4 border-e bg-neutral-50 text-neutral-900;
-		border-color: var(--color-neutral-200);
+		@apply border-neutral-200;
 	}
 
 	.dark .bo-sidebar {
 		@apply bg-neutral-800 text-neutral-100;
-		border-color: var(--color-neutral-700);
+		@apply border-neutral-700;
 	}
 
 	.bo-sidebar--left {
@@ -52,7 +52,7 @@
 
 	.bo-sidebar__group-action {
 		@apply ms-auto inline-flex size-5 shrink-0 items-center justify-center rounded-md transition-transform focus-visible:outline-none focus-visible:ring-[3px];
-		--tw-ring-color: var(--color-blue-500);
+		@apply ring-blue-500;
 	}
 
 	.bo-sidebar__group-content {
@@ -115,7 +115,7 @@
 	.bo-sidebar__menu-sub-item:focus-visible,
 	.bo-sidebar__trigger:focus-visible {
 		@apply outline-none ring-[3px];
-		--tw-ring-color: var(--color-blue-500);
+		@apply ring-blue-500;
 	}
 
 	.bo-sidebar__menu-item-label {
@@ -132,16 +132,16 @@
 
 	.bo-sidebar__menu-sub {
 		@apply mx-3.5 flex min-w-0 list-none flex-col gap-1 border-s px-2.5 py-0.5;
-		border-color: var(--color-neutral-200);
+		@apply border-neutral-200;
 	}
 
 	.dark .bo-sidebar__menu-sub {
-		border-color: var(--color-neutral-700);
+		@apply border-neutral-700;
 	}
 
 	.bo-sidebar__rail {
 		@apply absolute inset-y-0 z-20 hidden w-4 -translate-x-1/2 border-s sm:flex;
-		border-color: var(--color-neutral-200);
+		@apply border-neutral-200;
 	}
 
 	.bo-sidebar__trigger {

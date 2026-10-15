@@ -9,13 +9,13 @@
 
 	.bo-alert-dialog-panel {
 		@apply relative grid w-full max-w-xs gap-6 rounded-4xl border p-6 shadow-lg outline-none sm:max-w-md;
-		background-color: var(--color-white);
-		border-color: var(--color-neutral-200);
+		@apply bg-white;
+		@apply border-neutral-200;
 	}
 
 	.dark .bo-alert-dialog-panel {
-		background-color: var(--color-neutral-900);
-		border-color: var(--color-neutral-800);
+		@apply bg-neutral-900;
+		@apply border-neutral-800;
 	}
 
 	.bo-alert-dialog-header {
@@ -24,30 +24,30 @@
 
 	.bo-alert-dialog-title {
 		@apply text-base font-medium tracking-tight;
-		color: var(--color-neutral-900);
+		@apply text-neutral-900;
 	}
 
 	.dark .bo-alert-dialog-title {
-		color: var(--color-neutral-100);
+		@apply text-neutral-100;
 	}
 
 	.bo-alert-dialog-description {
 		@apply text-sm leading-relaxed;
-		color: var(--color-neutral-500);
+		@apply text-neutral-500;
 	}
 
 	.dark .bo-alert-dialog-description {
-		color: var(--color-neutral-400);
+		@apply text-neutral-400;
 	}
 
 	.bo-alert-dialog-close {
 		@apply absolute end-4 top-4 inline-flex items-center justify-center rounded-sm opacity-70 transition-opacity hover:opacity-100;
-		color: var(--color-neutral-500);
+		@apply text-neutral-500;
 	}
 
 	.bo-alert-dialog-close:focus-visible {
 		@apply outline-none ring-[3px];
-		--tw-ring-color: var(--color-blue-500);
+		@apply ring-blue-500;
 	}
 
 	.bo-alert-dialog-footer {
@@ -55,11 +55,11 @@
 	}
 
 	.bo-alert-dialog--destructive .bo-alert-dialog-title {
-		color: var(--color-red-600);
+		@apply text-red-600;
 	}
 
 	.dark .bo-alert-dialog--destructive .bo-alert-dialog-title {
-		color: var(--color-red-500);
+		@apply text-red-500;
 	}
 
 	.bo-alert-dialog-enter-active,

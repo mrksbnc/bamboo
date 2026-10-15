@@ -9,7 +9,7 @@
 
 	.bo-button-group__item:focus-visible {
 		@apply border-neutral-500;
-		box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-neutral-500) 35%, transparent);
+		@apply ring-3 ring-neutral-500/35;
 	}
 
 	.bo-button-group__item--xs {
@@ -160,7 +160,7 @@
 
 	.dark .bo-button-group__item:focus-visible {
 		@apply border-blue-400;
-		box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-blue-400) 50%, transparent);
+		@apply ring-3 ring-blue-400/50;
 	}
 
 	.bo-button-group--horizontal {

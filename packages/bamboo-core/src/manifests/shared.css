@@ -4,13 +4,13 @@
 	}
 
 	.bo-focus-visible:focus-visible {
-		border-color: var(--color-blue-500);
-		box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-blue-500) 50%, transparent);
+		@apply border-blue-500;
+		@apply ring-3 ring-blue-500/50;
 	}
 
 	.dark .bo-focus-visible:focus-visible {
-		border-color: var(--color-blue-400);
-		box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-blue-400) 50%, transparent);
+		@apply border-blue-400;
+		@apply ring-3 ring-blue-400/50;
 	}
 
 	.bo-floating-state-animation {
@@ -46,26 +46,26 @@
 	}
 
 	.bo-menu-item-state[data-highlighted] {
-		background-color: var(--color-neutral-100);
+		@apply bg-neutral-100;
 	}
 
 	.dark .bo-menu-item-state[data-highlighted] {
-		background-color: var(--color-neutral-800);
+		@apply bg-neutral-800;
 	}
 
 	.bo-menu-item-destructive[data-variant='destructive'] {
-		color: var(--color-red-600);
+		@apply text-red-600;
 	}
 
 	.dark .bo-menu-item-destructive[data-variant='destructive'] {
-		color: var(--color-red-400);
+		@apply text-red-400;
 	}
 
 	.bo-menu-item-destructive[data-variant='destructive']:hover {
-		background-color: var(--color-red-50);
+		@apply bg-red-50;
 	}
 
 	.dark .bo-menu-item-destructive[data-variant='destructive']:hover {
-		background-color: var(--color-red-950);
+		@apply bg-red-950;
 	}
 }
