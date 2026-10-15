@@ -14,6 +14,9 @@ watchEffect(() => {
 </script>
 
 <template>
-	<LandingHome v-if="frontmatter.layout === 'home'" />
-	<DefaultTheme.Layout v-else />
+	<DefaultTheme.Layout>
+		<template #home-hero-before>
+			<LandingHome v-if="frontmatter.layout === 'home'" />
+		</template>
+	</DefaultTheme.Layout>
 </template>

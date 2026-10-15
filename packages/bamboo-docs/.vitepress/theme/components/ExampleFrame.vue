@@ -98,7 +98,7 @@ async function copyCode(): Promise<void> {
 
 <template>
 	<div class="example-frame" data-slot="component-preview" data-not-typeset>
-		<div class="example-frame-preview" data-slot="preview" :data-align="align">
+		<div class="example-frame-preview vp-raw" data-slot="preview" :data-align="align">
 			<slot />
 		</div>
 		<div class="example-frame-code" data-slot="code" :data-expanded="isCodeVisible">
@@ -126,7 +126,7 @@ async function copyCode(): Promise<void> {
 					:aria-expanded="isCodeVisible"
 					@click="isCodeVisible = true"
 				>
-					View Code
+					View code
 				</button>
 			</div>
 		</div>

@@ -1,10 +1,10 @@
 ---
-title: Responsive Composition
+title: Responsive composition
 description: Compose Bamboo primitives into resilient desktop, tablet, and mobile interfaces.
 order: 5
 ---
 
-# Responsive Composition
+# Responsive composition
 
 Responsive design is a content rule, not a desktop layout scaled down. Compose components so that controls wrap, reading widths stay comfortable, and secondary content can move without changing the task order.
 

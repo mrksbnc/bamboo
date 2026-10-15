@@ -462,3 +462,9 @@
 		margin-inline-end: 8px;
 	}
 }
+
+/* The landing page fills the space below the navigation bar on its own. */
+.VPHome {
+	margin-bottom: 0 !important;
+	padding-bottom: 0 !important;
+}
