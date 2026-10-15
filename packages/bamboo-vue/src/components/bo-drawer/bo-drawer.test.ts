@@ -35,4 +35,26 @@ describe('BoDrawer', () => {
 		viewport.unmount();
 		state.clear();
 	});
+
+	it('opens from the bottom with a handle by default', () => {
+		const wrapper = mount(BoDrawer, {
+			props: { open: true, title: 'Details' },
+			global: { components: { BoButton, BoText } },
+		});
+
+		const panel = document.body.querySelector('[data-slot="drawer-content"]');
+		expect(panel?.getAttribute('data-side')).toBe('bottom');
+		expect(panel?.querySelector('[data-slot="drawer-handle"]')).toBeTruthy();
+		wrapper.unmount();
+	});
+
+	it('renders no handle for side drawers', () => {
+		const wrapper = mount(BoDrawer, {
+			props: { open: true, side: 'right', title: 'Details' },
+			global: { components: { BoButton, BoText } },
+		});
+
+		expect(document.body.querySelector('[data-slot="drawer-handle"]')).toBeNull();
+		wrapper.unmount();
+	});
 });

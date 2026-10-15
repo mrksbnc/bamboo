@@ -1,5 +1,5 @@
 <template>
-	<fixture-row title="open: right side, default size, with description, body and footer">
+	<fixture-row title="open: bottom side (default) with handle, description, body and footer">
 		<bo-button size="sm">Open drawer</bo-button>
 	</fixture-row>
 	<bo-drawer

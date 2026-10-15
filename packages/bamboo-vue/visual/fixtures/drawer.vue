@@ -22,5 +22,5 @@ import { BoButton, BoDrawer } from '../../src/index.js';
 import FixtureRow from '../fixture-row.vue';
 
 const closed = ref(false);
-const sides: BoDrawerSide[] = ['left', 'right'];
+const sides: BoDrawerSide[] = ['top', 'bottom', 'left', 'right'];
 </script>
