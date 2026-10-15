@@ -7,12 +7,13 @@ every component reads its styles and defaults from a typed manifest in
 ## Setup
 
 ```sh
-corepack enable
 pnpm install
 pnpm build        # builds core + vue + docs
 ```
 
-Node >= 18 and pnpm >= 10 are required (see `.nvmrc`).
+You need Node.js 22 or later and the pnpm version in the `packageManager`
+field of `package.json`. Install pnpm with `npm install -g pnpm` or your
+system package manager; Corepack isn't bundled with Node.js 25 and later.
 
 ## Repository layout
 
@@ -43,7 +44,7 @@ Node >= 18 and pnpm >= 10 are required (see `.nvmrc`).
 ## Quality gates
 
 ```sh
-pnpm type-check && pnpm lint && pnpm test && pnpm build && pnpm fmt:check
+pnpm lint && pnpm test && pnpm build && pnpm fmt:check && pnpm size
 ```
 
 - Tests run under vitest with coverage thresholds (see `vitest.config.ts`).
@@ -83,9 +84,17 @@ To see the fixtures in a browser while you work, run `pnpm visual:dev` and open 
 Use conventional commits (`feat:`, `fix:`, `chore:`, `docs:`, `refactor:`).
 Husky runs the lint/format hooks before commit. Releases are automated with
 semantic-release — the changelog is generated, never hand-edited. The merged
-PR title controls the release: `feat:` creates a major release, `chore:` and
-`refactor:` create minor releases, and `patch:` creates a patch release. PRs
-must be squash-merged so the PR title is the commit analyzed by semantic-release.
+PR title controls the release:
+
+| Commit type                                      | Release |
+| ------------------------------------------------ | ------- |
+| A `BREAKING CHANGE:` footer, or `breaking:`      | Major   |
+| `feat:`                                          | Minor   |
+| `fix:`, `perf:`, `refactor:`, `chore:`, `patch:` | Patch   |
+| `docs:`, `test:`, `ci:`, `style:`, `build:`      | None    |
+
+Squash-merge PRs, so that the PR title is the commit that semantic-release
+analyzes.
 
 ## Breaking changes
 
