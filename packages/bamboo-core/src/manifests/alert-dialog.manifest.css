@@ -1,74 +1,70 @@
 @layer components {
 	.bo-alert-dialog-backdrop {
-		@apply fixed inset-0 z-50 bg-black/80;
+		@apply fixed inset-0 z-50 bg-bo-overlay;
 	}
 
 	.bo-alert-dialog-wrapper {
-		@apply fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6;
+		@apply fixed inset-0 z-50 flex items-center justify-center overflow-hidden p-4;
 	}
 
 	.bo-alert-dialog-panel {
-		@apply relative grid w-full max-w-xs gap-6 rounded-4xl border p-6 shadow-lg outline-none sm:max-w-md;
-		@apply bg-white;
-		@apply border-neutral-200;
-	}
-
-	.dark .bo-alert-dialog-panel {
-		@apply bg-neutral-900;
-		@apply border-neutral-800;
+		@apply relative flex max-h-[calc(100dvh-2rem)] w-full flex-col gap-4 rounded-bo-lg border border-bo-border bg-bo-background p-6 text-bo-foreground shadow-lg outline-none sm:max-w-lg;
 	}
 
 	.bo-alert-dialog-header {
-		@apply flex flex-col gap-1.5 text-center sm:text-left;
+		@apply flex shrink-0 flex-col gap-2 text-center sm:text-left;
+	}
+
+	.bo-alert-dialog-panel:has(> .bo-alert-dialog-close) .bo-alert-dialog-header {
+		@apply pe-6;
 	}
 
 	.bo-alert-dialog-title {
-		@apply text-base font-medium tracking-tight;
-		@apply text-neutral-900;
-	}
-
-	.dark .bo-alert-dialog-title {
-		@apply text-neutral-100;
+		@apply m-0 text-lg font-semibold;
 	}
 
 	.bo-alert-dialog-description {
-		@apply text-sm leading-relaxed;
-		@apply text-neutral-500;
+		@apply m-0 text-sm text-bo-muted-foreground;
 	}
 
-	.dark .bo-alert-dialog-description {
-		@apply text-neutral-400;
+	/* The negative margin and the padding cancel out; they keep focus rings inside the scroll box. */
+	.bo-alert-dialog-body {
+		@apply -m-1 min-h-0 flex-1 overflow-y-auto overscroll-contain p-1 text-sm;
 	}
 
 	.bo-alert-dialog-close {
-		@apply absolute end-4 top-4 inline-flex items-center justify-center rounded-sm opacity-70 transition-opacity hover:opacity-100;
-		@apply text-neutral-500;
+		@apply absolute end-4 top-4 inline-flex items-center justify-center rounded-xs text-current opacity-70 transition-opacity outline-none hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-bo-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bo-background disabled:pointer-events-none;
 	}
 
-	.bo-alert-dialog-close:focus-visible {
-		@apply outline-none ring-[3px];
-		@apply ring-blue-500;
+	.bo-alert-dialog-close .bo-icon {
+		@apply pointer-events-none size-4 shrink-0;
 	}
 
 	.bo-alert-dialog-footer {
-		@apply flex flex-col-reverse gap-2 sm:flex-row sm:justify-end;
+		@apply flex shrink-0 flex-col-reverse gap-2 sm:flex-row sm:justify-end;
 	}
 
 	.bo-alert-dialog--destructive .bo-alert-dialog-title {
-		@apply text-red-600;
-	}
-
-	.dark .bo-alert-dialog--destructive .bo-alert-dialog-title {
-		@apply text-red-500;
+		@apply text-bo-destructive;
 	}
 
 	.bo-alert-dialog-enter-active,
 	.bo-alert-dialog-leave-active {
-		transition: opacity 0.2s ease;
+		@apply transition-opacity duration-200 ease-out;
 	}
 
 	.bo-alert-dialog-enter-from,
 	.bo-alert-dialog-leave-to {
-		opacity: 0;
+		@apply opacity-0;
+	}
+
+	.bo-alert-dialog-enter-active .bo-alert-dialog-panel,
+	.bo-alert-dialog-leave-active .bo-alert-dialog-panel {
+		@apply transition-transform duration-200 ease-out;
+	}
+
+	.bo-alert-dialog-enter-from .bo-alert-dialog-panel,
+	.bo-alert-dialog-leave-to .bo-alert-dialog-panel {
+		@apply scale-95;
 	}
 }

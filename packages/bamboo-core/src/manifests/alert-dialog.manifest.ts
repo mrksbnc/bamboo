@@ -12,6 +12,7 @@ export const ALERT_DIALOG_MANIFEST = {
 		header: 'bo-alert-dialog-header',
 		title: 'bo-alert-dialog-title',
 		description: 'bo-alert-dialog-description',
+		body: 'bo-alert-dialog-body',
 		close: 'bo-alert-dialog-close',
 		footer: 'bo-alert-dialog-footer',
 		variant: {
@@ -25,6 +26,7 @@ export const ALERT_DIALOG_MANIFEST = {
 		showCancel: true,
 		variant: 'default',
 		closeOnEscape: false,
+		showClose: false,
 		closeAriaLabel: 'Close',
 		role: 'alertdialog',
 	},
