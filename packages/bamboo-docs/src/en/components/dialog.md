@@ -33,16 +33,19 @@ const basicExample = `<bo-button size="sm" @click="open = true">Open dialog</bo-
   </template>
 </bo-dialog>`;
 
-const sizesExample = `<bo-button size="sm" @click="selectedSize = 'sm'; sizedOpen = true">Small</bo-button>
-<bo-button size="sm" @click="selectedSize = 'default'; sizedOpen = true">Default</bo-button>
-<bo-button size="sm" @click="selectedSize = 'lg'; sizedOpen = true">Large</bo-button>
-<bo-button size="sm" @click="selectedSize = 'xl'; sizedOpen = true">Extra large</bo-button>
-<bo-button size="sm" @click="selectedSize = 'full'; sizedOpen = true">Full</bo-button>
+const sizesExample = `<div class="flex flex-wrap gap-2">
+  <bo-button size="sm" @click="selectedSize = 'sm'; sizedOpen = true">Small</bo-button>
+  <bo-button size="sm" @click="selectedSize = 'default'; sizedOpen = true">Default</bo-button>
+  <bo-button size="sm" @click="selectedSize = 'lg'; sizedOpen = true">Large</bo-button>
+  <bo-button size="sm" @click="selectedSize = 'xl'; sizedOpen = true">Extra large</bo-button>
+  <bo-button size="sm" @click="selectedSize = 'full'; sizedOpen = true">Full</bo-button>
+</div>
 <bo-dialog v-model:open="sizedOpen" :size="selectedSize" title="Dialog size">
   <p>The panel size follows the selected button.</p>
 </bo-dialog>`;
 
-const slotsExample = `<bo-dialog v-model:open="customOpen" :show-close="false">
+const slotsExample = `<bo-button size="sm" kind="outline" @click="customOpen = true">Custom slots</bo-button>
+<bo-dialog v-model:open="customOpen" :show-close="false">
   <template #header>
     <div class="font-semibold">Custom header</div>
   </template>
@@ -96,13 +99,11 @@ const variantExample = `<div class="grid justify-items-start gap-3">
 
 # Dialog
 
-`bo-dialog` is a general-purpose modal surface for focused content, forms, and actions. It teleports the panel to `body`, focuses the panel when it opens, and locks page scrolling while it is open.
+`bo-dialog` shows focused content, a form or a decision in a window above the page. It teleports the panel to `body` and dims the page behind it. While the dialog is open, it locks the page scroll, keeps keyboard focus inside the panel and closes when you press Escape. When it closes, focus returns to the element that opened it.
 
-Use an appropriate `variant` when the modal needs semantic visual emphasis. For a consequential confirmation, set `role="alertdialog"` and provide explicit cancel and confirm actions in the `footer` slot.
+## Basic usage
 
-## Basic Usage
-
-Control visibility with `v-model:open`. `title` and `description` generate the standard header and description. The default slot is the body, and `footer` is intended for actions.
+Control the dialog with `v-model:open`. The `title` and `description` props render the standard header. The default slot is the body, and the `footer` slot holds the actions. The header, body and footer are separated by a 16px gap.
 
 <ExampleFrame :code="basicExample">
   <bo-button size="sm" @click="open = true">Open dialog</bo-button>
@@ -115,9 +116,9 @@ Control visibility with `v-model:open`. `title` and `description` generate the s
   </bo-dialog>
 </ExampleFrame>
 
-## Variants and Confirmation
+## Variants and confirmation
 
-`variant="default"` is the neutral surface treatment. `info` uses blue emphasis for contextual information, `warning` uses amber for cautionary states, and `destructive` uses red for dangerous actions. Non-default variants add a semantic icon before the title. Variants only style the panel and title; they do not create or automatically trigger actions. Use the footer slot for decision buttons and set `role="alertdialog"` when the user must explicitly confirm or cancel a consequential action.
+The `default` variant is a neutral surface. The `info`, `warning` and `destructive` variants tint the border and add an icon before the title; `destructive` also colours the title. Variants don't add or trigger actions, so put the decision buttons in the `footer` slot. If the user must confirm or cancel a consequential action, set `role="alertdialog"`, or use [`bo-alert-dialog`](./alert-dialog).
 
 <ExampleFrame :code="variantExample">
   <div class="grid justify-items-start gap-3">
@@ -151,7 +152,7 @@ Control visibility with `v-model:open`. `title` and `description` generate the s
 
 ## Sizes
 
-`size` supports `sm`, `default`, `lg`, `xl`, and `full`.
+The `size` prop sets the maximum width of the panel from the `sm` breakpoint up: `sm` is 384px, `default` is 512px, `lg` is 672px, `xl` is 896px and `full` fills the screen minus a 16px margin. Below the `sm` breakpoint, every size fills the screen minus the margin. If the content is taller than the screen, the body scrolls and the header and footer stay visible.
 
 <ExampleFrame :code="sizesExample">
   <div class="flex flex-wrap gap-2">
@@ -166,9 +167,9 @@ Control visibility with `v-model:open`. `title` and `description` generate the s
   </bo-dialog>
 </ExampleFrame>
 
-## Header and Footer Slots
+## Header and footer slots
 
-The `header` slot replaces the generated header, including the generated `title` and `description`. The `footer` slot is omitted from the DOM when it is not provided. If you hide the close button, provide another clear way to close the dialog.
+The `header` slot replaces the generated title and icon. If you also set `description`, the description still renders below the slot content. The dialog renders the footer only when you provide the `footer` slot. If you hide the close button, give the user another clear way to close the dialog.
 
 <ExampleFrame :code="slotsExample">
   <bo-button size="sm" kind="outline" @click="customOpen = true">Custom slots</bo-button>
@@ -183,9 +184,9 @@ The `header` slot replaces the generated header, including the generated `title`
   </bo-dialog>
 </ExampleFrame>
 
-## Closing Behavior
+## Closing behavior
 
-The close button is shown by default. Backdrop clicks and Escape close the dialog by default; set `closeOnBackdrop` or `closeOnEscape` to `false` when the user must finish an explicit flow. The close button always remains available unless `showClose` is false.
+The close button, a click on the backdrop and the Escape key close the dialog by default. If the user must finish an explicit flow, set `closeOnBackdrop` or `closeOnEscape` to `false`. The close button stays available unless you set `showClose` to `false`.
 
 <ExampleFrame :code="behaviorExample">
   <bo-button size="sm" kind="outline" @click="behaviorOpen = true">Review changes</bo-button>
@@ -204,48 +205,52 @@ The close button is shown by default. Backdrop clicks and Escape close the dialo
 
 ## Accessibility
 
-The panel uses `role="dialog"` and `aria-modal="true"`. When `title` or `description` is provided, the component generates and references ids for them. If custom slots replace those values, use `ariaLabel`, `ariaLabelledBy`, or `ariaDescribedBy` to provide equivalent accessible references.
+- The panel has `role="dialog"` and `aria-modal="true"`. If you set `title` or `description`, the panel references them with `aria-labelledby` and `aria-describedby`.
+- If a custom header replaces the title, set `ariaLabel` or `ariaLabelledBy` so the dialog keeps an accessible name.
+- When the dialog opens, focus moves to the panel. Tab and Shift+Tab cycle through the focusable elements inside the panel and never reach the page behind it.
+- When the dialog closes, focus returns to the element that had focus before it opened.
+- If you open a second overlay on top of the dialog, only the top overlay handles Escape and Tab, and the page stays locked until both close.
 
-## Usage Guidance
+## Usage guidance
 
-- Use Dialog for focused work that is not inherently a confirmation step.
-- Keep the primary action in the footer and make cancellation easy to find.
-- Avoid disabling both backdrop and Escape dismissal unless the flow genuinely requires an explicit decision.
-- Keep the dialog title short and ensure custom headers still provide an accessible name.
+- Use a dialog for focused work that isn't a confirmation step. For confirmations, use [`bo-alert-dialog`](./alert-dialog).
+- Keep the primary action in the footer and make cancelling easy to find.
+- Don't turn off both backdrop and Escape dismissal unless the flow requires an explicit decision.
+- Keep the title short.
 
-## API Reference
+## API reference
 
 ### Props
 
-| Prop              | Type                                 | Default       | Description                                                      |
-| ----------------- | ------------------------------------ | ------------- | ---------------------------------------------------------------- |
-| `id`              | `string`                             | Autogenerated | The dialog panel id.                                             |
-| `dataTestId`      | `string`                             | Autogenerated | The test id attribute.                                           |
-| `open`            | `boolean`                            | `false`       | Visibility state used by `v-model:open`.                         |
-| `title`           | `string`                             | -             | Text in the generated header.                                    |
-| `description`     | `string`                             | -             | Text in the generated body description.                          |
-| `size`            | `BoDialogSize`                       | `default`     | Panel size: `sm`, `default`, `lg`, `xl`, or `full`.              |
-| `variant`         | `BoDialogVariant`                    | `default`     | Panel treatment: `default`, `info`, `warning`, or `destructive`. |
-| `closeOnBackdrop` | `boolean`                            | `true`        | Closes when the backdrop is clicked.                             |
-| `closeOnEscape`   | `boolean`                            | `true`        | Closes when Escape is pressed.                                   |
-| `showClose`       | `boolean`                            | `true`        | Shows the header close button.                                   |
-| `closeAriaLabel`  | `string`                             | `Close`       | Accessible label for the close button.                           |
-| `role`            | `HTMLAttributes['role']`             | `dialog`      | ARIA role of the panel.                                          |
-| `ariaLabel`       | `HTMLAttributes['aria-label']`       | -             | Accessible name override.                                        |
-| `ariaLabelledBy`  | `HTMLAttributes['aria-labelledby']`  | -             | Id of an external labelling element.                             |
-| `ariaDescribedBy` | `HTMLAttributes['aria-describedby']` | -             | Id of an external description element.                           |
+| Prop              | Type                                 | Default       | Description                                                                                |
+| ----------------- | ------------------------------------ | ------------- | ------------------------------------------------------------------------------------------ |
+| `id`              | `string`                             | Autogenerated | The id of the dialog panel.                                                                |
+| `dataTestId`      | `string`                             | Autogenerated | The `data-testid` of the dialog panel.                                                     |
+| `open`            | `boolean`                            | `false`       | If `true`, the dialog is open. Use it with `v-model:open`.                                 |
+| `title`           | `string`                             | -             | The title in the generated header.                                                         |
+| `description`     | `string`                             | -             | The description below the title.                                                           |
+| `size`            | `BoDialogSize`                       | `default`     | The maximum width of the panel: `sm`, `default`, `lg`, `xl` or `full`.                     |
+| `variant`         | `BoDialogVariant`                    | `default`     | The visual emphasis: `default`, `info`, `warning` or `destructive`.                        |
+| `closeOnBackdrop` | `boolean`                            | `true`        | If `true`, a click on the backdrop closes the dialog.                                      |
+| `closeOnEscape`   | `boolean`                            | `true`        | If `true`, pressing Escape closes the dialog.                                              |
+| `showClose`       | `boolean`                            | `true`        | If `true`, the dialog shows a close button in its top-right corner.                        |
+| `closeAriaLabel`  | `string`                             | `Close`       | The accessible name of the close button.                                                   |
+| `role`            | `HTMLAttributes['role']`             | `dialog`      | The ARIA role of the panel.                                                                |
+| `ariaLabel`       | `HTMLAttributes['aria-label']`       | -             | The accessible name of the panel, if no visible title labels it.                           |
+| `ariaLabelledBy`  | `HTMLAttributes['aria-labelledby']`  | -             | The id of the element that labels the panel. It overrides the generated title id.          |
+| `ariaDescribedBy` | `HTMLAttributes['aria-describedby']` | -             | The id of the element that describes the panel. It overrides the generated description id. |
 
 ### Events
 
-| Event         | Payload   | Description                      |
-| ------------- | --------- | -------------------------------- |
-| `update:open` | `boolean` | Emitted when visibility changes. |
-| `close`       | -         | Emitted when the dialog closes.  |
+| Event         | Payload   | Description                                  |
+| ------------- | --------- | -------------------------------------------- |
+| `update:open` | `boolean` | The dialog emits it when it opens or closes. |
+| `close`       | -         | The dialog emits it when it closes.          |
 
 ### Slots
 
-| Name      | Description                             |
-| --------- | --------------------------------------- |
-| `default` | Dialog body content.                    |
-| `header`  | Replaces the generated header.          |
-| `footer`  | Footer content, usually action buttons. |
+| Name      | Description                                     |
+| --------- | ----------------------------------------------- |
+| `default` | The body of the dialog.                         |
+| `header`  | The content that replaces the generated title.  |
+| `footer`  | The footer content, usually the action buttons. |

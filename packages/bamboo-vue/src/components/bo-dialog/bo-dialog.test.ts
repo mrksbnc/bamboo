@@ -58,4 +58,49 @@ describe('BoDialog', () => {
 		expect(document.body.querySelector('.bamboo-alert-triangle')).toBeTruthy();
 		wrapper.unmount();
 	});
+
+	it('renders the description in the header and the close button last', () => {
+		const wrapper = mount(BoDialog, {
+			props: { open: true, title: 'Edit', description: 'Details' },
+			slots: { default: 'Body' },
+			global: { components: { BoButton, BoIcon, BoText } },
+		});
+
+		const header = document.body.querySelector('[data-slot="dialog-header"]');
+		expect(header?.querySelector('h2')?.textContent?.trim()).toBe('Edit');
+		expect(header?.querySelector('[data-slot="dialog-description"]')?.textContent?.trim()).toBe(
+			'Details',
+		);
+		const panel = document.body.querySelector('[data-slot="dialog-content"]');
+		expect(panel?.lastElementChild?.getAttribute('data-slot')).toBe('dialog-close');
+		expect(panel?.lastElementChild?.getAttribute('type')).toBe('button');
+		wrapper.unmount();
+	});
+
+	it('locks the page scroll when it mounts open and releases it when it closes', async () => {
+		const wrapper = mount(BoDialog, {
+			props: { open: true, title: 'Locked' },
+			global: { components: { BoButton, BoIcon, BoText } },
+		});
+		expect(document.body.style.overflow).toBe('hidden');
+
+		await wrapper.setProps({ open: false });
+		expect(document.body.style.overflow).toBe('');
+		wrapper.unmount();
+	});
+
+	it('keeps Escape open when closeOnEscape is false', async () => {
+		const wrapper = mount(BoDialog, {
+			props: { open: true, closeOnEscape: false },
+			global: { components: { BoButton, BoIcon, BoText } },
+		});
+
+		document.body
+			.querySelector('[role="dialog"]')
+			?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+		await nextTick();
+
+		expect(wrapper.emitted('update:open')).toBeUndefined();
+		wrapper.unmount();
+	});
 });
