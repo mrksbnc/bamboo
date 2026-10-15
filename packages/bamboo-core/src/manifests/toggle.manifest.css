@@ -1,45 +1,37 @@
 @layer components {
 	.bo-toggle {
-		@apply inline-flex cursor-pointer items-center justify-center gap-1 rounded-md border border-transparent whitespace-nowrap text-sm font-medium transition-colors focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50;
-	}
-
-	.bo-toggle:focus-visible {
-		@apply border-blue-500;
-		@apply ring-3 ring-blue-500/50;
-	}
-
-	.dark .bo-toggle:focus-visible {
-		@apply border-blue-400;
-		@apply ring-3 ring-blue-400/50;
+		@apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-bo-md text-sm font-medium whitespace-nowrap transition-[color,box-shadow] outline-none;
+		@apply hover:bg-bo-muted hover:text-bo-muted-foreground;
+		@apply focus-visible:border-bo-ring focus-visible:ring-[3px] focus-visible:ring-bo-ring/50;
+		@apply aria-invalid:border-bo-destructive aria-invalid:ring-bo-destructive/20 dark:aria-invalid:ring-bo-destructive/40;
+		@apply disabled:pointer-events-none disabled:opacity-50;
+		@apply [&_svg]:pointer-events-none [&_svg]:shrink-0;
 	}
 
 	.bo-toggle--default {
-		@apply bg-transparent text-neutral-900 hover:bg-neutral-100 dark:text-neutral-100 dark:hover:bg-neutral-800;
+		@apply bg-transparent;
 	}
 
 	.bo-toggle--outline {
-		@apply rounded-md border border-neutral-200 bg-transparent text-neutral-900 hover:bg-neutral-100 dark:border-neutral-700 dark:text-neutral-100 dark:hover:bg-neutral-800;
+		@apply border border-bo-input bg-transparent shadow-xs hover:bg-bo-accent hover:text-bo-accent-foreground;
 	}
 
 	.bo-toggle[data-state='on'],
 	.bo-toggle--pressed {
-		@apply bg-neutral-100 text-neutral-900 shadow-sm dark:bg-neutral-800 dark:text-neutral-100;
+		@apply bg-bo-accent text-bo-accent-foreground;
 	}
 
-	.bo-toggle--outline[data-state='on'],
-	.bo-toggle--outline.bo-toggle--pressed {
-		@apply border-neutral-300 bg-neutral-100 dark:border-neutral-600 dark:bg-neutral-800;
-	}
+	/* Toggles are square when they only hold an icon. */
 
 	.bo-toggle--sm {
-		@apply h-9 px-2.5;
+		@apply h-8 min-w-8 px-1.5;
 	}
 
 	.bo-toggle--default-size {
-		@apply h-10 min-w-10 px-3;
+		@apply h-9 min-w-9 px-2;
 	}
 
 	.bo-toggle--lg {
-		@apply h-11 px-5;
+		@apply h-10 min-w-10 px-2.5;
 	}
 }

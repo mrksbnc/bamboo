@@ -1,57 +1,74 @@
 @layer components {
+	/* Items are joined like the shadcn/ui ToggleGroup: no gap, no inner radius, shared borders. */
 	.bo-toggle-group {
-		@apply inline-flex items-center justify-center gap-1;
+		@apply flex w-fit max-w-full items-center rounded-bo-md;
+	}
+
+	.bo-toggle-group[data-variant='outline'] {
+		@apply shadow-xs;
 	}
 
 	.bo-toggle-group--horizontal {
-		@apply flex-row [&>*]:min-w-0 [&>*]:flex-1;
+		@apply flex-row;
 	}
 
+	/* Vertical items stretch to the widest item, so every item has the same width. */
 	.bo-toggle-group--vertical {
-		@apply flex-col;
+		@apply flex-col items-stretch;
 	}
 
 	.bo-toggle-group__item {
-		@apply inline-flex cursor-pointer items-center justify-center gap-1 rounded-md border border-transparent whitespace-nowrap text-sm font-medium transition-colors focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50;
+		@apply inline-flex min-w-0 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-none text-sm font-medium whitespace-nowrap shadow-none transition-[color,box-shadow] outline-none;
+		@apply hover:bg-bo-muted hover:text-bo-muted-foreground;
+		@apply focus-visible:z-10 focus-visible:border-bo-ring focus-visible:ring-[3px] focus-visible:ring-bo-ring/50;
+		@apply disabled:pointer-events-none disabled:opacity-50;
+		@apply [&_svg]:pointer-events-none [&_svg]:shrink-0;
 	}
 
-	.bo-toggle-group__item:focus-visible {
-		@apply border-blue-500;
-		@apply ring-3 ring-blue-500/50;
+	/*
+	 * Horizontal items grow from their content width (`flex-auto`), so a group that is wider
+	 * than its content shares the extra space without squeezing a long label out of its item.
+	 */
+	.bo-toggle-group--horizontal > .bo-toggle-group__item {
+		@apply flex-auto first:rounded-l-bo-md last:rounded-r-bo-md;
 	}
 
-	.dark .bo-toggle-group__item:focus-visible {
-		@apply border-blue-400;
-		@apply ring-3 ring-blue-400/50;
+	.bo-toggle-group--vertical > .bo-toggle-group__item {
+		@apply w-full justify-start first:rounded-t-bo-md last:rounded-b-bo-md;
 	}
 
 	.bo-toggle-group__item--default {
-		@apply bg-transparent px-3 py-2 text-neutral-900 hover:bg-neutral-100 dark:text-neutral-100 dark:hover:bg-neutral-800;
+		@apply bg-transparent;
 	}
 
 	.bo-toggle-group__item--outline {
-		@apply rounded-md border border-neutral-200 bg-transparent px-3 py-2 text-neutral-900 hover:bg-neutral-100 dark:border-neutral-700 dark:text-neutral-100 dark:hover:bg-neutral-800;
+		@apply border border-bo-input bg-transparent hover:bg-bo-accent hover:text-bo-accent-foreground;
 	}
 
+	.bo-toggle-group--horizontal > .bo-toggle-group__item--outline {
+		@apply border-l-0 first:border-l;
+	}
+
+	.bo-toggle-group--vertical > .bo-toggle-group__item--outline {
+		@apply border-t-0 first:border-t;
+	}
+
+	/* Items are square when they only hold an icon. */
+
 	.bo-toggle-group__item--sm {
-		@apply h-9 px-2.5;
+		@apply h-8 min-w-8 px-1.5;
 	}
 
 	.bo-toggle-group__item--default-size {
-		@apply h-10 min-w-10 px-3;
+		@apply h-9 min-w-9 px-2;
 	}
 
 	.bo-toggle-group__item--lg {
-		@apply h-11 px-5;
+		@apply h-10 min-w-10 px-2.5;
 	}
 
 	.bo-toggle-group__item[data-state='on'],
 	.bo-toggle-group__item--selected {
-		@apply bg-neutral-100 text-neutral-900 shadow-sm dark:bg-neutral-800 dark:text-neutral-100;
-	}
-
-	.bo-toggle-group__item--outline[data-state='on'],
-	.bo-toggle-group__item--outline.bo-toggle-group__item--selected {
-		@apply border-neutral-300 bg-neutral-100 dark:border-neutral-600 dark:bg-neutral-800;
+		@apply bg-bo-accent text-bo-accent-foreground;
 	}
 }

@@ -7,6 +7,8 @@ export const BADGE_MANIFEST = {
 	},
 	styles: {
 		base: 'bo-badge',
+		label: 'bo-badge__label',
+		icon: 'bo-badge__icon',
 		shape: {
 			default: 'bo-badge--shape-default',
 			circle: 'bo-badge--shape-circle',

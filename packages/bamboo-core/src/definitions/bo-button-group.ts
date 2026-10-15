@@ -72,9 +72,11 @@ export interface BoButtonGroupItemProps {
 	ariaLabel?: HTMLAttributes['aria-label'];
 }
 
-type BoButtonGroupManifestDefaults = Pick<
-	BoButtonGroupProps,
-	'orientation' | 'fullWidth' | 'attached' | 'role' | 'multiple' | 'required' | 'variant'
+type BoButtonGroupManifestDefaults = Required<
+	Pick<
+		BoButtonGroupProps,
+		'orientation' | 'fullWidth' | 'attached' | 'role' | 'multiple' | 'required' | 'variant'
+	>
 >;
 
 type BoButtonGroupOrientationStyleMap = Record<BoButtonGroupOrientation, string>;
@@ -82,6 +84,8 @@ type BoButtonGroupOrientationStyleMap = Record<BoButtonGroupOrientation, string>
 export interface BoButtonGroupStyleManifest {
 	base: string;
 	item: string;
+	/** The modifier of an item that only holds an icon. */
+	iconOnly: string;
 	orientation: BoButtonGroupOrientationStyleMap;
 	size: Record<BoButtonSize, string>;
 	variant: Record<BoButtonVariant, string>;

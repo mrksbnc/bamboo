@@ -8,6 +8,7 @@
 		:aria-labelledby="ariaLabelledBy"
 		:aria-disabled="disabled ? 'true' : undefined"
 		:aria-orientation="orientation"
+		:data-variant="variant"
 		:class="groupClasses"
 		@keydown="onKeydown"
 	>
@@ -35,15 +36,19 @@ const model = defineModel<string | string[]>();
 const instance = getCurrentInstance();
 const groupRef = useTemplateRef<HTMLElement>('groupRef');
 const uncontrolledValue = ref<string | string[] | undefined>(props.defaultValue);
-const isControlled = computed(() => {
-	const componentProps = instance?.vnode.props;
-	return componentProps !== null && componentProps !== undefined && 'modelValue' in componentProps;
-});
+/**
+ * Returns `true` if the parent passes `modelValue`, through `v-model` or a one-way binding.
+ * Templates keep the prop name as written, so the key is `modelValue` or `model-value`.
+ */
+function isControlled(): boolean {
+	const vnodeProps = instance?.vnode.props;
+	return !!vnodeProps && ('modelValue' in vnodeProps || 'model-value' in vnodeProps);
+}
 const orientation = computed(() => {
 	return props.orientation || TOGGLE_GROUP_MANIFEST.defaults.orientation;
 });
 const selectedValues = computed(() => {
-	const value = isControlled.value ? props.modelValue : uncontrolledValue.value;
+	const value = isControlled() ? props.modelValue : uncontrolledValue.value;
 	if (Array.isArray(value)) {
 		return new Set(value);
 	}
@@ -63,7 +68,7 @@ const groupClasses = computed(() => {
 });
 
 function updateValue(value: string | string[] | undefined): void {
-	if (!isControlled.value) {
+	if (!isControlled()) {
 		uncontrolledValue.value = value;
 	}
 	model.value = value;

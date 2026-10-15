@@ -56,4 +56,14 @@ describe('BoToggle', () => {
 
 		expect(wrapper.emitted('update:modelValue')).toBeUndefined();
 	});
+
+	it('honors a one-way model-value binding written in kebab case', async () => {
+		const wrapper = mount(BoToggle, { props: { 'model-value': true } as never });
+		const button = wrapper.find('button');
+
+		expect(button.attributes('aria-pressed')).toBe('true');
+		await button.trigger('click');
+		expect(button.attributes('aria-pressed')).toBe('true');
+		expect(wrapper.emitted('update:modelValue')).toEqual([[false]]);
+	});
 });

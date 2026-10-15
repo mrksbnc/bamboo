@@ -8,6 +8,7 @@ export const BUTTON_GROUP_MANIFEST: ButtonGroupManifest = {
 	styles: {
 		base: 'bo-button-group',
 		item: 'bo-button-group__item',
+		iconOnly: 'bo-button-group__item--icon-only',
 
 		size: {
 			xs: 'bo-button-group__item--xs',

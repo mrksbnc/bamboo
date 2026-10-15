@@ -10,7 +10,7 @@
 		:aria-pressed="isSelected ? 'true' : 'false'"
 		:aria-disabled="isDisabled ? 'true' : undefined"
 		:data-state="isSelected ? 'on' : 'off'"
-		:class="classValues"
+		:class="getClassValues()"
 		@click="select"
 	>
 		<slot />
@@ -25,7 +25,7 @@ import {
 	mergeTwClasses,
 	type BoButtonGroupItemProps,
 } from '@workspace/bamboo-core';
-import { computed, inject } from 'vue';
+import { Comment, Fragment, Text, computed, inject, useSlots, type VNode } from 'vue';
 import { buttonGroupContextKey } from './keys.js';
 
 const props = withDefaults(defineProps<BoButtonGroupItemProps>(), {
@@ -34,16 +34,50 @@ const props = withDefaults(defineProps<BoButtonGroupItemProps>(), {
 });
 
 const context = inject(buttonGroupContextKey);
+const slots = useSlots();
+
+/** Returns `true` if the nodes contain visible text, at any depth of plain elements. */
+function hasText(nodes: VNode[]): boolean {
+	return nodes.some((node) => {
+		if (node.type === Comment) {
+			return false;
+		}
+		if (node.type === Text) {
+			return String(node.children ?? '').trim().length > 0;
+		}
+		if (node.type === Fragment || typeof node.type === 'string') {
+			if (typeof node.children === 'string') {
+				return node.children.trim().length > 0;
+			}
+			return Array.isArray(node.children) && hasText(node.children as VNode[]);
+		}
+		return false;
+	});
+}
+
+/**
+ * Returns `true` if the item has content but no visible text, for example a single `bo-icon`.
+ * It reads the slot, so call it only while rendering.
+ */
+function isIconOnly(): boolean {
+	const nodes = slots['default']?.() ?? [];
+	return nodes.length > 0 && !hasText(nodes);
+}
+
 const isSelected = computed(() => context?.selected(props.value) ?? false);
 const isDisabled = computed(() => props.disabled || context?.disabled.value === true);
-const classValues = computed(() =>
-	mergeTwClasses(
+
+function getClassValues(): string {
+	return mergeTwClasses(
 		BUTTON_GROUP_MANIFEST.styles.item,
 		BUTTON_GROUP_MANIFEST.styles.size[props.size ?? context?.size.value ?? 'default'],
-		BUTTON_GROUP_MANIFEST.styles.variant[props.variant ?? context?.variant.value ?? 'secondary'],
+		BUTTON_GROUP_MANIFEST.styles.variant[
+			props.variant ?? context?.variant.value ?? BUTTON_GROUP_MANIFEST.defaults.variant
+		],
 		isSelected.value ? BUTTON_GROUP_MANIFEST.styles.selected : '',
-	),
-);
+		isIconOnly() ? BUTTON_GROUP_MANIFEST.styles.iconOnly : '',
+	);
+}
 
 function select(): void {
 	if (!isDisabled.value) {

@@ -1,5 +1,5 @@
 import { mount } from '@vue/test-utils';
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { BoIcon } from '../bo-icon';
 import { BoLoadingPulse } from '../bo-loading-pulse';
 import { BoLoadingSpinner } from '../bo-loading-spinner';
@@ -271,5 +271,44 @@ describe('BoButton', () => {
 		});
 		const button = wrapper.find('button');
 		expect(button.attributes('accesskey')).toBe('s');
+	});
+
+	it('renders type="button" by default so it does not submit forms', () => {
+		const wrapper = mount(BoButton, { slots: { default: 'Save' } });
+		expect(wrapper.find('button').attributes('type')).toBe('button');
+	});
+
+	it('renders aria-pressed only when pressed is set', () => {
+		const unset = mount(BoButton, { slots: { default: 'Bold' } });
+		const off = mount(BoButton, { props: { pressed: false }, slots: { default: 'Bold' } });
+
+		expect(unset.find('button').attributes('aria-pressed')).toBeUndefined();
+		expect(unset.find('button').attributes('aria-disabled')).toBeUndefined();
+		expect(off.find('button').attributes('aria-pressed')).toBe('false');
+	});
+
+	it('keeps an aria-disabled button focusable and ignores its clicks', async () => {
+		const onClick = vi.fn<() => void>();
+		const wrapper = mount(BoButton, {
+			props: { ariaDisabled: true },
+			attrs: { onClick },
+			slots: { default: 'Delete' },
+			attachTo: document.body,
+		});
+		const button = wrapper.find('button');
+
+		expect(button.attributes('aria-disabled')).toBe('true');
+		expect(button.attributes('disabled')).toBeUndefined();
+		(button.element as HTMLButtonElement).focus();
+		expect(document.activeElement).toBe(button.element);
+
+		await button.trigger('click');
+		expect(onClick).not.toHaveBeenCalled();
+		wrapper.unmount();
+	});
+
+	it('marks its own icons with the button icon class', () => {
+		const wrapper = mount(BoButton, { props: { prefixIcon: 'plus', ariaLabel: 'Add' } });
+		expect(wrapper.find('.bo-button__icon').exists()).toBe(true);
 	});
 });

@@ -7,19 +7,21 @@
 		:role="role"
 		:aria-label="ariaLabel"
 	>
-		<bo-icon v-if="showPrefixIcon" :size="iconSize" :icon="getSafeIcon(prefixIcon)" />
+		<bo-icon
+			v-if="hasPrefixIcon"
+			:class="BADGE_MANIFEST.styles.icon"
+			:size="iconSize"
+			:icon="getSafeIcon(prefixIcon)"
+		/>
 		<slot>
-			<bo-text
-				v-if="label && !isCircle"
-				:cursor="cursor"
-				:font-size="fontSize"
-				font-weight="semibold"
-				variant="inherit"
-			>
-				{{ label }}
-			</bo-text>
+			<span v-if="label && !isCircle" :class="BADGE_MANIFEST.styles.label">{{ label }}</span>
 		</slot>
-		<bo-icon v-if="showSuffixIcon" :icon="getSafeIcon(suffixIcon)" :size="iconSize" />
+		<bo-icon
+			v-if="showSuffixIcon"
+			:class="BADGE_MANIFEST.styles.icon"
+			:icon="getSafeIcon(suffixIcon)"
+			:size="iconSize"
+		/>
 	</span>
 </template>
 
@@ -31,13 +33,11 @@ import {
 	getValidOrFallbackColorFromStr,
 	mergeTwClasses,
 	type BoBadgeProps,
-	type BoFontSize,
 	type BoIconSize,
 	type Icon,
 } from '@workspace/bamboo-core';
 import { computed, type StyleValue } from 'vue';
 import { BoIcon } from '../bo-icon';
-import { BoText } from '../bo-text';
 
 const props = withDefaults(defineProps<BoBadgeProps>(), {
 	id: () => generateComponentId('badge'),
@@ -53,28 +53,25 @@ const isOutlineKind = computed<boolean>(() => {
 	return props.kind === 'outline';
 });
 
-const isIconOnly = computed<boolean>(() => {
-	const hasIcon =
-		(props.prefixIcon && props.prefixIcon !== 'none') ||
-		(props.suffixIcon && props.suffixIcon !== 'none');
+const hasPrefixIcon = computed<boolean>(() => {
+	return !!props.prefixIcon && props.prefixIcon !== 'none';
+});
 
-	return !!hasIcon && !props.label;
+const hasSuffixIcon = computed<boolean>(() => {
+	return !!props.suffixIcon && props.suffixIcon !== 'none';
+});
+
+const isIconOnly = computed<boolean>(() => {
+	return (hasPrefixIcon.value || hasSuffixIcon.value) && !props.label;
 });
 
 const isCircle = computed<boolean>(() => {
 	return props.shape === 'circle' && isIconOnly.value;
 });
 
-const showPrefixIcon = computed<boolean>(() => {
-	return (props.prefixIcon && props.prefixIcon !== 'none') || isIconOnly.value || isCircle.value;
-});
-
+/** A circle badge has room for one icon, so it shows the prefix icon when both are set. */
 const showSuffixIcon = computed<boolean>(() => {
-	return !!props.suffixIcon && props.suffixIcon !== 'none' && !isIconOnly.value && !isCircle.value;
-});
-
-const fontSize = computed<BoFontSize>(() => {
-	return BADGE_MANIFEST.styles.fontSize[props.size || 'default'];
+	return hasSuffixIcon.value && !(isCircle.value && hasPrefixIcon.value);
 });
 
 const iconSize = computed<BoIconSize>(() => {

@@ -1,5 +1,6 @@
 import { mount } from '@vue/test-utils';
 import { describe, it, expect } from 'vitest';
+import { BoButton } from '../bo-button';
 import BoButtonGroupItem from './bo-button-group-item.vue';
 import BoButtonGroup from './bo-button-group.vue';
 
@@ -206,5 +207,53 @@ describe('BoButtonGroup', () => {
 
 		const buttons = wrapper.findAll('button');
 		expect(buttons).toHaveLength(5);
+	});
+
+	it('colors the selected item with the group variant', () => {
+		const wrapper = mount(BoButtonGroup, {
+			props: { modelValue: 'button1', variant: 'primary' },
+			slots: { default: buttonItems },
+			global: { components: { BoButtonGroupItem } },
+		});
+		const [selected] = wrapper.findAll('button');
+
+		expect(selected!.classes()).toContain('bo-button-group__item--primary');
+		expect(selected!.classes()).toContain('bo-button-group__item--selected');
+	});
+
+	it('marks items without text as icon only', () => {
+		const wrapper = mount(BoButtonGroup, {
+			slots: {
+				default: `
+					<bo-button-group-item value="list" aria-label="List"><span class="bo-icon" /></bo-button-group-item>
+					<bo-button-group-item value="copy"><span class="bo-icon" />Copy</bo-button-group-item>
+				`,
+			},
+			global: { components: { BoButtonGroupItem } },
+		});
+		const [iconOnly, withText] = wrapper.findAll('button');
+
+		expect(iconOnly!.classes()).toContain('bo-button-group__item--icon-only');
+		expect(withText!.classes()).not.toContain('bo-button-group__item--icon-only');
+	});
+
+	it('passes its size and explicit variant to BoButton children', () => {
+		const sized = mount(BoButtonGroup, {
+			props: { size: 'sm' },
+			slots: { default: '<bo-button>One</bo-button><bo-button size="lg">Two</bo-button>' },
+			global: { components: { BoButton } },
+		});
+		const [inherited, own] = sized.findAll('button');
+
+		expect(inherited!.classes()).toContain('bo-button--sm');
+		expect(inherited!.classes()).toContain('bo-button--default-primary');
+		expect(own!.classes()).toContain('bo-button--lg');
+
+		const colored = mount(BoButtonGroup, {
+			props: { variant: 'destructive' },
+			slots: { default: '<bo-button>One</bo-button>' },
+			global: { components: { BoButton } },
+		});
+		expect(colored.find('button').classes()).toContain('bo-button--default-destructive');
 	});
 });
