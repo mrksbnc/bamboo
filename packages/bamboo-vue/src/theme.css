@@ -1,0 +1,36 @@
+/*
+ * Maps the Bamboo design tokens to Tailwind theme colors and radii, for example
+ * `bg-bo-primary` and `rounded-bo-md`. The variables themselves are defined in
+ * `lib.css`. Import this file after `tailwindcss` to use the same utilities in
+ * your own markup.
+ */
+@theme inline {
+	--color-bo-background: var(--bo-background);
+	--color-bo-foreground: var(--bo-foreground);
+	--color-bo-card: var(--bo-card);
+	--color-bo-card-foreground: var(--bo-card-foreground);
+	--color-bo-popover: var(--bo-popover);
+	--color-bo-popover-foreground: var(--bo-popover-foreground);
+	--color-bo-primary: var(--bo-primary);
+	--color-bo-primary-foreground: var(--bo-primary-foreground);
+	--color-bo-secondary: var(--bo-secondary);
+	--color-bo-secondary-foreground: var(--bo-secondary-foreground);
+	--color-bo-muted: var(--bo-muted);
+	--color-bo-muted-foreground: var(--bo-muted-foreground);
+	--color-bo-accent: var(--bo-accent);
+	--color-bo-accent-foreground: var(--bo-accent-foreground);
+	--color-bo-destructive: var(--bo-destructive);
+	--color-bo-destructive-foreground: var(--bo-destructive-foreground);
+	--color-bo-success: var(--bo-success);
+	--color-bo-success-foreground: var(--bo-success-foreground);
+	--color-bo-warning: var(--bo-warning);
+	--color-bo-warning-foreground: var(--bo-warning-foreground);
+	--color-bo-border: var(--bo-border);
+	--color-bo-input: var(--bo-input);
+	--color-bo-ring: var(--bo-ring);
+	--color-bo-overlay: var(--bo-overlay);
+	--radius-bo-sm: calc(var(--bo-radius) - 4px);
+	--radius-bo-md: calc(var(--bo-radius) - 2px);
+	--radius-bo-lg: var(--bo-radius);
+	--radius-bo-xl: calc(var(--bo-radius) + 4px);
+}

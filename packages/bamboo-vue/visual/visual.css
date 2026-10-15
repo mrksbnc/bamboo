@@ -1,7 +1,8 @@
 /* Declare the layer order first: component styles can be emitted before Tailwind's own layers. */
 @layer theme, base, components, utilities;
 
-@import 'tailwindcss';
+/* The library stylesheet brings Tailwind, the theme tokens and the global rules, as in an app. */
+@import '../src/lib.css';
 @import '@fontsource-variable/inter';
 
 @source './**/*.vue';
@@ -15,11 +16,9 @@
 }
 
 body {
-	@apply m-0 bg-white text-neutral-950;
-}
-
-.dark body {
-	@apply bg-neutral-950 text-neutral-50;
+	margin: 0;
+	background: var(--bo-background);
+	color: var(--bo-foreground);
 }
 
 /* Freeze motion so that screenshots are stable. */

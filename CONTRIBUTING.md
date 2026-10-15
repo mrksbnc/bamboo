@@ -49,8 +49,10 @@ pnpm type-check && pnpm lint && pnpm test && pnpm build && pnpm fmt:check
 - Tests run under vitest with coverage thresholds (see `vitest.config.ts`).
 - `pnpm test` includes an SSR smoke suite — every component must render
   server-side.
-- Manifest tests forbid semantic token classes, so the concrete color system
-  cannot silently regress.
+- Manifest CSS uses the semantic `bo-*` theme colors and radii from `lib.css`
+  (for example `bg-bo-primary`, `border-bo-input`, `rounded-bo-md`), not raw
+  palette colors, so that apps can change the theme of every component by overriding the
+  `--bo-*` variables.
 - cspell runs on all sources — add new words to `config/cspell/` dictionaries.
 
 ## Visual tests
