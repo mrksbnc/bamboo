@@ -18,6 +18,13 @@ export const CHART_MANIFEST = {
 		legend: 'bo-chart__legend',
 		legendItem: 'bo-chart__legend-item',
 		legendSwatch: 'bo-chart__legend-swatch',
+		cursor: 'bo-chart__cursor',
+		tooltip: 'bo-chart__tooltip',
+		tooltipLabel: 'bo-chart__tooltip-label',
+		tooltipItem: 'bo-chart__tooltip-item',
+		tooltipSwatch: 'bo-chart__tooltip-swatch',
+		tooltipName: 'bo-chart__tooltip-name',
+		tooltipValue: 'bo-chart__tooltip-value',
 		empty: 'bo-chart__empty',
 	},
 	defaults: {
@@ -25,6 +32,7 @@ export const CHART_MANIFEST = {
 		height: 320,
 		showLegend: true,
 		showGrid: true,
+		showTooltip: true,
 		stacked: false,
 	},
 } as const satisfies ChartManifest;

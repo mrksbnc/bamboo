@@ -1,6 +1,6 @@
 @layer components {
 	.bo-chart {
-		@apply w-full min-w-0 rounded-bo-lg border border-bo-border bg-bo-background p-4 text-bo-foreground;
+		@apply relative w-full min-w-0 rounded-bo-lg border border-bo-border bg-bo-background p-4 text-bo-foreground;
 	}
 
 	.bo-chart__header {
@@ -12,11 +12,12 @@
 	}
 
 	.bo-chart__plot {
-		@apply w-full overflow-hidden;
+		@apply relative w-full touch-pan-y rounded-bo-sm outline-hidden;
+		@apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bo-ring;
 	}
 
 	.bo-chart__svg {
-		@apply block h-auto w-full;
+		@apply block w-full;
 	}
 
 	.bo-chart__grid {
@@ -30,7 +31,7 @@
 
 	.bo-chart__line {
 		fill: none;
-		stroke-width: 3;
+		stroke-width: 2;
 		stroke-linecap: round;
 		stroke-linejoin: round;
 	}
@@ -39,20 +40,25 @@
 		fill-opacity: 0.16;
 	}
 
-	.bo-chart__bar,
-	.bo-chart__point,
-	.bo-chart__pie {
-		@apply transition-opacity;
+	line.bo-chart__cursor {
+		@apply stroke-bo-border;
 	}
 
-	.bo-chart__bar:hover,
-	.bo-chart__point:hover,
-	.bo-chart__pie:hover {
-		opacity: 0.78;
+	rect.bo-chart__cursor {
+		@apply fill-bo-muted;
+	}
+
+	.bo-chart__pie {
+		@apply stroke-bo-background transition-opacity;
+		stroke-width: 2;
+	}
+
+	.bo-chart__pie[data-active] {
+		opacity: 0.8;
 	}
 
 	.bo-chart__point {
-		stroke: var(--color-bo-background);
+		@apply stroke-bo-background;
 		stroke-width: 2;
 	}
 
@@ -66,6 +72,35 @@
 
 	.bo-chart__legend-swatch {
 		@apply size-2.5 rounded-full;
+	}
+
+	.bo-chart__tooltip {
+		@apply pointer-events-none absolute z-10 grid w-max min-w-32 gap-1.5 rounded-bo-lg border border-bo-border/50 bg-bo-background px-2.5 py-1.5 text-xs text-bo-foreground shadow-xl;
+	}
+
+	.bo-chart__tooltip-label {
+		@apply font-medium;
+	}
+
+	.bo-chart__tooltip-item {
+		@apply flex items-center gap-2;
+	}
+
+	.bo-chart__tooltip-swatch {
+		@apply size-2.5 shrink-0 rounded-[2px];
+	}
+
+	.bo-chart__tooltip[data-type='line'] .bo-chart__tooltip-swatch,
+	.bo-chart__tooltip[data-type='area'] .bo-chart__tooltip-swatch {
+		@apply h-0.5;
+	}
+
+	.bo-chart__tooltip-name {
+		@apply min-w-0 text-bo-muted-foreground;
+	}
+
+	.bo-chart__tooltip-value {
+		@apply ms-auto font-mono font-medium tabular-nums;
 	}
 
 	.bo-chart__empty {

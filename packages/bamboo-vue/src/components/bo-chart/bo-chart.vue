@@ -3,36 +3,52 @@
 		:id="id"
 		:data-testid="dataTestId"
 		:class="CHART_MANIFEST.styles.base"
-		role="img"
-		:aria-label="ariaLabel ?? `${type} chart`"
+		role="figure"
+		:aria-label="name"
 		:aria-describedby="`${id}-summary`"
 	>
 		<header v-if="title" :class="CHART_MANIFEST.styles.header">
 			<h2 :class="CHART_MANIFEST.styles.title">{{ title }}</h2>
 		</header>
-		<div :class="CHART_MANIFEST.styles.plot">
+		<div
+			ref="plotRef"
+			:class="CHART_MANIFEST.styles.plot"
+			:role="interactive ? 'application' : undefined"
+			:aria-label="interactive ? name : undefined"
+			:tabindex="interactive ? 0 : undefined"
+			v-on="interactive ? listeners : {}"
+		>
 			<svg
 				v-if="hasData"
 				:class="CHART_MANIFEST.styles.svg"
-				:viewBox="`0 0 ${WIDTH} ${height}`"
+				:viewBox="`0 0 ${width} ${height}`"
 				:style="{ height: `${height}px` }"
 				aria-hidden="true"
 			>
 				<g v-if="isCartesian">
-					<line
-						v-for="tick in yTicks"
-						:key="tick.key"
-						:x1="PLOT_LEFT"
-						:x2="PLOT_RIGHT"
-						:y1="tick.y"
-						:y2="tick.y"
-						:class="CHART_MANIFEST.styles.grid"
-						:style="{ display: showGrid ? undefined : 'none' }"
+					<rect
+						v-if="active !== null && type === 'bar'"
+						:x="xPosition(active) - slotWidth / 2"
+						:y="PLOT_TOP"
+						:width="slotWidth"
+						:height="plotHeight"
+						:class="CHART_MANIFEST.styles.cursor"
 					/>
+					<template v-if="showGrid">
+						<line
+							v-for="tick in yTicks"
+							:key="tick.key"
+							:x1="plotLeft"
+							:x2="plotRight"
+							:y1="tick.y"
+							:y2="tick.y"
+							:class="CHART_MANIFEST.styles.grid"
+						/>
+					</template>
 					<text
 						v-for="tick in yTicks"
 						:key="`label-${tick.key}`"
-						:x="PLOT_LEFT - 10"
+						:x="plotLeft - 10"
 						:y="tick.y + 4"
 						text-anchor="end"
 						:class="CHART_MANIFEST.styles.axis"
@@ -40,28 +56,33 @@
 						{{ tick.label }}
 					</text>
 					<text
-						v-for="(label, index) in labels"
-						:key="`x-${index}`"
-						:x="xLabel(index)"
+						v-for="label in xLabels"
+						:key="`x-${label.index}`"
+						:x="label.x"
 						:y="plotBottom + 24"
-						text-anchor="middle"
+						:text-anchor="label.anchor"
 						:class="CHART_MANIFEST.styles.axis"
 					>
-						{{ label }}
+						{{ label.text }}
 					</text>
 					<template v-if="type === 'bar'">
-						<rect
+						<path
 							v-for="bar in bars"
 							:key="bar.key"
-							:x="bar.x"
-							:y="bar.y"
-							:width="bar.width"
-							:height="bar.height"
+							:d="bar.path"
 							:fill="bar.color"
 							:class="CHART_MANIFEST.styles.bar"
 						/>
 					</template>
 					<template v-else>
+						<line
+							v-if="active !== null"
+							:x1="xPosition(active)"
+							:x2="xPosition(active)"
+							:y1="PLOT_TOP"
+							:y2="plotBottom"
+							:class="CHART_MANIFEST.styles.cursor"
+						/>
 						<template v-for="line in lines" :key="line.key">
 							<path
 								v-if="type === 'area'"
@@ -71,11 +92,11 @@
 							/>
 							<path :d="line.path" :stroke="line.color" :class="CHART_MANIFEST.styles.line" />
 							<circle
-								v-for="point in line.points"
-								:key="point.key"
+								v-for="(point, index) in line.points"
+								:key="index"
 								:cx="point.x"
 								:cy="point.y"
-								r="4"
+								:r="index === active ? 6 : 4"
 								:fill="line.color"
 								:class="CHART_MANIFEST.styles.point"
 							/>
@@ -84,16 +105,40 @@
 				</g>
 				<template v-else>
 					<path
-						v-for="slice in slices"
+						v-for="(slice, index) in slices"
 						:key="slice.key"
 						:d="slice.path"
 						:fill="slice.color"
 						:class="CHART_MANIFEST.styles.pie"
+						:data-active="index === active || undefined"
 					/>
 				</template>
 			</svg>
 			<div v-else :class="CHART_MANIFEST.styles.empty" :style="{ height: `${height}px` }">
 				No chart data
+			</div>
+			<div
+				v-if="active !== null"
+				:class="CHART_MANIFEST.styles.tooltip"
+				:style="tooltipStyle"
+				:data-type="type"
+				aria-hidden="true"
+			>
+				<slot name="tooltip" :label="labels[active]!" :items="activeItems">
+					<div :class="CHART_MANIFEST.styles.tooltipLabel">{{ labels[active] }}</div>
+					<div
+						v-for="item in activeItems"
+						:key="item.key"
+						:class="CHART_MANIFEST.styles.tooltipItem"
+					>
+						<span
+							:class="CHART_MANIFEST.styles.tooltipSwatch"
+							:style="{ backgroundColor: item.color }"
+						/>
+						<span :class="CHART_MANIFEST.styles.tooltipName">{{ item.name }}</span>
+						<span :class="CHART_MANIFEST.styles.tooltipValue">{{ item.text }}</span>
+					</div>
+				</slot>
 			</div>
 		</div>
 		<ul v-if="showLegend && legend.length" :class="CHART_MANIFEST.styles.legend" aria-hidden="true">
@@ -106,19 +151,50 @@
 			</li>
 		</ul>
 		<p :id="`${id}-summary`" class="sr-only">{{ summary }}</p>
+		<div v-if="hasData" class="sr-only">
+			<table>
+				<thead>
+					<tr>
+						<td />
+						<th v-for="series in tableSeries" :key="series.key" scope="col">{{ series.name }}</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr v-for="(label, index) in labels" :key="index">
+						<th scope="row">{{ label }}</th>
+						<td v-for="series in tableSeries" :key="series.key">
+							{{ formatted(series.data[index]) }}
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+		<p v-if="interactive" class="sr-only" role="status">{{ announcement }}</p>
 	</section>
 </template>
 
 <script setup lang="ts">
-import { CHART_MANIFEST, generateComponentId, generateDataTestId } from '@workspace/bamboo-core';
-import { computed } from 'vue';
+import { useResizeObserver } from '@vueuse/core';
+import {
+	type BoChartProps,
+	type BoChartTooltipItem,
+	CHART_MANIFEST,
+	generateComponentId,
+	generateDataTestId,
+} from '@workspace/bamboo-core';
+import { computed, type CSSProperties, onMounted, ref } from 'vue';
+import { barPath, linePath, type Point, roundScale, slicePath } from './geometry.js';
 
-const WIDTH = 640;
-const PLOT_LEFT = 56;
-const PLOT_RIGHT = 616;
+/** The width until the element has been measured, such as on the server. */
+const DEFAULT_WIDTH = 640;
 const PLOT_TOP = 20;
+const PLOT_END = 24;
 const AXIS_HEIGHT = 44;
-const PLOT_WIDTH = PLOT_RIGHT - PLOT_LEFT;
+/** The average width of a character of the axis labels. */
+const CHARACTER_WIDTH = 6.2;
+/** The space between marks that touch each other. */
+const GAP = 2;
+const TOOLTIP_OFFSET = 12;
 const PALETTE = [
 	'var(--bo-chart-1)',
 	'var(--bo-chart-2)',
@@ -127,12 +203,6 @@ const PALETTE = [
 	'var(--bo-chart-5)',
 	'var(--bo-muted-foreground)',
 ];
-
-interface Point {
-	key: string;
-	x: number;
-	y: number;
-}
 
 interface LineMark {
 	key: string;
@@ -144,10 +214,7 @@ interface LineMark {
 
 interface BarMark {
 	key: string;
-	x: number;
-	y: number;
-	width: number;
-	height: number;
+	path: string;
 	color: string;
 }
 
@@ -155,6 +222,8 @@ interface SliceMark {
 	key: string;
 	path: string;
 	color: string;
+	start: number;
+	end: number;
 }
 
 interface LegendMark {
@@ -163,21 +232,7 @@ interface LegendMark {
 	color: string;
 }
 
-interface ChartProps {
-	id?: string;
-	dataTestId?: string;
-	type?: 'line' | 'area' | 'bar' | 'pie' | 'donut';
-	title?: string;
-	labels?: string[];
-	series?: Array<{ name: string; data: number[]; color?: string }>;
-	height?: number;
-	showLegend?: boolean;
-	showGrid?: boolean;
-	stacked?: boolean;
-	ariaLabel?: string;
-}
-
-const props = withDefaults(defineProps<ChartProps>(), {
+const props = withDefaults(defineProps<BoChartProps>(), {
 	id: () => generateComponentId('chart'),
 	dataTestId: () => generateDataTestId('chart'),
 	type: () => CHART_MANIFEST.defaults.type,
@@ -186,199 +241,397 @@ const props = withDefaults(defineProps<ChartProps>(), {
 	height: () => CHART_MANIFEST.defaults.height,
 	showLegend: () => CHART_MANIFEST.defaults.showLegend,
 	showGrid: () => CHART_MANIFEST.defaults.showGrid,
+	showTooltip: () => CHART_MANIFEST.defaults.showTooltip,
 	stacked: () => CHART_MANIFEST.defaults.stacked,
 });
+
+defineSlots<{
+	/** The content of the tooltip. */
+	tooltip?(props: { label: string; items: BoChartTooltipItem[] }): unknown;
+}>();
+
+const plotRef = ref<HTMLElement | null>(null);
+const width = ref(DEFAULT_WIDTH);
+const activeIndex = ref<number | null>(null);
+/** The vertical position of the pointer. `null` if the keyboard moved the tooltip. */
+const pointerY = ref<number | null>(null);
+const announcement = ref('');
 
 const id = computed(() => props.id);
 const type = computed(() => props.type ?? CHART_MANIFEST.defaults.type);
 const height = computed(() => Math.max(180, props.height ?? CHART_MANIFEST.defaults.height));
-const plotBottom = computed(() => height.value - AXIS_HEIGHT);
-const plotHeight = computed(() => plotBottom.value - PLOT_TOP);
+const name = computed(() => props.ariaLabel ?? props.title ?? `${type.value} chart`);
+const isCartesian = computed(() => type.value !== 'pie' && type.value !== 'donut');
+const chartSeries = computed(() =>
+	props.series.map((series, index) => ({
+		...series,
+		key: `series-${index}`,
+		color: series.color ?? paletteColor(index),
+	})),
+);
+/** Pie and donut charts show only the first series. */
+const tableSeries = computed(() =>
+	isCartesian.value ? chartSeries.value : chartSeries.value.slice(0, 1),
+);
 const labels = computed(() => {
 	const count = Math.max(
 		props.labels.length,
-		...props.series.map((series) => series.data.length),
+		...tableSeries.value.map((series) => series.data.length),
 		0,
 	);
 	return Array.from({ length: count }, (_, index) => props.labels[index] ?? String(index + 1));
 });
-const chartSeries = computed(() =>
-	props.series.map((series, index) => ({
-		...series,
-		color: series.color ?? PALETTE[index % PALETTE.length],
+const hasData = computed(() =>
+	tableSeries.value.some((series) =>
+		isCartesian.value ? series.data.length > 0 : series.data.some((value) => value > 0),
+	),
+);
+const interactive = computed(() => props.showTooltip && hasData.value);
+const active = computed(() =>
+	interactive.value && activeIndex.value !== null && activeIndex.value < labels.value.length
+		? activeIndex.value
+		: null,
+);
+
+const isStacked = computed(() => props.stacked && type.value === 'bar');
+const scale = computed(() => {
+	if (!isStacked.value) {
+		return roundScale(chartSeries.value.flatMap((series) => series.data));
+	}
+	return roundScale(
+		labels.value.flatMap((_label, index) => {
+			const stack = chartSeries.value.map((series) => series.data[index] ?? 0);
+			return [
+				stack.reduce((sum, value) => sum + Math.max(value, 0), 0),
+				stack.reduce((sum, value) => sum + Math.min(value, 0), 0),
+			];
+		}),
+	);
+});
+
+const plotLeft = computed(() => {
+	const longest = Math.max(...scale.value.ticks.map((tick) => formatted(tick).length));
+	return Math.max(36, Math.ceil(longest * CHARACTER_WIDTH) + 16);
+});
+const plotRight = computed(() => Math.max(width.value - PLOT_END, plotLeft.value + 1));
+const plotWidth = computed(() => plotRight.value - plotLeft.value);
+const plotBottom = computed(() => height.value - AXIS_HEIGHT);
+const plotHeight = computed(() => plotBottom.value - PLOT_TOP);
+/** The space of a category on the horizontal axis. */
+const slotWidth = computed(() => plotWidth.value / Math.max(labels.value.length, 1));
+const yTicks = computed(() =>
+	scale.value.ticks.map((value, index) => ({
+		key: String(index),
+		y: scaleY(value),
+		label: formatted(value),
 	})),
 );
-const isCartesian = computed(
-	() => type.value === 'line' || type.value === 'area' || type.value === 'bar',
-);
-const hasData = computed(() => props.series.some((series) => series.data.length > 0));
-const values = computed(() => chartSeries.value.flatMap((series) => series.data));
-const minValue = computed(() => Math.min(0, ...values.value));
-const maxValue = computed(() => Math.max(0, ...values.value, 1));
-const range = computed(() => Math.max(maxValue.value - minValue.value, 1));
-const baseline = computed(() => scaleY(0));
 
-const yTicks = computed(() =>
-	Array.from({ length: 5 }, (_, index) => {
-		const value = minValue.value + (range.value * index) / 4;
-		return {
-			key: String(index),
-			y: scaleY(value),
-			label: Number.isInteger(value) ? String(value) : value.toFixed(1),
-		};
-	}),
-);
+const xLabels = computed(() => {
+	const isBar = type.value === 'bar';
+	const count = labels.value.length;
+	const space = isBar ? slotWidth.value : plotWidth.value / Math.max(count - 1, 1);
+	const longest = Math.max(...labels.value.map((label) => label.length));
+	const fits = Math.floor((space - 8) / CHARACTER_WIDTH);
+	// A bar keeps its label, shortened, as long as enough of it shows. Otherwise labels are left out.
+	const isShortened = isBar && longest > fits && fits >= 8;
+	const step = isShortened ? 1 : Math.ceil((longest * CHARACTER_WIDTH + 8) / Math.max(space, 1));
+	return labels.value
+		.map((label, index) => {
+			const x = xPosition(index);
+			const half = (label.length * CHARACTER_WIDTH) / 2;
+			const overflowsStart = index === 0 && x - half < 0;
+			const overflowsEnd = index === count - 1 && x + half > width.value;
+			return {
+				index,
+				x,
+				text: isShortened && label.length > fits ? `${label.slice(0, fits - 1).trimEnd()}…` : label,
+				anchor:
+					!isBar && count > 1 && overflowsStart
+						? 'start'
+						: !isBar && count > 1 && overflowsEnd
+							? 'end'
+							: 'middle',
+			};
+		})
+		.filter(({ index }) => index % step === 0);
+});
 
 const lines = computed<LineMark[]>(() =>
-	chartSeries.value.map((series, seriesIndex) => {
-		const points = series.data.map((value, index) => ({
-			key: `${seriesIndex}-${index}`,
-			x: xPosition(index),
-			y: scaleY(value),
-		}));
-		const path = pathFor(points);
-		const areaPath = points.length
-			? `${path} L ${points.at(-1)!.x} ${baseline.value} L ${points[0]!.x} ${baseline.value} Z`
-			: '';
+	chartSeries.value.map((series) => {
+		const points = series.data.map((value, index) => ({ x: xPosition(index), y: scaleY(value) }));
+		const path = linePath(points);
+		const baseline = scaleY(0);
 		return {
-			key: `line-${seriesIndex}`,
-			color: series.color ?? paletteColor(seriesIndex),
+			key: series.key,
+			color: series.color,
 			path,
-			areaPath,
+			areaPath: points.length
+				? `${path} L ${points.at(-1)!.x} ${baseline} L ${points[0]!.x} ${baseline} Z`
+				: '',
 			points,
 		};
 	}),
 );
 
 const bars = computed<BarMark[]>(() => {
-	if (!labels.value.length) {
-		return [];
-	}
-	const groupWidth = (PLOT_WIDTH / labels.value.length) * 0.76;
-	const seriesCount = Math.max(chartSeries.value.length, 1);
-	const marks: BarMark[] = [];
-	labels.value.forEach((_label, index) => {
-		const start = xPosition(index, labels.value.length, true) - groupWidth / 2;
-		let positiveStack = 0;
-		let negativeStack = 0;
-		chartSeries.value.forEach((series, seriesIndex) => {
-			const value = series.data[index] ?? 0;
-			const width = props.stacked ? groupWidth : groupWidth / seriesCount;
-			const x = props.stacked ? start : start + seriesIndex * width;
-			const lower = props.stacked ? (value >= 0 ? positiveStack : negativeStack) : 0;
-			const upper = lower + value;
-			if (props.stacked) {
-				if (value >= 0) {
-					positiveStack = upper;
-				} else negativeStack = upper;
+	const groupWidth = slotWidth.value * 0.76;
+	const count = Math.max(chartSeries.value.length, 1);
+	const barWidth = isStacked.value ? groupWidth : groupWidth / count;
+	return labels.value.flatMap((_label, index) => {
+		const start = xPosition(index) - groupWidth / 2;
+		const stack = { positive: 0, negative: 0 };
+		const values = chartSeries.value.map((series) => series.data[index] ?? 0);
+		return chartSeries.value.flatMap((series, seriesIndex) => {
+			const value = values[seriesIndex]!;
+			if (value === 0) {
+				return [];
 			}
-			const y = Math.min(scaleY(lower), scaleY(upper));
-			marks.push({
-				key: `bar-${index}-${seriesIndex}`,
-				x,
-				y,
-				width: Math.max(width - 2, 1),
-				height: Math.max(Math.abs(scaleY(lower) - scaleY(upper)), 1),
-				color: series.color ?? paletteColor(seriesIndex),
-			});
+			const side = value > 0 ? 'positive' : 'negative';
+			const lower = isStacked.value ? stack[side] : 0;
+			stack[side] = lower + value;
+			const isEnd =
+				!isStacked.value ||
+				!values.slice(seriesIndex + 1).some((other) => (value > 0 ? other > 0 : other < 0));
+			const gap = isEnd ? 0 : GAP;
+			const from = scaleY(lower);
+			const to = scaleY(lower + value);
+			const barHeight = Math.max(Math.abs(from - to) - gap, 1);
+			return [
+				{
+					key: `${series.key}-${index}`,
+					path: barPath(
+						isStacked.value ? start : start + seriesIndex * barWidth,
+						value > 0 ? from - barHeight : from,
+						Math.max(barWidth - GAP, 1),
+						barHeight,
+						isEnd ? (value > 0 ? 'top' : 'bottom') : undefined,
+					),
+					color: series.color,
+				},
+			];
 		});
 	});
-	return marks;
 });
 
+const pie = computed(() => {
+	const outer = Math.max(Math.min(width.value - 48, height.value - 40) / 2, 1);
+	return {
+		center: { x: width.value / 2, y: height.value / 2 },
+		outer,
+		inner: type.value === 'donut' ? outer * 0.55 : 0,
+	};
+});
 const slices = computed<SliceMark[]>(() => {
-	const data = chartSeries.value[0]?.data ?? [];
+	const data = tableSeries.value[0]?.data ?? [];
 	const total = data.reduce((sum, value) => sum + Math.max(value, 0), 0);
-	if (!total) {
+	if (isCartesian.value || !total) {
 		return [];
 	}
-	const outerRadius = Math.min(PLOT_WIDTH, height.value - 40) / 2;
-	const innerRadius = type.value === 'donut' ? outerRadius * 0.55 : 0;
+	const { center, outer, inner } = pie.value;
 	let angle = -Math.PI / 2;
 	return data.map((value, index) => {
-		const end = angle + (Math.max(value, 0) / total) * Math.PI * 2;
-		const slice = {
+		const start = angle;
+		angle += (Math.max(value, 0) / total) * Math.PI * 2;
+		return {
 			key: `slice-${index}`,
-			path: arcPath(angle, end, outerRadius, innerRadius),
-			color: sliceColor(index, data.length),
+			path: slicePath(center, start, angle, outer, inner),
+			color: sliceColor(index),
+			start,
+			end: angle,
 		};
-		angle = end;
-		return slice;
 	});
 });
 
-const legend = computed<LegendMark[]>(() => {
-	if (type.value === 'pie' || type.value === 'donut') {
-		return labels.value.map((label, index) => ({
-			key: `legend-${index}`,
-			label,
-			color: sliceColor(index, labels.value.length),
-		}));
-	}
-	return chartSeries.value.map((series, index) => ({
-		key: `legend-${index}`,
-		label: series.name,
-		color: series.color ?? paletteColor(index),
-	}));
-});
+const legend = computed<LegendMark[]>(() =>
+	isCartesian.value
+		? chartSeries.value.map(({ key, name: label, color }) => ({ key, label, color }))
+		: labels.value.map((label, index) => ({
+				key: `legend-${index}`,
+				label,
+				color: sliceColor(index),
+			})),
+);
 
 const summary = computed(() => {
 	if (!hasData.value) {
 		return 'No chart data available.';
 	}
-	if (type.value === 'pie' || type.value === 'donut') {
+	if (!isCartesian.value) {
 		return `${type.value} chart with ${labels.value.length} segments.`;
 	}
 	return `${type.value} chart with ${chartSeries.value.length} series and ${labels.value.length} categories.`;
 });
 
+const activeItems = computed<BoChartTooltipItem[]>(() => {
+	const index = active.value;
+	if (index === null) {
+		return [];
+	}
+	return tableSeries.value.flatMap((series) => {
+		const value = series.data[index];
+		if (value === undefined) {
+			return [];
+		}
+		const color = isCartesian.value ? series.color : sliceColor(index);
+		return [{ key: series.key, name: series.name, value, text: formatted(value), color }];
+	});
+});
+
+const tooltipStyle = computed<CSSProperties>(() => {
+	const index = active.value ?? 0;
+	let x = xPosition(index);
+	let y = PLOT_TOP + plotHeight.value / 2;
+	const slice = slices.value[index];
+	if (slice) {
+		const { center, outer, inner } = pie.value;
+		const middle = (slice.start + slice.end) / 2;
+		x = center.x + (Math.cos(middle) * (outer + inner)) / 2;
+		y = center.y + (Math.sin(middle) * (outer + inner)) / 2;
+	}
+	const isBefore = x > width.value / 2;
+	// The tooltip opens next to the bars of the category, unless that leaves too little room.
+	const offset =
+		type.value === 'bar'
+			? Math.min(slotWidth.value / 2, width.value / 8) + TOOLTIP_OFFSET / 2
+			: TOOLTIP_OFFSET;
+	return {
+		left: `${isBefore ? x - offset : x + offset}px`,
+		top: `${pointerY.value ?? y}px`,
+		maxWidth: `${Math.max(x, width.value - x) - offset}px`,
+		transform: `translate(${isBefore ? '-100%' : '0'}, -50%)`,
+	};
+});
+
+const listeners = {
+	pointerdown: onPointer,
+	pointermove: onPointer,
+	pointerleave: onPointerLeave,
+	focus: onFocus,
+	blur: hide,
+	keydown: onKeydown,
+};
+
+useResizeObserver(plotRef, measure);
+onMounted(measure);
+
+function measure(): void {
+	width.value = plotRef.value?.clientWidth || DEFAULT_WIDTH;
+}
+
 function paletteColor(index: number): string {
 	return PALETTE[index % PALETTE.length]!;
 }
 
-function sliceColor(index: number, count: number): string {
-	const seriesColor = props.series[0]?.color;
-	return count === 1 && seriesColor ? seriesColor : paletteColor(index);
+function sliceColor(index: number): string {
+	const color = props.series[0]?.color;
+	return labels.value.length === 1 && color ? color : paletteColor(index);
+}
+
+function formatted(value: number | undefined): string {
+	if (value === undefined) {
+		return '';
+	}
+	return props.formatValue ? props.formatValue(value) : String(value);
 }
 
 function scaleY(value: number): number {
-	return PLOT_TOP + ((maxValue.value - value) / range.value) * plotHeight.value;
+	const { min, max } = scale.value;
+	return PLOT_TOP + ((max - value) / (max - min)) * plotHeight.value;
 }
 
-function xPosition(index: number, count = labels.value.length, centered = false): number {
+function xPosition(index: number): number {
+	const count = labels.value.length;
 	if (count <= 1) {
-		return PLOT_LEFT + PLOT_WIDTH / 2;
+		return plotLeft.value + plotWidth.value / 2;
 	}
-	return PLOT_LEFT + ((index + (centered ? 0.5 : 0)) / (centered ? count : count - 1)) * PLOT_WIDTH;
+	return type.value === 'bar'
+		? plotLeft.value + (index + 0.5) * slotWidth.value
+		: plotLeft.value + (index / (count - 1)) * plotWidth.value;
 }
 
-function xLabel(index: number): number {
-	return xPosition(index, labels.value.length, type.value === 'bar');
-}
-
-function pathFor(points: Point[]): string {
-	return points.map((point, index) => `${index === 0 ? 'M' : 'L'} ${point.x} ${point.y}`).join(' ');
-}
-
-function arcPath(start: number, end: number, outerRadius: number, innerRadius: number): string {
-	const cx = WIDTH / 2;
-	const cy = height.value / 2;
-	const fullCircle = end - start >= Math.PI * 2 - 0.0001;
-	if (fullCircle) {
-		if (innerRadius === 0) {
-			return `M ${cx} ${cy - outerRadius} A ${outerRadius} ${outerRadius} 0 1 1 ${cx} ${cy + outerRadius} A ${outerRadius} ${outerRadius} 0 1 1 ${cx} ${cy - outerRadius} Z`;
+/** Returns the category at a point of the plot, or `null` if there's none. */
+function indexAt({ x, y }: Point): number | null {
+	if (!isCartesian.value) {
+		const { center, outer, inner } = pie.value;
+		const distance = Math.hypot(x - center.x, y - center.y);
+		if (distance > outer || distance < inner) {
+			return null;
 		}
-		return `M ${cx} ${cy - outerRadius} A ${outerRadius} ${outerRadius} 0 1 1 ${cx} ${cy + outerRadius} A ${outerRadius} ${outerRadius} 0 1 1 ${cx} ${cy - outerRadius} M ${cx} ${cy - innerRadius} A ${innerRadius} ${innerRadius} 0 1 0 ${cx} ${cy + innerRadius} A ${innerRadius} ${innerRadius} 0 1 0 ${cx} ${cy - innerRadius} Z`;
+		const turn = Math.PI * 2;
+		const angle = Math.atan2(y - center.y, x - center.x) + Math.PI / 2;
+		const position = ((angle + turn) % turn) - Math.PI / 2;
+		const index = slices.value.findIndex(({ start, end }) => position >= start && position < end);
+		return index === -1 ? null : index;
 	}
-	const outerStart = [cx + Math.cos(start) * outerRadius, cy + Math.sin(start) * outerRadius];
-	const outerEnd = [cx + Math.cos(end) * outerRadius, cy + Math.sin(end) * outerRadius];
-	const largeArc = end - start > Math.PI ? 1 : 0;
-	if (innerRadius === 0) {
-		return `M ${cx} ${cy} L ${outerStart[0]} ${outerStart[1]} A ${outerRadius} ${outerRadius} 0 ${largeArc} 1 ${outerEnd[0]} ${outerEnd[1]} Z`;
+	const count = labels.value.length;
+	const position = x - plotLeft.value;
+	const index =
+		type.value === 'bar'
+			? Math.floor(position / slotWidth.value)
+			: Math.round((position / plotWidth.value) * (count - 1));
+	return Math.min(Math.max(index, 0), count - 1);
+}
+
+function onPointer(event: PointerEvent): void {
+	const box = plotRef.value?.getBoundingClientRect();
+	if (!box) {
+		return;
 	}
-	const innerStart = [cx + Math.cos(end) * innerRadius, cy + Math.sin(end) * innerRadius];
-	const innerEnd = [cx + Math.cos(start) * innerRadius, cy + Math.sin(start) * innerRadius];
-	return `M ${outerStart[0]} ${outerStart[1]} A ${outerRadius} ${outerRadius} 0 ${largeArc} 1 ${outerEnd[0]} ${outerEnd[1]} L ${innerStart[0]} ${innerStart[1]} A ${innerRadius} ${innerRadius} 0 ${largeArc} 0 ${innerEnd[0]} ${innerEnd[1]} Z`;
+	// The box is larger than the layout size inside a scaled element.
+	const ratio = box.width ? width.value / box.width : 1;
+	const point = { x: (event.clientX - box.left) * ratio, y: (event.clientY - box.top) * ratio };
+	activeIndex.value = indexAt(point);
+	pointerY.value = point.y;
+}
+
+function onPointerLeave(event: PointerEvent): void {
+	// A finger leaves the chart when it's lifted. The tooltip stays until the chart loses focus.
+	if (event.pointerType !== 'touch') {
+		hide();
+	}
+}
+
+function hide(): void {
+	activeIndex.value = null;
+	pointerY.value = null;
+	announcement.value = '';
+}
+
+function moveTo(index: number): void {
+	activeIndex.value = index;
+	pointerY.value = null;
+	const items = activeItems.value.map((item) => `${item.name} ${item.text}`);
+	announcement.value = `${labels.value[index]}: ${items.join(', ')}`;
+}
+
+function onFocus(): void {
+	if (active.value === null && plotRef.value?.matches(':focus-visible')) {
+		moveTo(0);
+	}
+}
+
+function onKeydown(event: KeyboardEvent): void {
+	const last = labels.value.length - 1;
+	const current = active.value;
+	if (event.key === 'Escape') {
+		if (current === null) {
+			return;
+		}
+		hide();
+	} else if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+		moveTo(current === null ? 0 : Math.min(current + 1, last));
+	} else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+		moveTo(current === null ? last : Math.max(current - 1, 0));
+	} else if (event.key === 'Home') {
+		moveTo(0);
+	} else if (event.key === 'End') {
+		moveTo(last);
+	} else {
+		return;
+	}
+	event.preventDefault();
+	event.stopPropagation();
 }
 </script>
 

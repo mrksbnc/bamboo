@@ -233,6 +233,7 @@ export {
 export {
 	type BoChartType,
 	type BoChartSeries,
+	type BoChartTooltipItem,
 	type BoChartProps,
 	type BoChartStyleManifest,
 	type ChartManifest,
