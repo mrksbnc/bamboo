@@ -1,5 +1,6 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
+import { defineComponent } from 'vue';
 import BoRadioGroupItem from './bo-radio-group-item.vue';
 import BoRadioGroup from './bo-radio-group.vue';
 
@@ -9,13 +10,13 @@ describe('BoRadioGroup', () => {
 			props,
 			global: { components: { BoRadioGroupItem } },
 			slots: {
-				default: {
+				default: defineComponent({
 					components: { BoRadioGroupItem },
 					template: `
 						<BoRadioGroupItem value="a" label="Option A" />
 						<BoRadioGroupItem value="b" label="Option B" />
 					`,
-				},
+				}),
 			},
 		});
 	}

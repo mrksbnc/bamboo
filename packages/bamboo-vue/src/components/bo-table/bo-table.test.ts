@@ -15,7 +15,7 @@ const rows = [
 function columnText(wrapper: ReturnType<typeof mount>, column: number): string[] {
 	return wrapper
 		.findAll('.bo-table__body [role="row"]')
-		.map((row) => row.findAll('[role="cell"]')[column].text());
+		.map((row) => row.findAll('[role="cell"]')[column]!.text());
 }
 
 describe('BoTable', () => {
@@ -81,13 +81,13 @@ describe('BoTable', () => {
 			'Delete',
 			undefined,
 		]);
-		expect(buttons[0].classes()).toContain('bo-button--ghost-secondary');
-		expect(buttons[0].classes()).toContain('bo-button--icon-only-sm');
-		expect(buttons[1].classes()).toContain('bo-button--ghost-destructive');
-		expect(buttons[2].classes()).toContain('bo-button--outline-secondary');
-		expect(buttons[2].text()).toBe('Open');
+		expect(buttons[0]!.classes()).toContain('bo-button--ghost-secondary');
+		expect(buttons[0]!.classes()).toContain('bo-button--icon-only-sm');
+		expect(buttons[1]!.classes()).toContain('bo-button--ghost-destructive');
+		expect(buttons[2]!.classes()).toContain('bo-button--outline-secondary');
+		expect(buttons[2]!.text()).toBe('Open');
 
-		await buttons[0].trigger('click');
+		await buttons[0]!.trigger('click');
 		expect(onEdit).toHaveBeenCalledWith({ name: 'Bamboo' }, 0);
 	});
 
@@ -102,7 +102,7 @@ describe('BoTable', () => {
 
 	it('sorts ascending, descending and back to the original order', async () => {
 		const wrapper = mount(BoTable, { props: { columns, rows } });
-		const header = () => wrapper.findAll('[role="columnheader"]')[1];
+		const header = () => wrapper.findAll('[role="columnheader"]')[1]!;
 
 		await header().find('button').trigger('click');
 		expect(columnText(wrapper, 1)).toEqual(['2', '7', '10']);
@@ -123,7 +123,7 @@ describe('BoTable', () => {
 			props: { columns, rows, sort: { key: 'name', direction: 'asc' }, manualSort: true },
 		});
 		expect(columnText(wrapper, 0)).toEqual(['Bamboo', 'Aspen', 'Cedar']);
-		expect(wrapper.findAll('[role="columnheader"]')[0].attributes('aria-sort')).toBe('ascending');
+		expect(wrapper.findAll('[role="columnheader"]')[0]!.attributes('aria-sort')).toBe('ascending');
 	});
 
 	it('selects rows by key and marks selected rows', async () => {
@@ -138,12 +138,12 @@ describe('BoTable', () => {
 			},
 		});
 		const bodyRows = () => wrapper.findAll('.bo-table__body [role="row"]');
-		expect(bodyRows()[1].attributes('data-state')).toBe('selected');
+		expect(bodyRows()[1]!.attributes('data-state')).toBe('selected');
 		expect(wrapper.find('input[aria-label="Select all rows"]').attributes('data-state')).toBe(
 			'indeterminate',
 		);
 
-		await bodyRows()[0].find('input[type="checkbox"]').setValue(true);
+		await bodyRows()[0]!.find('input[type="checkbox"]').setValue(true);
 		expect(wrapper.props('selected')).toEqual(['b', 'a']);
 
 		await wrapper.find('input[aria-label="Select all rows"]').setValue(true);

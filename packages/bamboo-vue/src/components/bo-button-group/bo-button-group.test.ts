@@ -88,8 +88,8 @@ describe('BoButtonGroup', () => {
 		await wrapper.vm.$nextTick();
 
 		const [selected, unselected] = wrapper.findAll('button');
-		expect(selected.classes()).toContain('bo-button-group__item--selected');
-		expect(unselected.classes()).not.toContain('bo-button-group__item--selected');
+		expect(selected!.classes()).toContain('bo-button-group__item--selected');
+		expect(unselected!.classes()).not.toContain('bo-button-group__item--selected');
 	});
 
 	it('provides context to child components', () => {
@@ -120,10 +120,10 @@ describe('BoButtonGroup', () => {
 
 		// Check if the correct button is selected
 		const buttons = wrapper.findAll('button');
-		expect(buttons[0].attributes('aria-pressed')).toBe('true');
-		expect(buttons[1].attributes('aria-pressed')).toBe('false');
-		expect(buttons[0].classes()).toContain('bo-button-group__item--selected');
-		expect(buttons[1].classes()).not.toContain('bo-button-group__item--selected');
+		expect(buttons[0]!.attributes('aria-pressed')).toBe('true');
+		expect(buttons[1]!.attributes('aria-pressed')).toBe('false');
+		expect(buttons[0]!.classes()).toContain('bo-button-group__item--selected');
+		expect(buttons[1]!.classes()).not.toContain('bo-button-group__item--selected');
 	});
 
 	it('handles multiple selection when multiple prop is true', async () => {
@@ -146,12 +146,12 @@ describe('BoButtonGroup', () => {
 
 		// Check if the correct buttons are selected
 		const buttons = wrapper.findAll('button');
-		expect(buttons[0].attributes('aria-pressed')).toBe('true');
-		expect(buttons[1].attributes('aria-pressed')).toBe('false');
-		expect(buttons[2].attributes('aria-pressed')).toBe('true');
-		expect(buttons[0].classes()).toContain('bo-button-group__item--selected');
-		expect(buttons[1].classes()).not.toContain('bo-button-group__item--selected');
-		expect(buttons[2].classes()).toContain('bo-button-group__item--selected');
+		expect(buttons[0]!.attributes('aria-pressed')).toBe('true');
+		expect(buttons[1]!.attributes('aria-pressed')).toBe('false');
+		expect(buttons[2]!.attributes('aria-pressed')).toBe('true');
+		expect(buttons[0]!.classes()).toContain('bo-button-group__item--selected');
+		expect(buttons[1]!.classes()).not.toContain('bo-button-group__item--selected');
+		expect(buttons[2]!.classes()).toContain('bo-button-group__item--selected');
 	});
 
 	it('emits update:modelValue when button is clicked', async () => {
@@ -163,7 +163,7 @@ describe('BoButtonGroup', () => {
 		await wrapper.vm.$nextTick();
 
 		const buttons = wrapper.findAll('button');
-		await buttons[0].trigger('click');
+		await buttons[0]!.trigger('click');
 
 		expect(wrapper.emitted('update:modelValue')).toBeTruthy();
 		expect(wrapper.emitted('update:modelValue')![0]).toEqual(['button1']);
@@ -183,11 +183,11 @@ describe('BoButtonGroup', () => {
 
 		// Try to deselect the only selected button - should remain selected
 		const buttons = wrapper.findAll('button');
-		await buttons[0].trigger('click');
+		await buttons[0]!.trigger('click');
 
 		// Should still be selected due to required prop
-		expect(buttons[0].attributes('aria-pressed')).toBe('true');
-		expect(buttons[0].classes()).toContain('bo-button-group__item--selected');
+		expect(buttons[0]!.attributes('aria-pressed')).toBe('true');
+		expect(buttons[0]!.classes()).toContain('bo-button-group__item--selected');
 	});
 
 	it('handles more than 3 buttons correctly', async () => {

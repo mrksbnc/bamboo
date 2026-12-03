@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it, vi } from 'vitest';
-import { h, nextTick, ref } from 'vue';
+import { defineComponent, h, nextTick, ref } from 'vue';
 import BoContextMenuCheckboxItem from './bo-context-menu-checkbox-item.vue';
 import BoContextMenuContent from './bo-context-menu-content.vue';
 import BoContextMenuItem from './bo-context-menu-item.vue';
@@ -15,7 +15,7 @@ describe('BoContextMenu', () => {
 	it('opens at the pointer and closes after selecting an item', async () => {
 		const wrapper = mount(BoContextMenu, {
 			slots: {
-				default: {
+				default: defineComponent({
 					components: {
 						BoContextMenuTrigger,
 						BoContextMenuContent,
@@ -25,7 +25,7 @@ describe('BoContextMenu', () => {
 					},
 					template:
 						'<BoContextMenuTrigger>Target</BoContextMenuTrigger><BoContextMenuContent><BoContextMenuLabel>Actions</BoContextMenuLabel><BoContextMenuSeparator /><BoContextMenuItem>Rename</BoContextMenuItem></BoContextMenuContent>',
-				},
+				}),
 			},
 		});
 
@@ -74,7 +74,7 @@ describe('BoContextMenu', () => {
 
 	it('supports checkbox and radio item state', async () => {
 		const checked = ref(true);
-		const selected = ref('compact');
+		const selected = ref<string | number | undefined>('compact');
 		const wrapper = mount(BoContextMenu, {
 			attachTo: document.body,
 			slots: {
@@ -93,7 +93,7 @@ describe('BoContextMenu', () => {
 							BoContextMenuRadioGroup,
 							{
 								value: selected.value,
-								'onUpdate:value': (value: string) => (selected.value = value),
+								'onUpdate:value': (value: string | number | undefined) => (selected.value = value),
 							},
 							() => [
 								h(BoContextMenuRadioItem, { value: 'comfortable' }, () => 'Comfortable'),
@@ -153,7 +153,7 @@ describe('BoContextMenu', () => {
 		const wrapper = mount(BoContextMenu, {
 			attachTo: document.body,
 			slots: {
-				default: {
+				default: defineComponent({
 					components: {
 						BoContextMenuTrigger,
 						BoContextMenuContent,
@@ -162,7 +162,7 @@ describe('BoContextMenu', () => {
 					},
 					template:
 						'<BoContextMenuTrigger>Target</BoContextMenuTrigger><BoContextMenuContent data-extra="yes"><BoContextMenuItem>One</BoContextMenuItem><BoContextMenuCheckboxItem>Two</BoContextMenuCheckboxItem></BoContextMenuContent>',
-				},
+				}),
 			},
 		});
 		await wrapper.find('.bo-context-menu-trigger').trigger('contextmenu', {
@@ -174,7 +174,7 @@ describe('BoContextMenu', () => {
 		const menu = document.body.querySelector<HTMLElement>('[role="menu"]')!;
 		expect(menu.style.left).toBe(`${window.innerWidth - 208}px`);
 		expect(menu.style.top).toBe(`${window.innerHeight - 108}px`);
-		expect(menu.dataset.extra).toBe('yes');
+		expect(menu.dataset['extra']).toBe('yes');
 		const press = (key: string) =>
 			document.activeElement?.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
 		press('ArrowDown');

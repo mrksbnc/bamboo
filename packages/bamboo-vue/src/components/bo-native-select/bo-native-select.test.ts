@@ -13,8 +13,8 @@ describe('BoNativeSelect', () => {
 		const wrapper = mount(BoNativeSelect, { props: { options, placeholder: 'Pick one' } });
 		const items = wrapper.findAll('option');
 		expect(items).toHaveLength(4);
-		expect(items[0].attributes('hidden')).toBeDefined();
-		expect(items[3].attributes('disabled')).toBeDefined();
+		expect(items[0]!.attributes('hidden')).toBeDefined();
+		expect(items[3]!.attributes('disabled')).toBeDefined();
 		expect(wrapper.find('select').classes()).toContain('bo-native-select__field--placeholder');
 	});
 

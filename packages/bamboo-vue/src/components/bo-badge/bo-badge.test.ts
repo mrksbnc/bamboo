@@ -79,7 +79,7 @@ describe('BoBadge', () => {
 	});
 
 	it('applies correct kind classes', () => {
-		const kinds = ['filled', 'outline'] as const;
+		const kinds = ['default', 'outline'] as const;
 		kinds.forEach((kind) => {
 			const wrapper = mount(BoBadge, {
 				props: { label: 'Test', kind },

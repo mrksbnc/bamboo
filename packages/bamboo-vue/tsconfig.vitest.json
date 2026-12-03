@@ -1,4 +1,10 @@
 {
-	"extends": "@workspace/config/tsconfig.vitest.json",
-	"include": ["src/**/*.test.ts", "src/**/*.spec.ts", "env.d.ts"]
+	"extends": "./tsconfig.app.json",
+	"compilerOptions": {
+		"noEmit": true,
+		"declaration": false,
+		"declarationMap": false,
+		"types": ["node", "jsdom", "vitest/globals"]
+	},
+	"exclude": []
 }

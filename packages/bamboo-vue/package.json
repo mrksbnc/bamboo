@@ -56,7 +56,7 @@
 		"prepublishOnly": "pnpm build",
 		"purge": "rm -rf dist .turbo coverage",
 		"test": "vitest --coverage",
-		"type-check": "vue-tsc --noEmit",
+		"type-check": "vue-tsc --noEmit -p tsconfig.app.json && vue-tsc --noEmit -p tsconfig.vitest.json && vue-tsc --noEmit -p tsconfig.node.json",
 		"visual:dev": "vite --config visual/vite.config.ts",
 		"visual:build": "vite build --config visual/vite.config.ts",
 		"test:visual": "pnpm visual:build && ./visual/run.sh"

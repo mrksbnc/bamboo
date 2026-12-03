@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it, vi } from 'vitest';
-import { nextTick } from 'vue';
+import { defineComponent, nextTick } from 'vue';
 import BoHoverCardContent from './bo-hover-card-content.vue';
 import BoHoverCardTrigger from './bo-hover-card-trigger.vue';
 import BoHoverCard from './bo-hover-card.vue';
@@ -11,11 +11,11 @@ describe('BoHoverCard', () => {
 		const wrapper = mount(BoHoverCard, {
 			props: { openDelay: 10 },
 			slots: {
-				default: {
+				default: defineComponent({
 					components: { BoHoverCardTrigger, BoHoverCardContent },
 					template:
 						'<BoHoverCardTrigger>Profile</BoHoverCardTrigger><BoHoverCardContent>Bio</BoHoverCardContent>',
-				},
+				}),
 			},
 		});
 
@@ -31,11 +31,11 @@ describe('BoHoverCard', () => {
 		const wrapper = mount(BoHoverCard, {
 			props: { open: true, 'onUpdate:open': (open: boolean) => wrapper.setProps({ open }) },
 			slots: {
-				default: {
+				default: defineComponent({
 					components: { BoHoverCardTrigger, BoHoverCardContent },
 					template:
 						'<BoHoverCardTrigger>Profile</BoHoverCardTrigger><BoHoverCardContent data-extra="yes">Bio</BoHoverCardContent>',
-				},
+				}),
 			},
 		});
 		await nextTick();
