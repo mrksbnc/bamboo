@@ -16,17 +16,26 @@ import { BoTabs, BoTabsContent, BoTabsList, BoTabsTrigger } from '@mrksbnc/bambo
 
 const active = ref('overview');
 const basicExample = `<bo-tabs v-model="active">
-  <bo-tabs-list aria-label="Project sections"><bo-tabs-trigger value="overview">Overview</bo-tabs-trigger><bo-tabs-trigger value="activity">Activity</bo-tabs-trigger></bo-tabs-list>
+  <bo-tabs-list aria-label="Project sections">
+    <bo-tabs-trigger value="overview">Overview</bo-tabs-trigger>
+    <bo-tabs-trigger value="activity">Activity</bo-tabs-trigger>
+  </bo-tabs-list>
   <bo-tabs-content value="overview">Project overview.</bo-tabs-content>
   <bo-tabs-content value="activity">Recent project activity.</bo-tabs-content>
 </bo-tabs>`;
 const verticalExample = `<bo-tabs v-model="active" orientation="vertical" activation-mode="manual">
-  <bo-tabs-list aria-label="Settings sections"><bo-tabs-trigger value="profile">Profile</bo-tabs-trigger><bo-tabs-trigger value="security">Security</bo-tabs-trigger></bo-tabs-list>
+  <bo-tabs-list aria-label="Settings sections">
+    <bo-tabs-trigger value="profile">Profile</bo-tabs-trigger>
+    <bo-tabs-trigger value="security">Security</bo-tabs-trigger>
+  </bo-tabs-list>
   <bo-tabs-content value="profile">Profile settings.</bo-tabs-content>
   <bo-tabs-content value="security">Security settings.</bo-tabs-content>
 </bo-tabs>`;
 const lineExample = `<bo-tabs v-model="active">
-  <bo-tabs-list variant="line" aria-label="Project pages"><bo-tabs-trigger value="overview">Overview</bo-tabs-trigger><bo-tabs-trigger value="activity">Activity</bo-tabs-trigger></bo-tabs-list>
+  <bo-tabs-list variant="line" aria-label="Project pages">
+    <bo-tabs-trigger value="overview">Overview</bo-tabs-trigger>
+    <bo-tabs-trigger value="activity">Activity</bo-tabs-trigger>
+  </bo-tabs-list>
   <bo-tabs-content value="overview">Project overview.</bo-tabs-content>
   <bo-tabs-content value="activity">Recent project activity.</bo-tabs-content>
 </bo-tabs>`;

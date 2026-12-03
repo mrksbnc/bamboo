@@ -30,20 +30,28 @@ const checked = ref(false);
 const color = ref('blue');
 
 const basicExample = `<bo-context-menu>
-  <bo-context-menu-trigger><div class="rounded border border-bo-border p-8">Right-click this surface</div></bo-context-menu-trigger>
+  <bo-context-menu-trigger>
+    <div class="rounded border border-bo-border p-8">Right-click this surface</div>
+  </bo-context-menu-trigger>
   <bo-context-menu-content>
     <bo-context-menu-label>Actions</bo-context-menu-label>
     <bo-context-menu-item @select="action = 'Open'">Open</bo-context-menu-item>
     <bo-context-menu-item @select="action = 'Rename'">Rename</bo-context-menu-item>
     <bo-context-menu-separator />
-    <bo-context-menu-item variant="destructive" @select="action = 'Delete'">Delete</bo-context-menu-item>
+    <bo-context-menu-item variant="destructive" @select="action = 'Delete'">
+      Delete
+    </bo-context-menu-item>
   </bo-context-menu-content>
 </bo-context-menu>`;
 
 const stateExample = `<bo-context-menu>
-  <bo-context-menu-trigger><div class="rounded border border-bo-border p-8">Right-click for options</div></bo-context-menu-trigger>
+  <bo-context-menu-trigger>
+    <div class="rounded border border-bo-border p-8">Right-click for options</div>
+  </bo-context-menu-trigger>
   <bo-context-menu-content>
-    <bo-context-menu-checkbox-item v-model:checked="checked">Show grid</bo-context-menu-checkbox-item>
+    <bo-context-menu-checkbox-item v-model:checked="checked">
+      Show grid
+    </bo-context-menu-checkbox-item>
     <bo-context-menu-radio-group v-model:value="color">
       <bo-context-menu-label>Color</bo-context-menu-label>
       <bo-context-menu-radio-item value="blue">Blue</bo-context-menu-radio-item>

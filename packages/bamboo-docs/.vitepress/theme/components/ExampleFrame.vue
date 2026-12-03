@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, useId } from 'vue';
+import { computed, nextTick, onBeforeUnmount, ref, useId, useTemplateRef } from 'vue';
 
 const props = withDefaults(
 	defineProps<{
@@ -18,6 +18,8 @@ const FOLDED_LINES = 5;
 
 const isExpanded = ref(false);
 const isCopied = ref(false);
+const viewButton = useTemplateRef<HTMLButtonElement>('viewButton');
+const hideButton = useTemplateRef<HTMLButtonElement>('hideButton');
 const codeId = `example-code-${useId()}`;
 let copiedTimer: ReturnType<typeof setTimeout> | undefined;
 
@@ -102,6 +104,13 @@ async function copyCode(): Promise<void> {
 	}
 }
 
+/** Each button replaces the other one, so the focus moves along. */
+async function setExpanded(value: boolean): Promise<void> {
+	isExpanded.value = value;
+	await nextTick();
+	(value ? hideButton : viewButton).value?.focus({ preventScroll: true });
+}
+
 onBeforeUnmount(() => {
 	clearTimeout(copiedTimer);
 });
@@ -124,11 +133,12 @@ onBeforeUnmount(() => {
 				</button>
 				<button
 					v-if="isFoldable"
+					ref="hideButton"
 					type="button"
 					class="example-frame-copy-button"
 					:aria-controls="codeId"
 					aria-expanded="true"
-					@click="isExpanded = false"
+					@click="setExpanded(false)"
 				>
 					Hide code
 				</button>
@@ -144,11 +154,12 @@ onBeforeUnmount(() => {
 			></div>
 			<div v-if="!isCodeVisible" class="example-frame-code-fade">
 				<button
+					ref="viewButton"
 					type="button"
 					class="example-frame-code-button"
 					:aria-controls="codeId"
 					aria-expanded="false"
-					@click="isExpanded = true"
+					@click="setExpanded(true)"
 				>
 					View code
 				</button>

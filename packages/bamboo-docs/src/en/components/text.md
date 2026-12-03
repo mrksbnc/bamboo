@@ -17,7 +17,11 @@ const fontFamilies = ['sans', 'serif', 'mono'] as const;
 const basicExample = `<bo-text>Project overview</bo-text>`;
 
 const sizesExample = `<div class="grid w-full gap-3">
-  <div v-for="size in fontSizes" :key="size" class="flex items-baseline gap-4 border-b border-neutral-200 pb-2 last:border-0">
+  <div
+    v-for="size in fontSizes"
+    :key="size"
+    class="flex items-baseline gap-4 border-b border-neutral-200 pb-2 last:border-0"
+  >
     <bo-text class="w-16 shrink-0 text-xs text-neutral-500" font-family="mono">{{ size }}</bo-text>
     <bo-text :font-size="size">The quick brown fox</bo-text>
   </div>
@@ -29,7 +33,9 @@ const variantsExample = `<div class="grid w-full grid-cols-2 gap-x-6 gap-y-3 sm:
 
 const familiesExample = `<div class="grid w-full gap-3">
   <div v-for="family in fontFamilies" :key="family" class="flex flex-wrap items-baseline gap-4">
-    <bo-text class="w-16 shrink-0 text-xs text-neutral-500" font-family="mono">{{ family }}</bo-text>
+    <bo-text class="w-16 shrink-0 text-xs text-neutral-500" font-family="mono">
+      {{ family }}
+    </bo-text>
     <bo-text :font-family="family" font-size="lg">A considered type choice</bo-text>
   </div>
 </div>`;
@@ -38,7 +44,9 @@ const stylesExample = `<div class="grid w-full gap-4 sm:grid-cols-2">
   <bo-text font-weight="light" font-size="lg">Light weight</bo-text>
   <bo-text font-weight="bold" font-size="lg">Bold weight</bo-text>
   <bo-text text-align="center" class="rounded bg-neutral-100 p-2">Centered text</bo-text>
-  <bo-text text-transform="uppercase" font-size="xs" font-weight="semibold">Uppercase label</bo-text>
+  <bo-text text-transform="uppercase" font-size="xs" font-weight="semibold">
+    Uppercase label
+  </bo-text>
 </div>`;
 
 const colorExample = `<div class="flex flex-wrap items-center gap-3">
@@ -49,16 +57,24 @@ const colorExample = `<div class="flex flex-wrap items-center gap-3">
 
 const hoverExample = `<div class="flex flex-wrap items-center gap-3">
   <bo-text clickable class="transition-colors hover:text-blue-600">Hover to emphasize</bo-text>
-  <bo-text clickable variant="secondary" class="transition-colors hover:text-neutral-900">Hover secondary text</bo-text>
+  <bo-text clickable variant="secondary" class="transition-colors hover:text-neutral-900">
+    Hover secondary text
+  </bo-text>
 </div>`;
 
 const behaviorExample = `<div class="grid w-full gap-4 sm:grid-cols-2">
   <div class="grid gap-1">
     <bo-text font-weight="semibold">Clickable</bo-text>
-    <bo-text clickable cursor="cursor-pointer" @click="selected = 'Text selected'">{{ selected }}</bo-text>
+    <bo-text clickable cursor="cursor-pointer" @click="selected = 'Text selected'">
+      {{ selected }}
+    </bo-text>
   </div>
-  <bo-text line-clamp="2" class="max-w-sm">Long content can be limited to two lines without changing the source text.</bo-text>
-  <bo-text white-space="nowrap" class="max-w-full overflow-hidden text-ellipsis">This single line stays truncated when its container is narrow.</bo-text>
+  <bo-text line-clamp="2" class="max-w-sm">
+    Long content can be limited to two lines without changing the source text.
+  </bo-text>
+  <bo-text white-space="nowrap" class="max-w-full overflow-hidden text-ellipsis">
+    This single line stays truncated when its container is narrow.
+  </bo-text>
 </div>`;
 </script>
 

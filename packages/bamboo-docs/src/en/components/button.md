@@ -51,10 +51,19 @@ const ghostExample = `<div class="flex flex-wrap gap-2">
 
 const matrixExample = `<div class="w-full overflow-x-auto">
   <div class="min-w-[44rem] space-y-3">
-    <div v-for="kind in buttonKinds" :key="kind" class="grid grid-cols-[5rem_1fr] items-center gap-3">
+    <div
+      v-for="kind in buttonKinds"
+      :key="kind"
+      class="grid grid-cols-[5rem_1fr] items-center gap-3"
+    >
       <span class="text-sm font-medium">{{ kind }}</span>
       <div class="flex flex-wrap gap-2">
-        <bo-button v-for="variant in buttonVariants" :key="\`\${kind}-\${variant}\`" :kind="kind" :variant="variant">
+        <bo-button
+          v-for="variant in buttonVariants"
+          :key="\`\${kind}-\${variant}\`"
+          :kind="kind"
+          :variant="variant"
+        >
           {{ variant }}
         </bo-button>
       </div>
@@ -80,7 +89,9 @@ const statesExample = `<div class="flex flex-wrap items-center gap-2">
   <bo-button is-loading>Saving</bo-button>
   <bo-button is-loading loader-type="pulse">Publishing</bo-button>
   <bo-button disabled>Disabled</bo-button>
-  <bo-button :aria-disabled="true" title="You need edit access">Focusable but unavailable</bo-button>
+  <bo-button :aria-disabled="true" title="You need edit access">
+    Focusable but unavailable
+  </bo-button>
 </div>`;
 
 const pressedExample = `<bo-button kind="outline" variant="secondary" :pressed="pressed" @click="pressed = !pressed">

@@ -14,7 +14,9 @@ const completed = ref('');
 const masked = ref('');
 const example = `<div class="grid gap-2">
   <bo-pin-input v-model="pin" label="Verification code" @complete="completed = $event" />
-  <span class="text-sm text-neutral-500">{{ completed ? \`Completed: \${completed}\` : 'Waiting for code' }}</span>
+  <span class="text-sm text-neutral-500">
+    {{ completed ? \`Completed: \${completed}\` : 'Waiting for code' }}
+  </span>
 </div>`;
 const maskedExample = `<bo-pin-input v-model="masked" type="password" :length="4" label="Card PIN" placeholder="○" />`;
 const errorExample = `<bo-pin-input model-value="48" :length="4" label="Code" error="The code is incorrect." />`;
