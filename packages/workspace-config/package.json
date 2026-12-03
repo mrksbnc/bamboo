@@ -2,11 +2,16 @@
 	"name": "@workspace/config",
 	"version": "0.0.1",
 	"private": true,
-	"description": "Shared TypeScript configurations for the Bamboo monorepo",
+	"description": "Shared TypeScript and Vitest configurations for the Bamboo monorepo",
 	"files": [
-		"tsconfig.*.json"
+		"tsconfig.*.json",
+		"vitest.base.ts"
 	],
 	"type": "module",
+	"exports": {
+		"./vitest": "./vitest.base.ts",
+		"./*.json": "./*.json"
+	},
 	"scripts": {
 		"purge": "rm -rf .turbo"
 	}

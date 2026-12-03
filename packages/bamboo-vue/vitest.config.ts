@@ -1,9 +1,10 @@
 import { fileURLToPath } from 'node:url';
-import { mergeConfig, defineConfig, configDefaults } from 'vitest/config';
+import baseConfig from '@workspace/config/vitest';
+import { configDefaults, defineConfig, mergeConfig } from 'vitest/config';
 import viteConfig from './vite.config.js';
 
 export default mergeConfig(
-	viteConfig,
+	mergeConfig(viteConfig, baseConfig),
 	defineConfig({
 		resolve: {
 			alias: {
@@ -16,12 +17,6 @@ export default mergeConfig(
 			},
 		},
 		test: {
-			coverage: {
-				provider: 'v8',
-				reporter: ['text', 'json-summary', 'json'],
-				reportOnFailure: true,
-			},
-			environment: 'jsdom',
 			exclude: [...configDefaults.exclude, 'visual/tests/**'],
 			root: fileURLToPath(new URL('./', import.meta.url)),
 		},

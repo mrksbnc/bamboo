@@ -50,7 +50,8 @@
 		"tailwind-merge": "^3.7.3"
 	},
 	"devDependencies": {
-		"@workspace/config": "workspace:*"
+		"@workspace/config": "workspace:*",
+		"vue": "catalog:"
 	},
 	"peerDependencies": {
 		"vue": "^3.5.42"
