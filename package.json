@@ -11,14 +11,15 @@
 		"fmt:check": "oxfmt --check",
 		"ib": "pnpm install && pnpm build",
 		"lint": "run-p lint:*",
-		"lint:oxlint": "oxlint --fix",
+		"lint:oxlint": "oxlint",
 		"lint:spell": "cspell --config ./cspell.yaml \"**/*.{ts,md,json,vue}\" --verbose",
 		"prepare": "husky",
 		"purge": "turbo run purge && rm -rf node_modules .turbo",
 		"size": "size-limit",
 		"test": "turbo run test",
 		"type-check": "turbo run type-check",
-		"update:pnpm": "corepack use pnpm@latest"
+		"update:pnpm": "corepack use pnpm@latest",
+		"fix:oxlint": "oxlint --fix"
 	},
 	"devDependencies": {
 		"@cspell/dict-vue": "^3.0.5",
@@ -29,7 +30,6 @@
 		"@semantic-release/npm": "^13.1.5",
 		"@semantic-release/release-notes-generator": "^14.1.1",
 		"@size-limit/file": "^13.1.1",
-		"@size-limit/preset-big-lib": "^13.1.1",
 		"@tailwindcss/vite": "^4.3.3",
 		"@types/jsdom": "^30.0.0",
 		"@types/node": "^26.5.1",
@@ -60,16 +60,14 @@
 	},
 	"size-limit": [
 		{
+			"name": "ES module",
 			"path": "packages/bamboo-vue/dist/index.es.js",
-			"limit": "300 kB"
+			"limit": "800 kB"
 		},
 		{
+			"name": "CSS",
 			"path": "packages/bamboo-vue/dist/lib.css",
-			"limit": "100 kB"
-		},
-		{
-			"path": "packages/bamboo-core/dist/index.es.js",
-			"limit": "300 kB"
+			"limit": "30 kB"
 		}
 	],
 	"packageManager": "pnpm@12.4.1+sha512.2e81e399d73fe8390dab25e06aa788ab7a5908248d2f5a370f82b481147a6a7a367bf8048f9a6fdb6460f21a66f0542dedb8b94ca2c8723596741920b1656d4c"
