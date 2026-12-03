@@ -77,7 +77,7 @@ function highlightCode(code: string): string {
 	const lines = code.trim().split(/\r?\n/);
 	return `<pre class="example-code"><code>${lines
 		.map((line) => `<span class="line example-code-line">${highlightLine(line) || ' '}</span>`)
-		.join('\n')}</code></pre>`;
+		.join('')}</code></pre>`;
 }
 
 const highlightedCode = computed(() => highlightCode(props.code));
