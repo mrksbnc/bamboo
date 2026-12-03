@@ -7,8 +7,8 @@
 		:class="classValues"
 		:style="styleValues"
 		:title="title"
-		:aria-hidden="props.decorative ? 'true' : undefined"
-		:aria-label="props.decorative ? undefined : props.title"
+		:aria-hidden="isDecorative ? 'true' : undefined"
+		:aria-label="isDecorative ? undefined : (props.ariaLabel ?? props.title)"
 	></span>
 </template>
 
@@ -27,20 +27,25 @@ import { computed, type HTMLAttributes, type StyleValue } from 'vue';
 const props = withDefaults(defineProps<BoIconProps>(), {
 	id: () => generateComponentId('icon'),
 	dataTestId: () => generateDataTestId('icon'),
-	decorative: true,
+	decorative: undefined,
 	size: () => ICON_MANIFEST.defaults.size,
 	variant: () => ICON_MANIFEST.defaults.variant,
 });
 
 const component = computed<string>(() => BO_ICON_REGISTRY[props.icon]);
 
+/** An icon with a name is meaningful unless `decorative` says otherwise. */
+const isDecorative = computed<boolean>(() => {
+	return props.decorative ?? !(props.ariaLabel || props.title);
+});
+
 const computedRole = computed<HTMLAttributes['role'] | undefined>(() => {
-	return props.decorative ? undefined : (props.role ?? 'img');
+	return isDecorative.value ? undefined : (props.role ?? 'img');
 });
 
 const classValues = computed<string>(() => {
 	return mergeTwClasses(
-		props.cursor || ICON_MANIFEST.styles.cursor.default,
+		props.cursor,
 		ICON_MANIFEST.styles.base,
 		ICON_MANIFEST.styles.variant[props.variant || 'current'],
 		typeof props.size === 'number' ? '' : ICON_MANIFEST.styles.size[props.size || 'default'],

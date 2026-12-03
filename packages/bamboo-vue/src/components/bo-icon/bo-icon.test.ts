@@ -97,6 +97,41 @@ describe('BoIcon', () => {
 		expect(element.attributes('id')).toBe('custom-id');
 	});
 
+	it('is decorative by default', () => {
+		const element = mount(BoIcon, { props: { icon: 'check' } }).find('span');
+		expect(element.attributes('aria-hidden')).toBe('true');
+		expect(element.attributes('role')).toBeUndefined();
+	});
+
+	it('uses ariaLabel as the accessible name and is not decorative', () => {
+		const element = mount(BoIcon, { props: { icon: 'check', ariaLabel: 'Done' } }).find('span');
+		expect(element.attributes('aria-hidden')).toBeUndefined();
+		expect(element.attributes('role')).toBe('img');
+		expect(element.attributes('aria-label')).toBe('Done');
+	});
+
+	it('uses title as the accessible name when no ariaLabel is set', () => {
+		const element = mount(BoIcon, { props: { icon: 'check', title: 'Done' } }).find('span');
+		expect(element.attributes('aria-hidden')).toBeUndefined();
+		expect(element.attributes('aria-label')).toBe('Done');
+	});
+
+	it('stays decorative with a title when decorative is set', () => {
+		const element = mount(BoIcon, {
+			props: { icon: 'check', title: 'Done', decorative: true },
+		}).find('span');
+		expect(element.attributes('aria-hidden')).toBe('true');
+		expect(element.attributes('aria-label')).toBeUndefined();
+	});
+
+	it('renders stroke icons with valid stroke attributes', () => {
+		const svg = mount(BoIcon, { props: { icon: 'check' } }).find('svg');
+		expect(svg.attributes('stroke-width')).toBe('2');
+		expect(svg.attributes('stroke-linecap')).toBe('round');
+		expect(svg.attributes('stroke-linejoin')).toBe('round');
+		expect(svg.attributes('linecap')).toBeUndefined();
+	});
+
 	it('applies title attribute when provided', () => {
 		const wrapper = mount(BoIcon, {
 			props: { icon: 'check', title: 'Check icon' },
@@ -119,7 +154,7 @@ describe('BoIcon', () => {
 		});
 		const element = wrapper.find('span');
 		expect(element.classes()).toContain('bo-icon');
-		expect(element.classes()).toContain('bo-icon--cursor-auto');
+		expect(element.classes().some((name) => name.startsWith('cursor-'))).toBe(false);
 		expect(element.classes()).toContain('bo-icon--current');
 		expect(element.classes()).toContain('bo-icon--default');
 	});
