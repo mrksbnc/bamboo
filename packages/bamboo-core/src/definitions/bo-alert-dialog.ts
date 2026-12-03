@@ -3,6 +3,8 @@ import { ComponentManifest, ManifestDefaults } from '../manifests/types.js';
 
 export type BoAlertDialogVariant = 'default' | 'destructive';
 
+export type BoAlertDialogSize = 'default' | 'sm';
+
 export interface BoAlertDialogProps {
 	/** The id of the alert dialog panel. The default is a generated id. */
 	id?: HTMLElement['id'];
@@ -38,6 +40,11 @@ export interface BoAlertDialogProps {
 	 */
 	variant?: BoAlertDialogVariant;
 	/**
+	 * The size of the panel. `sm` is narrower, centres the text and gives both buttons the same width.
+	 * @default 'default'
+	 */
+	size?: BoAlertDialogSize;
+	/**
 	 * If `true`, pressing Escape cancels the alert dialog.
 	 * @default false
 	 */
@@ -71,6 +78,7 @@ type BoAlertDialogManifestDefaults = ManifestDefaults<
 	| 'cancelText'
 	| 'showCancel'
 	| 'variant'
+	| 'size'
 	| 'closeOnEscape'
 	| 'showClose'
 	| 'closeAriaLabel'
@@ -88,6 +96,7 @@ export interface BoAlertDialogStyleManifest {
 	readonly close: 'bo-alert-dialog-close';
 	readonly footer: 'bo-alert-dialog-footer';
 	readonly variant: Readonly<Record<BoAlertDialogVariant, `bo-alert-dialog--${string}`>>;
+	readonly size: Readonly<Record<BoAlertDialogSize, `bo-alert-dialog--${string}`>>;
 }
 
 export type AlertDialogManifest = ComponentManifest<

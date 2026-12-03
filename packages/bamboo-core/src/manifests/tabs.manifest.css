@@ -8,7 +8,15 @@
 	}
 
 	.bo-tabs__list {
-		@apply inline-flex w-fit items-center justify-center rounded-bo-lg bg-bo-muted p-[3px] text-bo-muted-foreground;
+		@apply inline-flex w-fit items-center justify-center rounded-bo-lg p-[3px] text-bo-muted-foreground;
+	}
+
+	.bo-tabs__list--default {
+		@apply bg-bo-muted;
+	}
+
+	.bo-tabs__list--line {
+		@apply gap-1 rounded-none bg-transparent;
 	}
 
 	.bo-tabs__list--horizontal {
@@ -33,6 +41,26 @@
 
 	.bo-tabs__trigger--active {
 		@apply bg-bo-background text-bo-foreground shadow-sm dark:border-bo-input dark:bg-bo-input/30 dark:text-bo-foreground;
+	}
+
+	.bo-tabs__list--line .bo-tabs__trigger--active {
+		@apply border-transparent bg-transparent shadow-none dark:border-transparent dark:bg-transparent;
+	}
+
+	.bo-tabs__list--line .bo-tabs__trigger::after {
+		@apply absolute bg-bo-foreground opacity-0 transition-opacity content-[''];
+	}
+
+	.bo-tabs__list--line.bo-tabs__list--horizontal .bo-tabs__trigger::after {
+		@apply inset-x-0 -bottom-[5px] h-0.5;
+	}
+
+	.bo-tabs__list--line.bo-tabs__list--vertical .bo-tabs__trigger::after {
+		@apply inset-y-0 -end-1 w-0.5;
+	}
+
+	.bo-tabs__list--line .bo-tabs__trigger--active::after {
+		@apply opacity-100;
 	}
 
 	.bo-tabs__content {

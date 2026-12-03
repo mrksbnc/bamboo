@@ -52,7 +52,7 @@ import type {
 import { BoBadge } from '../../src/index.js';
 import FixtureRow from '../fixture-row.vue';
 
-const kinds: BoBadgeKind[] = ['default', 'outline'];
+const kinds: BoBadgeKind[] = ['default', 'outline', 'ghost', 'link'];
 const variants: BoBadgeVariant[] = [
 	'primary',
 	'secondary',

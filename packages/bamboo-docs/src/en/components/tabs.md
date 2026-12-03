@@ -25,6 +25,11 @@ const verticalExample = `<bo-tabs v-model="active" orientation="vertical" activa
   <bo-tabs-content value="profile">Profile settings.</bo-tabs-content>
   <bo-tabs-content value="security">Security settings.</bo-tabs-content>
 </bo-tabs>`;
+const lineExample = `<bo-tabs v-model="active">
+  <bo-tabs-list variant="line" aria-label="Project pages"><bo-tabs-trigger value="overview">Overview</bo-tabs-trigger><bo-tabs-trigger value="activity">Activity</bo-tabs-trigger></bo-tabs-list>
+  <bo-tabs-content value="overview">Project overview.</bo-tabs-content>
+  <bo-tabs-content value="activity">Recent project activity.</bo-tabs-content>
+</bo-tabs>`;
 </script>
 
 # Tabs
@@ -37,7 +42,15 @@ const verticalExample = `<bo-tabs v-model="active" orientation="vertical" activa
   <bo-tabs v-model="active"><bo-tabs-list aria-label="Project sections"><bo-tabs-trigger value="overview">Overview</bo-tabs-trigger><bo-tabs-trigger value="activity">Activity</bo-tabs-trigger></bo-tabs-list><bo-tabs-content value="overview">Project overview.</bo-tabs-content><bo-tabs-content value="activity">Recent project activity.</bo-tabs-content></bo-tabs>
 </ExampleFrame>
 
-## Orientation and Activation
+## Line variant
+
+Set `variant="line"` on `bo-tabs-list` to remove the background and to mark the active tab with a line.
+
+<ExampleFrame :code="lineExample">
+  <bo-tabs v-model="active"><bo-tabs-list variant="line" aria-label="Project pages"><bo-tabs-trigger value="overview">Overview</bo-tabs-trigger><bo-tabs-trigger value="activity">Activity</bo-tabs-trigger></bo-tabs-list><bo-tabs-content value="overview">Project overview.</bo-tabs-content><bo-tabs-content value="activity">Recent project activity.</bo-tabs-content></bo-tabs>
+</ExampleFrame>
+
+## Orientation and activation
 
 `orientation` changes the tab-list direction and arrow-key navigation. `activationMode="automatic"` selects while focus moves; `manual` moves focus without selecting until Enter or Space.
 
@@ -61,7 +74,7 @@ const verticalExample = `<bo-tabs v-model="active" orientation="vertical" activa
 | `orientation`    | `'horizontal' \| 'vertical'` | `horizontal` | Layout and navigation axis.                                               |
 | `activationMode` | `'automatic' \| 'manual'`    | `automatic`  | Focus activation behavior.                                                |
 | `disabled`       | `boolean`                    | `false`      | Disables the tab set.                                                     |
-| `BoTabsList`     | component                    | -            | `tablist`; accepts `ariaLabel`.                                           |
+| `BoTabsList`     | component                    | -            | `tablist`; accepts `ariaLabel` and `variant` (`default` or `line`).       |
 | `BoTabsTrigger`  | component                    | -            | Trigger with required `value` and optional `disabled`, `ariaLabel`.       |
 | `BoTabsContent`  | component                    | -            | Panel with required `value`; `forceMount` keeps inactive content mounted. |
 

@@ -13,6 +13,7 @@
 					:id="id"
 					:data-testid="dataTestId"
 					:data-state="'open'"
+					:data-size="size"
 					:role="role"
 					:aria-modal="true"
 					:aria-label="ariaLabel"
@@ -99,6 +100,7 @@ const props = withDefaults(defineProps<BoAlertDialogProps>(), {
 	cancelText: () => ALERT_DIALOG_MANIFEST.defaults.cancelText,
 	showCancel: () => ALERT_DIALOG_MANIFEST.defaults.showCancel,
 	variant: () => ALERT_DIALOG_MANIFEST.defaults.variant,
+	size: () => ALERT_DIALOG_MANIFEST.defaults.size,
 	closeOnEscape: () => ALERT_DIALOG_MANIFEST.defaults.closeOnEscape,
 	showClose: () => ALERT_DIALOG_MANIFEST.defaults.showClose,
 	closeAriaLabel: () => ALERT_DIALOG_MANIFEST.defaults.closeAriaLabel,
@@ -116,6 +118,7 @@ const descriptionId = computed(() => `${props.id}-description`);
 const panelClasses = computed(() =>
 	mergeTwClasses(
 		ALERT_DIALOG_MANIFEST.styles.panel,
+		ALERT_DIALOG_MANIFEST.styles.size[props.size],
 		ALERT_DIALOG_MANIFEST.styles.variant[props.variant || ALERT_DIALOG_MANIFEST.defaults.variant],
 	),
 );

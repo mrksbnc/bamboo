@@ -98,4 +98,9 @@ describe('BoSwitch', () => {
 
 		expect((wrapper.find('button').element as HTMLButtonElement).style.backgroundColor).toBe('');
 	});
+
+	it('exposes its size to the styles', () => {
+		expect(mount(BoSwitch).attributes('data-size')).toBe('default');
+		expect(mount(BoSwitch, { props: { size: 'sm' } }).attributes('data-size')).toBe('sm');
+	});
 });

@@ -147,6 +147,7 @@ export {
 	type BoTabsValue,
 	type BoTabsOrientation,
 	type BoTabsActivationMode,
+	type BoTabsListVariant,
 	type BoTabsProps,
 	type BoTabsListProps,
 	type BoTabsTriggerProps,

@@ -2,6 +2,7 @@
 	<div
 		:data-testid="dataTestId"
 		:data-orientation="orientation"
+		:data-size="size"
 		:class="SWITCH_MANIFEST.styles.base"
 	>
 		<button
@@ -59,6 +60,7 @@ const props = withDefaults(defineProps<BoSwitchProps>(), {
 	id: () => generateComponentId('switch'),
 	dataTestId: () => generateDataTestId('switch'),
 	orientation: () => SWITCH_MANIFEST.defaults.orientation,
+	size: () => SWITCH_MANIFEST.defaults.size,
 	role: () => SWITCH_MANIFEST.defaults.role,
 });
 

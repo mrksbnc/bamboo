@@ -9,6 +9,10 @@ export const TABS_MANIFEST = {
 			horizontal: 'bo-tabs__list--horizontal',
 			vertical: 'bo-tabs__list--vertical',
 		},
+		listVariant: {
+			default: 'bo-tabs__list--default',
+			line: 'bo-tabs__list--line',
+		},
 		trigger: 'bo-tabs__trigger',
 		triggerActive: 'bo-tabs__trigger--active',
 		content: 'bo-tabs__content',
@@ -16,5 +20,6 @@ export const TABS_MANIFEST = {
 	defaults: {
 		orientation: 'horizontal',
 		activationMode: 'automatic',
+		listVariant: 'default',
 	},
 } as const satisfies TabsManifest;

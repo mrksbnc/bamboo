@@ -49,10 +49,6 @@ const props = withDefaults(defineProps<BoBadgeProps>(), {
 	cursor: () => BADGE_MANIFEST.defaults.cursor,
 });
 
-const isOutlineKind = computed<boolean>(() => {
-	return props.kind === 'outline';
-});
-
 const hasPrefixIcon = computed<boolean>(() => {
 	return !!props.prefixIcon && props.prefixIcon !== 'none';
 });
@@ -85,9 +81,9 @@ const variantClass = computed<string>(() => {
 
 	const variant = props.variant || 'primary';
 
-	return isOutlineKind.value
-		? BADGE_MANIFEST.styles.variants.outline[variant]
-		: BADGE_MANIFEST.styles.variants.filled[variant];
+	const kind = !props.kind || props.kind === 'default' ? 'filled' : props.kind;
+
+	return BADGE_MANIFEST.styles.variants[kind][variant];
 });
 
 const classValues = computed<string>(() => {
@@ -117,7 +113,11 @@ const styleValues = computed<StyleValue>(() => {
 		}
 	}
 
-	if (props.customColor && props.kind !== 'outline') {
+	if (props.customColor && (props.kind === 'ghost' || props.kind === 'link')) {
+		style.color = getValidOrFallbackColorFromStr(props.customTextColor ?? props.customColor);
+	}
+
+	if (props.customColor && (!props.kind || props.kind === 'default')) {
 		style.backgroundColor = getValidOrFallbackColorFromStr(props.customColor);
 	}
 

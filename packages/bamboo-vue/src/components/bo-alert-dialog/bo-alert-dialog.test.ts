@@ -45,4 +45,12 @@ describe('BoAlertDialog', () => {
 		expect(wrapper.emitted('cancel')).toHaveLength(1);
 		wrapper.unmount();
 	});
+
+	it('applies the size of the panel', () => {
+		const wrapper = mount(BoAlertDialog, { props: { open: true, title: 'Connect?', size: 'sm' } });
+		const panel = document.body.querySelector('[data-slot="alert-dialog-content"]');
+
+		expect(panel?.classList.contains('bo-alert-dialog--size-sm')).toBe(true);
+		wrapper.unmount();
+	});
 });

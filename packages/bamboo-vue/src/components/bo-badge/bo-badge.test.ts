@@ -225,4 +225,16 @@ describe('BoBadge', () => {
 		expect(icons[0]!.props('icon')).toBe('zap');
 		expect(icons[0]!.classes()).toContain('bo-badge__icon');
 	});
+
+	it('colours the text of a ghost or link badge with the custom colour', () => {
+		(['ghost', 'link'] as const).forEach((kind) => {
+			const plain = mount(BoBadge, { props: { label: 'Test', kind } });
+			expect(plain.classes()).toContain(`bo-badge--${kind}-primary`);
+
+			const custom = mount(BoBadge, { props: { label: 'Test', kind, customColor: '#123456' } });
+			const style = (custom.element as HTMLElement).style;
+			expect(style.color).toBe('rgb(18, 52, 86)');
+			expect(style.backgroundColor).toBe('');
+		});
+	});
 });

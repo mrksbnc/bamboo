@@ -19,12 +19,17 @@ export const ALERT_DIALOG_MANIFEST = {
 			default: 'bo-alert-dialog--default',
 			destructive: 'bo-alert-dialog--destructive',
 		},
+		size: {
+			default: 'bo-alert-dialog--size-default',
+			sm: 'bo-alert-dialog--size-sm',
+		},
 	},
 	defaults: {
 		confirmText: 'Continue',
 		cancelText: 'Cancel',
 		showCancel: true,
 		variant: 'default',
+		size: 'default',
 		closeOnEscape: false,
 		showClose: false,
 		closeAriaLabel: 'Close',

@@ -23,6 +23,15 @@ const example = `<div class="flex items-center gap-3">
   />
   <span>{{ result }}</span>
 </div>`;
+const smallOpen = ref(false);
+const smallExample = `<bo-button kind="outline" @click="smallOpen = true">Connect accessory</bo-button>
+<bo-alert-dialog
+  v-model:open="smallOpen"
+  size="sm"
+  title="Connect the accessory?"
+  description="The accessory can then read the battery level."
+  confirm-text="Connect"
+/>`;
 const destructiveExample = `<bo-button variant="destructive" @click="destructiveOpen = true">Delete project</bo-button>
 <bo-alert-dialog
   v-model:open="destructiveOpen"
@@ -70,6 +79,21 @@ If the action destroys data, set `variant="destructive"`. The title and the conf
   />
 </ExampleFrame>
 
+## Small size
+
+For a short question, set `size="sm"`. The panel is narrower, the text is centred, and both buttons have the same width.
+
+<ExampleFrame :code="smallExample">
+  <bo-button kind="outline" @click="smallOpen = true">Connect accessory</bo-button>
+  <bo-alert-dialog
+    v-model:open="smallOpen"
+    size="sm"
+    title="Connect the accessory?"
+    description="The accessory can then read the battery level."
+    confirm-text="Connect"
+  />
+</ExampleFrame>
+
 ## Accessibility
 
 - The panel has `role="alertdialog"` and `aria-modal="true"`. The title labels the panel and the description describes it.
@@ -91,6 +115,7 @@ If the action destroys data, set `variant="destructive"`. The title and the conf
 | `cancelText`      | `string`                             | `Cancel`      | The label of the cancel button.                                                            |
 | `showCancel`      | `boolean`                            | `true`        | If `true`, the footer shows a cancel button.                                               |
 | `variant`         | `default \| destructive`             | `default`     | The visual emphasis of the title and the confirm button.                                   |
+| `size`            | `default \| sm`                      | `default`     | The size of the panel. `sm` is narrower and centres the text.                              |
 | `closeOnEscape`   | `boolean`                            | `false`       | If `true`, pressing Escape cancels the alert dialog.                                       |
 | `showClose`       | `boolean`                            | `false`       | If `true`, the alert dialog shows a close button that cancels it.                          |
 | `closeAriaLabel`  | `string`                             | `Close`       | The accessible name of the close button.                                                   |
