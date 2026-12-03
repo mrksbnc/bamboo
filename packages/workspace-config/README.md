@@ -1,6 +1,6 @@
 # @workspace/config
 
-Shared TypeScript configurations for the Bamboo monorepo.
+Shared TypeScript and Vitest configurations for the Bamboo monorepo.
 
 ## Available Configurations
 
@@ -19,6 +19,10 @@ Configuration for Vue.js applications, components, and libraries with declaratio
 ### `tsconfig.vitest.json`
 
 Configuration for Vitest test files.
+
+### `vitest.base.ts`
+
+The Vitest settings that every package shares: the jsdom environment and the coverage reporters. Merge it into the `vitest.config.ts` of the package.
 
 ## Usage
 

@@ -1,5 +1,5 @@
 {
-	"extends": "../../packages/workspace-config/tsconfig.vue.json",
+	"extends": "@workspace/config/tsconfig.vue.json",
 	"compilerOptions": {
 		"types": ["node"]
 	},

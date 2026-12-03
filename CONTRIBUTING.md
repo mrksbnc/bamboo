@@ -11,17 +11,31 @@ pnpm install
 pnpm build        # builds core + vue + docs
 ```
 
-You need Node.js 22 or later and the pnpm version in the `packageManager`
+You need Node.js 22.22.2 or later, or the current long-term support version, and the pnpm version in the `packageManager`
 field of `package.json`. Install pnpm with `npm install -g pnpm` or your
 system package manager; Corepack isn't bundled with Node.js 25 and later.
 
 ## Repository layout
 
-| Path                   | Purpose                                                               |
-| ---------------------- | --------------------------------------------------------------------- |
-| `packages/bamboo-core` | Definitions (`Bo*Props`), manifests (`*_MANIFEST`), shared style maps |
-| `packages/bamboo-vue`  | Vue SFCs consuming the manifests                                      |
-| `packages/bamboo-docs` | VitePress documentation                                               |
+| Path                        | Purpose                                                               |
+| --------------------------- | --------------------------------------------------------------------- |
+| `packages/bamboo-core`      | Definitions (`Bo*Props`), manifests (`*_MANIFEST`), shared style maps |
+| `packages/bamboo-vue`       | Vue SFCs consuming the manifests                                      |
+| `packages/bamboo-docs`      | VitePress documentation                                               |
+| `packages/workspace-config` | TypeScript and Vitest settings that the packages share                |
+
+## Dependencies
+
+Declare a dependency where it's used:
+
+- A tool that one package uses goes in the `devDependencies` of that package.
+- A tool that several packages use, such as Vite, Vitest, TypeScript, and
+  Tailwind CSS, goes in the root `package.json`, once.
+- A package that source files in several packages import, such as Vue, goes in
+  the `catalog` of `pnpm-workspace.yaml`. Each package that imports it refers
+  to it as `catalog:`.
+- `@mrksbnc/bamboo-vue` has no `dependencies`. Vue is its only peer
+  dependency; everything else is bundled.
 
 ## Adding a component
 
