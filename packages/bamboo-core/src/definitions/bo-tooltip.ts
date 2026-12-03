@@ -1,5 +1,5 @@
 import { HTMLAttributes } from 'vue';
-import { ComponentManifest } from '../manifests/types.js';
+import { ComponentManifest, ManifestDefaults } from '../manifests/types.js';
 
 export type BoTooltipPlacement =
 	| 'top'
@@ -77,7 +77,7 @@ export interface BoTooltipProps {
 	role?: HTMLAttributes['role'];
 }
 
-type BoTooltipManifestDefaults = Pick<
+type BoTooltipManifestDefaults = ManifestDefaults<
 	BoTooltipProps,
 	'placement' | 'trigger' | 'showDelay' | 'hideDelay' | 'offset' | 'arrow' | 'role'
 >;

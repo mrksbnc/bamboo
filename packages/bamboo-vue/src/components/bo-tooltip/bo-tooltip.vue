@@ -42,7 +42,13 @@ import { useDismiss } from '../../composables/internal/use-dismiss';
 import { useFloating } from '../../composables/internal/use-floating';
 
 const props = withDefaults(defineProps<BoTooltipProps>(), {
-	...TOOLTIP_MANIFEST.defaults,
+	placement: () => TOOLTIP_MANIFEST.defaults.placement,
+	trigger: () => TOOLTIP_MANIFEST.defaults.trigger,
+	showDelay: () => TOOLTIP_MANIFEST.defaults.showDelay,
+	hideDelay: () => TOOLTIP_MANIFEST.defaults.hideDelay,
+	offset: () => TOOLTIP_MANIFEST.defaults.offset,
+	arrow: () => TOOLTIP_MANIFEST.defaults.arrow,
+	role: () => TOOLTIP_MANIFEST.defaults.role,
 });
 
 const emit = defineEmits<{

@@ -57,7 +57,7 @@ export function createDrawerState(): DrawerState {
 	};
 }
 
-const fallbackDrawerState = createDrawerState();
+const fallbackDrawerState = /* @__PURE__ */ createDrawerState();
 
 export function useDrawer(): DrawerState {
 	return hasInjectionContext()

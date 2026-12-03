@@ -17,7 +17,7 @@ interface OverlayLayer {
 	onKeydown: (event: KeyboardEvent) => void;
 }
 
-const TABBABLE_SELECTOR = [
+const TABBABLE_SELECTOR = /* @__PURE__ */ [
 	'a[href]',
 	'area[href]',
 	'button:not([disabled])',

@@ -32,9 +32,9 @@ import { BoPopover, BoPopoverContent, BoPopoverTrigger } from '../bo-popover';
 const props = withDefaults(defineProps<BoDatePickerProps>(), {
 	id: () => generateComponentId('date-picker'),
 	dataTestId: () => generateDataTestId('date-picker'),
-	placeholder: DATE_PICKER_MANIFEST.defaults.placeholder,
-	locale: DATE_PICKER_MANIFEST.defaults.locale,
-	disabled: DATE_PICKER_MANIFEST.defaults.disabled,
+	placeholder: () => DATE_PICKER_MANIFEST.defaults.placeholder,
+	locale: () => DATE_PICKER_MANIFEST.defaults.locale,
+	disabled: () => DATE_PICKER_MANIFEST.defaults.disabled,
 });
 
 const model = defineModel<Date | undefined>({ default: undefined });

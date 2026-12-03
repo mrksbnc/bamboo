@@ -25,8 +25,8 @@ import BoCalendarView from '../bo-calendar/bo-calendar-view.vue';
 withDefaults(defineProps<BoRangeCalendarProps>(), {
 	id: () => generateComponentId('range-calendar'),
 	dataTestId: () => generateDataTestId('range-calendar'),
-	locale: RANGE_CALENDAR_MANIFEST.defaults.locale,
-	numberOfMonths: RANGE_CALENDAR_MANIFEST.defaults.numberOfMonths,
+	locale: () => RANGE_CALENDAR_MANIFEST.defaults.locale,
+	numberOfMonths: () => RANGE_CALENDAR_MANIFEST.defaults.numberOfMonths,
 });
 
 const model = defineModel<BoDateRange>({

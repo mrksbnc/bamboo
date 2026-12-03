@@ -19,7 +19,7 @@ export const navigationMenuTriggerKey = Symbol(
 ) as InjectionKey<NavigationMenuTriggerContext>;
 
 export const defaultNavigationMenuContext: NavigationMenuContext = {
-	activeId: ref(null),
+	activeId: /* @__PURE__ */ ref(null),
 	open: () => undefined,
 	close: () => undefined,
 	toggle: () => undefined,
