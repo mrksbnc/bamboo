@@ -44,7 +44,7 @@ describe('BoTable', () => {
 			},
 		});
 		expect((wrapper.element as HTMLElement).style.gridTemplateColumns).toBe(
-			'max-content 60fr 120px minmax(0, 1fr) auto max-content',
+			'max-content 60fr 120px minmax(0px, 1fr) auto max-content',
 		);
 		for (const row of wrapper.findAll('[role="row"]')) {
 			expect((row.element as HTMLElement).style.gridTemplateColumns).toBe('');

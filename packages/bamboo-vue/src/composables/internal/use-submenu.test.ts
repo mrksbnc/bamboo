@@ -74,11 +74,11 @@ describe('useSubmenu', () => {
 	});
 
 	it('opens to the other side if it does not fit', async () => {
-		vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(
-			function (this: HTMLElement) {
-				return this.getAttribute('role') === 'menu' ? rect(0, 200) : rect(900, 1000);
-			},
-		);
+		vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (
+			this: HTMLElement,
+		) {
+			return this.getAttribute('role') === 'menu' ? rect(0, 200) : rect(900, 1000);
+		});
 		window.innerWidth = 1024;
 		const wrapper = mountSub();
 		await wrapper.get('button').trigger('click');
