@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils';
-import { describe, expect, it } from 'vitest';
-import { defineComponent } from 'vue';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { defineComponent, nextTick } from 'vue';
 import { BoIcon } from '../bo-icon';
 import BoSidebarContent from './bo-sidebar-content.vue';
 import BoSidebarGroupAction from './bo-sidebar-group-action.vue';
@@ -121,5 +121,194 @@ describe('BoSidebar', () => {
 		const wrapper = mount(BoSidebarGroupAction, { props: { label: 'Add project', icon: 'plus' } });
 		expect(wrapper.attributes('aria-label')).toBe('Add project');
 		expect(wrapper.find('.bamboo-plus').exists()).toBe(true);
+	});
+
+	describe('icon mode', () => {
+		afterEach(() => {
+			document.body.innerHTML = '';
+		});
+
+		function mountIconSidebar(side = 'left') {
+			return mount(
+				defineComponent({
+					components: { BoSidebar, BoSidebarMenuItem, BoSidebarProvider },
+					setup: () => ({ side }),
+					template:
+						'<bo-sidebar-provider collapsed><bo-sidebar id="nav" :side="side" collapsible collapse-mode="icon"><bo-sidebar-menu-item href="#" icon="home" label="Home" /></bo-sidebar></bo-sidebar-provider>',
+				}),
+				{ attachTo: document.body },
+			);
+		}
+
+		it('keeps a strip with the icons and the accessible names', () => {
+			const wrapper = mountIconSidebar();
+			const aside = wrapper.get('aside');
+			expect(aside.classes()).toContain('bo-sidebar--icon');
+			expect(aside.classes()).not.toContain('bo-sidebar--collapsed');
+			expect(aside.attributes('style')).toContain('3rem');
+			expect(wrapper.get('a').text()).toBe('Home');
+			wrapper.unmount();
+		});
+
+		it('hides a top sidebar instead', () => {
+			const wrapper = mountIconSidebar('top');
+			expect(wrapper.get('aside').classes()).toContain('bo-sidebar--collapsed');
+			wrapper.unmount();
+		});
+
+		it('names the icon under the pointer until Escape', async () => {
+			const wrapper = mountIconSidebar();
+			await nextTick();
+			await wrapper.get('a').trigger('mouseenter');
+			const tooltip = document.querySelector('[data-slot="sidebar-tooltip"]');
+			expect(tooltip?.textContent).toContain('Home');
+			expect(tooltip?.getAttribute('aria-hidden')).toBe('true');
+			document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+			await nextTick();
+			expect(document.querySelector('[data-slot="sidebar-tooltip"]')).toBeNull();
+			wrapper.unmount();
+		});
+
+		it('shows no tooltip while the labels are visible', async () => {
+			const wrapper = mount(BoSidebarMenuItem, { props: { label: 'Home', href: '#' } });
+			await wrapper.get('a').trigger('mouseenter');
+			expect(document.querySelector('[data-slot="sidebar-tooltip"]')).toBeNull();
+		});
+	});
+
+	describe('shortcut', () => {
+		function press(target: EventTarget, init: KeyboardEventInit): KeyboardEvent {
+			const event = new KeyboardEvent('keydown', { bubbles: true, cancelable: true, ...init });
+			target.dispatchEvent(event);
+			return event;
+		}
+
+		it('toggles the sidebar with Control or Command', () => {
+			const wrapper = mount(BoSidebarProvider, { props: { shortcut: 'b' } });
+			expect(press(window, { key: 'b' }).defaultPrevented).toBe(false);
+			expect(press(window, { key: 'b', ctrlKey: true, shiftKey: true }).defaultPrevented).toBe(
+				false,
+			);
+			expect(press(window, { key: 'B', ctrlKey: true }).defaultPrevented).toBe(true);
+			press(window, { key: 'b', metaKey: true });
+			expect(wrapper.emitted('update:collapsed')).toEqual([[true], [false]]);
+			wrapper.unmount();
+			expect(press(window, { key: 'b', ctrlKey: true }).defaultPrevented).toBe(false);
+		});
+
+		it('listens to no key by default', () => {
+			const wrapper = mount(BoSidebarProvider);
+			expect(press(window, { key: 'b', ctrlKey: true }).defaultPrevented).toBe(false);
+			wrapper.unmount();
+		});
+
+		it('leaves the key to a text editor', () => {
+			const wrapper = mount(BoSidebarProvider, { props: { shortcut: 'b' } });
+			const editor = document.createElement('div');
+			Object.defineProperty(editor, 'isContentEditable', { value: true });
+			document.body.append(editor);
+			expect(press(editor, { key: 'b', ctrlKey: true }).defaultPrevented).toBe(false);
+			editor.remove();
+			wrapper.unmount();
+		});
+	});
+
+	describe('small screens', () => {
+		let matches = true;
+		let notify: () => void = () => {};
+
+		function mountMobile(template: string) {
+			matches = true;
+			vi.stubGlobal('matchMedia', () => ({
+				get matches() {
+					return matches;
+				},
+				addEventListener: (_: string, listener: () => void) => {
+					notify = listener;
+				},
+				removeEventListener: () => {},
+			}));
+			return mount(
+				defineComponent({
+					components: {
+						BoSidebar,
+						BoSidebarMenuItem,
+						BoSidebarProvider,
+						BoSidebarTrigger,
+					},
+					template,
+				}),
+				{ attachTo: document.body },
+			);
+		}
+
+		const template =
+			'<bo-sidebar-provider><bo-sidebar id="nav" collapsible aria-label="Pages" class="mine"><bo-sidebar-menu-item href="#" label="Home" /></bo-sidebar><bo-sidebar-trigger id="trigger" /></bo-sidebar-provider>';
+		const sheet = () => document.querySelector<HTMLElement>('[role="dialog"]');
+
+		afterEach(() => {
+			vi.unstubAllGlobals();
+			document.body.innerHTML = '';
+		});
+
+		it('opens the sidebar as a sheet and returns focus on Escape', async () => {
+			const wrapper = mountMobile(template);
+			await nextTick();
+			await nextTick();
+			const trigger = wrapper.get<HTMLElement>('#trigger');
+			expect(wrapper.find('aside').exists()).toBe(false);
+			expect(trigger.attributes('aria-expanded')).toBe('false');
+			expect(trigger.attributes('aria-controls')).toBeUndefined();
+
+			trigger.element.focus();
+			await trigger.trigger('click');
+			await nextTick();
+			expect(sheet()?.id).toBe('nav');
+			expect(sheet()?.getAttribute('aria-label')).toBe('Pages');
+			expect(sheet()?.classList.contains('mine')).toBe(true);
+			expect(document.activeElement).toBe(sheet());
+			expect(trigger.attributes('aria-expanded')).toBe('true');
+			expect(trigger.attributes('aria-controls')).toBe('nav');
+
+			document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', cancelable: true }));
+			await nextTick();
+			expect(trigger.attributes('aria-expanded')).toBe('false');
+			expect(document.activeElement).toBe(trigger.element);
+			wrapper.unmount();
+		});
+
+		it('closes the sheet after a link and when the screen grows', async () => {
+			const wrapper = mountMobile(template);
+			await nextTick();
+			await nextTick();
+			const trigger = wrapper.get('#trigger');
+			await trigger.trigger('click');
+			sheet()?.querySelector('a')?.click();
+			await nextTick();
+			expect(trigger.attributes('aria-expanded')).toBe('false');
+
+			await trigger.trigger('click');
+			matches = false;
+			notify();
+			await nextTick();
+			await nextTick();
+			expect(wrapper.find('aside').exists()).toBe(true);
+			matches = true;
+			notify();
+			await nextTick();
+			await nextTick();
+			expect(trigger.attributes('aria-expanded')).toBe('false');
+			wrapper.unmount();
+		});
+
+		it('keeps the sidebar next to the page with a breakpoint of 0 or without collapsible', async () => {
+			const wrapper = mountMobile(
+				'<div><bo-sidebar-provider :mobile-breakpoint="0"><bo-sidebar collapsible /></bo-sidebar-provider><bo-sidebar-provider><bo-sidebar /></bo-sidebar-provider></div>',
+			);
+			await nextTick();
+			await nextTick();
+			expect(wrapper.findAll('aside')).toHaveLength(2);
+			wrapper.unmount();
+		});
 	});
 });

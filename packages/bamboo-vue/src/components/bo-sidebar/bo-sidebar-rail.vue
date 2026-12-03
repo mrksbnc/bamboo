@@ -4,8 +4,8 @@
 		:data-testid="dataTestId"
 		type="button"
 		:aria-label="label"
-		:aria-expanded="collapsed ? 'false' : 'true'"
-		:aria-controls="sidebarId"
+		:aria-expanded="expanded ? 'true' : 'false'"
+		:aria-controls="isMobile && !expanded ? undefined : sidebarId"
 		:class="SIDEBAR_MANIFEST.styles.rail"
 		@click="toggle"
 	/>
@@ -22,5 +22,5 @@ withDefaults(defineProps<BoSidebarRailProps>(), {
 	dataTestId: () => generateDataTestId('sidebar-rail'),
 	label: 'Toggle sidebar',
 });
-const { collapsed, sidebarId, toggle } = useSidebar();
+const { expanded, isMobile, sidebarId, toggle } = useSidebar();
 </script>

@@ -1,6 +1,7 @@
 <template>
 	<div :class="SIDEBAR_MANIFEST.styles.menuRow">
 		<a
+			ref="rowRef"
 			v-bind="$attrs"
 			:id="id"
 			:data-testid="dataTestId"
@@ -15,6 +16,7 @@
 			<slot />
 		</a>
 		<slot name="action" />
+		<sidebar-tooltip :target="rowRef" :text="tooltip ?? label" />
 	</div>
 </template>
 
@@ -22,11 +24,13 @@
 import type { BoSidebarMenuItemProps } from '@workspace/bamboo-core';
 import { SIDEBAR_MANIFEST } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId } from '@workspace/bamboo-core';
-import { computed } from 'vue';
+import { computed, useTemplateRef } from 'vue';
 import { BoIcon } from '../bo-icon';
+import SidebarTooltip from './sidebar-tooltip.vue';
 
 defineOptions({ inheritAttrs: false });
 
+const rowRef = useTemplateRef<HTMLElement>('rowRef');
 const props = withDefaults(defineProps<BoSidebarMenuItemProps>(), {
 	id: () => generateComponentId('sidebar-menu-item'),
 	dataTestId: () => generateDataTestId('sidebar-menu-item'),

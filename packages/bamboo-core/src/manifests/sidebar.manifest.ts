@@ -11,6 +11,13 @@ export const SIDEBAR_MANIFEST = {
 			top: 'bo-sidebar--top',
 		},
 		collapsed: 'bo-sidebar--collapsed',
+		icon: 'bo-sidebar--icon',
+		collapseModeIcon: 'bo-sidebar--collapse-icon',
+		sheet: {
+			wrapper: 'bo-sidebar__sheet-wrapper',
+			backdrop: 'bo-sidebar__sheet-backdrop',
+			panel: 'bo-sidebar__sheet',
+		},
 		header: 'bo-sidebar__header',
 		content: 'bo-sidebar__content',
 		footer: 'bo-sidebar__footer',
@@ -41,5 +48,11 @@ export const SIDEBAR_MANIFEST = {
 		trigger: 'bo-sidebar__trigger',
 		inset: 'bo-sidebar__inset',
 	},
-	defaults: { side: 'left', collapsible: false },
+	defaults: {
+		side: 'left',
+		collapsible: false,
+		collapseMode: 'hidden',
+		iconWidth: '3rem',
+		mobileWidth: '18rem',
+	},
 } as const satisfies SidebarManifest;

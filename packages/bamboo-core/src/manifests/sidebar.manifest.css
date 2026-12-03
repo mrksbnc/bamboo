@@ -4,7 +4,7 @@
 	}
 
 	.bo-sidebar {
-		@apply relative flex h-full shrink-0 flex-col gap-4 border-bo-sidebar-border bg-bo-sidebar text-bo-sidebar-foreground;
+		@apply relative flex h-full shrink-0 flex-col border-bo-sidebar-border bg-bo-sidebar text-bo-sidebar-foreground;
 	}
 
 	.bo-sidebar--left {
@@ -16,7 +16,15 @@
 	}
 
 	.bo-sidebar--top {
-		@apply h-14 w-full flex-row items-center border-b;
+		@apply h-14 w-full flex-row items-center gap-4 border-b;
+	}
+
+	.bo-sidebar--top .bo-sidebar__menu {
+		@apply w-auto flex-row;
+	}
+
+	.bo-sidebar--top .bo-sidebar__menu-row {
+		@apply w-auto;
 	}
 
 	.bo-sidebar--collapsed {
@@ -27,6 +35,84 @@
 	.bo-sidebar--collapsed > :not(.bo-sidebar__rail),
 	.bo-sidebar--collapsed:not(:has(> .bo-sidebar__rail)) {
 		@apply hidden!;
+	}
+
+	.bo-sidebar--collapse-icon {
+		@apply transition-[width] duration-200 ease-linear;
+	}
+
+	.bo-sidebar--icon .bo-sidebar__content {
+		@apply overflow-hidden;
+	}
+
+	.bo-sidebar--icon .bo-sidebar__group-label-container {
+		@apply -mt-9 opacity-0;
+	}
+
+	.bo-sidebar--icon .bo-sidebar__group-label-container > * {
+		@apply invisible;
+	}
+
+	.bo-sidebar--icon :is(.bo-sidebar__menu-sub, .bo-sidebar__menu-action, .bo-sidebar__menu-badge) {
+		@apply hidden;
+	}
+
+	.bo-sidebar--icon :is(.bo-sidebar__menu-button, .bo-sidebar__menu-item) {
+		@apply size-8;
+	}
+
+	/* Only the icon in front of the label stays. */
+	.bo-sidebar--icon :is(.bo-sidebar__menu-button, .bo-sidebar__menu-item) > :not(:first-child) {
+		@apply sr-only;
+	}
+
+	.bo-sidebar__sheet-wrapper {
+		@apply fixed inset-0 z-50 overflow-hidden;
+	}
+
+	.bo-sidebar__sheet-backdrop {
+		@apply absolute inset-0 bg-bo-overlay;
+	}
+
+	.bo-sidebar__sheet {
+		@apply absolute inset-y-0 start-0 flex max-w-full flex-col border-e border-bo-sidebar-border bg-bo-sidebar text-bo-sidebar-foreground outline-none;
+	}
+
+	.bo-sidebar__sheet[data-side='right'] {
+		@apply start-auto end-0 border-s border-e-0;
+	}
+
+	.bo-sidebar__sheet .bo-sidebar__rail {
+		@apply hidden;
+	}
+
+	.bo-sidebar-sheet-enter-active,
+	.bo-sidebar-sheet-leave-active {
+		@apply transition-opacity duration-300 ease-in-out;
+	}
+
+	.bo-sidebar-sheet-enter-from,
+	.bo-sidebar-sheet-leave-to {
+		@apply opacity-0;
+	}
+
+	.bo-sidebar-sheet-enter-active .bo-sidebar__sheet,
+	.bo-sidebar-sheet-leave-active .bo-sidebar__sheet {
+		@apply transition-transform duration-300 ease-in-out;
+	}
+
+	.bo-sidebar-sheet-enter-from .bo-sidebar__sheet,
+	.bo-sidebar-sheet-leave-to .bo-sidebar__sheet,
+	[dir='rtl'] .bo-sidebar-sheet-enter-from .bo-sidebar__sheet[data-side='right'],
+	[dir='rtl'] .bo-sidebar-sheet-leave-to .bo-sidebar__sheet[data-side='right'] {
+		@apply -translate-x-full;
+	}
+
+	.bo-sidebar-sheet-enter-from .bo-sidebar__sheet[data-side='right'],
+	.bo-sidebar-sheet-leave-to .bo-sidebar__sheet[data-side='right'],
+	[dir='rtl'] .bo-sidebar-sheet-enter-from .bo-sidebar__sheet[data-side='left'],
+	[dir='rtl'] .bo-sidebar-sheet-leave-to .bo-sidebar__sheet[data-side='left'] {
+		@apply translate-x-full;
 	}
 
 	.bo-sidebar__header,
@@ -42,8 +128,17 @@
 		@apply relative flex w-full min-w-0 flex-col gap-1 p-2;
 	}
 
+	/* A group brings its own padding. Other content gets it from the sidebar. */
+	.bo-sidebar__content > .bo-sidebar__group {
+		@apply -mx-2 w-auto;
+	}
+
+	.bo-sidebar__content > :first-child:not(.bo-sidebar__group) {
+		@apply mt-2;
+	}
+
 	.bo-sidebar__group-label-container {
-		@apply flex h-8 shrink-0 items-center rounded-bo-md px-2 text-xs font-medium text-bo-sidebar-foreground/70;
+		@apply flex h-8 shrink-0 items-center rounded-bo-md px-2 text-xs font-medium text-bo-sidebar-foreground/70 transition-[margin,opacity] duration-200 ease-linear;
 	}
 
 	.bo-sidebar__group-label {
@@ -173,6 +268,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+	.bo-sidebar--collapse-icon,
+	.bo-sidebar__sheet,
+	.bo-sidebar__group-label-container,
 	.bo-sidebar__group-content,
 	.bo-sidebar__group-toggle-icon {
 		@apply transition-none;

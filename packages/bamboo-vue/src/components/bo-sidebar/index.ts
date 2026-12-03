@@ -17,10 +17,11 @@ export { default as BoSidebarMenuSubButton } from './bo-sidebar-menu-sub-button.
 export { default as BoSidebarMenuSubItem } from './bo-sidebar-menu-sub-item.vue';
 export { default as BoSidebarRail } from './bo-sidebar-rail.vue';
 export { default as BoSidebarTrigger } from './bo-sidebar-trigger.vue';
-export { useSidebar } from './keys.js';
+export { useSidebar, type SidebarContext } from './keys.js';
 export type {
 	BoSidebarProps,
 	BoSidebarSide,
+	BoSidebarCollapseMode,
 	BoSidebarProviderProps,
 	BoSidebarGroupProps,
 	BoSidebarTriggerProps,

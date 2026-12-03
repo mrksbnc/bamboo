@@ -57,7 +57,7 @@
 				</bo-sidebar-content>
 				<bo-sidebar-footer>
 					<bo-sidebar-menu>
-						<bo-sidebar-menu-button icon="user" label="Bence Markus">
+						<bo-sidebar-menu-button icon="user" label="Account">
 							<bo-icon icon="chevrons_up" size="sm" class="ms-auto" aria-hidden="true" />
 						</bo-sidebar-menu-button>
 					</bo-sidebar-menu>
