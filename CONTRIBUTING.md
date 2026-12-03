@@ -53,6 +53,29 @@ pnpm type-check && pnpm lint && pnpm test && pnpm build && pnpm fmt:check
   cannot silently regress.
 - cspell runs on all sources — add new words to `config/cspell/` dictionaries.
 
+## Visual tests
+
+Visual tests show how each component actually renders. Every file in `packages/bamboo-vue/visual/fixtures/` renders one component in its variants, sizes, and states, using only the library stylesheet. Two suites use these fixtures:
+
+- **Markup snapshots**: `pnpm test` mounts every fixture and compares the HTML with the matching file in `visual/__snapshots__/`.
+- **Screenshots**: Playwright opens every fixture in light and dark mode and compares a screenshot with the baseline in `visual/tests/__screenshots__/`.
+
+To run the screenshot tests, you need Docker. The tests run in the Playwright image that also runs in CI, so that fonts and anti-aliasing match the baselines.
+
+```sh
+cd packages/bamboo-vue
+pnpm test:visual
+```
+
+If you change how a component looks, review the new rendering and then update the baselines:
+
+```sh
+pnpm test:visual --update-snapshots
+pnpm exec vitest run visual -u
+```
+
+To see the fixtures in a browser while you work, run `pnpm visual:dev` and open the URL that Vite prints. When you add a component, add a fixture for it in `visual/fixtures/<name>.vue`. If the component opens an overlay, add one file for each open state, for example `dialog--open.vue`.
+
 ## Commits
 
 Use conventional commits (`feat:`, `fix:`, `chore:`, `docs:`, `refactor:`).

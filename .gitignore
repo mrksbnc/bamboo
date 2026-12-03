@@ -52,3 +52,6 @@ storybook-static
 temp
 ds-ref
 reference
+# Playwright
+test-results/
+playwright-report/

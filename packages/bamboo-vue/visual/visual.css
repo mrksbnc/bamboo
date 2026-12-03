@@ -1,0 +1,42 @@
+/* Declare the layer order first: component styles can be emitted before Tailwind's own layers. */
+@layer theme, base, components, utilities;
+
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+
+@source './**/*.vue';
+@source '../src/components/**/*.{vue,ts}';
+@source '../../bamboo-core/src/manifests/**/*.ts';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+	font-family: 'Inter Variable', sans-serif;
+}
+
+body {
+	@apply m-0 bg-white text-neutral-950;
+}
+
+.dark body {
+	@apply bg-neutral-950 text-neutral-50;
+}
+
+/* Freeze motion so that screenshots are stable. */
+*,
+*::before,
+*::after {
+	animation-duration: 0s !important;
+	animation-delay: 0s !important;
+	transition-duration: 0s !important;
+	transition-delay: 0s !important;
+	caret-color: transparent !important;
+}
+
+.fixture {
+	@apply flex w-[960px] flex-col gap-8 p-8;
+}
+
+.fixture-index {
+	@apply flex flex-col gap-1 p-8;
+}

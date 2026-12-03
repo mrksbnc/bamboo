@@ -1,0 +1,203 @@
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">default, with value, filled variant</h2>
+  <div class="flex flex-wrap items-start gap-4">
+    <div class="w-80">
+      <div class="bo-textarea">
+        <!--v-if-->
+        <div class="bo-textarea__container bo-textarea__container--default bo-textarea__container--variant-default">
+          <!--v-if--><textarea id="textarea-v-0" data-testid="data-testid-textarea-v-1" placeholder="Type your message here." rows="4" class="bo-textarea__field" aria-label="Message"></textarea>
+          <!--v-if-->
+        </div>
+        <!--v-if-->
+      </div>
+    </div>
+    <div class="w-80">
+      <div class="bo-textarea">
+        <!--v-if-->
+        <div class="bo-textarea__container bo-textarea__container--default bo-textarea__container--variant-default">
+          <!--v-if--><textarea id="textarea-v-2" data-testid="data-testid-textarea-v-3" rows="4" class="bo-textarea__field" aria-label="Filled message"></textarea>
+          <!--v-if-->
+        </div>
+        <!--v-if-->
+      </div>
+    </div>
+    <div class="w-80">
+      <div class="bo-textarea">
+        <!--v-if-->
+        <div class="bo-textarea__container bo-textarea__container--default bo-textarea__container--variant-filled">
+          <!--v-if--><textarea id="textarea-v-4" data-testid="data-testid-textarea-v-5" placeholder="Filled variant" rows="4" class="bo-textarea__field" aria-label="Filled variant"></textarea>
+          <!--v-if-->
+        </div>
+        <!--v-if-->
+      </div>
+    </div>
+  </div>
+</section>
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">label, required, description and hint</h2>
+  <div class="flex flex-wrap items-start gap-4">
+    <div class="w-80">
+      <div class="bo-textarea">
+        <div class="bo-textarea__label-container"><label for="textarea-v-6" class="bo-textarea__label"><span id="text-v-8" data-testid="data-testid-text-v-9" role="paragraph" class="bo-text--cursor-default bo-text--line-clamp-none bo-text bo-text--variant-default bo-text--align-left bo-text--sm bo-text--whitespace-normal bo-text--font-sans bo-text--regular bo-text--transform-none">Your message</span><span class="bo-textarea__required">*</span></label><span id="textarea-v-6-description" class="bo-textarea__description">Your message will be copied to the support team.</span></div>
+        <div class="bo-textarea__container bo-textarea__container--default bo-textarea__container--variant-default">
+          <!--v-if--><textarea id="textarea-v-6" data-testid="data-testid-textarea-v-7" placeholder="Type your message here." required="" rows="4" class="bo-textarea__field" aria-describedby="textarea-v-6-description textarea-v-6-helper"></textarea>
+          <!--v-if-->
+        </div><span id="textarea-v-6-helper" data-testid="data-testid-text-v-10" role="paragraph" class="bo-text--cursor-default bo-text--line-clamp-none bo-text bo-text--variant-secondary bo-text--align-left bo-text--sm bo-text--whitespace-normal bo-text--font-sans bo-text--regular bo-text--transform-none bo-textarea__hint">Max. 500 characters.</span>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">states: valid and invalid with error</h2>
+  <div class="flex flex-wrap items-start gap-4">
+    <div class="w-80">
+      <div class="bo-textarea">
+        <div class="bo-textarea__label-container"><label for="textarea-v-11" class="bo-textarea__label"><span id="text-v-13" data-testid="data-testid-text-v-14" role="paragraph" class="bo-text--cursor-default bo-text--line-clamp-none bo-text bo-text--variant-default bo-text--align-left bo-text--sm bo-text--whitespace-normal bo-text--font-sans bo-text--regular bo-text--transform-none">Valid</span>
+            <!--v-if-->
+          </label>
+          <!--v-if-->
+        </div>
+        <div class="bo-textarea__container bo-textarea__container--valid bo-textarea__container--variant-default">
+          <!--v-if--><textarea id="textarea-v-11" data-testid="data-testid-textarea-v-12" rows="4" class="bo-textarea__field" aria-describedby="textarea-v-11-helper"></textarea>
+          <!--v-if-->
+        </div><span id="textarea-v-11-helper" data-testid="data-testid-text-v-15" role="paragraph" class="bo-text--cursor-default bo-text--line-clamp-none bo-text bo-text--variant-secondary bo-text--align-left bo-text--sm bo-text--whitespace-normal bo-text--font-sans bo-text--regular bo-text--transform-none bo-textarea__hint">Looks good.</span>
+      </div>
+    </div>
+    <div class="w-80">
+      <div class="bo-textarea">
+        <div class="bo-textarea__label-container"><label for="textarea-v-16" class="bo-textarea__label"><span id="text-v-18" data-testid="data-testid-text-v-19" role="paragraph" class="bo-text--cursor-default bo-text--line-clamp-none bo-text bo-text--variant-default bo-text--align-left bo-text--sm bo-text--whitespace-normal bo-text--font-sans bo-text--regular bo-text--transform-none">Invalid</span>
+            <!--v-if-->
+          </label>
+          <!--v-if-->
+        </div>
+        <div class="bo-textarea__container bo-textarea__container--invalid bo-textarea__container--variant-default">
+          <!--v-if--><textarea id="textarea-v-16" data-testid="data-testid-textarea-v-17" rows="4" class="bo-textarea__field" aria-describedby="textarea-v-16-helper" aria-invalid="true"></textarea>
+          <!--v-if-->
+        </div>
+        <div id="textarea-v-16-helper" class="bo-textarea__error"><span id="icon-v-20" data-testid="data-testid-icon-v-21" class="bo-icon bo-icon--destructive bo-icon--sm" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-alert-circle"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg></span><span id="text-v-22" data-testid="data-testid-text-v-23" role="paragraph" class="bo-text--cursor-default bo-text--line-clamp-none bo-text bo-text--variant-destructive bo-text--align-left bo-text--sm bo-text--whitespace-normal bo-text--font-sans bo-text--regular bo-text--transform-none">Bio must be at most 40 characters.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">disabled and read-only</h2>
+  <div class="flex flex-wrap items-start gap-4">
+    <div class="w-80">
+      <div class="bo-textarea">
+        <div class="bo-textarea__label-container"><label for="textarea-v-24" class="bo-textarea__label"><span id="text-v-26" data-testid="data-testid-text-v-27" role="paragraph" class="bo-text--cursor-default bo-text--line-clamp-none bo-text bo-text--variant-default bo-text--align-left bo-text--sm bo-text--whitespace-normal bo-text--font-sans bo-text--regular bo-text--transform-none">Disabled</span>
+            <!--v-if-->
+          </label>
+          <!--v-if-->
+        </div>
+        <div class="bo-textarea__container bo-textarea__container--default bo-textarea__container--variant-default">
+          <!--v-if--><textarea id="textarea-v-24" data-testid="data-testid-textarea-v-25" disabled="" rows="4" class="bo-textarea__field"></textarea>
+          <!--v-if-->
+        </div>
+        <!--v-if-->
+      </div>
+    </div>
+    <div class="w-80">
+      <div class="bo-textarea">
+        <div class="bo-textarea__label-container"><label for="textarea-v-28" class="bo-textarea__label"><span id="text-v-30" data-testid="data-testid-text-v-31" role="paragraph" class="bo-text--cursor-default bo-text--line-clamp-none bo-text bo-text--variant-default bo-text--align-left bo-text--sm bo-text--whitespace-normal bo-text--font-sans bo-text--regular bo-text--transform-none">Read-only</span>
+            <!--v-if-->
+          </label>
+          <!--v-if-->
+        </div>
+        <div class="bo-textarea__container bo-textarea__container--default bo-textarea__container--variant-default">
+          <!--v-if--><textarea id="textarea-v-28" data-testid="data-testid-textarea-v-29" readonly="" rows="4" class="bo-textarea__field"></textarea>
+          <!--v-if-->
+        </div>
+        <!--v-if-->
+      </div>
+    </div>
+  </div>
+</section>
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">prefix and suffix icons</h2>
+  <div class="flex flex-wrap items-start gap-4">
+    <div class="w-80">
+      <div class="bo-textarea">
+        <!--v-if-->
+        <div class="bo-textarea__container bo-textarea__container--default bo-textarea__container--variant-default">
+          <div class="bo-textarea__prefix-icon"><span id="icon-v-34" data-testid="data-testid-icon-v-35" class="bo-icon bo-icon--current bo-icon--sm" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-message-square"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span></div><textarea id="textarea-v-32" data-testid="data-testid-textarea-v-33" placeholder="With prefix icon" rows="4" class="bo-textarea__field bo-textarea__field--with-prefix" aria-label="Prefix"></textarea>
+          <!--v-if-->
+        </div>
+        <!--v-if-->
+      </div>
+    </div>
+    <div class="w-80">
+      <div class="bo-textarea">
+        <!--v-if-->
+        <div class="bo-textarea__container bo-textarea__container--default bo-textarea__container--variant-default">
+          <!--v-if--><textarea id="textarea-v-36" data-testid="data-testid-textarea-v-37" placeholder="With suffix icon" rows="4" class="bo-textarea__field bo-textarea__field--with-suffix" aria-label="Suffix"></textarea>
+          <div class="bo-textarea__suffix-icon"><span id="icon-v-38" data-testid="data-testid-icon-v-39" class="bo-icon bo-icon--current bo-icon--sm" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-send"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg></span></div>
+        </div>
+        <!--v-if-->
+      </div>
+    </div>
+  </div>
+</section>
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">rows, resizable, fixed height and max height</h2>
+  <div class="flex flex-wrap items-start gap-4">
+    <div class="w-48">
+      <div class="bo-textarea">
+        <!--v-if-->
+        <div class="bo-textarea__container bo-textarea__container--default bo-textarea__container--variant-default">
+          <!--v-if--><textarea id="textarea-v-40" data-testid="data-testid-textarea-v-41" placeholder="rows=2" rows="2" class="bo-textarea__field" aria-label="Two rows"></textarea>
+          <!--v-if-->
+        </div>
+        <!--v-if-->
+      </div>
+    </div>
+    <div class="w-48">
+      <div class="bo-textarea">
+        <!--v-if-->
+        <div class="bo-textarea__container bo-textarea__container--default bo-textarea__container--variant-default" style="overflow-y: auto;">
+          <!--v-if--><textarea id="textarea-v-42" data-testid="data-testid-textarea-v-43" placeholder="resizable" rows="4" class="bo-textarea__field bo-textarea__field--resizable" aria-label="Resizable" style="overflow-y: auto;"></textarea>
+          <!--v-if-->
+        </div>
+        <!--v-if-->
+      </div>
+    </div>
+    <div class="w-48">
+      <div class="bo-textarea">
+        <!--v-if-->
+        <div class="bo-textarea__container bo-textarea__container--default bo-textarea__container--variant-default" style="height: 160px;">
+          <!--v-if--><textarea id="textarea-v-44" data-testid="data-testid-textarea-v-45" placeholder="height=160" rows="4" class="bo-textarea__field" aria-label="Fixed height" style="height: 160px;"></textarea>
+          <!--v-if-->
+        </div>
+        <!--v-if-->
+      </div>
+    </div>
+    <div class="w-48">
+      <div class="bo-textarea">
+        <!--v-if-->
+        <div class="bo-textarea__container bo-textarea__container--default bo-textarea__container--variant-default" style="max-height: 120px; overflow-y: auto;">
+          <!--v-if--><textarea id="textarea-v-46" data-testid="data-testid-textarea-v-47" rows="4" class="bo-textarea__field" aria-label="Max height" style="max-height: 120px; overflow-y: auto;"></textarea>
+          <!--v-if-->
+        </div>
+        <!--v-if-->
+      </div>
+    </div>
+  </div>
+</section>
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">long text (wrapping and growth)</h2>
+  <div class="flex flex-wrap items-start gap-4">
+    <div class="w-80">
+      <div class="bo-textarea">
+        <div class="bo-textarea__label-container"><label for="textarea-v-48" class="bo-textarea__label"><span id="text-v-50" data-testid="data-testid-text-v-51" role="paragraph" class="bo-text--cursor-default bo-text--line-clamp-none bo-text bo-text--variant-default bo-text--align-left bo-text--sm bo-text--whitespace-normal bo-text--font-sans bo-text--regular bo-text--transform-none">Long content</span>
+            <!--v-if-->
+          </label>
+          <!--v-if-->
+        </div>
+        <div class="bo-textarea__container bo-textarea__container--default bo-textarea__container--variant-default">
+          <!--v-if--><textarea id="textarea-v-48" data-testid="data-testid-textarea-v-49" rows="4" class="bo-textarea__field"></textarea>
+          <!--v-if-->
+        </div>
+        <!--v-if-->
+      </div>
+    </div>
+  </div>
+</section>

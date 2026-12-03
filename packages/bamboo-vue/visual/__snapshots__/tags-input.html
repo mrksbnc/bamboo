@@ -1,0 +1,137 @@
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">empty with placeholder</h2>
+  <div class="flex flex-wrap items-start gap-4">
+    <div class="w-80">
+      <div id="tags-input-v-0" data-testid="data-testid-tags-input-v-1" class="bo-tags-input">
+        <!--v-if-->
+        <div class="bo-tags-input__container">
+          <!--v-if-->
+          <!--v-if--><input id="tags-input-v-0-input" data-testid="data-testid-tags-input-v-1-input" placeholder="Add a tag..." inputmode="text" role="combobox" aria-label="Tags" aria-expanded="false" class="bo-tags-input__input" value="">
+        </div>
+        <!--v-if-->
+      </div>
+    </div>
+  </div>
+</section>
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">with tags</h2>
+  <div class="flex flex-wrap items-start gap-4">
+    <div class="w-80">
+      <div id="tags-input-v-2" data-testid="data-testid-tags-input-v-3" class="bo-tags-input">
+        <!--v-if-->
+        <div class="bo-tags-input__container">
+          <!--v-if-->
+          <div class="bo-tags-input__tags"><span class="bo-tags-input__tag">Vue <button type="button" class="bo-tags-input__remove" aria-label="Remove Vue"> x </button></span><span class="bo-tags-input__tag">React <button type="button" class="bo-tags-input__remove" aria-label="Remove React"> x </button></span><span class="bo-tags-input__tag">Svelte <button type="button" class="bo-tags-input__remove" aria-label="Remove Svelte"> x </button></span></div><input id="tags-input-v-2-input" data-testid="data-testid-tags-input-v-3-input" placeholder="Add framework" inputmode="text" role="combobox" aria-label="Frameworks" aria-expanded="false" class="bo-tags-input__input" value="">
+        </div>
+        <!--v-if-->
+      </div>
+    </div>
+  </div>
+</section>
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">label, required and description</h2>
+  <div class="flex flex-wrap items-start gap-4">
+    <div class="w-80">
+      <div id="tags-input-v-4" data-testid="data-testid-tags-input-v-5" class="bo-tags-input">
+        <div class="bo-tags-input__label-container"><label for="tags-input-v-4-input" class="bo-tags-input__label">Frameworks<span class="bo-tags-input__required">*</span></label></div>
+        <div class="bo-tags-input__container">
+          <!--v-if-->
+          <div class="bo-tags-input__tags"><span class="bo-tags-input__tag">Vue <button type="button" class="bo-tags-input__remove" aria-label="Remove Vue"> x </button></span><span class="bo-tags-input__tag">React <button type="button" class="bo-tags-input__remove" aria-label="Remove React"> x </button></span><span class="bo-tags-input__tag">Svelte <button type="button" class="bo-tags-input__remove" aria-label="Remove Svelte"> x </button></span></div><input id="tags-input-v-4-input" data-testid="data-testid-tags-input-v-5-input" placeholder="Add framework" inputmode="text" role="combobox" aria-describedby="tags-input-v-4-helper" aria-expanded="false" class="bo-tags-input__input" value="">
+        </div>
+        <div class="bo-tags-input__helpers"><span id="tags-input-v-4-helper" class="bo-tags-input__description">Press Enter or type a comma to add a tag.</span></div>
+      </div>
+    </div>
+    <div class="w-80">
+      <div id="tags-input-v-6" data-testid="data-testid-tags-input-v-7" class="bo-tags-input">
+        <div class="bo-tags-input__label-container"><label for="tags-input-v-6-input" class="bo-tags-input__label">Keywords
+            <!--v-if-->
+          </label></div>
+        <div class="bo-tags-input__container">
+          <!--v-if-->
+          <!--v-if--><input id="tags-input-v-6-input" data-testid="data-testid-tags-input-v-7-input" placeholder="Add keyword" inputmode="text" role="combobox" aria-describedby="tags-input-v-6-helper" aria-expanded="false" class="bo-tags-input__input" value="">
+        </div>
+        <div class="bo-tags-input__helpers"><span id="tags-input-v-6-helper" class="bo-tags-input__hint">Up to 5 keywords.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">error</h2>
+  <div class="flex flex-wrap items-start gap-4">
+    <div class="w-80">
+      <div id="tags-input-v-8" data-testid="data-testid-tags-input-v-9" class="bo-tags-input">
+        <div class="bo-tags-input__label-container"><label for="tags-input-v-8-input" class="bo-tags-input__label">Frameworks
+            <!--v-if-->
+          </label></div>
+        <div data-invalid="true" class="bo-tags-input__container bo-tags-input__container--invalid">
+          <!--v-if-->
+          <div class="bo-tags-input__tags"><span class="bo-tags-input__tag">Vue <button type="button" class="bo-tags-input__remove" aria-label="Remove Vue"> x </button></span><span class="bo-tags-input__tag">React <button type="button" class="bo-tags-input__remove" aria-label="Remove React"> x </button></span><span class="bo-tags-input__tag">Svelte <button type="button" class="bo-tags-input__remove" aria-label="Remove Svelte"> x </button></span></div><input id="tags-input-v-8-input" data-testid="data-testid-tags-input-v-9-input" placeholder="Add framework" inputmode="text" role="combobox" aria-describedby="tags-input-v-8-helper" aria-invalid="true" aria-expanded="false" class="bo-tags-input__input" value="">
+        </div>
+        <div class="bo-tags-input__helpers"><span id="tags-input-v-8-helper" class="bo-tags-input__error">Remove at least one framework.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">disabled and read-only</h2>
+  <div class="flex flex-wrap items-start gap-4">
+    <div class="w-80">
+      <div id="tags-input-v-10" data-testid="data-testid-tags-input-v-11" class="bo-tags-input">
+        <div class="bo-tags-input__label-container"><label for="tags-input-v-10-input" class="bo-tags-input__label">Disabled
+            <!--v-if-->
+          </label></div>
+        <div class="bo-tags-input__container">
+          <!--v-if-->
+          <div class="bo-tags-input__tags"><span class="bo-tags-input__tag">Vue <button type="button" class="bo-tags-input__remove" disabled="" aria-label="Remove Vue"> x </button></span><span class="bo-tags-input__tag">React <button type="button" class="bo-tags-input__remove" disabled="" aria-label="Remove React"> x </button></span><span class="bo-tags-input__tag">Svelte <button type="button" class="bo-tags-input__remove" disabled="" aria-label="Remove Svelte"> x </button></span></div><input id="tags-input-v-10-input" data-testid="data-testid-tags-input-v-11-input" placeholder="Disabled" inputmode="text" disabled="" role="combobox" aria-expanded="false" class="bo-tags-input__input" value="">
+        </div>
+        <!--v-if-->
+      </div>
+    </div>
+    <div class="w-80">
+      <div id="tags-input-v-12" data-testid="data-testid-tags-input-v-13" class="bo-tags-input">
+        <div class="bo-tags-input__label-container"><label for="tags-input-v-12-input" class="bo-tags-input__label">Read-only
+            <!--v-if-->
+          </label></div>
+        <div class="bo-tags-input__container">
+          <!--v-if-->
+          <div class="bo-tags-input__tags"><span class="bo-tags-input__tag">Vue <button type="button" class="bo-tags-input__remove" disabled="" aria-label="Remove Vue"> x </button></span><span class="bo-tags-input__tag">React <button type="button" class="bo-tags-input__remove" disabled="" aria-label="Remove React"> x </button></span><span class="bo-tags-input__tag">Svelte <button type="button" class="bo-tags-input__remove" disabled="" aria-label="Remove Svelte"> x </button></span></div><input id="tags-input-v-12-input" data-testid="data-testid-tags-input-v-13-input" placeholder="Read-only" inputmode="text" readonly="" role="combobox" aria-expanded="false" class="bo-tags-input__input" value="">
+        </div>
+        <!--v-if-->
+      </div>
+    </div>
+  </div>
+</section>
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">max tags reached</h2>
+  <div class="flex flex-wrap items-start gap-4">
+    <div class="w-80">
+      <div id="tags-input-v-14" data-testid="data-testid-tags-input-v-15" class="bo-tags-input">
+        <div class="bo-tags-input__label-container"><label for="tags-input-v-14-input" class="bo-tags-input__label">Max 3 tags
+            <!--v-if-->
+          </label></div>
+        <div class="bo-tags-input__container">
+          <!--v-if-->
+          <div class="bo-tags-input__tags"><span class="bo-tags-input__tag">Vue <button type="button" class="bo-tags-input__remove" aria-label="Remove Vue"> x </button></span><span class="bo-tags-input__tag">React <button type="button" class="bo-tags-input__remove" aria-label="Remove React"> x </button></span><span class="bo-tags-input__tag">Svelte <button type="button" class="bo-tags-input__remove" aria-label="Remove Svelte"> x </button></span></div><input id="tags-input-v-14-input" data-testid="data-testid-tags-input-v-15-input" placeholder="Limit reached" inputmode="text" role="combobox" aria-expanded="false" class="bo-tags-input__input" value="">
+        </div>
+        <!--v-if-->
+      </div>
+    </div>
+  </div>
+</section>
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">many and long tags (wrapping)</h2>
+  <div class="flex flex-wrap items-start gap-4">
+    <div class="w-80">
+      <div id="tags-input-v-16" data-testid="data-testid-tags-input-v-17" class="bo-tags-input">
+        <div class="bo-tags-input__label-container"><label for="tags-input-v-16-input" class="bo-tags-input__label">Recipients
+            <!--v-if-->
+          </label></div>
+        <div class="bo-tags-input__container">
+          <!--v-if-->
+          <div class="bo-tags-input__tags"><span class="bo-tags-input__tag">olivia.martin@example.com <button type="button" class="bo-tags-input__remove" aria-label="Remove olivia.martin@example.com"> x </button></span><span class="bo-tags-input__tag">jackson.lee@example.com <button type="button" class="bo-tags-input__remove" aria-label="Remove jackson.lee@example.com"> x </button></span><span class="bo-tags-input__tag">ops <button type="button" class="bo-tags-input__remove" aria-label="Remove ops"> x </button></span><span class="bo-tags-input__tag">a-very-long-distribution-list-name-without-spaces@subsidiary.example.co.uk <button type="button" class="bo-tags-input__remove" aria-label="Remove a-very-long-distribution-list-name-without-spaces@subsidiary.example.co.uk"> x </button></span><span class="bo-tags-input__tag">design <button type="button" class="bo-tags-input__remove" aria-label="Remove design"> x </button></span><span class="bo-tags-input__tag">qa <button type="button" class="bo-tags-input__remove" aria-label="Remove qa"> x </button></span></div><input id="tags-input-v-16-input" data-testid="data-testid-tags-input-v-17-input" placeholder="Add email" inputmode="text" role="combobox" aria-expanded="false" class="bo-tags-input__input" value="">
+        </div>
+        <!--v-if-->
+      </div>
+    </div>
+  </div>
+</section>

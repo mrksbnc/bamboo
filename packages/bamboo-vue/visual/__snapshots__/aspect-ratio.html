@@ -1,0 +1,74 @@
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">ratios (default 16/9, 4/3, 1, 21/9, 9/16)</h2>
+  <div class="flex flex-wrap items-start gap-4 items-start">
+    <div class="w-40">
+      <div id="aspect-ratio-v-0" data-testid="data-testid-aspect-ratio-v-1" class="bo-aspect-ratio" style="padding-bottom: 56.25%;">
+        <div class="bo-aspect-ratio__inner">
+          <div class="flex h-full w-full items-center justify-center rounded-md bg-neutral-200 text-sm text-neutral-700">16 / 9</div>
+        </div>
+      </div>
+    </div>
+    <div class="w-40">
+      <div id="aspect-ratio-v-2" data-testid="data-testid-aspect-ratio-v-3" class="bo-aspect-ratio" style="padding-bottom: 75%;">
+        <div class="bo-aspect-ratio__inner">
+          <div class="flex h-full w-full items-center justify-center rounded-md bg-neutral-200 text-sm text-neutral-700">4 / 3</div>
+        </div>
+      </div>
+    </div>
+    <div class="w-40">
+      <div id="aspect-ratio-v-4" data-testid="data-testid-aspect-ratio-v-5" class="bo-aspect-ratio" style="padding-bottom: 100%;">
+        <div class="bo-aspect-ratio__inner">
+          <div class="flex h-full w-full items-center justify-center rounded-md bg-neutral-200 text-sm text-neutral-700">1 / 1</div>
+        </div>
+      </div>
+    </div>
+    <div class="w-40">
+      <div id="aspect-ratio-v-6" data-testid="data-testid-aspect-ratio-v-7" class="bo-aspect-ratio" style="padding-bottom: 42.857%;">
+        <div class="bo-aspect-ratio__inner">
+          <div class="flex h-full w-full items-center justify-center rounded-md bg-neutral-200 text-sm text-neutral-700">21 / 9</div>
+        </div>
+      </div>
+    </div>
+    <div class="w-40">
+      <div id="aspect-ratio-v-8" data-testid="data-testid-aspect-ratio-v-9" class="bo-aspect-ratio" style="padding-bottom: 177.778%;">
+        <div class="bo-aspect-ratio__inner">
+          <div class="flex h-full w-full items-center justify-center rounded-md bg-neutral-200 text-sm text-neutral-700">9 / 16</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">default ratio (no prop)</h2>
+  <div class="flex flex-wrap items-start gap-4">
+    <div class="w-80">
+      <div id="aspect-ratio-v-10" data-testid="data-testid-aspect-ratio-v-11" class="bo-aspect-ratio" style="padding-bottom: 56.25%;">
+        <div class="bo-aspect-ratio__inner">
+          <div class="flex h-full w-full items-center justify-center rounded-md bg-blue-100 text-sm text-blue-900"> default </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">with image, overflowing content, empty</h2>
+  <div class="flex flex-wrap items-start gap-4">
+    <div class="w-60">
+      <div id="aspect-ratio-v-12" data-testid="data-testid-aspect-ratio-v-13" class="bo-aspect-ratio" style="padding-bottom: 100%;">
+        <div class="bo-aspect-ratio__inner"><img src="/src/components/bo-avatar/avatar.png" alt="Avatar" class="h-full w-full rounded-md object-cover"></div>
+      </div>
+    </div>
+    <div class="w-60">
+      <div id="aspect-ratio-v-14" data-testid="data-testid-aspect-ratio-v-15" class="bo-aspect-ratio" style="padding-bottom: 56.25%;">
+        <div class="bo-aspect-ratio__inner">
+          <div class="rounded-md bg-amber-100 p-2 text-sm text-amber-900"> Overflowing content. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. </div>
+        </div>
+      </div>
+    </div>
+    <div class="w-60 outline outline-dashed outline-neutral-400">
+      <div id="aspect-ratio-v-16" data-testid="data-testid-aspect-ratio-v-17" class="bo-aspect-ratio" style="padding-bottom: 75%;">
+        <div class="bo-aspect-ratio__inner"></div>
+      </div>
+    </div>
+  </div>
+</section>

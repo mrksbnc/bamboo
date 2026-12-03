@@ -1,0 +1,49 @@
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">values (0, 50, 100)</h2>
+  <div class="flex flex-wrap items-start gap-4 flex-col">
+    <div class="w-80">
+      <div id="slider-v-0" data-testid="data-testid-slider-v-1" data-orientation="horizontal" class="bo-slider"><input type="range" class="bo-slider__input" min="0" max="100" step="1" aria-label="Zero" value="0"></div>
+    </div>
+    <div class="w-80">
+      <div id="slider-v-2" data-testid="data-testid-slider-v-3" data-orientation="horizontal" class="bo-slider"><input type="range" class="bo-slider__input" min="0" max="100" step="1" aria-label="Half" value="50"></div>
+    </div>
+    <div class="w-80">
+      <div id="slider-v-4" data-testid="data-testid-slider-v-5" data-orientation="horizontal" class="bo-slider"><input type="range" class="bo-slider__input" min="0" max="100" step="1" aria-label="Full" value="100"></div>
+    </div>
+  </div>
+</section>
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">min, max and step</h2>
+  <div class="flex flex-wrap items-start gap-4 flex-col">
+    <div class="w-80">
+      <div id="slider-v-6" data-testid="data-testid-slider-v-7" data-orientation="horizontal" class="bo-slider"><input type="range" class="bo-slider__input" min="0" max="100" step="25" aria-label="Step 25" value="75"></div>
+    </div>
+    <div class="w-80">
+      <div id="slider-v-8" data-testid="data-testid-slider-v-9" data-orientation="horizontal" class="bo-slider"><input type="range" class="bo-slider__input" min="-10" max="10" step="1" aria-label="Range -10 to 10" value="3"></div>
+    </div>
+  </div>
+</section>
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">disabled</h2>
+  <div class="flex flex-wrap items-start gap-4 flex-col">
+    <div class="w-80">
+      <div id="slider-v-10" data-testid="data-testid-slider-v-11" data-orientation="horizontal" class="bo-slider"><input type="range" class="bo-slider__input" min="0" max="100" step="1" disabled="" aria-label="Disabled" value="40"></div>
+    </div>
+  </div>
+</section>
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">with label</h2>
+  <div class="flex flex-wrap items-start gap-4">
+    <div class="flex w-80 flex-col gap-2"><label id="slider-volume-label" class="text-sm font-medium">Volume</label>
+      <div id="slider-v-12" data-testid="data-testid-slider-v-13" data-orientation="horizontal" class="bo-slider" aria-labelledby="slider-volume-label"><input type="range" class="bo-slider__input" min="0" max="100" step="1" value="30"></div>
+    </div>
+  </div>
+</section>
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">vertical</h2>
+  <div class="flex flex-wrap items-start gap-4">
+    <div id="slider-v-14" data-testid="data-testid-slider-v-15" data-orientation="vertical" class="bo-slider"><input type="range" class="bo-slider__input" min="0" max="100" step="1" aria-label="Vertical low" value="20"></div>
+    <div id="slider-v-16" data-testid="data-testid-slider-v-17" data-orientation="vertical" class="bo-slider"><input type="range" class="bo-slider__input" min="0" max="100" step="1" aria-label="Vertical high" value="80"></div>
+    <div id="slider-v-18" data-testid="data-testid-slider-v-19" data-orientation="vertical" class="bo-slider"><input type="range" class="bo-slider__input" min="0" max="100" step="1" disabled="" aria-label="Vertical disabled" value="80"></div>
+  </div>
+</section>

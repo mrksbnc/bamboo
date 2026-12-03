@@ -22,7 +22,7 @@ export default mergeConfig(
 				reportOnFailure: true,
 			},
 			environment: 'jsdom',
-			exclude: [...configDefaults.exclude],
+			exclude: [...configDefaults.exclude, 'visual/tests/**'],
 			root: fileURLToPath(new URL('./', import.meta.url)),
 		},
 	}),
