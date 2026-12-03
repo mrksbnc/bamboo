@@ -23,7 +23,13 @@ const example = `<div class="grid gap-2">
   <span class="text-sm text-neutral-500">{{ completed ? \`Completed: \${completed}\` : 'Waiting for code' }}</span>
 </div>`;
 const groupExample = `<bo-input-otp v-model="grouped" :group-size="3" label="Sign-in code" />`;
-const passwordExample = `<bo-input-otp v-model="recovery" type="password" :length="4" label="Recovery code" error="The code is incorrect." />`;
+const passwordExample = `<bo-input-otp
+  v-model="recovery"
+  type="password"
+  :length="4"
+  label="Recovery code"
+  error="The code is incorrect."
+/>`;
 </script>
 
 # Input OTP

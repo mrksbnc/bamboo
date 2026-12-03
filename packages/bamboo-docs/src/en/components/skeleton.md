@@ -12,8 +12,14 @@ outline: deep
 <script setup lang="ts">
 import { BoSkeleton } from '@mrksbnc/bamboo-vue';
 
-const basicExample = `<div class="grid gap-3"><bo-skeleton variant="text" width="12rem" height="1rem" /><bo-skeleton variant="rect" width="100%" height="5rem" /></div>`;
-const shapesExample = `<div class="flex items-center gap-4"><bo-skeleton variant="circle" width="3rem" height="3rem" /><bo-skeleton variant="rect" width="8rem" height="3rem" :animated="false" /></div>`;
+const basicExample = `<div class="grid gap-3">
+  <bo-skeleton variant="text" width="12rem" height="1rem" />
+  <bo-skeleton variant="rect" width="100%" height="5rem" />
+</div>`;
+const shapesExample = `<div class="flex items-center gap-4">
+  <bo-skeleton variant="circle" width="3rem" height="3rem" />
+  <bo-skeleton variant="rect" width="8rem" height="3rem" :animated="false" />
+</div>`;
 </script>
 
 # Skeleton

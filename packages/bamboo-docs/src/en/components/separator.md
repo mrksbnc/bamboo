@@ -13,7 +13,11 @@ outline: deep
 import { BoSeparator } from '@mrksbnc/bamboo-vue';
 
 const basicExample = `<div class="grid gap-3"><span>Section one</span><bo-separator /><span>Section two</span></div>`;
-const labeledExample = `<div class="flex items-center gap-4"><span>Navigation</span><bo-separator orientation="vertical" label="or" /><span>Settings</span></div>`;
+const labeledExample = `<div class="flex items-center gap-4">
+  <span>Navigation</span>
+  <bo-separator orientation="vertical" label="or" />
+  <span>Settings</span>
+</div>`;
 </script>
 
 # Separator

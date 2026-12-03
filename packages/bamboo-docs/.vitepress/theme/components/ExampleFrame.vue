@@ -13,7 +13,10 @@ const props = withDefaults(
 	},
 );
 
-const isCodeVisible = ref(false);
+// Shorter examples fit in the folded height, so they're always shown in full.
+const FOLDED_LINES = 5;
+
+const isExpanded = ref(false);
 const isCopied = ref(false);
 const codeId = `example-code-${useId()}`;
 let copiedTimer: ReturnType<typeof setTimeout> | undefined;
@@ -80,6 +83,8 @@ function highlightCode(code: string): string {
 		.join('')}</code></pre>`;
 }
 
+const isFoldable = computed(() => props.code.trim().split(/\r?\n/).length > FOLDED_LINES);
+const isCodeVisible = computed(() => isExpanded.value || !isFoldable.value);
 const highlightedCode = computed(() => highlightCode(props.code));
 
 async function copyCode(): Promise<void> {
@@ -108,15 +113,6 @@ onBeforeUnmount(() => {
 			<slot />
 		</div>
 		<div class="example-frame-code" data-slot="code" :data-expanded="isCodeVisible">
-			<div
-				:id="codeId"
-				:data-lang="lang"
-				class="example-frame-code-highlight"
-				role="region"
-				aria-label="Example code"
-				:tabindex="isCodeVisible ? 0 : -1"
-				v-html="highlightedCode"
-			></div>
 			<div v-if="isCodeVisible" class="example-frame-toolbar">
 				<button
 					type="button"
@@ -127,22 +123,32 @@ onBeforeUnmount(() => {
 					{{ isCopied ? 'Copied' : 'Copy' }}
 				</button>
 				<button
+					v-if="isFoldable"
 					type="button"
 					class="example-frame-copy-button"
 					:aria-controls="codeId"
 					aria-expanded="true"
-					@click="isCodeVisible = false"
+					@click="isExpanded = false"
 				>
 					Hide code
 				</button>
 			</div>
-			<div v-else class="example-frame-code-fade">
+			<div
+				:id="codeId"
+				:data-lang="lang"
+				class="example-frame-code-highlight"
+				role="region"
+				aria-label="Example code"
+				:tabindex="isCodeVisible ? 0 : -1"
+				v-html="highlightedCode"
+			></div>
+			<div v-if="!isCodeVisible" class="example-frame-code-fade">
 				<button
 					type="button"
 					class="example-frame-code-button"
 					:aria-controls="codeId"
 					aria-expanded="false"
-					@click="isCodeVisible = true"
+					@click="isExpanded = true"
 				>
 					View code
 				</button>
