@@ -21,8 +21,8 @@ import BoCalendarView from './bo-calendar-view.vue';
 const props = withDefaults(defineProps<BoCalendarProps>(), {
 	id: () => generateComponentId('calendar'),
 	dataTestId: () => generateDataTestId('calendar'),
-	locale: CALENDAR_MANIFEST.defaults.locale,
-	disabled: CALENDAR_MANIFEST.defaults.disabled,
+	locale: () => CALENDAR_MANIFEST.defaults.locale,
+	disabled: () => CALENDAR_MANIFEST.defaults.disabled,
 });
 
 const emit = defineEmits<{

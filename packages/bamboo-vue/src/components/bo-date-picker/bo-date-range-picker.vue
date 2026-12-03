@@ -27,9 +27,9 @@ import BoRangeCalendar from './bo-range-calendar.vue';
 const props = withDefaults(defineProps<BoDateRangePickerProps>(), {
 	id: () => generateComponentId('date-range-picker'),
 	dataTestId: () => generateDataTestId('date-range-picker'),
-	placeholder: DATE_RANGE_PICKER_MANIFEST.defaults.placeholder,
-	locale: DATE_RANGE_PICKER_MANIFEST.defaults.locale,
-	disabled: DATE_RANGE_PICKER_MANIFEST.defaults.disabled,
+	placeholder: () => DATE_RANGE_PICKER_MANIFEST.defaults.placeholder,
+	locale: () => DATE_RANGE_PICKER_MANIFEST.defaults.locale,
+	disabled: () => DATE_RANGE_PICKER_MANIFEST.defaults.disabled,
 });
 
 const model = defineModel<BoDateRange>({

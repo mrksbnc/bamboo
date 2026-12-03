@@ -45,13 +45,13 @@
 		"name": "import { BoButton } from slim",
 		"path": "dist/slim.es.js",
 		"import": "{ BoButton }",
-		"limit": "18 kB"
+		"limit": "10 kB"
 	},
 	{
 		"name": "import { BoInput, BoSelect, BoCheckbox, BoSwitch } from slim",
 		"path": "dist/slim.es.js",
 		"import": "{ BoInput, BoSelect, BoCheckbox, BoSwitch }",
-		"limit": "20 kB"
+		"limit": "13 kB"
 	},
 	{
 		"name": "import * from slim",

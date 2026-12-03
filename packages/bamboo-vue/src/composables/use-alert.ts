@@ -14,7 +14,7 @@ export interface AlertMessage extends AlertOptions {
 	id: string;
 }
 
-const activeAlerts = ref<AlertMessage[]>([]);
+const activeAlerts = /* @__PURE__ */ ref<AlertMessage[]>([]);
 const timers = new Map<string, ReturnType<typeof setTimeout>>();
 let nextId = 0;
 

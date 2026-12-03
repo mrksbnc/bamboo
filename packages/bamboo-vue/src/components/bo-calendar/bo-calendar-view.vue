@@ -133,8 +133,8 @@ interface CalendarDay {
 
 const props = withDefaults(defineProps<CalendarViewProps>(), {
 	numberOfMonths: 1,
-	locale: CALENDAR_MANIFEST.defaults.locale,
-	disabled: CALENDAR_MANIFEST.defaults.disabled,
+	locale: () => CALENDAR_MANIFEST.defaults.locale,
+	disabled: () => CALENDAR_MANIFEST.defaults.disabled,
 });
 
 const emit = defineEmits<{

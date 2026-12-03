@@ -93,7 +93,7 @@ export function createToastState(): ToastState {
 	return { toasts: readonly(activeToasts), show, dismiss, pause, resume, clear };
 }
 
-const fallbackToastState = createToastState();
+const fallbackToastState = /* @__PURE__ */ createToastState();
 
 export function useToast(): ToastState {
 	return hasInjectionContext() ? inject(TOAST_STATE_KEY, fallbackToastState) : fallbackToastState;

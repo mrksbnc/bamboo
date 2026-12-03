@@ -2,7 +2,7 @@ import type { Icon } from '@workspace/bamboo-core';
 import { shallowReactive } from 'vue';
 import { ICON_SOURCE } from './icon-source.js';
 
-const registeredIcons = shallowReactive(new Map<Icon, string>());
+const registeredIcons = /* @__PURE__ */ shallowReactive(new Map<Icon, string>());
 
 /**
  * Makes icons available to every component that renders an icon by its name.

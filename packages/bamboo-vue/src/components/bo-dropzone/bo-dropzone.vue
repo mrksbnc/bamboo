@@ -85,7 +85,7 @@ import { BoIcon } from '../bo-icon';
 const props = withDefaults(defineProps<BoDropzoneProps>(), {
 	id: () => generateComponentId('dropzone'),
 	dataTestId: () => generateDataTestId('dropzone'),
-	label: DROPZONE_MANIFEST.defaults.label,
+	label: () => DROPZONE_MANIFEST.defaults.label,
 });
 const emit = defineEmits<{
 	(event: 'change', files: File[]): void;
