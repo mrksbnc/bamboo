@@ -5,6 +5,7 @@
 			:href="disabled ? undefined : href"
 			:aria-current="active ? 'page' : undefined"
 			:data-active="active ? 'true' : undefined"
+			:aria-disabled="disabled ? 'true' : undefined"
 			:data-disabled="disabled ? 'true' : undefined"
 			:class="SIDEBAR_MANIFEST.styles.menuSubItem"
 			>{{ label }}<slot

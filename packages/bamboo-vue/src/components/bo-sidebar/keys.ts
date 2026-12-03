@@ -1,24 +1,31 @@
-import { inject, type InjectionKey, type Ref } from 'vue';
+import { inject, ref, type InjectionKey, type Ref } from 'vue';
 
 export interface SidebarContext {
 	collapsed: Ref<boolean>;
+	/** Id of the sidebar element, for `aria-controls`. */
+	sidebarId: Ref<string | undefined>;
 	toggle: () => void;
 	setCollapsed: (value: boolean) => void;
 }
 
 export const sidebarContextKey = Symbol('sidebar-context') as InjectionKey<SidebarContext>;
 
-const fallbackCollapsed = { value: false } as Ref<boolean>;
-const fallbackContext: SidebarContext = {
-	collapsed: fallbackCollapsed,
-	toggle: () => {
-		fallbackCollapsed.value = !fallbackCollapsed.value;
-	},
-	setCollapsed: (value) => {
-		fallbackCollapsed.value = value;
-	},
-};
+export function createSidebarContext(collapsed: Ref<boolean>): SidebarContext {
+	function setCollapsed(value: boolean): void {
+		collapsed.value = value;
+	}
 
+	function toggle(): void {
+		setCollapsed(!collapsed.value);
+	}
+
+	return { collapsed, sidebarId: ref(), toggle, setCollapsed };
+}
+
+/**
+ * Returns the state of the nearest `BoSidebarProvider` or `BoSidebar`. Outside of both, the state
+ * belongs to the calling component alone and changes no sidebar.
+ */
 export function useSidebar(): SidebarContext {
-	return inject(sidebarContextKey, fallbackContext);
+	return inject(sidebarContextKey, () => createSidebarContext(ref(false)), true);
 }

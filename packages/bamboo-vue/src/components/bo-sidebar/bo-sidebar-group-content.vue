@@ -2,6 +2,7 @@
 	<div
 		:id="id"
 		:data-testid="dataTestId"
+		:inert="!open || undefined"
 		:data-state="open ? 'open' : 'closed'"
 		:class="SIDEBAR_MANIFEST.styles.groupContent"
 	>

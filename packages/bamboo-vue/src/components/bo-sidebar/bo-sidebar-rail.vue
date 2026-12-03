@@ -3,12 +3,12 @@
 		:id="id"
 		:data-testid="dataTestId"
 		type="button"
-		aria-label="Toggle sidebar"
+		:aria-label="label"
+		:aria-expanded="collapsed ? 'false' : 'true'"
+		:aria-controls="sidebarId"
 		:class="SIDEBAR_MANIFEST.styles.rail"
 		@click="toggle"
-	>
-		<span :class="SIDEBAR_MANIFEST.styles.visuallyHidden">Toggle sidebar</span>
-	</button>
+	/>
 </template>
 
 <script setup lang="ts">
@@ -20,6 +20,7 @@ import { useSidebar } from './keys.js';
 withDefaults(defineProps<BoSidebarRailProps>(), {
 	id: () => generateComponentId('sidebar-rail'),
 	dataTestId: () => generateDataTestId('sidebar-rail'),
+	label: 'Toggle sidebar',
 });
-const { toggle } = useSidebar();
+const { collapsed, sidebarId, toggle } = useSidebar();
 </script>

@@ -1,3 +1,4 @@
+export { default as BoSidebarProvider } from './bo-sidebar-provider.vue';
 export { default as BoSidebar } from './bo-sidebar.vue';
 export { default as BoSidebarHeader } from './bo-sidebar-header.vue';
 export { default as BoSidebarContent } from './bo-sidebar-content.vue';
@@ -20,6 +21,9 @@ export { useSidebar } from './keys.js';
 export type {
 	BoSidebarProps,
 	BoSidebarSide,
+	BoSidebarProviderProps,
+	BoSidebarGroupProps,
+	BoSidebarTriggerProps,
 	BoSidebarMenuButtonProps,
 	BoSidebarMenuItemProps,
 	BoSidebarGroupActionProps,

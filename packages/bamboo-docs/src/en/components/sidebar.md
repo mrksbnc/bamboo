@@ -11,7 +11,6 @@ outline: deep
 
 <script setup lang="ts">
 import {
-  BoButton,
   BoSidebar,
   BoSidebarContent,
   BoSidebarFooter,
@@ -23,7 +22,10 @@ import {
   BoSidebarMenuButton,
   BoSidebarMenuItem,
   BoSidebarMenuSub,
+  BoSidebarMenuAction,
   BoSidebarMenuSubItem,
+  BoSidebarProvider,
+  BoSidebarTrigger,
 } from '@mrksbnc/bamboo-vue';
 import { ref } from 'vue';
 
@@ -75,18 +77,26 @@ const groupExample = `<bo-sidebar aria-label="Projects">
   </bo-sidebar-content>
 </bo-sidebar>`;
 
-const collapseExample = `<bo-sidebar v-model:collapsed="collapsed" collapsible aria-label="Workspace">
-  <bo-sidebar-content>
-    <bo-sidebar-menu>
-      <bo-sidebar-menu-item href="#" icon="home" label="Dashboard" active />
-    </bo-sidebar-menu>
-  </bo-sidebar-content>
-</bo-sidebar>
-<bo-sidebar-inset>
-  <bo-button kind="outline" variant="secondary" :aria-expanded="!collapsed" @click="collapsed = !collapsed">
-    Toggle sidebar
-  </bo-button>
-</bo-sidebar-inset>`;
+const collapseExample = `<bo-sidebar-provider v-model:collapsed="collapsed" class="h-64">
+  <bo-sidebar collapsible aria-label="Workspace">
+    <bo-sidebar-content>
+      <bo-sidebar-menu>
+        <bo-sidebar-menu-item href="#" icon="home" label="Dashboard" active />
+      </bo-sidebar-menu>
+    </bo-sidebar-content>
+  </bo-sidebar>
+  <bo-sidebar-inset>
+    <bo-sidebar-trigger />
+  </bo-sidebar-inset>
+</bo-sidebar-provider>`;
+
+const actionExample = `<bo-sidebar-menu>
+  <bo-sidebar-menu-item href="#" icon="folder" label="Website">
+    <template #action>
+      <bo-sidebar-menu-action icon="more_horizontal" label="Website options" show-on-hover />
+    </template>
+  </bo-sidebar-menu-item>
+</bo-sidebar-menu>`;
 
 const sideExample = `<bo-sidebar-inset>Page content</bo-sidebar-inset>
 <bo-sidebar side="right" width="12rem" aria-label="Inspector">
@@ -164,13 +174,29 @@ A group has a label and its own menu. Set `collapsible` to let people close the 
   </div>
 </ExampleFrame>
 
+## Menu actions
+
+Use the `action` slot of `bo-sidebar-menu-item` or `bo-sidebar-menu-button` for a second control in the same row. The slot renders next to the link or button, not inside it. Set `show-on-hover` to hide the action until the row is hovered or focused. Touch screens always show it.
+
+<ExampleFrame :code="actionExample">
+  <div class="flex h-32 w-64 overflow-hidden rounded-lg border p-2">
+    <bo-sidebar-menu>
+      <bo-sidebar-menu-item href="#" icon="folder" label="Website">
+        <template #action>
+          <bo-sidebar-menu-action icon="more_horizontal" label="Website options" show-on-hover />
+        </template>
+      </bo-sidebar-menu-item>
+    </bo-sidebar-menu>
+  </div>
+</ExampleFrame>
+
 ## Collapse the sidebar
 
-Set `collapsible` and bind `v-model:collapsed`. A collapsed sidebar is hidden, including everything inside it, so keep the control that opens it outside of the sidebar.
+Put the sidebar and the page in a `bo-sidebar-provider`, and set `collapsible` on the sidebar. The provider holds the state, so `bo-sidebar-trigger` and `useSidebar()` work anywhere inside it. Bind `v-model:collapsed` on the provider to read or set the state.
 
 <ExampleFrame :code="collapseExample">
-  <div class="flex h-64 w-full overflow-hidden rounded-lg border">
-    <bo-sidebar v-model:collapsed="collapsed" collapsible aria-label="Workspace">
+  <bo-sidebar-provider v-model:collapsed="collapsed" class="h-64 overflow-hidden rounded-lg border">
+    <bo-sidebar collapsible aria-label="Workspace">
       <bo-sidebar-content>
         <bo-sidebar-menu>
           <bo-sidebar-menu-item href="#" icon="home" label="Dashboard" active />
@@ -178,14 +204,14 @@ Set `collapsible` and bind `v-model:collapsed`. A collapsed sidebar is hidden, i
       </bo-sidebar-content>
     </bo-sidebar>
     <bo-sidebar-inset>
-      <bo-button kind="outline" variant="secondary" :aria-expanded="!collapsed" @click="collapsed = !collapsed">
-        Toggle sidebar
-      </bo-button>
+      <bo-sidebar-trigger />
     </bo-sidebar-inset>
-  </div>
+  </bo-sidebar-provider>
 </ExampleFrame>
 
-`bo-sidebar-trigger`, `bo-sidebar-rail`, and `useSidebar()` read the state from the `bo-sidebar` they're inside. Outside of it, for example in `bo-sidebar-inset`, they don't change the sidebar.
+Place the trigger outside of the sidebar. A collapsed sidebar hides everything inside it except `bo-sidebar-rail`, a thin strip along the edge that opens and closes the sidebar on click. The rail must be a direct child of `bo-sidebar`. It isn't shown on small screens or in a `top` sidebar.
+
+Without a provider, bind `v-model:collapsed` on `bo-sidebar` itself and toggle the value from your own control. Inside a provider, `collapsed` on `bo-sidebar` has no effect.
 
 ## Side and width
 
@@ -210,10 +236,21 @@ Set `side` to `left`, `right`, or `top`, and `width` to any CSS length. `width` 
 - `bo-sidebar` renders an `aside` and `bo-sidebar-menu` a `nav`. Give each sidebar a unique `aria-label`.
 - `bo-sidebar-inset` renders the `main` landmark. Use one on a page.
 - An active link has `aria-current="page"`. An active `bo-sidebar-menu-button` only looks active, so set `aria-pressed` or `aria-current` on it yourself.
-- Set `label` on `bo-sidebar-menu-action`. Otherwise its accessible name is "Menu action".
+- Controls without visible text have an English accessible name by default. Set `label` on `bo-sidebar-menu-action`, `bo-sidebar-group-action`, `bo-sidebar-trigger`, and `bo-sidebar-rail` to replace it.
+- The button of a collapsible group takes its name from the group label. Set `toggle-label` to use another name. It has `aria-expanded` and `aria-controls`.
+- The content of a closed group is `inert`, so it can't receive focus.
+- `bo-sidebar-trigger` and `bo-sidebar-rail` have `aria-expanded` and point to the sidebar with `aria-controls`.
 - `bo-sidebar-menu-sub` renders a `ul`. Put only `bo-sidebar-menu-sub-item` in it.
 
 ## API reference
+
+### BoSidebarProvider props
+
+| Prop         | Type      | Default       | Description                                   |
+| ------------ | --------- | ------------- | --------------------------------------------- |
+| `id`         | `string`  | Autogenerated | Element id.                                   |
+| `dataTestId` | `string`  | Autogenerated | Test id attribute.                            |
+| `collapsed`  | `boolean` | `false`       | Collapsed state, used by `v-model:collapsed`. |
 
 ### BoSidebar props
 
@@ -229,56 +266,69 @@ Set `side` to `left`, `right`, or `top`, and `width` to any CSS length. `width` 
 
 ### Group props
 
-| Component               | Prop          | Type      | Default | Description                           |
-| ----------------------- | ------------- | --------- | ------- | ------------------------------------- |
-| `BoSidebarGroup`        | `label`       | `string`  | -       | Group label.                          |
-| `BoSidebarGroup`        | `collapsible` | `boolean` | `false` | Shows a button that closes the group. |
-| `BoSidebarGroup`        | `open`        | `boolean` | `true`  | Open state, used by `v-model:open`.   |
-| `BoSidebarGroupAction`  | `disabled`    | `boolean` | `false` | Disables the action.                  |
-| `BoSidebarGroupContent` | `open`        | `boolean` | `false` | Shows the content.                    |
+| Component               | Prop          | Type      | Default        | Description                           |
+| ----------------------- | ------------- | --------- | -------------- | ------------------------------------- |
+| `BoSidebarGroup`        | `label`       | `string`  | -              | Group label.                          |
+| `BoSidebarGroup`        | `collapsible` | `boolean` | `false`        | Shows a button that closes the group. |
+| `BoSidebarGroup`        | `toggleLabel` | `string`  | Group label    | Accessible name of that button.       |
+| `BoSidebarGroup`        | `open`        | `boolean` | `true`         | Open state, used by `v-model:open`.   |
+| `BoSidebarGroupAction`  | `label`       | `string`  | `Toggle group` | Accessible name of the action.        |
+| `BoSidebarGroupAction`  | `icon`        | `Icon`    | `chevron_down` | Action icon.                          |
+| `BoSidebarGroupAction`  | `disabled`    | `boolean` | `false`        | Disables the action.                  |
+| `BoSidebarGroupContent` | `open`        | `boolean` | `false`        | Shows the content.                    |
 
 ### Menu props
 
-| Component                | Prop       | Type      | Default | Description                                |
-| ------------------------ | ---------- | --------- | ------- | ------------------------------------------ |
-| `BoSidebarMenuItem`      | `href`     | `string`  | -       | Link target.                               |
-| `BoSidebarMenuItem`      | `label`    | `string`  | -       | Link text.                                 |
-| `BoSidebarMenuItem`      | `icon`     | `Icon`    | -       | Icon before the text.                      |
-| `BoSidebarMenuItem`      | `active`   | `boolean` | `false` | Marks the current page.                    |
-| `BoSidebarMenuItem`      | `disabled` | `boolean` | `false` | Removes the link target.                   |
-| `BoSidebarMenuButton`    | `label`    | `string`  | -       | Button text.                               |
-| `BoSidebarMenuButton`    | `icon`     | `Icon`    | -       | Icon before the text.                      |
-| `BoSidebarMenuButton`    | `active`   | `boolean` | `false` | Shows the active style.                    |
-| `BoSidebarMenuButton`    | `disabled` | `boolean` | `false` | Disables the button.                       |
-| `BoSidebarMenuAction`    | `label`    | `string`  | -       | Accessible name of the action.             |
-| `BoSidebarMenuAction`    | `icon`     | `Icon`    | -       | Action icon.                               |
-| `BoSidebarMenuAction`    | `disabled` | `boolean` | `false` | Disables the action.                       |
-| `BoSidebarMenuSubItem`   | `href`     | `string`  | -       | Link target. Without it, the slot renders. |
-| `BoSidebarMenuSubItem`   | `label`    | `string`  | -       | Link text.                                 |
-| `BoSidebarMenuSubItem`   | `active`   | `boolean` | `false` | Marks the current page.                    |
-| `BoSidebarMenuSubItem`   | `disabled` | `boolean` | `false` | Removes the link target.                   |
-| `BoSidebarMenuSubButton` | `label`    | `string`  | -       | Button text.                               |
-| `BoSidebarMenuSubButton` | `icon`     | `Icon`    | -       | Icon before the text.                      |
-| `BoSidebarMenuSubButton` | `active`   | `boolean` | `false` | Shows the active style.                    |
-| `BoSidebarMenuSubButton` | `disabled` | `boolean` | `false` | Disables the button.                       |
+| Component                | Prop          | Type      | Default       | Description                                |
+| ------------------------ | ------------- | --------- | ------------- | ------------------------------------------ |
+| `BoSidebarMenuItem`      | `href`        | `string`  | -             | Link target.                               |
+| `BoSidebarMenuItem`      | `label`       | `string`  | -             | Link text.                                 |
+| `BoSidebarMenuItem`      | `icon`        | `Icon`    | -             | Icon before the text.                      |
+| `BoSidebarMenuItem`      | `active`      | `boolean` | `false`       | Marks the current page.                    |
+| `BoSidebarMenuItem`      | `disabled`    | `boolean` | `false`       | Removes the link target.                   |
+| `BoSidebarMenuButton`    | `label`       | `string`  | -             | Button text.                               |
+| `BoSidebarMenuButton`    | `icon`        | `Icon`    | -             | Icon before the text.                      |
+| `BoSidebarMenuButton`    | `active`      | `boolean` | `false`       | Shows the active style.                    |
+| `BoSidebarMenuButton`    | `disabled`    | `boolean` | `false`       | Disables the button.                       |
+| `BoSidebarMenuAction`    | `label`       | `string`  | `Menu action` | Accessible name of the action.             |
+| `BoSidebarMenuAction`    | `showOnHover` | `boolean` | `false`       | Hides the action until its row is hovered. |
+| `BoSidebarMenuAction`    | `icon`        | `Icon`    | -             | Action icon.                               |
+| `BoSidebarMenuAction`    | `disabled`    | `boolean` | `false`       | Disables the action.                       |
+| `BoSidebarMenuSubItem`   | `href`        | `string`  | -             | Link target. Without it, the slot renders. |
+| `BoSidebarMenuSubItem`   | `label`       | `string`  | -             | Link text.                                 |
+| `BoSidebarMenuSubItem`   | `active`      | `boolean` | `false`       | Marks the current page.                    |
+| `BoSidebarMenuSubItem`   | `disabled`    | `boolean` | `false`       | Removes the link target.                   |
+| `BoSidebarMenuSubButton` | `label`       | `string`  | -             | Button text.                               |
+| `BoSidebarMenuSubButton` | `icon`        | `Icon`    | -             | Icon before the text.                      |
+| `BoSidebarMenuSubButton` | `active`      | `boolean` | `false`       | Shows the active style.                    |
+| `BoSidebarMenuSubButton` | `disabled`    | `boolean` | `false`       | Disables the button.                       |
+
+### Control props
+
+| Component          | Prop    | Type     | Default          | Description                    |
+| ------------------ | ------- | -------- | ---------------- | ------------------------------ |
+| `BoSidebarTrigger` | `label` | `string` | `Toggle sidebar` | Accessible name of the button. |
+| `BoSidebarRail`    | `label` | `string` | `Toggle sidebar` | Accessible name of the button. |
 
 ### Events
 
-| Component        | Event              | Payload   | Description                               |
-| ---------------- | ------------------ | --------- | ----------------------------------------- |
-| `BoSidebar`      | `update:collapsed` | `boolean` | Emitted when the collapsed state changes. |
-| `BoSidebarGroup` | `update:open`      | `boolean` | Emitted when the group opens or closes.   |
+| Component           | Event              | Payload   | Description                               |
+| ------------------- | ------------------ | --------- | ----------------------------------------- |
+| `BoSidebarProvider` | `update:collapsed` | `boolean` | Emitted when the collapsed state changes. |
+| `BoSidebar`         | `update:collapsed` | `boolean` | Emitted when the collapsed state changes. |
+| `BoSidebarGroup`    | `update:open`      | `boolean` | Emitted when the group opens or closes.   |
 
 ### Slots
 
-Every part has a `default` slot, except `BoSidebarTrigger` and `BoSidebarRail`. `BoSidebarGroup` also has `label` and `action` slots in its header.
+Every part has a `default` slot, except `BoSidebarTrigger` and `BoSidebarRail`. `BoSidebarGroup` also has `label` and `action` slots in its header. `BoSidebarMenuItem` and `BoSidebarMenuButton` have an `action` slot for a control next to the row. The default slot of `BoSidebarProvider` receives `collapsed` and `toggle`.
 
 ### useSidebar
 
-Call `useSidebar()` in a component inside `BoSidebar`.
+Call `useSidebar()` in a component inside `BoSidebarProvider` or `BoSidebar`.
 
 | Property       | Type                       | Description                   |
 | -------------- | -------------------------- | ----------------------------- |
 | `collapsed`    | `Ref<boolean>`             | Current collapsed state.      |
+| `sidebarId`    | `Ref<string \| undefined>` | Id of the sidebar element.    |
 | `toggle`       | `() => void`               | Switches the collapsed state. |
 | `setCollapsed` | `(value: boolean) => void` | Sets the collapsed state.     |

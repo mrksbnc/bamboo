@@ -4,10 +4,10 @@
 		:data-testid="dataTestId"
 		type="button"
 		:disabled="disabled"
+		:aria-label="label"
 		:class="SIDEBAR_MANIFEST.styles.groupAction"
 	>
-		<bo-icon icon="chevron_down" size="xs" aria-hidden="true" />
-		<span :class="SIDEBAR_MANIFEST.styles.visuallyHidden">Toggle group</span>
+		<slot><bo-icon :icon="icon" size="xs" aria-hidden="true" /></slot>
 	</button>
 </template>
 
@@ -21,5 +21,7 @@ withDefaults(defineProps<BoSidebarGroupActionProps>(), {
 	id: () => generateComponentId('sidebar-group-action'),
 	dataTestId: () => generateDataTestId('sidebar-group-action'),
 	disabled: false,
+	label: 'Toggle group',
+	icon: 'chevron_down',
 });
 </script>

@@ -16,36 +16,43 @@
 			<button
 				v-if="collapsible"
 				type="button"
+				:aria-expanded="open ? 'true' : 'false'"
+				:aria-controls="contentId"
+				:aria-label="toggleLabel ?? label ?? 'Toggle group'"
 				:class="SIDEBAR_MANIFEST.styles.groupAction"
 				@click="open = !open"
 			>
-				<bo-icon icon="chevron_down" size="xs" aria-hidden="true" />
-				<span :class="SIDEBAR_MANIFEST.styles.visuallyHidden">Toggle group</span>
+				<bo-icon
+					icon="chevron_down"
+					size="xs"
+					aria-hidden="true"
+					:class="SIDEBAR_MANIFEST.styles.groupToggleIcon"
+				/>
 			</button>
 		</div>
-		<div :data-state="open ? 'open' : 'closed'" :class="SIDEBAR_MANIFEST.styles.groupContent">
+		<div
+			:id="contentId"
+			:inert="!open || undefined"
+			:data-state="open ? 'open' : 'closed'"
+			:class="SIDEBAR_MANIFEST.styles.groupContent"
+		>
 			<div :class="SIDEBAR_MANIFEST.styles.groupContentInner"><slot /></div>
 		</div>
 	</div>
 </template>
 
 <script setup lang="ts">
+import type { BoSidebarGroupProps } from '@workspace/bamboo-core';
 import { SIDEBAR_MANIFEST } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId } from '@workspace/bamboo-core';
+import { computed } from 'vue';
 import { BoIcon } from '../bo-icon';
 
-withDefaults(
-	defineProps<{
-		id?: string;
-		dataTestId?: string;
-		label?: string;
-		collapsible?: boolean;
-	}>(),
-	{
-		id: () => generateComponentId('sidebar-group'),
-		dataTestId: () => generateDataTestId('sidebar-group'),
-		collapsible: false,
-	},
-);
+const props = withDefaults(defineProps<BoSidebarGroupProps>(), {
+	id: () => generateComponentId('sidebar-group'),
+	dataTestId: () => generateDataTestId('sidebar-group'),
+	collapsible: false,
+});
 const open = defineModel<boolean>('open', { default: true });
+const contentId = computed(() => `${props.id}-content`);
 </script>
