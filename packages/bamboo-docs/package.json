@@ -21,7 +21,7 @@
 		"@mrksbnc/bamboo-vue": "workspace:*",
 		"@workspace/bamboo-core": "workspace:*",
 		"@workspace/config": "workspace:*",
-		"vitepress": "2.0.0-alpha.20",
+		"vitepress": "2.0.0-alpha.21",
 		"vitepress-plugin-group-icons": "^1.8.2",
 		"vue": "^3.5.46"
 	}
