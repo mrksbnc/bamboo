@@ -1,4 +1,4 @@
-export { BO_ICON_REGISTRY } from './components/index.js';
+export { BO_BUILT_IN_ICONS, BO_ICON_REGISTRY } from './components/index.js';
 
 export {
 	// Accordion

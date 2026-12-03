@@ -65,6 +65,11 @@
 			"limit": "800 kB"
 		},
 		{
+			"name": "ES module without the icons",
+			"path": "packages/bamboo-vue/dist/slim.es.js",
+			"limit": "75 kB"
+		},
+		{
 			"name": "CSS",
 			"path": "packages/bamboo-vue/dist/lib.css",
 			"limit": "30 kB"

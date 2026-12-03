@@ -16,13 +16,15 @@ export default defineConfig({
 		lib: {
 			formats: ['es'],
 			name: 'bamboo-core',
-			fileName: (format) => `index.${format}.js`,
-			entry: fileURLToPath(new URL('./src/index.ts', import.meta.url)),
+			fileName: (format, entryName) => `${entryName}.${format}.js`,
+			entry: {
+				index: fileURLToPath(new URL('./src/index.ts', import.meta.url)),
+				icons: fileURLToPath(new URL('./src/icons.ts', import.meta.url)),
+			},
 		},
 		rollupOptions: {
 			external: ['vue', 'clsx', 'tailwind-merge'],
 			platform: 'neutral',
-			input: fileURLToPath(new URL('./src/index.ts', import.meta.url)),
 			optimization: {
 				inlineConst: {
 					mode: 'smart',

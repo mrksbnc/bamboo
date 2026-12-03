@@ -42,6 +42,16 @@
 			"import": "./dist/index.es.js",
 			"default": "./dist/index.es.js"
 		},
+		"./slim": {
+			"types": "./dist/slim.d.ts",
+			"import": "./dist/slim.es.js",
+			"default": "./dist/slim.es.js"
+		},
+		"./icons": {
+			"types": "./dist/core/icons.d.ts",
+			"import": "./dist/icons.es.js",
+			"default": "./dist/icons.es.js"
+		},
 		"./lib.css": "./dist/lib.css",
 		"./theme.css": "./dist/theme.css"
 	},
@@ -50,7 +60,7 @@
 		"registry": "https://npm.pkg.github.com/"
 	},
 	"scripts": {
-		"build": "pnpm type-check && vite build --mode production",
+		"build": "pnpm type-check && vite build --mode production && vite build --mode production --config vite.slim.config.ts",
 		"dev": "vite build --watch",
 		"prepack": "pnpm build",
 		"purge": "rm -rf dist .turbo coverage",

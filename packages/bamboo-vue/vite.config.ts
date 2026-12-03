@@ -1,4 +1,4 @@
-import { cpSync, existsSync } from 'node:fs';
+import { cpSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
@@ -36,6 +36,22 @@ function copyCoreTypes(): Plugin {
 	};
 }
 
+/** Each icon is a constant of its own, so bundlers keep only the icons an app imports. */
+function copyIcons(): Plugin {
+	return {
+		name: 'bamboo:copy-icons',
+		apply: 'build',
+		closeBundle() {
+			const source = readFileSync(resolve(coreTypesSourceDir, 'icons.es.js'), 'utf8');
+			// The source map isn't published.
+			writeFileSync(
+				resolve(distDir, 'icons.es.js'),
+				source.replace(/\/\/# sourceMappingURL=.*\s*$/, ''),
+			);
+		},
+	};
+}
+
 /** Apps that use Tailwind CSS import this file to get the `bo-*` theme utilities. */
 function copyThemeCss(): Plugin {
 	return {
@@ -69,6 +85,7 @@ export default defineConfig({
 		}),
 		copyCoreTypes(),
 		copyThemeCss(),
+		copyIcons(),
 	],
 	build: {
 		minify: true,

@@ -14,7 +14,6 @@
 
 <script lang="ts" setup>
 import {
-	BO_ICON_REGISTRY,
 	generateComponentId,
 	generateDataTestId,
 	getValidOrFallbackColorFromStr,
@@ -23,6 +22,7 @@ import {
 	type BoIconProps,
 } from '@workspace/bamboo-core';
 import { computed, type HTMLAttributes, type StyleValue } from 'vue';
+import { resolveIcon } from './icons.js';
 
 const props = withDefaults(defineProps<BoIconProps>(), {
 	id: () => generateComponentId('icon'),
@@ -32,7 +32,7 @@ const props = withDefaults(defineProps<BoIconProps>(), {
 	variant: () => ICON_MANIFEST.defaults.variant,
 });
 
-const component = computed<string>(() => BO_ICON_REGISTRY[props.icon]);
+const component = computed<string>(() => resolveIcon(props.icon));
 
 /** An icon with a name is meaningful unless `decorative` says otherwise. */
 const isDecorative = computed<boolean>(() => {

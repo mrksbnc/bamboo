@@ -30,6 +30,11 @@
 			"import": "./dist/index.es.js",
 			"default": "./dist/index.es.js"
 		},
+		"./icons": {
+			"types": "./dist/icons.d.ts",
+			"import": "./dist/icons.es.js",
+			"default": "./dist/icons.es.js"
+		},
 		"./manifests/*.css": "./src/manifests/*.css",
 		"./package.json": "./package.json"
 	},

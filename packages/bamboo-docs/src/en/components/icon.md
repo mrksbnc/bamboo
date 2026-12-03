@@ -158,6 +158,21 @@ Use `customColor` to set a color that isn't one of the variants. You can use a c
   </div>
 </ExampleFrame>
 
+## Register an icon
+
+Use `registerIcons` to replace an icon, or to make an icon available when you import from the [`slim` entry](/en/guide/getting-started#ship-only-the-icons-you-use). The icon changes everywhere a component renders it.
+
+```ts
+import { registerIcons } from '@mrksbnc/bamboo-vue';
+
+registerIcons({
+	check:
+		'<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor"><path d="M4 12l5 5L20 6" /></svg>',
+});
+```
+
+Components render the source as HTML, so register only SVG that you trust.
+
 ## API reference
 
 ### Props
