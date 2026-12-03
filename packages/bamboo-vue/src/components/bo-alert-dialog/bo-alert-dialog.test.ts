@@ -32,4 +32,17 @@ describe('BoAlertDialog', () => {
 		expect(wrapper.emitted('update:open')?.[0]).toEqual([false]);
 		wrapper.unmount();
 	});
+
+	it('hides the close button unless showClose is true', async () => {
+		const wrapper = mount(BoAlertDialog, {
+			props: { open: true, title: 'Delete item' },
+			global: { components: { BoButton, BoText } },
+		});
+		expect(document.body.querySelector('[data-slot="alert-dialog-close"]')).toBeNull();
+
+		await wrapper.setProps({ showClose: true });
+		(document.body.querySelector('[data-slot="alert-dialog-close"]') as HTMLElement).click();
+		expect(wrapper.emitted('cancel')).toHaveLength(1);
+		wrapper.unmount();
+	});
 });

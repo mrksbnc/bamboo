@@ -19,54 +19,45 @@
 					:aria-labelledby="ariaLabelledBy ?? (title ? titleId : undefined)"
 					:aria-describedby="ariaDescribedBy ?? (description ? descriptionId : undefined)"
 					:data-state="'open'"
+					data-slot="dialog-content"
 					:class="panelClasses"
 					tabindex="-1"
 					ref="panelRef"
-					@keydown.escape.stop.prevent="onEscape"
 				>
-					<div :class="DIALOG_MANIFEST.styles.header" data-slot="dialog-header">
+					<div v-if="hasHeader" :class="DIALOG_MANIFEST.styles.header" data-slot="dialog-header">
 						<slot name="header">
 							<div :class="DIALOG_MANIFEST.styles.headerContent">
 								<bo-icon
 									v-if="dialogIcon"
 									:icon="dialogIcon"
 									:variant="dialogIconVariant"
-									size="sm"
 									:class="DIALOG_MANIFEST.styles.icon"
-									aria-hidden="true"
 								/>
-								<bo-text
+								<h2
 									v-if="title"
 									:id="titleId"
-									font-size="lg"
-									font-weight="semibold"
 									:class="DIALOG_MANIFEST.styles.title"
+									data-slot="dialog-title"
 								>
 									{{ title }}
-								</bo-text>
+								</h2>
 							</div>
 						</slot>
-					</div>
-
-					<bo-button
-						v-if="showClose"
-						kind="ghost"
-						variant="secondary"
-						prefix-icon="x"
-						:aria-label="closeAriaLabel"
-						:class="DIALOG_MANIFEST.styles.close"
-						@click="onClose"
-					/>
-
-					<div :class="DIALOG_MANIFEST.styles.body" data-slot="dialog-body">
-						<bo-text
+						<p
 							v-if="description"
 							:id="descriptionId"
-							font-size="sm"
 							:class="DIALOG_MANIFEST.styles.description"
+							data-slot="dialog-description"
 						>
 							{{ description }}
-						</bo-text>
+						</p>
+					</div>
+
+					<div
+						v-if="$slots['default']"
+						:class="DIALOG_MANIFEST.styles.body"
+						data-slot="dialog-body"
+					>
 						<slot />
 					</div>
 
@@ -77,6 +68,17 @@
 					>
 						<slot name="footer" />
 					</div>
+
+					<button
+						v-if="showClose"
+						type="button"
+						:aria-label="closeAriaLabel"
+						:class="DIALOG_MANIFEST.styles.close"
+						data-slot="dialog-close"
+						@click="onClose"
+					>
+						<bo-icon icon="x" />
+					</button>
 				</div>
 			</div>
 		</Transition>
@@ -94,10 +96,9 @@ import {
 	type BoDialogProps,
 	type Icon,
 } from '@workspace/bamboo-core';
-import { computed, nextTick, onUnmounted, useTemplateRef, watch } from 'vue';
-import { BoButton } from '../bo-button';
+import { computed, useSlots, useTemplateRef } from 'vue';
+import { useOverlay } from '../../composables/internal/use-overlay.js';
 import { BoIcon } from '../bo-icon';
-import { BoText } from '../bo-text';
 
 const props = withDefaults(defineProps<BoDialogProps>(), {
 	id: () => generateComponentId('dialog'),
@@ -122,6 +123,7 @@ defineSlots<{
 	default?: () => unknown;
 }>();
 
+const slots = useSlots();
 const panelRef = useTemplateRef<HTMLElement>('panelRef');
 const dialogIcon = computed<Icon | undefined>(() => {
 	const icons: Partial<Record<BoDialogVariant, Icon>> = {
@@ -138,6 +140,9 @@ const dialogIconVariant = computed<BoIconVariant | undefined>(() => {
 		destructive: 'destructive',
 	};
 	return variants[props.variant || 'default'];
+});
+const hasHeader = computed<boolean>(() => {
+	return Boolean(slots['header'] || props.title || props.description || dialogIcon.value);
 });
 const titleId = computed(() => {
 	return `${props.id}-title`;
@@ -164,30 +169,11 @@ function onBackdropClick(): void {
 	}
 }
 
-function onEscape(): void {
-	if (props.closeOnEscape) {
-		onClose();
-	}
-}
-
-watch(open, async (isOpen) => {
-	if (typeof document === 'undefined') {
-		return;
-	}
-	if (isOpen) {
-		await nextTick();
-		panelRef.value?.focus();
-		document.body.style.overflow = 'hidden';
-	} else {
-		document.body.style.overflow = '';
-	}
-});
-
-onUnmounted(() => {
-	if (typeof document === 'undefined') {
-		return;
-	}
-	document.body.style.overflow = '';
+useOverlay({
+	open,
+	panel: panelRef,
+	closeOnEscape: () => props.closeOnEscape,
+	onEscape: onClose,
 });
 </script>
 

@@ -1,6 +1,6 @@
 ---
 title: Drawer
-description: Present related content in a side panel.
+description: Present related content in a panel that slides in from the edge of the screen.
 category: overlay
 tags: [drawer, overlay]
 ---
@@ -11,7 +11,7 @@ import { BoButton, BoDrawer, BoDrawerViewport, useDrawer } from '@mrksbnc/bamboo
 
 const open = ref(false);
 const leftOpen = ref(false);
-const { show: showManagedDrawer, clear: clearManagedDrawers } = useDrawer();
+const { show, clear } = useDrawer();
 const example = `<bo-button @click="open = true">Open drawer</bo-button>
 <bo-drawer v-model:open="open" title="Project details" description="Review the current project.">
   <p>Drawer body content.</p>
@@ -19,71 +19,97 @@ const example = `<bo-button @click="open = true">Open drawer</bo-button>
     <bo-button @click="open = false">Done</bo-button>
   </template>
 </bo-drawer>`;
-const leftExample = `<bo-drawer v-model:open="leftOpen" side="left" size="sm" title="Navigation">
+const leftExample = `<bo-button variant="secondary" @click="leftOpen = true">Open left drawer</bo-button>
+<bo-drawer v-model:open="leftOpen" side="left" size="sm" title="Navigation">
   <p>Navigation links.</p>
 </bo-drawer>`;
-const managedExample = `const { show, clear } = useDrawer();
-show({ side: 'right', title: 'Managed drawer', description: 'Opened from any component.' });
-clear();
-
+const managedExample = `<div class="flex flex-wrap gap-2">
+  <bo-button @click="show({ title: 'Managed drawer', description: 'Opened from the shared composable.' })">Open managed drawer</bo-button>
+  <bo-button kind="outline" @click="clear">Clear drawers</bo-button>
+</div>
 <bo-drawer-viewport />`;
 </script>
 
 # Drawer
 
-Use `bo-drawer` for navigation, details, or actions that can remain in a side panel.
+`bo-drawer` shows details, a short form or actions in a panel that slides in from an edge of the screen. By default, it slides up from the bottom, shows a handle bar and has rounded top corners. While it's open, it locks the page scroll, keeps keyboard focus inside the panel and closes when you press Escape. When it closes, focus returns to the element that opened it.
 
 ## Usage
 
+Control the drawer with `v-model:open`. The `title` and `description` props render the header, the default slot is the body and the `footer` slot holds the actions.
+
 <ExampleFrame :code="example">
   <bo-button @click="open = true">Open drawer</bo-button>
-  <ClientOnly>
-    <bo-drawer v-model:open="open" title="Project details" description="Review the current project.">
-      <p>Drawer body content.</p>
-      <template #footer>
-        <bo-button @click="open = false">Done</bo-button>
-      </template>
-    </bo-drawer>
-  </ClientOnly>
-</ExampleFrame>
-
-## Shared Drawer State
-
-Use `useDrawer` when a drawer needs to be opened from a component that does not own its template. Mount `bo-drawer-viewport` once in the application shell.
-
-<ExampleFrame :code="managedExample">
-  <div class="flex flex-wrap gap-2">
-    <bo-button @click="showManagedDrawer({ title: 'Managed drawer', description: 'Opened from the shared composable.' })">Open managed drawer</bo-button>
-    <bo-button kind="outline" @click="clearManagedDrawers">Clear drawers</bo-button>
-  </div>
-  <ClientOnly><bo-drawer-viewport /></ClientOnly>
+  <bo-drawer v-model:open="open" title="Project details" description="Review the current project.">
+    <p>Drawer body content.</p>
+    <template #footer>
+      <bo-button @click="open = false">Done</bo-button>
+    </template>
+  </bo-drawer>
 </ExampleFrame>
 
 ## Side and size
 
-Use `side="left"` for navigation and `size="sm"`, `lg`, or `full` for the panel width.
+Set `side` to `top`, `bottom`, `left` or `right`. Top and bottom drawers span the width of the screen and are at most 80% of its height. Left and right drawers fill the height of the screen; `size` sets their maximum width from the `sm` breakpoint up: `sm` is 320px, `default` is 384px, `lg` is 512px and `full` fills the screen.
 
 <ExampleFrame :code="leftExample">
   <bo-button variant="secondary" @click="leftOpen = true">Open left drawer</bo-button>
-  <ClientOnly>
-    <bo-drawer v-model:open="leftOpen" side="left" size="sm" title="Navigation">
-      <p>Navigation links.</p>
-    </bo-drawer>
-  </ClientOnly>
+  <bo-drawer v-model:open="leftOpen" side="left" size="sm" title="Navigation">
+    <p>Navigation links.</p>
+  </bo-drawer>
 </ExampleFrame>
+
+## Shared drawer state
+
+If a component that doesn't own the drawer's template needs to open it, use `useDrawer`. Mount `bo-drawer-viewport` once in the application shell. The `show` function takes the drawer props plus an optional `content` component and returns the id of the new drawer.
+
+<ExampleFrame :code="managedExample">
+  <div class="flex flex-wrap gap-2">
+    <bo-button @click="show({ title: 'Managed drawer', description: 'Opened from the shared composable.' })">Open managed drawer</bo-button>
+    <bo-button kind="outline" @click="clear">Clear drawers</bo-button>
+  </div>
+  <bo-drawer-viewport />
+</ExampleFrame>
+
+## Accessibility
+
+- The panel has `role="dialog"` and `aria-modal="true"`. If you set `title` or `description`, the panel references them with `aria-labelledby` and `aria-describedby`.
+- Tab and Shift+Tab cycle through the focusable elements inside the panel.
+- The handle bar is decorative and hidden from assistive technology. The drawer doesn't support drag gestures, so keep the close button or another way to close it.
 
 ## API
 
-| Prop / event / slot                                         | Type                          | Default          | Description                               |
-| ----------------------------------------------------------- | ----------------------------- | ---------------- | ----------------------------------------- |
-| `id` / `dataTestId`                                         | `string`                      | autogenerated    | Panel attributes.                         |
-| `open`                                                      | `boolean`                     | `false`          | Visibility used by `v-model:open`.        |
-| `side`                                                      | `left \| right`               | `right`          | Panel side.                               |
-| `size`                                                      | `sm \| default \| lg \| full` | `default`        | Panel width.                              |
-| `title` / `description`                                     | `string`                      | -                | Generated header and body content.        |
-| `closeOnBackdrop` / `closeOnEscape`                         | `boolean`                     | `true`           | Close behavior.                           |
-| `showClose` / `closeAriaLabel`                              | `boolean` / `string`          | `true` / `Close` | Close button settings.                    |
-| `role` / `ariaLabel` / `ariaLabelledBy` / `ariaDescribedBy` | native accessibility types    | `dialog` / -     | Panel semantics.                          |
-| `update:open`                                               | event                         | -                | Emitted when the panel state changes.     |
-| `close`                                                     | event                         | -                | Emitted when the drawer requests closing. |
-| `default` / `header` / `footer`                             | slot                          | -                | Body, header, and footer content.         |
+### Props
+
+| Prop              | Type                                 | Default       | Description                                                                                |
+| ----------------- | ------------------------------------ | ------------- | ------------------------------------------------------------------------------------------ |
+| `id`              | `string`                             | Autogenerated | The id of the drawer panel.                                                                |
+| `dataTestId`      | `string`                             | Autogenerated | The `data-testid` of the drawer panel.                                                     |
+| `open`            | `boolean`                            | `false`       | If `true`, the drawer is open. Use it with `v-model:open`.                                 |
+| `title`           | `string`                             | -             | The title in the generated header.                                                         |
+| `description`     | `string`                             | -             | The description below the title.                                                           |
+| `side`            | `top \| bottom \| left \| right`     | `bottom`      | The edge of the screen that the drawer slides in from.                                     |
+| `size`            | `sm \| default \| lg \| full`        | `default`     | The maximum width of a left or right drawer. Top and bottom drawers ignore it.             |
+| `closeOnBackdrop` | `boolean`                            | `true`        | If `true`, a click on the backdrop closes the drawer.                                      |
+| `closeOnEscape`   | `boolean`                            | `true`        | If `true`, pressing Escape closes the drawer.                                              |
+| `showClose`       | `boolean`                            | `true`        | If `true`, the drawer shows a close button in its top-right corner.                        |
+| `closeAriaLabel`  | `string`                             | `Close`       | The accessible name of the close button.                                                   |
+| `role`            | `HTMLAttributes['role']`             | `dialog`      | The ARIA role of the panel.                                                                |
+| `ariaLabel`       | `HTMLAttributes['aria-label']`       | -             | The accessible name of the panel, if no visible title labels it.                           |
+| `ariaLabelledBy`  | `HTMLAttributes['aria-labelledby']`  | -             | The id of the element that labels the panel. It overrides the generated title id.          |
+| `ariaDescribedBy` | `HTMLAttributes['aria-describedby']` | -             | The id of the element that describes the panel. It overrides the generated description id. |
+
+### Events
+
+| Event         | Payload   | Description                                  |
+| ------------- | --------- | -------------------------------------------- |
+| `update:open` | `boolean` | The drawer emits it when it opens or closes. |
+| `close`       | -         | The drawer emits it when it closes.          |
+
+### Slots
+
+| Name      | Description                                     |
+| --------- | ----------------------------------------------- |
+| `default` | The body of the drawer.                         |
+| `header`  | The content that replaces the generated title.  |
+| `footer`  | The footer content, usually the action buttons. |

@@ -18,41 +18,38 @@
 					:aria-label="ariaLabel"
 					:aria-labelledby="ariaLabelledBy ?? (title ? titleId : undefined)"
 					:aria-describedby="ariaDescribedBy ?? (description ? descriptionId : undefined)"
+					data-slot="alert-dialog-content"
 					:class="panelClasses"
 					tabindex="-1"
 					ref="panelRef"
-					@keydown.escape.stop.prevent="onEscape"
 				>
 					<div :class="ALERT_DIALOG_MANIFEST.styles.header" data-slot="alert-dialog-header">
-						<bo-text
+						<h2
 							v-if="title"
 							:id="titleId"
-							font-size="lg"
-							font-weight="semibold"
 							:class="ALERT_DIALOG_MANIFEST.styles.title"
+							data-slot="alert-dialog-title"
 						>
 							{{ title }}
-						</bo-text>
+						</h2>
+						<p
+							v-if="description"
+							:id="descriptionId"
+							:class="ALERT_DIALOG_MANIFEST.styles.description"
+							data-slot="alert-dialog-description"
+						>
+							{{ description }}
+						</p>
 						<slot name="header" />
 					</div>
 
-					<bo-button
-						kind="ghost"
-						prefix-icon="x"
-						:aria-label="closeAriaLabel"
-						:class="ALERT_DIALOG_MANIFEST.styles.close"
-						@click="onCancel"
-					/>
-
-					<bo-text
-						v-if="description"
-						:id="descriptionId"
-						font-size="sm"
-						:class="ALERT_DIALOG_MANIFEST.styles.description"
+					<div
+						v-if="$slots['default']"
+						:class="ALERT_DIALOG_MANIFEST.styles.body"
+						data-slot="alert-dialog-body"
 					>
-						{{ description }}
-					</bo-text>
-					<slot />
+						<slot />
+					</div>
 
 					<div :class="ALERT_DIALOG_MANIFEST.styles.footer" data-slot="alert-dialog-footer">
 						<bo-button v-if="showCancel" kind="outline" @click="onCancel">
@@ -65,6 +62,17 @@
 							{{ confirmText }}
 						</bo-button>
 					</div>
+
+					<button
+						v-if="showClose"
+						type="button"
+						:aria-label="closeAriaLabel"
+						:class="ALERT_DIALOG_MANIFEST.styles.close"
+						data-slot="alert-dialog-close"
+						@click="onCancel"
+					>
+						<bo-icon icon="x" />
+					</button>
 				</div>
 			</div>
 		</Transition>
@@ -79,9 +87,10 @@ import {
 	mergeTwClasses,
 	type BoAlertDialogProps,
 } from '@workspace/bamboo-core';
-import { computed, nextTick, onUnmounted, ref, watch } from 'vue';
+import { computed, useTemplateRef } from 'vue';
+import { useOverlay } from '../../composables/internal/use-overlay.js';
 import { BoButton } from '../bo-button';
-import { BoText } from '../bo-text';
+import { BoIcon } from '../bo-icon';
 
 const props = withDefaults(defineProps<BoAlertDialogProps>(), {
 	id: () => generateComponentId('alert-dialog'),
@@ -91,6 +100,7 @@ const props = withDefaults(defineProps<BoAlertDialogProps>(), {
 	showCancel: () => ALERT_DIALOG_MANIFEST.defaults.showCancel,
 	variant: () => ALERT_DIALOG_MANIFEST.defaults.variant,
 	closeOnEscape: () => ALERT_DIALOG_MANIFEST.defaults.closeOnEscape,
+	showClose: () => ALERT_DIALOG_MANIFEST.defaults.showClose,
 	closeAriaLabel: () => ALERT_DIALOG_MANIFEST.defaults.closeAriaLabel,
 	role: () => ALERT_DIALOG_MANIFEST.defaults.role,
 });
@@ -100,7 +110,7 @@ const emit = defineEmits<{ confirm: []; cancel: []; close: [] }>();
 
 defineSlots<{ header?: () => unknown; default?: () => unknown }>();
 
-const panelRef = ref<HTMLElement>();
+const panelRef = useTemplateRef<HTMLElement>('panelRef');
 const titleId = computed(() => `${props.id}-title`);
 const descriptionId = computed(() => `${props.id}-description`);
 const panelClasses = computed(() =>
@@ -114,7 +124,9 @@ function close(event: 'confirm' | 'cancel'): void {
 	open.value = false;
 	if (event === 'confirm') {
 		emit('confirm');
-	} else emit('cancel');
+	} else {
+		emit('cancel');
+	}
 	emit('close');
 }
 
@@ -126,24 +138,11 @@ function onCancel(): void {
 	close('cancel');
 }
 
-function onEscape(): void {
-	if (props.closeOnEscape) {
-		onCancel();
-	}
-}
-
-watch(open, async (isOpen) => {
-	if (isOpen) {
-		await nextTick();
-		panelRef.value?.focus();
-		document.body.style.overflow = 'hidden';
-	} else {
-		document.body.style.overflow = '';
-	}
-});
-
-onUnmounted(() => {
-	document.body.style.overflow = '';
+useOverlay({
+	open,
+	panel: panelRef,
+	closeOnEscape: () => props.closeOnEscape,
+	onEscape: onCancel,
 });
 </script>
 

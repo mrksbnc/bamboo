@@ -1,23 +1,15 @@
 @layer components {
 	.bo-modal-backdrop {
-		@apply fixed inset-0 z-50 bg-black/80;
-	}
-
-	.bo-modal-backdrop[data-state='open'] {
-		@apply animate-in fade-in-0;
-	}
-
-	.bo-modal-backdrop[data-state='closed'] {
-		@apply animate-out fade-out-0;
+		@apply fixed inset-0 z-50 bg-bo-overlay;
 	}
 
 	.bo-modal-wrapper {
-		@apply fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6;
+		@apply fixed inset-0 z-50 flex items-center justify-center overflow-hidden p-4;
 	}
 
 	.bo-modal-enter-active,
 	.bo-modal-leave-active {
-		@apply transition-[opacity,transform] duration-200 ease-[ease];
+		@apply transition-opacity duration-200 ease-out;
 	}
 
 	.bo-modal-enter-from,
@@ -25,88 +17,71 @@
 		@apply opacity-0;
 	}
 
+	.bo-modal-enter-active .bo-modal-panel,
+	.bo-modal-leave-active .bo-modal-panel {
+		@apply transition-transform duration-200 ease-out;
+	}
+
 	.bo-modal-enter-from .bo-modal-panel,
 	.bo-modal-leave-to .bo-modal-panel {
 		@apply scale-95;
 	}
 
+	/* The panel never grows past the viewport; the body scrolls instead. */
 	.bo-modal-panel {
-		@apply relative grid w-full max-w-sm gap-4 overflow-hidden rounded-lg border p-6 shadow-lg outline-none transition-all duration-200 sm:max-w-lg;
-		@apply max-h-[90vh] border-neutral-200 bg-white;
-	}
-
-	.dark .bo-modal-panel {
-		@apply border-neutral-800 bg-neutral-900;
-	}
-
-	.bo-modal-panel[data-state='open'] {
-		@apply animate-in fade-in-0 zoom-in-95;
-	}
-
-	.bo-modal-panel[data-state='closed'] {
-		@apply animate-out fade-out-0 zoom-out-95;
+		@apply relative flex max-h-[calc(100dvh-2rem)] w-full flex-col gap-4 rounded-bo-lg border border-bo-border bg-bo-background p-6 text-bo-foreground shadow-lg outline-none;
 	}
 
 	.bo-modal-panel--sm {
-		@apply max-w-sm;
+		@apply sm:max-w-sm;
 	}
 
 	.bo-modal-panel--default {
-		@apply sm:max-w-md;
+		@apply sm:max-w-lg;
 	}
 
 	.bo-modal-panel--lg {
-		@apply sm:max-w-lg md:max-w-2xl;
+		@apply sm:max-w-2xl;
 	}
 
 	.bo-modal-panel--xl {
-		@apply sm:max-w-lg md:max-w-2xl lg:max-w-4xl;
+		@apply sm:max-w-4xl;
 	}
 
 	.bo-modal-panel--full {
-		@apply max-w-full sm:max-w-[calc(100vw-3rem)];
+		@apply max-w-none;
 	}
 
 	.bo-modal-header {
-		@apply flex flex-col gap-2 text-center sm:text-left;
+		@apply flex shrink-0 flex-col gap-2 text-center sm:text-left;
+	}
+
+	.bo-modal-panel:has(> .bo-modal-close) .bo-modal-header {
+		@apply pe-6;
 	}
 
 	.bo-modal-header__content {
-		@apply flex items-center gap-3;
+		@apply flex items-center justify-center gap-2 sm:justify-start;
 	}
 
 	.bo-modal-header__title {
-		@apply flex-1 text-xl font-semibold leading-tight;
+		@apply m-0 text-lg leading-none font-semibold;
 	}
 
 	.bo-modal-close {
-		@apply absolute end-4 top-4 inline-flex cursor-pointer items-center justify-center rounded-sm text-neutral-500 opacity-70 transition-opacity hover:opacity-100;
+		@apply absolute end-4 top-4 inline-flex items-center justify-center rounded-xs text-current opacity-70 transition-opacity outline-none hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-bo-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bo-background disabled:pointer-events-none;
 	}
 
-	.dark .bo-modal-close {
-		@apply text-neutral-400;
+	.bo-modal-close .bo-icon {
+		@apply pointer-events-none size-4 shrink-0;
 	}
 
-	.bo-modal-close:focus-visible {
-		@apply outline-none ring-[3px];
-		@apply border-blue-500;
-		@apply ring-3 ring-blue-500/50;
-	}
-
-	.dark .bo-modal-close:focus-visible {
-		@apply border-blue-400;
-		@apply ring-3 ring-blue-400/50;
-	}
-
+	/* The negative margin and the padding cancel out; they keep focus rings inside the scroll box. */
 	.bo-modal-body {
-		@apply min-h-0 flex-1 overflow-y-auto overscroll-contain text-sm text-neutral-700;
-	}
-
-	.dark .bo-modal-body {
-		@apply text-neutral-300;
+		@apply -m-1 min-h-0 flex-1 overflow-y-auto overscroll-contain p-1 text-sm;
 	}
 
 	.bo-modal-footer {
-		@apply flex flex-col-reverse gap-2 sm:flex-row sm:justify-end;
+		@apply flex shrink-0 flex-col-reverse gap-2 sm:flex-row sm:justify-end;
 	}
 }

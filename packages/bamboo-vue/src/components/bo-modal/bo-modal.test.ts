@@ -19,4 +19,11 @@ describe('BoModal', () => {
 		expect(w.emitted('close')).toHaveLength(2);
 		w.unmount();
 	});
+
+	it('emits update:open so that v-model:open works', async () => {
+		const w = mount(BoModal, { props: { open: true, title: 'Confirm' } });
+		(document.body.querySelector('[data-slot="modal-close"]') as HTMLElement).click();
+		expect(w.emitted('update:open')?.[0]).toEqual([false]);
+		w.unmount();
+	});
 });

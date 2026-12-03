@@ -30,33 +30,16 @@
 					:class="panelClasses"
 					tabindex="-1"
 					ref="panelRef"
-					@keydown.escape="onEscape"
 				>
-					<div data-slot="modal-header" :class="headerClasses">
+					<div v-if="title || $slots['header']" data-slot="modal-header" :class="headerClasses">
 						<div :class="MODAL_MANIFEST.styles.header.content">
 							<slot name="header">
-								<bo-text
-									:id="titleId"
-									font-size="xl"
-									font-weight="semibold"
-									:class="MODAL_MANIFEST.styles.header.title"
-								>
+								<h2 :id="titleId" :class="MODAL_MANIFEST.styles.header.title">
 									{{ title }}
-								</bo-text>
+								</h2>
 							</slot>
 						</div>
 					</div>
-
-					<button
-						v-if="showClose"
-						type="button"
-						data-slot="modal-close"
-						:class="MODAL_MANIFEST.styles.close"
-						:aria-label="closeAriaLabel"
-						@click="onClose"
-					>
-						<bo-icon icon="x" size="sm" variant="current" aria-hidden="true" />
-					</button>
 
 					<div :id="descriptionId" data-slot="modal-body" :class="MODAL_MANIFEST.styles.body">
 						<slot />
@@ -69,6 +52,17 @@
 					>
 						<slot name="footer" />
 					</div>
+
+					<button
+						v-if="showClose"
+						type="button"
+						data-slot="modal-close"
+						:class="MODAL_MANIFEST.styles.close"
+						:aria-label="closeAriaLabel"
+						@click="onClose"
+					>
+						<bo-icon icon="x" />
+					</button>
 				</div>
 			</div>
 		</Transition>
@@ -83,9 +77,9 @@ import {
 	mergeTwClasses,
 	type BoModalProps,
 } from '@workspace/bamboo-core';
-import { computed, nextTick, onUnmounted, useTemplateRef, watch } from 'vue';
+import { computed, useTemplateRef } from 'vue';
+import { useOverlay } from '../../composables/internal/use-overlay.js';
 import { BoIcon } from '../bo-icon';
-import { BoText } from '../bo-text';
 
 const props = withDefaults(defineProps<BoModalProps>(), {
 	id: () => generateComponentId('modal'),
@@ -100,6 +94,7 @@ const props = withDefaults(defineProps<BoModalProps>(), {
 
 const emit = defineEmits<{
 	(event: 'close'): void;
+	(event: 'update:open', value: boolean): void;
 }>();
 
 defineSlots<{
@@ -119,7 +114,7 @@ const descriptionId = computed<string>(() => {
 const panelClasses = computed<string>(() => {
 	return mergeTwClasses(
 		MODAL_MANIFEST.styles.panel.base,
-		MODAL_MANIFEST.styles.panel.size[props.size || 'default'],
+		MODAL_MANIFEST.styles.panel.size[props.size || MODAL_MANIFEST.defaults.size],
 	);
 });
 
@@ -128,6 +123,7 @@ const headerClasses = computed<string>(() => {
 });
 
 function onClose(): void {
+	emit('update:open', false);
 	emit('close');
 }
 
@@ -137,33 +133,11 @@ function onBackdropClick(): void {
 	}
 }
 
-function onEscape(): void {
-	if (props.closeOnEscape) {
-		onClose();
-	}
-}
-
-watch(
-	() => props.open,
-	async (isOpen) => {
-		if (typeof document === 'undefined') {
-			return;
-		}
-		if (isOpen) {
-			await nextTick();
-			panelRef.value?.focus();
-			document.body.style.overflow = 'hidden';
-		} else {
-			document.body.style.overflow = '';
-		}
-	},
-);
-
-onUnmounted(() => {
-	if (typeof document === 'undefined') {
-		return;
-	}
-	document.body.style.overflow = '';
+useOverlay({
+	open: () => props.open,
+	panel: panelRef,
+	closeOnEscape: () => props.closeOnEscape,
+	onEscape: onClose,
 });
 </script>
 

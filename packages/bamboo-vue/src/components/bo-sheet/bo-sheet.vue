@@ -1,7 +1,12 @@
 <template>
 	<Teleport to="body">
 		<Transition name="bo-sheet">
-			<div v-if="open" :class="SHEET_MANIFEST.styles.backdrop" @click.self="onBackdropClick" />
+			<div
+				v-if="open"
+				:class="SHEET_MANIFEST.styles.backdrop"
+				data-slot="sheet-backdrop"
+				@click.self="onBackdropClick"
+			/>
 		</Transition>
 		<Transition name="bo-sheet">
 			<div
@@ -20,42 +25,57 @@
 					:aria-describedby="ariaDescribedBy ?? (description ? descriptionId : undefined)"
 					:data-state="'open'"
 					:data-side="side"
+					data-slot="sheet-content"
 					:class="panelClasses"
 					tabindex="-1"
 					ref="panelRef"
-					@keydown.escape.stop.prevent="onEscape"
 				>
-					<div :class="SHEET_MANIFEST.styles.header">
+					<div
+						v-if="title || description || $slots['header']"
+						:class="SHEET_MANIFEST.styles.header"
+						data-slot="sheet-header"
+					>
 						<slot name="header">
 							<div :class="SHEET_MANIFEST.styles.headerContent">
-								<bo-text v-if="title" :id="titleId" font-size="lg" font-weight="semibold">
+								<h2
+									v-if="title"
+									:id="titleId"
+									:class="SHEET_MANIFEST.styles.title"
+									data-slot="sheet-title"
+								>
 									{{ title }}
-								</bo-text>
+								</h2>
 							</div>
 						</slot>
-					</div>
-					<bo-button
-						v-if="showClose"
-						kind="ghost"
-						prefix-icon="x"
-						:aria-label="closeAriaLabel"
-						:class="SHEET_MANIFEST.styles.close"
-						@click="onClose"
-					/>
-					<div :class="SHEET_MANIFEST.styles.body">
-						<bo-text
+						<p
 							v-if="description"
 							:id="descriptionId"
-							font-size="sm"
 							:class="SHEET_MANIFEST.styles.description"
+							data-slot="sheet-description"
 						>
 							{{ description }}
-						</bo-text>
+						</p>
+					</div>
+					<div v-if="$slots['default']" :class="SHEET_MANIFEST.styles.body" data-slot="sheet-body">
 						<slot />
 					</div>
-					<div v-if="$slots['footer']" :class="SHEET_MANIFEST.styles.footer">
+					<div
+						v-if="$slots['footer']"
+						:class="SHEET_MANIFEST.styles.footer"
+						data-slot="sheet-footer"
+					>
 						<slot name="footer" />
 					</div>
+					<button
+						v-if="showClose"
+						type="button"
+						:aria-label="closeAriaLabel"
+						:class="SHEET_MANIFEST.styles.close"
+						data-slot="sheet-close"
+						@click="onClose"
+					>
+						<bo-icon icon="x" />
+					</button>
 				</div>
 			</div>
 		</Transition>
@@ -66,9 +86,9 @@
 import type { BoSheetProps } from '@workspace/bamboo-core';
 import { SHEET_MANIFEST } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId, mergeTwClasses } from '@workspace/bamboo-core';
-import { computed, nextTick, onUnmounted, ref, watch } from 'vue';
-import { BoButton } from '../bo-button';
-import { BoText } from '../bo-text';
+import { computed, useTemplateRef } from 'vue';
+import { useOverlay } from '../../composables/internal/use-overlay.js';
+import { BoIcon } from '../bo-icon';
 
 const props = withDefaults(defineProps<BoSheetProps>(), {
 	id: () => generateComponentId('sheet'),
@@ -86,7 +106,7 @@ const open = defineModel<boolean>('open', { default: false });
 const emit = defineEmits<{ close: [] }>();
 defineSlots<{ header?: () => unknown; footer?: () => unknown; default?: () => unknown }>();
 
-const panelRef = ref<HTMLElement>();
+const panelRef = useTemplateRef<HTMLElement>('panelRef');
 const titleId = computed(() => `${props.id}-title`);
 const descriptionId = computed(() => `${props.id}-description`);
 const side = computed(() => props.side || SHEET_MANIFEST.defaults.side);
@@ -109,29 +129,15 @@ function onBackdropClick(): void {
 	}
 }
 
-function onEscape(): void {
-	if (props.closeOnEscape) {
-		onClose();
-	}
-}
-
-watch(open, async (isOpen) => {
-	if (isOpen) {
-		await nextTick();
-		panelRef.value?.focus();
-		document.body.style.overflow = 'hidden';
-	} else {
-		document.body.style.overflow = '';
-	}
-});
-
-onUnmounted(() => {
-	document.body.style.overflow = '';
+useOverlay({
+	open,
+	panel: panelRef,
+	closeOnEscape: () => props.closeOnEscape,
+	onEscape: onClose,
 });
 </script>
 
 <style>
 @reference '../../lib.css';
 @import '@workspace/bamboo-core/manifests/sheet.manifest.css';
-@import '@workspace/bamboo-core/manifests/shared.css';
 </style>

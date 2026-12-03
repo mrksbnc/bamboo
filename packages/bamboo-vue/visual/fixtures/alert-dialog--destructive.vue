@@ -1,6 +1,6 @@
 <template>
 	<fixture-row
-		title="destructive variant, open, header and default slots, long text, no cancel"
+		title="destructive variant, open, header and default slots, long text, no cancel, close button"
 		class="items-center"
 	>
 		<bo-button variant="destructive">Delete project</bo-button>
@@ -12,9 +12,10 @@
 		description="All boards, documents and comments in this project will be removed permanently. Members lose access immediately and the deletion cannot be reverted by support."
 		confirm-text="Delete project"
 		:show-cancel="false"
+		show-close
 	>
 		<template #header>
-			<span class="text-xs text-neutral-500">Header slot content</span>
+			<span class="text-xs text-bo-muted-foreground">Header slot content</span>
 		</template>
 		<p class="m-0 text-sm">Default slot content: 12 boards, 48 documents and 310 comments.</p>
 	</bo-alert-dialog>

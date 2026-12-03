@@ -7,7 +7,12 @@
 				:class="DRAWER_MANIFEST.styles.wrapper"
 				@click.self="onBackdropClick"
 			>
-				<div :class="DRAWER_MANIFEST.styles.backdrop" aria-hidden="true" @click="onBackdropClick" />
+				<div
+					:class="DRAWER_MANIFEST.styles.backdrop"
+					aria-hidden="true"
+					data-slot="drawer-backdrop"
+					@click="onBackdropClick"
+				/>
 				<div
 					:id="id"
 					:data-testid="dataTestId"
@@ -18,44 +23,67 @@
 					:aria-describedby="ariaDescribedBy ?? (description ? descriptionId : undefined)"
 					:data-state="'open'"
 					:data-side="side"
+					data-slot="drawer-content"
 					:class="panelClasses"
 					tabindex="-1"
 					ref="panelRef"
-					@keydown.escape.stop.prevent="onEscape"
 				>
-					<div :class="DRAWER_MANIFEST.styles.header">
+					<div
+						v-if="side === 'bottom'"
+						:class="DRAWER_MANIFEST.styles.handle"
+						aria-hidden="true"
+						data-slot="drawer-handle"
+					/>
+					<div
+						v-if="title || description || $slots['header']"
+						:class="DRAWER_MANIFEST.styles.header"
+						data-slot="drawer-header"
+					>
 						<slot name="header">
 							<div :class="DRAWER_MANIFEST.styles.headerContent">
-								<bo-text v-if="title" :id="titleId" font-size="lg" font-weight="semibold">
+								<h2
+									v-if="title"
+									:id="titleId"
+									:class="DRAWER_MANIFEST.styles.title"
+									data-slot="drawer-title"
+								>
 									{{ title }}
-								</bo-text>
+								</h2>
 							</div>
 						</slot>
-					</div>
-					<bo-button
-						v-if="showClose"
-						kind="ghost"
-						variant="secondary"
-						size="sm"
-						prefix-icon="x"
-						:aria-label="closeAriaLabel"
-						:class="DRAWER_MANIFEST.styles.close"
-						@click="onClose"
-					/>
-					<div :class="DRAWER_MANIFEST.styles.body">
-						<bo-text
+						<p
 							v-if="description"
 							:id="descriptionId"
-							font-size="sm"
 							:class="DRAWER_MANIFEST.styles.description"
+							data-slot="drawer-description"
 						>
 							{{ description }}
-						</bo-text>
+						</p>
+					</div>
+					<div
+						v-if="$slots['default']"
+						:class="DRAWER_MANIFEST.styles.body"
+						data-slot="drawer-body"
+					>
 						<slot />
 					</div>
-					<div v-if="$slots['footer']" :class="DRAWER_MANIFEST.styles.footer">
+					<div
+						v-if="$slots['footer']"
+						:class="DRAWER_MANIFEST.styles.footer"
+						data-slot="drawer-footer"
+					>
 						<slot name="footer" />
 					</div>
+					<button
+						v-if="showClose"
+						type="button"
+						:aria-label="closeAriaLabel"
+						:class="DRAWER_MANIFEST.styles.close"
+						data-slot="drawer-close"
+						@click="onClose"
+					>
+						<bo-icon icon="x" />
+					</button>
 				</div>
 			</div>
 		</Transition>
@@ -66,9 +94,9 @@
 import type { BoDrawerProps } from '@workspace/bamboo-core';
 import { DRAWER_MANIFEST } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId, mergeTwClasses } from '@workspace/bamboo-core';
-import { computed, nextTick, onUnmounted, useTemplateRef, watch } from 'vue';
-import { BoButton } from '../bo-button';
-import { BoText } from '../bo-text';
+import { computed, useTemplateRef } from 'vue';
+import { useOverlay } from '../../composables/internal/use-overlay.js';
+import { BoIcon } from '../bo-icon';
 
 const props = withDefaults(defineProps<BoDrawerProps>(), {
 	id: () => generateComponentId('drawer'),
@@ -117,34 +145,11 @@ function onBackdropClick(): void {
 	}
 }
 
-function onEscape(): void {
-	if (props.closeOnEscape) {
-		onClose();
-	}
-}
-
-watch(
+useOverlay({
 	open,
-	async (isOpen) => {
-		if (typeof document === 'undefined') {
-			return;
-		}
-		if (isOpen) {
-			await nextTick();
-			panelRef.value?.focus();
-			document.body.style.overflow = 'hidden';
-		} else {
-			document.body.style.overflow = '';
-		}
-	},
-	{ immediate: true },
-);
-
-onUnmounted(() => {
-	if (typeof document === 'undefined') {
-		return;
-	}
-	document.body.style.overflow = '';
+	panel: panelRef,
+	closeOnEscape: () => props.closeOnEscape,
+	onEscape: onClose,
 });
 </script>
 

@@ -7,7 +7,12 @@ export const DRAWER_MANIFEST = {
 		wrapper: 'bo-drawer-wrapper',
 		panel: {
 			base: 'bo-drawer-panel',
-			side: { left: 'bo-drawer-panel--left', right: 'bo-drawer-panel--right' },
+			side: {
+				top: 'bo-drawer-panel--top',
+				bottom: 'bo-drawer-panel--bottom',
+				left: 'bo-drawer-panel--left',
+				right: 'bo-drawer-panel--right',
+			},
 			size: {
 				sm: 'bo-drawer-panel--sm',
 				default: 'bo-drawer-panel--default',
@@ -15,6 +20,7 @@ export const DRAWER_MANIFEST = {
 				full: 'bo-drawer-panel--full',
 			},
 		},
+		handle: 'bo-drawer-handle',
 		header: 'bo-drawer-header',
 		headerContent: 'bo-drawer-header__content',
 		title: 'bo-drawer-title',
@@ -24,7 +30,7 @@ export const DRAWER_MANIFEST = {
 		footer: 'bo-drawer-footer',
 	},
 	defaults: {
-		side: 'right',
+		side: 'bottom',
 		size: 'default',
 		closeOnBackdrop: true,
 		closeOnEscape: true,
