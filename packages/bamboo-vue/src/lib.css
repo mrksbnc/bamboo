@@ -1,5 +1,7 @@
 @import 'tailwindcss';
 
+@import './theme.css';
+
 @plugin 'tailwindcss-animate';
 
 @source './components/**/*.vue';
@@ -8,12 +10,68 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-:root {
-	color-scheme: light;
-}
+/*
+ * Design tokens. Components read these through the `bo-*` theme utilities below.
+ * To retheme Bamboo, override the variables in your own stylesheet, for example:
+ * :root { --bo-primary: oklch(0.6 0.2 300); }
+ */
+@layer base {
+	:root {
+		color-scheme: light;
+		--bo-radius: 0.625rem;
+		--bo-background: oklch(1 0 0);
+		--bo-foreground: oklch(0.145 0 0);
+		--bo-card: oklch(1 0 0);
+		--bo-card-foreground: oklch(0.145 0 0);
+		--bo-popover: oklch(1 0 0);
+		--bo-popover-foreground: oklch(0.145 0 0);
+		--bo-primary: oklch(0.546 0.245 262.881);
+		--bo-primary-foreground: oklch(0.985 0 0);
+		--bo-secondary: oklch(0.97 0 0);
+		--bo-secondary-foreground: oklch(0.205 0 0);
+		--bo-muted: oklch(0.97 0 0);
+		--bo-muted-foreground: oklch(0.556 0 0);
+		--bo-accent: oklch(0.97 0 0);
+		--bo-accent-foreground: oklch(0.205 0 0);
+		--bo-destructive: oklch(0.577 0.245 27.325);
+		--bo-destructive-foreground: oklch(0.985 0 0);
+		--bo-success: oklch(0.527 0.154 150.069);
+		--bo-success-foreground: oklch(0.985 0 0);
+		--bo-warning: oklch(0.795 0.184 86.047);
+		--bo-warning-foreground: oklch(0.286 0.066 53.813);
+		--bo-border: oklch(0.922 0 0);
+		--bo-input: oklch(0.922 0 0);
+		--bo-ring: oklch(0.623 0.214 259.815);
+		--bo-overlay: oklch(0 0 0 / 50%);
+	}
 
-.dark {
-	color-scheme: dark;
+	.dark {
+		color-scheme: dark;
+		--bo-background: oklch(0.145 0 0);
+		--bo-foreground: oklch(0.985 0 0);
+		--bo-card: oklch(0.205 0 0);
+		--bo-card-foreground: oklch(0.985 0 0);
+		--bo-popover: oklch(0.205 0 0);
+		--bo-popover-foreground: oklch(0.985 0 0);
+		--bo-primary: oklch(0.623 0.214 259.815);
+		--bo-primary-foreground: oklch(0.985 0 0);
+		--bo-secondary: oklch(0.269 0 0);
+		--bo-secondary-foreground: oklch(0.985 0 0);
+		--bo-muted: oklch(0.269 0 0);
+		--bo-muted-foreground: oklch(0.708 0 0);
+		--bo-accent: oklch(0.269 0 0);
+		--bo-accent-foreground: oklch(0.985 0 0);
+		--bo-destructive: oklch(0.704 0.191 22.216);
+		--bo-destructive-foreground: oklch(0.985 0 0);
+		--bo-success: oklch(0.723 0.219 149.579);
+		--bo-success-foreground: oklch(0.145 0 0);
+		--bo-warning: oklch(0.852 0.199 91.936);
+		--bo-warning-foreground: oklch(0.286 0.066 53.813);
+		--bo-border: oklch(1 0 0 / 10%);
+		--bo-input: oklch(1 0 0 / 15%);
+		--bo-ring: oklch(0.707 0.165 254.624);
+		--bo-overlay: oklch(0 0 0 / 60%);
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {

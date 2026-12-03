@@ -42,7 +42,8 @@
 			"import": "./dist/index.es.js",
 			"default": "./dist/index.es.js"
 		},
-		"./lib.css": "./dist/lib.css"
+		"./lib.css": "./dist/lib.css",
+		"./theme.css": "./dist/theme.css"
 	},
 	"publishConfig": {
 		"access": "public",

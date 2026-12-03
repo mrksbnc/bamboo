@@ -36,6 +36,20 @@ function copyCoreTypes(): Plugin {
 	};
 }
 
+/** Apps that use Tailwind CSS import this file to get the `bo-*` theme utilities. */
+function copyThemeCss(): Plugin {
+	return {
+		name: 'bamboo:copy-theme-css',
+		apply: 'build',
+		closeBundle() {
+			cpSync(
+				fileURLToPath(new URL('./src/theme.css', import.meta.url)),
+				resolve(distDir, 'theme.css'),
+			);
+		},
+	};
+}
+
 // https://vite.dev/config/
 export default defineConfig({
 	appType: 'custom',
@@ -54,6 +68,7 @@ export default defineConfig({
 			}),
 		}),
 		copyCoreTypes(),
+		copyThemeCss(),
 	],
 	build: {
 		minify: true,
