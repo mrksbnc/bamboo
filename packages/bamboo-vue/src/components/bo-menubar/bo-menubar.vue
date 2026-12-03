@@ -27,17 +27,9 @@
 import type { BoMenubarProps } from '@workspace/bamboo-core';
 import { MENUBAR_MANIFEST } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId } from '@workspace/bamboo-core';
-import {
-	computed,
-	nextTick,
-	onMounted,
-	onUnmounted,
-	provide,
-	ref,
-	shallowRef,
-	useTemplateRef,
-} from 'vue';
+import { computed, nextTick, provide, ref, shallowRef, useTemplateRef } from 'vue';
 import { getMenuItems } from '../../composables/internal/menu';
+import { useDismiss } from '../../composables/internal/use-dismiss';
 import { menubarContextKey, type MenubarTriggerRegistration } from './keys';
 
 const props = withDefaults(defineProps<BoMenubarProps>(), {
@@ -167,14 +159,12 @@ function onKeydown(event: KeyboardEvent): void {
 	}
 }
 
-function onPointerdown(event: PointerEvent): void {
-	if (activeId.value && !rootRef.value?.contains(event.target as Node)) {
-		closeAll();
-	}
-}
-
-onMounted(() => document.addEventListener('pointerdown', onPointerdown));
-onUnmounted(() => document.removeEventListener('pointerdown', onPointerdown));
+useDismiss({
+	open: () => !!activeId.value,
+	inside: () => [rootRef.value],
+	closeOnEscape: false,
+	onDismiss: closeAll,
+});
 </script>
 
 <style>

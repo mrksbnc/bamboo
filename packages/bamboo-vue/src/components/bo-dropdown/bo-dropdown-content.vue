@@ -6,6 +6,8 @@
 		:class="DROPDOWN_MANIFEST.styles.content"
 		role="menu"
 		tabindex="-1"
+		:data-side="side"
+		:data-align="align"
 		:aria-labelledby="context.triggerId"
 		@keydown="onKeydown"
 	>
@@ -16,10 +18,18 @@
 import { DROPDOWN_MANIFEST } from '@workspace/bamboo-core';
 import { inject, useTemplateRef, watch } from 'vue';
 import { moveMenuFocus } from '../../composables/internal/menu';
+import { useFlip } from '../../composables/internal/use-flip';
 import { dropdownContextKey } from './keys';
 
 const context = inject(dropdownContextKey, null);
 const contentRef = useTemplateRef<HTMLElement>('contentRef');
+
+const { side, align } = useFlip({
+	open: () => context?.open.value,
+	trigger: () => context?.triggerRef.value,
+	content: contentRef,
+	align: 'end',
+});
 
 watch(contentRef, (element) => {
 	if (context) {

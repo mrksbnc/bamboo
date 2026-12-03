@@ -13,7 +13,8 @@
 <script setup lang="ts">
 import type { BoPopoverProps } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId, POPOVER_MANIFEST } from '@workspace/bamboo-core';
-import { computed, onMounted, onUnmounted, provide, ref, useId } from 'vue';
+import { computed, provide, ref, useId } from 'vue';
+import { useDismiss } from '../../composables/internal/use-dismiss';
 import { popoverContextKey } from './keys';
 
 const props = withDefaults(defineProps<BoPopoverProps>(), {
@@ -42,23 +43,6 @@ function close(): void {
 	open.value = false;
 }
 
-function onPointerDown(event: PointerEvent): void {
-	if (!props.closeOnOutside || !open.value) {
-		return;
-	}
-	const target = event.target as Node;
-	if (!triggerRef.value?.contains(target) && !contentRef.value?.contains(target)) {
-		close();
-	}
-}
-
-function onKeydown(event: KeyboardEvent): void {
-	if (event.key === 'Escape' && open.value && props.closeOnEscape) {
-		event.preventDefault();
-		close();
-	}
-}
-
 provide(popoverContextKey, {
 	open,
 	placement,
@@ -70,13 +54,12 @@ provide(popoverContextKey, {
 	contentRef,
 	close,
 });
-onMounted(() => {
-	document.addEventListener('pointerdown', onPointerDown);
-	document.addEventListener('keydown', onKeydown);
-});
-onUnmounted(() => {
-	document.removeEventListener('pointerdown', onPointerDown);
-	document.removeEventListener('keydown', onKeydown);
+useDismiss({
+	open,
+	inside: () => [triggerRef.value, contentRef.value],
+	closeOnOutside: () => props.closeOnOutside,
+	closeOnEscape: () => props.closeOnEscape,
+	onDismiss: close,
 });
 </script>
 

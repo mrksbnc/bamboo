@@ -4,7 +4,8 @@
 
 <script setup lang="ts">
 import { CONTEXT_MENU_MANIFEST, type BoContextMenuProps } from '@workspace/bamboo-core';
-import { onMounted, onUnmounted, provide, ref } from 'vue';
+import { provide, ref } from 'vue';
+import { useDismiss } from '../../composables/internal/use-dismiss';
 import { contextMenuContextKey } from './keys';
 
 const props = withDefaults(defineProps<BoContextMenuProps>(), {
@@ -26,31 +27,13 @@ function openAt(x: number, y: number): void {
 	open.value = true;
 }
 
-function onPointerDown(event: PointerEvent): void {
-	if (!props.closeOnOutside || !open.value) {
-		return;
-	}
-	if (!contentRef.value?.contains(event.target as Node)) {
-		close();
-	}
-}
-
-function onKeydown(event: KeyboardEvent): void {
-	if (event.key === 'Escape' && open.value && props.closeOnEscape) {
-		event.preventDefault();
-		event.stopPropagation();
-		close();
-	}
-}
-
 provide(contextMenuContextKey, { open, position, contentRef, close, openAt });
-onMounted(() => {
-	document.addEventListener('pointerdown', onPointerDown);
-	document.addEventListener('keydown', onKeydown);
-});
-onUnmounted(() => {
-	document.removeEventListener('pointerdown', onPointerDown);
-	document.removeEventListener('keydown', onKeydown);
+useDismiss({
+	open,
+	inside: () => [contentRef.value],
+	closeOnOutside: () => props.closeOnOutside,
+	closeOnEscape: () => props.closeOnEscape,
+	onDismiss: close,
 });
 </script>
 

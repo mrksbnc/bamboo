@@ -64,6 +64,7 @@
 				:aria-label="ariaLabel"
 				:aria-labelledby="listboxLabelledBy"
 				:data-state="open ? 'open' : 'closed'"
+				:data-side="side"
 				:class="SELECT_MANIFEST.styles.menu"
 				@mousedown.prevent
 			>
@@ -110,8 +111,6 @@ import {
 import {
 	computed,
 	nextTick,
-	onBeforeUnmount,
-	onMounted,
 	provide,
 	ref,
 	shallowReactive,
@@ -119,6 +118,8 @@ import {
 	watch,
 	type Ref,
 } from 'vue';
+import { useDismiss } from '../../composables/internal/use-dismiss';
+import { useFlip } from '../../composables/internal/use-flip';
 import { BoIcon } from '../bo-icon';
 import BoSelectOption from './bo-select-option.vue';
 import { selectContextKey, type SelectOptionRecord } from './keys.js';
@@ -138,6 +139,7 @@ const open = defineModel<boolean>('open', { default: false });
 const rootRef = useTemplateRef<HTMLElement>('rootRef');
 const triggerRef = useTemplateRef<HTMLButtonElement>('triggerRef');
 const menuRef = useTemplateRef<HTMLElement>('menuRef');
+const { side } = useFlip({ open, trigger: triggerRef, content: menuRef });
 const highlightedId = ref<string>();
 const registered = shallowReactive(new Map<string, Readonly<Ref<SelectOptionRecord>>>());
 
@@ -303,11 +305,12 @@ function onFocusout(event: FocusEvent): void {
 	}
 }
 
-function onDocumentPointerdown(event: PointerEvent): void {
-	if (open.value && !rootRef.value?.contains(event.target as Node)) {
-		setOpen(false);
-	}
-}
+useDismiss({
+	open,
+	inside: () => [rootRef.value],
+	closeOnEscape: false,
+	onDismiss: () => setOpen(false),
+});
 
 // Point at the selected option, or at the first one, whenever the list opens.
 watch(
@@ -342,9 +345,6 @@ provide(selectContextKey, {
 	},
 	close: () => setOpen(false),
 });
-
-onMounted(() => document.addEventListener('pointerdown', onDocumentPointerdown));
-onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocumentPointerdown));
 </script>
 
 <style>
