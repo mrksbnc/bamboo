@@ -13,7 +13,8 @@
 				"package.json",
 				"tsconfig*.json",
 				"vite.config.ts",
-				"vite.slim.config.ts"
+				"vite.slim.config.ts",
+				"build/**"
 			],
 			"outputs": ["dist/**", ".vitepress/dist/**", "!.turbo/**"],
 			"outputLogs": "new-only"
@@ -32,6 +33,7 @@
 				"tsconfig*.json",
 				"vite.config.ts",
 				"vite.slim.config.ts",
+				"build/**",
 				"vitest.config.ts"
 			],
 			"outputs": ["coverage/**"],

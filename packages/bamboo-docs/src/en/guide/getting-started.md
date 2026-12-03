@@ -65,6 +65,18 @@ createApp(App).mount('#app');
 
 `lib.css` contains the component styles and the design tokens for light and dark mode. If you don't import it, the components render without styles.
 
+### Keep your own base styles
+
+`lib.css` includes the Tailwind CSS reset, which removes the default styles of headings, lists, and buttons on the whole page. It also includes unprefixed utility classes, and it shortens every animation on the page if the user prefers reduced motion.
+
+If your app has its own base styles, import `components.css` instead. It contains the same tokens and component styles, but the reset and the reduced motion rules apply only to elements that Bamboo renders:
+
+```ts [main.ts]
+import '@mrksbnc/bamboo-vue/components.css';
+```
+
+Content that you pass in slots keeps your own styles. Set the font and the line height on `body`, because components inherit them.
+
 ### Use Bamboo with Tailwind CSS
 
 If your app uses Tailwind CSS v4, also import `theme.css` after Tailwind. It lets you use the Bamboo tokens as utilities, such as `bg-bo-card` and `rounded-bo-lg`, in your own markup:
