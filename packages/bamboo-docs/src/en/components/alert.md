@@ -54,7 +54,7 @@ const { show } = useAlert();
 
 The `bo-alert` component presents contextual feedback with a compact layout, severity variants, optional icons, and accessible alert or status roles.
 
-## Basic Usage
+## Basic usage
 
 <ExampleFrame :code="basicExample">
   <bo-alert title="Heads up" description="Something you should know about." />
@@ -111,7 +111,13 @@ Mount one `BoAlertContainer` for each position you want to support and use `useA
   <BoAlertContainer v-for="position in alertPositions" :key="position" :position="position" />
 </ExampleFrame>
 
-## API Reference
+## Accessibility
+
+- The default role is `alert`, which interrupts assistive technology. Set `role="status"` for messages that can wait.
+- `BoAlertContainer` is a polite live region named "Notifications".
+- The variant icon is decorative. Name the severity in the title or description, because color and icon alone don't reach everyone.
+
+## API reference
 
 ### Props
 

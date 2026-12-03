@@ -23,7 +23,7 @@ const horizontalExample = `<bo-scroll-area :max-height="120" masked aria-label="
 
 Use `bo-scroll-area` when content needs a bounded viewport with custom scrollbars.
 
-## Usage
+## Basic usage
 
 <ExampleFrame :code="basicExample">
   <bo-scroll-area :max-height="160" class="max-w-sm" aria-label="Notifications">
@@ -43,7 +43,13 @@ Set `masked` for the masked style. The viewport supports both vertical and horiz
   </bo-scroll-area>
 </ExampleFrame>
 
-## API
+## Accessibility
+
+- The viewport is focusable, so people can scroll it with the keyboard.
+- Set `aria-label` to give the area a name. It also sets `role="region"`.
+- The scrollbars are for pointers only. Scrolling with the keyboard uses the native viewport.
+
+## API reference
 
 | Prop / slot         | Type      | Default       | Description                                           |
 | ------------------- | --------- | ------------- | ----------------------------------------------------- |

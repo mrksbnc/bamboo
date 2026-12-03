@@ -56,7 +56,7 @@ const stateExample = `<bo-context-menu>
 
 `bo-context-menu` opens a menu at the pointer position when its trigger is context-clicked. The content is teleported to `body` and receives menu semantics.
 
-## Basic Usage
+## Basic usage
 
 <ExampleFrame :code="basicExample">
   <bo-context-menu>
@@ -91,7 +91,13 @@ Items close the menu after selection. Checkbox items use `v-model:checked`; radi
   <p class="mt-2 text-sm text-neutral-500">Grid: {{ checked ? 'shown' : 'hidden' }}. Color: {{ color }}</p>
 </ExampleFrame>
 
-## API Reference
+## Accessibility
+
+- The arrow keys, <kbd>Home</kbd>, and <kbd>End</kbd> move between plain items. <kbd>Escape</kbd> closes the menu.
+- The arrow keys skip checkbox and radio items. Don't rely on these items for an action that has no other control.
+- Offer every action somewhere else too, because a context menu isn't visible until someone opens it.
+
+## API reference
 
 | Component / prop            | Type                         | Default   | Description                                       |
 | --------------------------- | ---------------------------- | --------- | ------------------------------------------------- |

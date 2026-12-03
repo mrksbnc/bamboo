@@ -67,7 +67,7 @@ const nestedExample = `<bo-popover v-model:open="parentOpen">
 
 Use `bo-popover` for short interactive content that should remain associated with a trigger. Unlike a dialog, it is positioned beside the trigger and does not lock page scrolling. Unlike a dropdown, its content can contain arbitrary layout and controls.
 
-## Basic Usage
+## Basic usage
 
 Use `bo-popover-trigger` in the root `trigger` slot and `bo-popover-content` in the default slot. The root owns the open state and positioning context.
 
@@ -151,14 +151,20 @@ A popover can contain another popover. Give nested content an explicit placement
 
 Outside pointer interaction and Escape close the popover by default. Set `closeOnOutside` or `closeOnEscape` to `false` when the surrounding interaction requires the surface to stay open. The root emits `update:open` through `v-model:open`.
 
-## Usage Guidance
+## Usage guidance
 
 - Keep popover content brief enough to scan without leaving the current context.
 - Use a dialog for a blocking workflow and a dropdown for a command list.
 - Provide a clear trigger label and ensure interactive content remains keyboard reachable.
 - Use `role="dialog"` for general content and choose a more specific role only when the content semantics require it.
 
-## API Reference
+## Accessibility
+
+- <kbd>Escape</kbd> and a pointer interaction outside close the popover.
+- Focus doesn't move into the content when it opens, and it doesn't return to the trigger when it closes.
+- The content has `role="dialog"` without a name.
+
+## API reference
 
 ### `BoPopover` Props
 

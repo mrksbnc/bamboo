@@ -66,7 +66,7 @@ const behaviorExample = `<div class="grid w-full gap-4 sm:grid-cols-2">
 
 Use `bo-text` for text whose size, weight, color, or casing should come from the design system. It renders an accessible `span` by default and keeps typography choices explicit at the point of use.
 
-## Basic Usage
+## Basic usage
 
 <ExampleFrame :code="basicExample">
   <bo-text>Project overview</bo-text>
@@ -159,7 +159,7 @@ Set `clickable` to communicate pointer interaction, or provide an explicit `curs
   </div>
 </ExampleFrame>
 
-## API
+## API reference
 
 | Prop / slot                                                 | Type                                                                                                                            | Default         | Description                          |
 | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | --------------- | ------------------------------------ |

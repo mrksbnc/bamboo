@@ -65,7 +65,7 @@ const contentExample = `<bo-card title="Usage">
 
 Use `bo-card` for a self-contained block of related content, metadata, media, or actions. The component supplies the surface and layout; its slots let you choose how much structure to use.
 
-## Basic Usage
+## Basic usage
 
 Passing `title` and `description` generates the standard header. The default slot becomes the body, and `footer` places content below it.
 
@@ -153,14 +153,19 @@ The `footer` slot is rendered only when provided. Keep related actions together 
 
 The default slot accepts arbitrary content. Cards do not impose a data model or interaction pattern on the body.
 
-## Usage Guidance
+## Usage guidance
 
 - Use a concise title when the card needs a visible heading; use the `header` slot for more complex headings.
 - Keep the default slot focused on one related topic or task.
 - Use `media` for content that should touch the card edges and `footer` for actions below the body.
 - Do not use a card as a substitute for a page section when the content has no meaningful boundary.
 
-## API Reference
+## Accessibility
+
+- A card has no role by default. Set `role="region"` and `aria-label` when the card is a section that people navigate to.
+- The title renders as text, not as a heading. Use the header slot when the page outline needs a heading.
+
+## API reference
 
 ### Props
 

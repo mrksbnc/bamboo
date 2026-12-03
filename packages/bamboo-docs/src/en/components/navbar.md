@@ -31,7 +31,7 @@ const regionsExample = `<bo-navbar class="h-full shrink-0">
 
 Use `bo-navbar` as a vertical shell for product identity, navigation links, and account actions. Its menu toggle models the responsive open state.
 
-## Usage
+## Basic usage
 
 <ExampleFrame :code="example">
   <div class="flex h-[32rem] w-full max-w-3xl overflow-hidden rounded-lg border border-neutral-200 bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-950">
@@ -74,7 +74,12 @@ Use `top`, `middle`, and `bottom` for content around the primary `content` regio
   </div>
 </ExampleFrame>
 
-## API
+## Accessibility
+
+- The component renders a `nav` landmark. Set a unique `aria-label` for each one on a page.
+- The menu button has `aria-expanded` and `aria-controls`. <kbd>Escape</kbd> closes the open menu.
+
+## API reference
 
 | Prop / event / slot         | Type      | Default           | Description                                   |
 | --------------------------- | --------- | ----------------- | --------------------------------------------- |
