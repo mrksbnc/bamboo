@@ -309,6 +309,8 @@ export * from './bo-pin-input.js';
 export * from './bo-select.js';
 export * from './bo-sheet.js';
 export * from './bo-sidebar.js';
+export * from './bo-kbd.js';
+export * from './bo-item.js';
 
 // # component-types
 export {
