@@ -32,9 +32,26 @@ const slotExample = `<bo-native-select v-model="city" label="City">
   </optgroup>
 </bo-native-select>`;
 const stateExample = `<div class="grid w-full max-w-xs gap-4">
-  <bo-native-select v-model="size" :options="[{ value: 's', label: 'Small' }, { value: 'm', label: 'Medium' }]" size="sm" aria-label="Size" />
-  <bo-native-select :options="fruits" label="Fruit" placeholder="Select a fruit" error="Choose a fruit." full-width />
-  <bo-native-select :options="fruits" label="Disabled" placeholder="Select a fruit" disabled full-width />
+  <bo-native-select
+    v-model="size"
+    :options="[{ value: 's', label: 'Small' }, { value: 'm', label: 'Medium' }]"
+    size="sm"
+    aria-label="Size"
+  />
+  <bo-native-select
+    :options="fruits"
+    label="Fruit"
+    placeholder="Select a fruit"
+    error="Choose a fruit."
+    full-width
+  />
+  <bo-native-select
+    :options="fruits"
+    label="Disabled"
+    placeholder="Select a fruit"
+    disabled
+    full-width
+  />
 </div>`;
 </script>
 

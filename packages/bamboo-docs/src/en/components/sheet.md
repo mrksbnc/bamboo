@@ -31,7 +31,12 @@ const sideExample = `<div class="flex flex-wrap gap-2">
   <bo-button kind="outline" @click="side = 'bottom'; sideOpen = true">Bottom</bo-button>
   <bo-button kind="outline" @click="side = 'left'; sideOpen = true">Left</bo-button>
 </div>
-<bo-sheet v-model:open="sideOpen" :side="side" title="Sheet side" description="The sheet slides in from the selected edge." />`;
+<bo-sheet
+  v-model:open="sideOpen"
+  :side="side"
+  title="Sheet side"
+  description="The sheet slides in from the selected edge."
+/>`;
 </script>
 
 # Sheet

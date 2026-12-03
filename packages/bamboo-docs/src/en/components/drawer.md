@@ -24,7 +24,13 @@ const leftExample = `<bo-button variant="secondary" @click="leftOpen = true">Ope
   <p>Navigation links.</p>
 </bo-drawer>`;
 const managedExample = `<div class="flex flex-wrap gap-2">
-  <bo-button @click="show({ title: 'Managed drawer', description: 'Opened from the shared composable.' })">Open managed drawer</bo-button>
+  <bo-button
+    @click="
+      show({ title: 'Managed drawer', description: 'Opened from the shared composable.' })
+    "
+  >
+    Open managed drawer
+  </bo-button>
   <bo-button kind="outline" @click="clear">Clear drawers</bo-button>
 </div>
 <bo-drawer-viewport />`;

@@ -14,9 +14,13 @@ outline: deep
 import { BoResizable, BoResizableHandle, BoResizablePanel } from '@mrksbnc/bamboo-vue';
 
 const horizontalExample = `<bo-resizable class="min-h-40 w-full">
-  <bo-resizable-panel :default-size="35" :min-size="20"><div class="p-4">Navigation</div></bo-resizable-panel>
+  <bo-resizable-panel :default-size="35" :min-size="20">
+    <div class="p-4">Navigation</div>
+  </bo-resizable-panel>
   <bo-resizable-handle />
-  <bo-resizable-panel :default-size="65" :min-size="30"><div class="p-4">Main content</div></bo-resizable-panel>
+  <bo-resizable-panel :default-size="65" :min-size="30">
+    <div class="p-4">Main content</div>
+  </bo-resizable-panel>
 </bo-resizable>`;
 const verticalExample = `<bo-resizable direction="vertical" class="min-h-64 w-full">
   <bo-resizable-panel :default-size="60"><div class="p-4">Preview</div></bo-resizable-panel>

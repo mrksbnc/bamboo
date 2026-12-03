@@ -14,8 +14,22 @@ const selectedNav = ref('home');
 const example = `<bo-navbar class="h-full shrink-0" v-model:open="open" aria-label="Workspace">
   <template #header><bo-avatar label="BM" size="sm" /></template>
   <template #content>
-    <button type="button" class="bo-navbar__link" :class="{ 'bo-navbar__link--active': selectedNav === 'home' }" @click="selectedNav = 'home'">Home</button>
-    <button type="button" class="bo-navbar__link" :class="{ 'bo-navbar__link--active': selectedNav === 'projects' }" @click="selectedNav = 'projects'">Projects</button>
+    <button
+      type="button"
+      class="bo-navbar__link"
+      :class="{ 'bo-navbar__link--active': selectedNav === 'home' }"
+      @click="selectedNav = 'home'"
+    >
+      Home
+    </button>
+    <button
+      type="button"
+      class="bo-navbar__link"
+      :class="{ 'bo-navbar__link--active': selectedNav === 'projects' }"
+      @click="selectedNav = 'projects'"
+    >
+      Projects
+    </button>
   </template>
   <template #footer><bo-button kind="outline" size="sm">Sign in</bo-button></template>
 </bo-navbar>`;

@@ -15,8 +15,15 @@ import { BoCarousel } from '@mrksbnc/bamboo-vue';
 
 const slide = ref(0);
 const compactSlide = ref(0);
-const basicExample = `<bo-carousel v-model="slide">\n  <template #item-0>First slide</template>\n  <template #item-1>Second slide</template>\n  <template #item-2>Third slide</template>\n</bo-carousel>`;
-const loopExample = `<bo-carousel v-model="compactSlide" loop aria-label="Release highlights">\n  <template #item-0>Faster builds</template>\n  <template #item-1>New integrations</template>\n</bo-carousel>`;
+const basicExample = `<bo-carousel v-model="slide">
+  <template #item-0>First slide</template>
+  <template #item-1>Second slide</template>
+  <template #item-2>Third slide</template>
+</bo-carousel>`;
+const loopExample = `<bo-carousel v-model="compactSlide" loop aria-label="Release highlights">
+  <template #item-0>Faster builds</template>
+  <template #item-1>New integrations</template>
+</bo-carousel>`;
 </script>
 
 # Carousel

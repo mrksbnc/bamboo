@@ -22,7 +22,12 @@ const status = ref<string | number>('published');
 const basicExample = `<bo-button-group>
   <bo-button kind="outline" variant="secondary">Archive</bo-button>
   <bo-button kind="outline" variant="secondary">Report</bo-button>
-  <bo-button kind="outline" variant="secondary" prefix-icon="chevron_down" aria-label="More actions" />
+  <bo-button
+    kind="outline"
+    variant="secondary"
+    prefix-icon="chevron_down"
+    aria-label="More actions"
+  />
 </bo-button-group>`;
 
 const singleExample = `<div class="grid gap-2">
@@ -40,7 +45,9 @@ const multipleExample = `<div class="grid gap-2">
     <bo-button-group-item value="assigned">Assigned</bo-button-group-item>
     <bo-button-group-item value="review">Review</bo-button-group-item>
   </bo-button-group>
-  <span class="text-sm text-neutral-500">{{ filters.length ? filters.join(', ') : 'Nothing selected' }}</span>
+  <span class="text-sm text-neutral-500">
+    {{ filters.length ? filters.join(', ') : 'Nothing selected' }}
+  </span>
 </div>`;
 
 const layoutExample = `<div class="grid w-full max-w-sm gap-4">

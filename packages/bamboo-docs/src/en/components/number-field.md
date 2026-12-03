@@ -16,7 +16,13 @@ import { BoNumberField } from '@mrksbnc/bamboo-vue';
 
 const quantity = ref(2);
 const basicExample = `<div class="grid w-full max-w-xs gap-2">
-  <bo-number-field v-model="quantity" label="Quantity" min="1" max="10" hint="Choose between 1 and 10." />
+  <bo-number-field
+    v-model="quantity"
+    label="Quantity"
+    min="1"
+    max="10"
+    hint="Choose between 1 and 10."
+  />
   <span class="text-sm text-neutral-500">Value: {{ quantity }}</span>
 </div>`;
 const statesExample = `<div class="grid w-full max-w-xs gap-4">

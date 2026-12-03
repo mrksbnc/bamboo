@@ -71,8 +71,12 @@ const behaviorExample = `<bo-button size="sm" kind="outline" @click="behaviorOpe
 const variantExample = `<div class="grid justify-items-start gap-3">
   <div class="flex flex-wrap gap-2">
     <bo-button size="sm" kind="outline" variant="primary" @click="infoOpen = true">Info</bo-button>
-    <bo-button size="sm" kind="outline" variant="warning" @click="warningOpen = true">Warning</bo-button>
-    <bo-button size="sm" kind="outline" variant="destructive" @click="variantOpen = true">Destructive</bo-button>
+    <bo-button size="sm" kind="outline" variant="warning" @click="warningOpen = true">
+      Warning
+    </bo-button>
+    <bo-button size="sm" kind="outline" variant="destructive" @click="variantOpen = true">
+      Destructive
+    </bo-button>
   </div>
   <bo-dialog v-model:open="infoOpen" variant="info" title="Information">
     <p>Your profile is visible to your team.</p>
@@ -89,8 +93,20 @@ const variantExample = `<div class="grid justify-items-start gap-3">
   >
     <p>The project and its data will be permanently removed.</p>
     <template #footer>
-      <bo-button size="sm" variant="secondary" @click="variantOpen = false; variantResult = 'Deletion cancelled'">Cancel</bo-button>
-      <bo-button size="sm" variant="destructive" @click="variantOpen = false; variantResult = 'Project deletion confirmed'">Delete project</bo-button>
+      <bo-button
+        size="sm"
+        variant="secondary"
+        @click="variantOpen = false; variantResult = 'Deletion cancelled'"
+      >
+        Cancel
+      </bo-button>
+      <bo-button
+        size="sm"
+        variant="destructive"
+        @click="variantOpen = false; variantResult = 'Project deletion confirmed'"
+      >
+        Delete project
+      </bo-button>
     </template>
   </bo-dialog>
   <span class="text-sm text-neutral-500">{{ variantResult }}</span>

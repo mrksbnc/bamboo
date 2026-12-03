@@ -61,7 +61,12 @@ const variantsExample = `<bo-toast v-model:open="defaultToastOpen" title="Defaul
 <bo-toast v-model:open="primaryToastOpen" variant="primary" title="Primary" :duration="0" />
 <bo-toast v-model:open="successToastOpen" variant="success" title="Success" :duration="0" />
 <bo-toast v-model:open="warningToastOpen" variant="warning" title="Warning" :duration="0" />
-<bo-toast v-model:open="destructiveToastOpen" variant="destructive" title="Destructive" :duration="0" />`;
+<bo-toast
+  v-model:open="destructiveToastOpen"
+  variant="destructive"
+  title="Destructive"
+  :duration="0"
+/>`;
 
 const positionsExample = `<bo-button @click="showAt('top-left')">Top left</bo-button>
 <bo-button @click="showAt('top-center')">Top center</bo-button>

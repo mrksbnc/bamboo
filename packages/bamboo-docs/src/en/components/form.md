@@ -14,11 +14,28 @@ const code = ref('');
 const submitted = ref(false);
 const example = `<div class="grid w-full max-w-md gap-3">
   <bo-form @submit.prevent="submitted = true">
-    <bo-form-field v-slot="{ id, ariaDescribedBy, ariaInvalid }" label="Email" description="Use your work address." required>
-      <bo-input :id="id" v-model="email" :aria-described-by="ariaDescribedBy" :aria-invalid="ariaInvalid" type="email" required />
+    <bo-form-field
+      v-slot="{ id, ariaDescribedBy, ariaInvalid }"
+      label="Email"
+      description="Use your work address."
+      required
+    >
+      <bo-input
+        :id="id"
+        v-model="email"
+        :aria-described-by="ariaDescribedBy"
+        :aria-invalid="ariaInvalid"
+        type="email"
+        required
+      />
     </bo-form-field>
     <bo-form-field v-slot="{ id, ariaDescribedBy, ariaInvalid }" label="Verification code">
-      <bo-input-otp :id="id" v-model="code" :aria-described-by="ariaDescribedBy" :aria-invalid="ariaInvalid" />
+      <bo-input-otp
+        :id="id"
+        v-model="code"
+        :aria-described-by="ariaDescribedBy"
+        :aria-invalid="ariaInvalid"
+      />
     </bo-form-field>
     <div>
       <bo-button type="submit">Save</bo-button>
@@ -27,8 +44,19 @@ const example = `<div class="grid w-full max-w-md gap-3">
   <span class="text-sm text-neutral-500">{{ submitted ? 'Saved' : 'Not submitted' }}</span>
 </div>`;
 const errorExample = `<div class="w-full max-w-md">
-  <bo-form-field v-slot="{ id, ariaDescribedBy, ariaInvalid }" label="Password" error="Use at least 8 characters." required>
-    <bo-input :id="id" :aria-described-by="ariaDescribedBy" :aria-invalid="ariaInvalid" type="password" required />
+  <bo-form-field
+    v-slot="{ id, ariaDescribedBy, ariaInvalid }"
+    label="Password"
+    error="Use at least 8 characters."
+    required
+  >
+    <bo-input
+      :id="id"
+      :aria-described-by="ariaDescribedBy"
+      :aria-invalid="ariaInvalid"
+      type="password"
+      required
+    />
   </bo-form-field>
 </div>`;
 </script>
