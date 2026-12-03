@@ -13,6 +13,7 @@
 		@click="onClick"
 	>
 		<slot />
+		<span v-if="shortcut" :class="CONTEXT_MENU_MANIFEST.styles.itemShortcut">{{ shortcut }}</span>
 	</button>
 </template>
 

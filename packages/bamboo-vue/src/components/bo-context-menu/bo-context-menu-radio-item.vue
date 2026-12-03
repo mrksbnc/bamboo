@@ -11,9 +11,10 @@
 		@click="onClick"
 	>
 		<span :class="CONTEXT_MENU_MANIFEST.styles.itemIndicator" aria-hidden="true">
-			<bo-icon v-if="isSelected" icon="check" size="sm" />
+			<span v-if="isSelected" :class="CONTEXT_MENU_MANIFEST.styles.itemRadio" />
 		</span>
 		<slot />
+		<span v-if="shortcut" :class="CONTEXT_MENU_MANIFEST.styles.itemShortcut">{{ shortcut }}</span>
 	</button>
 </template>
 
@@ -26,7 +27,6 @@ import {
 	type BoContextMenuRadioItemProps,
 } from '@workspace/bamboo-core';
 import { computed, inject } from 'vue';
-import { BoIcon } from '../bo-icon';
 import { contextMenuContextKey, contextMenuRadioValueKey } from './keys';
 
 const props = withDefaults(defineProps<BoContextMenuRadioItemProps>(), {

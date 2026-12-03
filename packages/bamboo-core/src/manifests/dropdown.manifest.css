@@ -37,8 +37,52 @@
 		@apply text-bo-destructive hover:bg-bo-destructive/10 hover:text-bo-destructive focus-visible:bg-bo-destructive/10 focus-visible:text-bo-destructive dark:hover:bg-bo-destructive/20 dark:focus-visible:bg-bo-destructive/20 [&_svg]:text-bo-destructive;
 	}
 
+	/* Checkbox and radio items reserve space for the indicator. */
+	.bo-dropdown__item:has(> .bo-dropdown__item-indicator),
+	.bo-dropdown__item--inset {
+		@apply ps-8;
+	}
+
+	.bo-dropdown__item-indicator {
+		@apply absolute start-2 inline-flex size-3.5 items-center justify-center [&_svg]:text-current;
+	}
+
+	.bo-dropdown__item-radio {
+		@apply size-2 rounded-full bg-current;
+	}
+
+	.bo-dropdown__item-shortcut {
+		@apply ms-auto ps-4 text-xs tracking-widest text-bo-muted-foreground;
+	}
+
+	.bo-dropdown__sub {
+		@apply relative;
+	}
+
+	.bo-dropdown__sub-trigger[data-state='open'] {
+		@apply bg-bo-accent text-bo-accent-foreground;
+	}
+
+	/* The parent selector outranks the size class of `bo-icon`. */
+	.bo-dropdown__item > .bo-dropdown__sub-trigger-icon {
+		@apply ms-auto size-4;
+	}
+
+	/* The top of the first item lines up with the trigger. */
+	.bo-dropdown__sub-content {
+		@apply absolute start-full -top-1.25 z-50 ms-1 w-max max-w-[calc(100vw-1rem)] min-w-32 rounded-bo-md border border-bo-border bg-bo-popover p-1 text-bo-popover-foreground shadow-lg;
+	}
+
+	.bo-dropdown__sub-content[data-side='start'] {
+		@apply start-auto end-full ms-0 me-1;
+	}
+
 	.bo-dropdown__label {
 		@apply px-2 py-1.5 text-sm font-medium text-bo-foreground;
+	}
+
+	.bo-dropdown__label--inset {
+		@apply ps-8;
 	}
 
 	.bo-dropdown__separator {

@@ -1,10 +1,14 @@
-import { mount } from '@vue/test-utils';
+import { flushPromises, mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
-import { nextTick } from 'vue';
+import { nextTick, ref } from 'vue';
+import BoDropdownCheckboxItem from './bo-dropdown-checkbox-item.vue';
 import BoDropdownContent from './bo-dropdown-content.vue';
 import BoDropdownItem from './bo-dropdown-item.vue';
 import BoDropdownLabel from './bo-dropdown-label.vue';
+import BoDropdownRadioGroup from './bo-dropdown-radio-group.vue';
+import BoDropdownRadioItem from './bo-dropdown-radio-item.vue';
 import BoDropdownSeparator from './bo-dropdown-separator.vue';
+import BoDropdownSub from './bo-dropdown-sub.vue';
 import BoDropdownTrigger from './bo-dropdown-trigger.vue';
 import BoDropdown from './bo-dropdown.vue';
 
@@ -111,6 +115,101 @@ describe('BoDropdown', () => {
 		await wrapper.get('[role="menu"]').trigger('keydown', { key: 'Tab' });
 		expect(wrapper.find('[role="menu"]').exists()).toBe(false);
 		expect(document.activeElement).toBe(trigger.element);
+		wrapper.unmount();
+	});
+
+	it('toggles checkbox items and selects radio items', async () => {
+		const grid = ref(false);
+		const color = ref('blue');
+		const wrapper = mount(
+			{
+				components: {
+					BoDropdown,
+					BoDropdownCheckboxItem,
+					BoDropdownRadioGroup,
+					BoDropdownRadioItem,
+				},
+				setup: () => ({ grid, color }),
+				template: `<bo-dropdown>
+					<bo-dropdown-checkbox-item v-model:checked="grid" shortcut="⌘G">Grid</bo-dropdown-checkbox-item>
+					<bo-dropdown-radio-group v-model:value="color" aria-label="Color">
+						<bo-dropdown-radio-item value="blue">Blue</bo-dropdown-radio-item>
+						<bo-dropdown-radio-item value="green">Green</bo-dropdown-radio-item>
+					</bo-dropdown-radio-group>
+				</bo-dropdown>`,
+			},
+			{ attachTo: document.body },
+		);
+		await wrapper.get('button').trigger('click');
+		const checkbox = wrapper.get('[role="menuitemcheckbox"]');
+		expect(checkbox.attributes('aria-checked')).toBe('false');
+		expect(checkbox.get('.bo-dropdown__item-shortcut').text()).toBe('⌘G');
+		await checkbox.trigger('click');
+		expect(grid.value).toBe(true);
+
+		await wrapper.get('button').trigger('click');
+		expect(wrapper.get('[role="menuitemcheckbox"]').attributes('aria-checked')).toBe('true');
+
+		const group = wrapper.get('[role="group"]');
+		expect(group.attributes('aria-label')).toBe('Color');
+		const radios = group.findAll('[role="menuitemradio"]');
+		expect(radios.map((radio) => radio.attributes('aria-checked'))).toEqual(['true', 'false']);
+		await radios[1]!.trigger('click');
+		expect(color.value).toBe('green');
+		await wrapper.get('button').trigger('click');
+		expect(
+			wrapper.findAll('[role="menuitemradio"]').map((radio) => radio.attributes('aria-checked')),
+		).toEqual(['false', 'true']);
+		wrapper.unmount();
+	});
+
+	it('closes after a choice, and requires a radio group', async () => {
+		const wrapper = mount(BoDropdown, {
+			attachTo: document.body,
+			props: { open: true },
+			global: { components: { BoDropdownCheckboxItem } },
+			slots: { default: '<bo-dropdown-checkbox-item>Grid</bo-dropdown-checkbox-item>' },
+		});
+		await wrapper.get('[role="menuitemcheckbox"]').trigger('click');
+		expect(wrapper.emitted('update:open')?.at(-1)).toEqual([false]);
+		wrapper.unmount();
+		expect(() => mount(BoDropdownRadioItem, { props: { value: 'a' } })).toThrow(
+			'BoDropdownRadioGroup',
+		);
+	});
+
+	it('moves through a submenu with the keyboard and closes the menu from it', async () => {
+		const wrapper = mount(BoDropdown, {
+			attachTo: document.body,
+			global: { components: { BoDropdownItem, BoDropdownSub } },
+			slots: {
+				default:
+					'<bo-dropdown-item>Back</bo-dropdown-item><bo-dropdown-sub label="Share"><bo-dropdown-item>Mail</bo-dropdown-item><bo-dropdown-item>Chat</bo-dropdown-item></bo-dropdown-sub>',
+			},
+		});
+		const root = wrapper.get('button');
+		await root.trigger('keydown', { key: 'ArrowUp' });
+		await nextTick();
+		const active = () => document.activeElement as HTMLElement;
+		expect(active().textContent?.trim()).toBe('Share');
+		expect(active().getAttribute('aria-expanded')).toBe('false');
+
+		active().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+		await flushPromises();
+		expect(active().textContent).toBe('Mail');
+		active().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+		expect(active().textContent).toBe('Chat');
+		active().dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+		await flushPromises();
+		expect(active().textContent?.trim()).toBe('Share');
+		expect(wrapper.findAll('[role="menu"]')).toHaveLength(1);
+
+		active().dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+		await flushPromises();
+		active().click();
+		await flushPromises();
+		expect(wrapper.find('[role="menu"]').exists()).toBe(false);
+		expect(document.activeElement).toBe(root.element);
 		wrapper.unmount();
 	});
 });
