@@ -14,7 +14,7 @@
 				"tsconfig*.json",
 				"vite.config.ts",
 				"vite.slim.config.ts",
-				"build/**"
+				"build-tools/**"
 			],
 			"outputs": ["dist/**", ".vitepress/dist/**", "!.turbo/**"],
 			"outputLogs": "new-only"
@@ -33,7 +33,7 @@
 				"tsconfig*.json",
 				"vite.config.ts",
 				"vite.slim.config.ts",
-				"build/**",
+				"build-tools/**",
 				"vitest.config.ts"
 			],
 			"outputs": ["coverage/**"],
@@ -41,7 +41,7 @@
 		},
 		"type-check": {
 			"dependsOn": ["^build"],
-			"inputs": ["src/**", "tsconfig*.json", "package.json", "*.config.ts"],
+			"inputs": ["src/**", "build-tools/**", "tsconfig*.json", "package.json", "*.config.ts"],
 			"outputLogs": "new-only"
 		},
 		"purge": {

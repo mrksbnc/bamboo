@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 import vue from '@vitejs/plugin-vue';
 import { defineConfig, type Plugin } from 'vite';
 import dts from 'vite-plugin-dts';
-import { toComponentsCss } from './build/components-css.js';
+import { toComponentsCss } from './build-tools/components-css.js';
 
 const distDir = fileURLToPath(new URL('./dist', import.meta.url));
 const coreTypesSourceDir = fileURLToPath(new URL('../bamboo-core/dist', import.meta.url));
