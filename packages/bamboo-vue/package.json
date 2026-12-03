@@ -53,6 +53,7 @@
 			"default": "./dist/icons.es.js"
 		},
 		"./lib.css": "./dist/lib.css",
+		"./components.css": "./dist/components.css",
 		"./theme.css": "./dist/theme.css"
 	},
 	"publishConfig": {

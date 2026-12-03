@@ -5,6 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 import vue from '@vitejs/plugin-vue';
 import { defineConfig, type Plugin } from 'vite';
 import dts from 'vite-plugin-dts';
+import { toComponentsCss } from './build-tools/components-css.js';
 
 const distDir = fileURLToPath(new URL('./dist', import.meta.url));
 const coreTypesSourceDir = fileURLToPath(new URL('../bamboo-core/dist', import.meta.url));
@@ -32,6 +33,18 @@ function copyCoreTypes(): Plugin {
 				recursive: true,
 				filter: (source) => !/\.(js|map)$/.test(source),
 			});
+		},
+	};
+}
+
+/** Writes the variant of the stylesheet that leaves the rest of the page alone. */
+function writeComponentsCss(): Plugin {
+	return {
+		name: 'bamboo:components-css',
+		apply: 'build',
+		closeBundle() {
+			const source = readFileSync(resolve(distDir, 'lib.css'), 'utf8');
+			writeFileSync(resolve(distDir, 'components.css'), toComponentsCss(source));
 		},
 	};
 }
@@ -86,6 +99,7 @@ export default defineConfig({
 		copyCoreTypes(),
 		copyThemeCss(),
 		copyIcons(),
+		writeComponentsCss(),
 	],
 	build: {
 		minify: true,

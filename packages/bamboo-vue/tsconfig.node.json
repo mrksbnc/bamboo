@@ -3,5 +3,5 @@
 	"compilerOptions": {
 		"noEmit": true
 	},
-	"include": ["vite.config.ts", "vite.slim.config.ts", "vitest.config.ts"]
+	"include": ["build-tools/**/*.ts", "vite.config.ts", "vite.slim.config.ts", "vitest.config.ts"]
 }

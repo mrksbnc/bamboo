@@ -48,6 +48,7 @@ jobs:
           test -f dist/slim.es.js || (echo "Missing slim.es.js" && exit 1)
           test -f dist/slim.d.ts || (echo "Missing slim.d.ts" && exit 1)
           test -f dist/icons.es.js || (echo "Missing icons.es.js" && exit 1)
+          test -f dist/components.css || (echo "Missing components.css" && exit 1)
           test -f dist/theme.css || (echo "Missing theme.css" && exit 1)
           echo "✓ All required files present"
 
