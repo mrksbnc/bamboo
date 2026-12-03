@@ -1,6 +1,6 @@
 @layer components {
 	.bo-kbd {
-		@apply pointer-events-none inline-flex h-5 w-fit min-w-5 items-center justify-center gap-1 rounded-bo-sm bg-bo-muted px-1 font-sans text-xs font-medium text-bo-muted-foreground select-none;
+		@apply pointer-events-none inline-flex h-5 w-fit min-w-5 items-center justify-center gap-1 rounded-bo-sm bg-bo-muted px-1 [font-family:inherit] text-xs font-medium text-bo-muted-foreground select-none;
 	}
 
 	.bo-kbd .bo-icon {
