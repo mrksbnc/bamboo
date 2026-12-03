@@ -15,4 +15,9 @@ describe('BoCard', () => {
 		expect(w.text()).toContain('Body');
 		expect(w.text()).toContain('Footer');
 	});
+
+	it('renders the action in the header, also without a title', () => {
+		const wrapper = mount(BoCard, { slots: { action: '<button>Edit</button>' } });
+		expect(wrapper.get('.bo-card__header > .bo-card__action').text()).toBe('Edit');
+	});
 });

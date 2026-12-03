@@ -15,6 +15,29 @@
 		@apply flex shrink-0 flex-col gap-1.5 text-center sm:text-left;
 	}
 
+	/* The media is above the text. From the `sm` breakpoint, it is beside the text of the default size. */
+	.bo-alert-dialog-header:has(> .bo-alert-dialog-media) {
+		@apply grid place-items-center gap-1.5;
+	}
+
+	.bo-alert-dialog--size-default > .bo-alert-dialog-header:has(> .bo-alert-dialog-media) {
+		@apply sm:grid-cols-[auto_1fr] sm:grid-rows-[auto_1fr] sm:place-items-start sm:gap-x-6;
+	}
+
+	.bo-alert-dialog--size-default
+		> .bo-alert-dialog-header:has(> .bo-alert-dialog-media)
+		> :not(.bo-alert-dialog-media) {
+		@apply sm:col-start-2;
+	}
+
+	.bo-alert-dialog-media {
+		@apply mb-2 inline-flex size-16 items-center justify-center rounded-bo-md bg-bo-muted [&_.bo-icon]:size-8;
+	}
+
+	.bo-alert-dialog--size-default .bo-alert-dialog-media {
+		@apply sm:col-start-1 sm:row-span-2 sm:row-start-1;
+	}
+
 	.bo-alert-dialog-panel:has(> .bo-alert-dialog-close) .bo-alert-dialog-header {
 		@apply pe-6;
 	}

@@ -6,7 +6,12 @@
 		:aria-label="ariaLabel"
 		:class="EMPTY_MANIFEST.styles.base"
 	>
-		<div v-if="$slots['media']" :class="EMPTY_MANIFEST.styles.media">
+		<div
+			v-if="$slots['media']"
+			data-slot="empty-media"
+			:data-variant="mediaVariant"
+			:class="[EMPTY_MANIFEST.styles.media, EMPTY_MANIFEST.styles.mediaVariant[mediaVariant]]"
+		>
 			<slot name="media" />
 		</div>
 
@@ -47,9 +52,10 @@ import {
 } from '@workspace/bamboo-core';
 import { BoText } from '../bo-text';
 
-const props = withDefaults(defineProps<BoEmptyProps>(), {
+withDefaults(defineProps<BoEmptyProps>(), {
 	id: () => generateComponentId('empty'),
 	dataTestId: () => generateDataTestId('empty'),
+	mediaVariant: () => EMPTY_MANIFEST.defaults.mediaVariant,
 });
 
 defineSlots<{

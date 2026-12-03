@@ -25,6 +25,13 @@
 					ref="panelRef"
 				>
 					<div :class="ALERT_DIALOG_MANIFEST.styles.header" data-slot="alert-dialog-header">
+						<div
+							v-if="$slots['media']"
+							:class="ALERT_DIALOG_MANIFEST.styles.media"
+							data-slot="alert-dialog-media"
+						>
+							<slot name="media" />
+						</div>
 						<h2
 							v-if="title"
 							:id="titleId"
@@ -110,7 +117,7 @@ const props = withDefaults(defineProps<BoAlertDialogProps>(), {
 const open = defineModel<boolean>('open', { default: false });
 const emit = defineEmits<{ confirm: []; cancel: []; close: [] }>();
 
-defineSlots<{ header?: () => unknown; default?: () => unknown }>();
+defineSlots<{ media?: () => unknown; header?: () => unknown; default?: () => unknown }>();
 
 const panelRef = useTemplateRef<HTMLElement>('panelRef');
 const titleId = computed(() => `${props.id}-title`);

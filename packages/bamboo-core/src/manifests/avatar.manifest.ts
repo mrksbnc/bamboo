@@ -91,6 +91,8 @@ export const AVATAR_MANIFEST = {
 			lg: 'sm',
 			xl: 'xl',
 		},
+		group: 'bo-avatar-group',
+		groupCount: 'bo-avatar-group-count',
 	},
 	defaults: {
 		role: 'img',

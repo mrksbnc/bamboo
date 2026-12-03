@@ -90,6 +90,7 @@ export interface BoAlertDialogStyleManifest {
 	readonly wrapper: 'bo-alert-dialog-wrapper';
 	readonly panel: 'bo-alert-dialog-panel';
 	readonly header: 'bo-alert-dialog-header';
+	readonly media: 'bo-alert-dialog-media';
 	readonly title: 'bo-alert-dialog-title';
 	readonly description: 'bo-alert-dialog-description';
 	readonly body: 'bo-alert-dialog-body';

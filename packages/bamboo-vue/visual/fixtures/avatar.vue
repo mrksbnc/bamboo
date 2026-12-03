@@ -74,6 +74,14 @@
 			custom-text-color="#0f172a"
 		/>
 	</fixture-row>
+	<fixture-row title="group with a count" class="items-center">
+		<bo-avatar-group v-for="size in sizes" :key="`group-${size}`" aria-label="Members">
+			<bo-avatar :size="size" :src="avatarUrl" alt="Jane Doe" />
+			<bo-avatar :size="size" label="JD" />
+			<bo-avatar :size="size" label="BM" variant="primary" />
+			<bo-avatar-group-count :size="size">+3</bo-avatar-group-count>
+		</bo-avatar-group>
+	</fixture-row>
 </template>
 
 <script setup lang="ts">
@@ -85,7 +93,7 @@ import type {
 	BoAvatarVariant,
 } from '@workspace/bamboo-core';
 import avatarUrl from '../../src/components/bo-avatar/avatar.png';
-import { BoAvatar } from '../../src/index.js';
+import { BoAvatar, BoAvatarGroup, BoAvatarGroupCount } from '../../src/index.js';
 import FixtureRow from '../fixture-row.vue';
 
 const kinds: BoAvatarKind[] = [

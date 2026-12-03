@@ -99,4 +99,12 @@ describe('BoResizable', () => {
 		expect(handle.attributes('aria-valuenow')).toBe('30');
 		expect(handle.attributes('aria-valuemax')).toBe('70');
 	});
+
+	it('shows a grip with withHandle', async () => {
+		const wrapper = mount(BoResizableHandle);
+		expect(wrapper.find('.bo-resizable__grip').exists()).toBe(false);
+		await wrapper.setProps({ withHandle: true });
+		expect(wrapper.get('.bo-resizable__grip').attributes('aria-hidden')).toBe('true');
+		expect(wrapper.findAll('circle')).toHaveLength(6);
+	});
 });

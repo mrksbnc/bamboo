@@ -102,6 +102,14 @@
 			</bo-card>
 		</div>
 	</fixture-row>
+	<fixture-row title="header action">
+		<div class="w-[380px]">
+			<bo-card title="Sign in" description="Enter your email address to sign in to your account.">
+				<template #action><bo-button kind="link" size="sm">Sign up</bo-button></template>
+				<p class="m-0">The form goes here.</p>
+			</bo-card>
+		</div>
+	</fixture-row>
 </template>
 
 <script setup lang="ts">

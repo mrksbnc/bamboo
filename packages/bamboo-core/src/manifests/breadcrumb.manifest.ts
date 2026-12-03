@@ -9,7 +9,8 @@ export const BREADCRUMB_MANIFEST = {
 		link: 'bo-breadcrumb__link',
 		current: 'bo-breadcrumb__current',
 		separator: 'bo-breadcrumb__separator',
+		ellipsis: 'bo-breadcrumb__ellipsis',
 		icon: 'bo-breadcrumb__icon',
 	},
-	defaults: {},
+	defaults: { ellipsisAriaLabel: 'Show all items' },
 } as const satisfies BreadcrumbManifest;

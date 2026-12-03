@@ -94,6 +94,34 @@ export interface BoAvatarProps {
 	ariaLabel?: HTMLAttributes['aria-label'];
 }
 
+export interface BoAvatarGroupProps {
+	/** The id of the element. The default is a generated id. */
+	id?: HTMLElement['id'];
+	/** The `data-testid` of the element. The default is a generated id. */
+	dataTestId?: string;
+	/**
+	 * The ARIA role of the group.
+	 * @default 'group'
+	 */
+	role?: HTMLAttributes['role'];
+	/** The accessible name of the group, for example "Members". */
+	ariaLabel?: HTMLAttributes['aria-label'];
+}
+
+export interface BoAvatarGroupCountProps {
+	/** The id of the element. The default is a generated id. */
+	id?: HTMLElement['id'];
+	/** The `data-testid` of the element. The default is a generated id. */
+	dataTestId?: string;
+	/**
+	 * The size of the count. Use the size of the avatars in the group.
+	 * @default 'default'
+	 */
+	size?: BoAvatarSize;
+	/** The accessible name of the count, for example "3 more members". */
+	ariaLabel?: HTMLAttributes['aria-label'];
+}
+
 type BoAvatarManifestDefaults = Pick<
 	BoAvatarProps,
 	'kind' | 'cursor' | 'size' | 'variant' | 'role' | 'indicatorKind' | 'indicatorPosition' | 'alt'
@@ -127,6 +155,8 @@ export interface BoAvatarStyleManifest {
 		size: BoAvatarSizeStyleMap;
 	};
 	labelSize: Record<BoAvatarSize, BoFontSize>;
+	group: 'bo-avatar-group';
+	groupCount: 'bo-avatar-group-count';
 }
 
 export type AvatarManifest = ComponentManifest<BoAvatarStyleManifest, BoAvatarManifestDefaults>;

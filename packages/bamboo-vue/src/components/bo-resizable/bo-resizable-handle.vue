@@ -13,7 +13,20 @@
 		:class="RESIZABLE_MANIFEST.styles.handle[direction]"
 		@pointerdown="onPointerDown"
 		@keydown="onKeydown"
-	/>
+	>
+		<div v-if="withHandle" :class="RESIZABLE_MANIFEST.styles.grip" aria-hidden="true">
+			<svg
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+			>
+				<circle v-for="[cx, cy] in GRIP_DOTS" :key="`${cx}-${cy}`" :cx="cx" :cy="cy" r="1" />
+			</svg>
+		</div>
+	</div>
 </template>
 
 <script setup lang="ts">
@@ -25,6 +38,7 @@ import { computed, inject, onMounted, shallowRef, useTemplateRef } from 'vue';
 import { resizableDirectionKey, resizablePanelsKey, type ResizablePanelState } from './keys.js';
 
 const KEYBOARD_STEP = 5;
+const GRIP_DOTS = [9, 15].flatMap((x) => [5, 12, 19].map((y) => [x, y] as const));
 
 interface DragState {
 	startPosition: number;

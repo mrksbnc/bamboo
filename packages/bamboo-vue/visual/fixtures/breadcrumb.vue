@@ -20,6 +20,9 @@
 			<bo-breadcrumb :items="longItems" />
 		</div>
 	</fixture-row>
+	<fixture-row title="collapsed items">
+		<bo-breadcrumb :items="longItems" :max-items="3" />
+	</fixture-row>
 </template>
 
 <script setup lang="ts">

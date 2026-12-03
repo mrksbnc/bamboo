@@ -10,6 +10,7 @@ export const ALERT_DIALOG_MANIFEST = {
 		wrapper: 'bo-alert-dialog-wrapper',
 		panel: 'bo-alert-dialog-panel',
 		header: 'bo-alert-dialog-header',
+		media: 'bo-alert-dialog-media',
 		title: 'bo-alert-dialog-title',
 		description: 'bo-alert-dialog-description',
 		body: 'bo-alert-dialog-body',

@@ -24,6 +24,11 @@
 		@apply inline-flex items-center [&_.bo-icon]:size-3.5;
 	}
 
+	.bo-breadcrumb__ellipsis {
+		@apply inline-flex size-5 items-center justify-center rounded-bo-sm transition-[color,background-color,border-color] hover:text-bo-foreground [&_.bo-icon]:size-4;
+		@apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bo-ring;
+	}
+
 	.bo-breadcrumb__icon {
 		@apply size-3.5 align-middle;
 	}

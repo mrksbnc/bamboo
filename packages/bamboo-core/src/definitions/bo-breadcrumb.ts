@@ -14,6 +14,16 @@ export interface BoBreadcrumbProps {
 	items: BoBreadcrumbItem[];
 	/** Text between two items. Without it, a chevron icon separates the items. */
 	separator?: string;
+	/**
+	 * The largest number of items to show. If there are more, the items after the first one collapse into an ellipsis
+	 * button that shows them. The default shows every item. The smallest value is `2`.
+	 */
+	maxItems?: number;
+	/**
+	 * The accessible name of the ellipsis button.
+	 * @default 'Show all items'
+	 */
+	ellipsisAriaLabel?: string;
 	role?: HTMLAttributes['role'];
 	ariaLabel?: HTMLAttributes['aria-label'];
 }
@@ -25,11 +35,12 @@ export interface BoBreadcrumbStyleManifest {
 	readonly link: 'bo-breadcrumb__link';
 	readonly current: 'bo-breadcrumb__current';
 	readonly separator: 'bo-breadcrumb__separator';
+	readonly ellipsis: 'bo-breadcrumb__ellipsis';
 	readonly icon: 'bo-breadcrumb__icon';
 }
 
 export type BreadcrumbManifest = ComponentManifest<
 	BoBreadcrumbStyleManifest,
-	Record<string, never>,
+	{ ellipsisAriaLabel: 'Show all items' },
 	'Breadcrumb'
 >;

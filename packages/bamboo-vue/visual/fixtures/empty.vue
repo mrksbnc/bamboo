@@ -46,6 +46,16 @@
 	<fixture-row title="empty (no props, no slots)">
 		<bo-empty />
 	</fixture-row>
+	<fixture-row title="icon media">
+		<bo-empty
+			media-variant="icon"
+			title="No projects yet"
+			description="Create a project to get started."
+		>
+			<template #media><bo-icon icon="folder" /></template>
+			<template #action><bo-button>Create project</bo-button></template>
+		</bo-empty>
+	</fixture-row>
 </template>
 
 <script setup lang="ts">
