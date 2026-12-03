@@ -42,6 +42,8 @@ The following component families are currently exported by `@mrksbnc/bamboo-vue`
 | [`bo-icon`](./icon)                       | SVG icon with size and color support.                          |
 | [`bo-input`](./input)                     | Text, password, email, and other native input types.           |
 | [`bo-input-otp`](./input-otp)             | Segmented one-time-password input.                             |
+| [`bo-item`](./item)                       | Row with a title, a description, media, and actions.           |
+| [`bo-kbd`](./kbd)                         | A key or a keyboard shortcut.                                  |
 | [`bo-label`](./label)                     | Accessible label for a form control.                           |
 | [`bo-loading-pulse`](./loading-pulse)     | Compact pulsing loading indicator.                             |
 | [`bo-loading-spinner`](./loading-spinner) | Rotating loading indicator.                                    |

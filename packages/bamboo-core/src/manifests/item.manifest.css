@@ -1,0 +1,95 @@
+@layer components {
+	.bo-item {
+		@apply relative flex w-full min-w-0 flex-wrap items-center rounded-bo-md border border-transparent text-sm text-bo-foreground transition-[color,background-color,border-color] duration-100;
+	}
+
+	.bo-item--default {
+		@apply bg-transparent;
+	}
+
+	.bo-item--outline {
+		@apply border-bo-border;
+	}
+
+	.bo-item--muted {
+		@apply bg-bo-muted/50;
+	}
+
+	.bo-item--size-default {
+		@apply gap-4 p-4;
+	}
+
+	.bo-item--size-sm {
+		@apply gap-2.5 px-4 py-3;
+	}
+
+	.bo-item:has(.bo-item__link):hover {
+		@apply bg-bo-accent/50;
+	}
+
+	.bo-item:has(.bo-item__link:focus-visible) {
+		@apply outline-2 outline-offset-2 outline-bo-ring;
+	}
+
+	.bo-item__header,
+	.bo-item__footer {
+		@apply flex basis-full items-center justify-between gap-2;
+	}
+
+	.bo-item__media {
+		@apply flex shrink-0 items-center justify-center gap-2;
+	}
+
+	.bo-item__media .bo-icon {
+		@apply pointer-events-none;
+	}
+
+	.bo-item:has(.bo-item__description) .bo-item__media {
+		@apply translate-y-0.5 self-start;
+	}
+
+	.bo-item__media--icon {
+		@apply size-8 rounded-bo-sm border border-bo-border bg-bo-muted;
+	}
+
+	.bo-item__media--icon .bo-icon {
+		@apply size-4;
+	}
+
+	.bo-item__media--image {
+		@apply size-10 overflow-hidden rounded-bo-sm;
+	}
+
+	.bo-item__media--image img {
+		@apply size-full object-cover;
+	}
+
+	.bo-item__content {
+		@apply flex min-w-0 flex-1 flex-col gap-1;
+	}
+
+	.bo-item__title {
+		@apply m-0 flex w-fit max-w-full items-center gap-2 text-sm leading-snug font-medium;
+	}
+
+	/* The link covers the whole item, so that one link makes all of it clickable. */
+	.bo-item__link {
+		@apply text-inherit no-underline outline-none after:absolute after:inset-0 after:rounded-[inherit];
+	}
+
+	.bo-item__description {
+		@apply m-0 line-clamp-2 text-sm leading-normal font-normal text-balance text-bo-muted-foreground;
+	}
+
+	.bo-item__description a {
+		@apply relative underline underline-offset-4 hover:text-bo-primary;
+	}
+
+	.bo-item__actions {
+		@apply relative flex items-center gap-2;
+	}
+
+	.bo-item-group {
+		@apply flex w-full flex-col;
+	}
+}

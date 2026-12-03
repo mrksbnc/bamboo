@@ -32,6 +32,8 @@ const renderCases: RenderCase[] = [
 	['empty', () => h(Bamboo.BoEmpty)],
 	['icon', () => h(Bamboo.BoIcon, { icon: 'home' })],
 	['input', () => h(Bamboo.BoInput)],
+	['item', () => h(Bamboo.BoItemGroup, () => [h(Bamboo.BoItem, { title: 'Item', href: '#' })])],
+	['kbd', () => h(Bamboo.BoKbdGroup, () => [h(Bamboo.BoKbd, () => 'K')])],
 	['file input', () => h(Bamboo.BoFileInput)],
 	['dropzone', () => h(Bamboo.BoDropzone)],
 	['loading pulse', () => h(Bamboo.BoLoadingPulse)],
