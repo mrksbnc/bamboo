@@ -1,13 +1,10 @@
 @layer components {
 	.bo-popover-trigger {
-		@apply inline-flex;
+		@apply inline-flex rounded-bo-md;
+		@apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bo-ring;
 	}
 	.bo-popover-content {
-		@apply absolute z-50 flex w-72 max-w-[calc(100vw-1rem)] flex-col gap-4 rounded-md border p-4 text-sm text-neutral-900 shadow-lg outline-none;
-		@apply border-neutral-200 bg-white;
-	}
-	.dark .bo-popover-content {
-		@apply border-neutral-800 bg-neutral-900 text-neutral-100;
+		@apply absolute z-50 flex w-72 max-w-[calc(100vw-1rem)] flex-col gap-4 rounded-bo-md border border-bo-border bg-bo-popover p-4 text-sm text-bo-popover-foreground shadow-md outline-hidden;
 	}
 	.bo-popover-content[data-state='open'] {
 		@apply animate-in fade-in-0 zoom-in-95;

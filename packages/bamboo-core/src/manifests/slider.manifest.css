@@ -44,27 +44,19 @@
 
 	/* Chrome drops a whole rule with a selector it doesn't know, so each engine gets its own. */
 	.bo-slider__input::-webkit-slider-thumb {
-		@apply block size-4 shrink-0 appearance-none rounded-full border border-solid border-bo-primary bg-bo-background shadow-sm ring-bo-ring/50 transition-[color,box-shadow];
+		@apply block size-4 shrink-0 appearance-none rounded-full border border-solid border-bo-primary bg-bo-background shadow-sm;
 	}
 
 	.bo-slider__input::-moz-range-thumb {
-		@apply block size-4 shrink-0 appearance-none rounded-full border border-solid border-bo-primary bg-bo-background shadow-sm ring-bo-ring/50 transition-[color,box-shadow];
-	}
-
-	.bo-slider__input:not(:disabled)::-webkit-slider-thumb:hover {
-		@apply ring-4;
-	}
-
-	.bo-slider__input:not(:disabled)::-moz-range-thumb:hover {
-		@apply ring-4;
+		@apply block size-4 shrink-0 appearance-none rounded-full border border-solid border-bo-primary bg-bo-background shadow-sm;
 	}
 
 	.bo-slider__input:focus-visible::-webkit-slider-thumb {
-		@apply ring-4;
+		@apply outline-2 outline-offset-2 outline-bo-ring;
 	}
 
 	.bo-slider__input:focus-visible::-moz-range-thumb {
-		@apply ring-4;
+		@apply outline-2 outline-offset-2 outline-bo-ring;
 	}
 
 	.bo-slider[data-orientation='vertical'] {

@@ -4,12 +4,7 @@
 	}
 
 	.bo-accordion__item {
-		@apply w-full min-w-0 border-b;
-		@apply border-neutral-200;
-	}
-
-	.dark .bo-accordion__item {
-		@apply border-neutral-800;
+		@apply w-full min-w-0 border-b border-bo-border;
 	}
 
 	.bo-accordion__item:last-child {
@@ -21,30 +16,12 @@
 	}
 
 	.bo-accordion__trigger {
-		@apply flex min-w-0 flex-1 items-start justify-between gap-4 rounded-md py-4 text-start text-sm font-medium text-neutral-900 transition-all hover:underline disabled:pointer-events-none disabled:opacity-50;
-	}
-
-	.dark .bo-accordion__trigger {
-		@apply text-neutral-100;
-	}
-
-	.bo-accordion__trigger:focus-visible {
-		@apply outline-none ring-[3px];
-		@apply border-blue-500;
-		@apply ring-3 ring-blue-500/50;
-	}
-
-	.dark .bo-accordion__trigger:focus-visible {
-		@apply border-blue-400;
-		@apply ring-3 ring-blue-400/50;
+		@apply flex min-w-0 flex-1 items-start justify-between gap-4 rounded-bo-md py-4 text-start text-sm font-medium text-bo-foreground transition-[color,background-color,border-color] hover:underline disabled:pointer-events-none disabled:opacity-50;
+		@apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bo-ring;
 	}
 
 	.bo-accordion__icon {
-		@apply pointer-events-none size-4 shrink-0 translate-y-0.5 text-neutral-500 transition-transform duration-200;
-	}
-
-	.dark .bo-accordion__icon {
-		@apply text-neutral-400;
+		@apply pointer-events-none size-4 shrink-0 translate-y-0.5 text-bo-muted-foreground transition-transform duration-200;
 	}
 
 	.bo-accordion__trigger[data-state='open'] .bo-accordion__icon {
@@ -52,12 +29,7 @@
 	}
 
 	.bo-accordion__content {
-		@apply grid w-full min-w-0 grid-rows-[minmax(0,1fr)] overflow-hidden text-sm transition-[grid-template-rows] duration-200 ease-out;
-		@apply text-neutral-500;
-	}
-
-	.dark .bo-accordion__content {
-		@apply text-neutral-400;
+		@apply grid w-full min-w-0 grid-rows-[minmax(0,1fr)] overflow-hidden text-sm text-bo-foreground transition-[grid-template-rows] duration-200 ease-out;
 	}
 
 	.bo-accordion__content[data-state='closed'] {

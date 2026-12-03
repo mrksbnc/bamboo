@@ -4,12 +4,12 @@
 	}
 
 	.bo-textarea__container {
-		@apply relative flex h-auto w-full max-w-full min-w-0 rounded-bo-md border border-bo-input bg-transparent text-bo-foreground shadow-xs transition-[color,box-shadow] outline-none;
+		@apply relative flex h-auto w-full max-w-full min-w-0 rounded-bo-md border border-bo-input bg-transparent text-bo-foreground shadow-xs transition-[color,background-color,border-color];
 		@apply dark:bg-bo-input/30;
 	}
 
-	.bo-textarea__container:focus-within {
-		@apply border-bo-ring ring-[3px] ring-bo-ring/50;
+	.bo-textarea__container:has(.bo-textarea__field:focus-visible) {
+		@apply border-bo-ring outline-2 -outline-offset-1 outline-bo-ring;
 	}
 
 	.bo-textarea__container--expand {
@@ -20,16 +20,16 @@
 		@apply border-bo-success;
 	}
 
-	.bo-textarea__container--valid:focus-within {
-		@apply border-bo-success ring-bo-success/20 dark:ring-bo-success/40;
+	.bo-textarea__container--valid:has(.bo-textarea__field:focus-visible) {
+		@apply border-bo-success outline-bo-success;
 	}
 
 	.bo-textarea__container--invalid {
-		@apply border-bo-destructive ring-bo-destructive/20 dark:ring-bo-destructive/40;
+		@apply border-bo-destructive outline-bo-destructive;
 	}
 
-	.bo-textarea__container--invalid:focus-within {
-		@apply border-bo-destructive ring-bo-destructive/20 dark:ring-bo-destructive/40;
+	.bo-textarea__container--invalid:has(.bo-textarea__field:focus-visible) {
+		@apply border-bo-destructive outline-bo-destructive;
 	}
 
 	.bo-textarea__container--variant-filled {
@@ -54,7 +54,7 @@
 	}
 
 	.bo-textarea__field--min-height {
-		@apply min-h-16;
+		@apply min-h-[calc(4rem-2px)];
 	}
 
 	.bo-textarea__field--auto-resize {

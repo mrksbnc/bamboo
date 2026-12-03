@@ -60,43 +60,23 @@
 	}
 
 	.bo-loading-pulse--primary {
-		@apply text-blue-600;
-	}
-
-	.dark .bo-loading-pulse--primary {
-		@apply text-blue-500;
+		@apply text-bo-primary;
 	}
 
 	.bo-loading-pulse--secondary {
-		@apply text-neutral-500;
-	}
-
-	.dark .bo-loading-pulse--secondary {
-		@apply text-neutral-500;
+		@apply text-bo-muted-foreground;
 	}
 
 	.bo-loading-pulse--success {
-		@apply text-green-600;
-	}
-
-	.dark .bo-loading-pulse--success {
-		@apply text-green-500;
+		@apply text-bo-success;
 	}
 
 	.bo-loading-pulse--warning {
-		@apply text-yellow-600;
-	}
-
-	.dark .bo-loading-pulse--warning {
-		@apply text-yellow-500;
+		@apply text-bo-warning;
 	}
 
 	.bo-loading-pulse--destructive {
-		@apply text-red-600;
-	}
-
-	.dark .bo-loading-pulse--destructive {
-		@apply text-red-500;
+		@apply text-bo-destructive;
 	}
 
 	.bo-loading-pulse--white {

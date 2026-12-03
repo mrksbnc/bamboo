@@ -4,20 +4,20 @@
 	}
 
 	.bo-number-field__container {
-		@apply flex h-9 w-full min-w-0 items-center overflow-hidden rounded-bo-md border border-bo-input bg-transparent text-bo-foreground shadow-xs transition-[color,box-shadow] outline-none;
+		@apply flex h-9 w-full min-w-0 items-center overflow-hidden rounded-bo-md border border-bo-input bg-transparent text-bo-foreground shadow-xs transition-[color,background-color,border-color];
 		@apply dark:bg-bo-input/30;
 	}
 
-	.bo-number-field__container:focus-within {
-		@apply border-bo-ring ring-[3px] ring-bo-ring/50;
+	.bo-number-field__container:has(:focus-visible) {
+		@apply border-bo-ring outline-2 -outline-offset-1 outline-bo-ring;
 	}
 
 	.bo-number-field__container--invalid {
-		@apply border-bo-destructive ring-bo-destructive/20 dark:ring-bo-destructive/40;
+		@apply border-bo-destructive outline-bo-destructive;
 	}
 
-	.bo-number-field__container--invalid:focus-within {
-		@apply border-bo-destructive ring-bo-destructive/20 dark:ring-bo-destructive/40;
+	.bo-number-field__container--invalid:has(:focus-visible) {
+		@apply border-bo-destructive outline-bo-destructive;
 	}
 
 	.bo-number-field__container--disabled {

@@ -11,7 +11,5 @@ export const BREADCRUMB_MANIFEST = {
 		separator: 'bo-breadcrumb__separator',
 		icon: 'bo-breadcrumb__icon',
 	},
-	defaults: {
-		separator: '/',
-	},
+	defaults: {},
 } as const satisfies BreadcrumbManifest;

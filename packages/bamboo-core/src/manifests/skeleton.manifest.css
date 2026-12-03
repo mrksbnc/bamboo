@@ -1,10 +1,6 @@
 @layer components {
 	.bo-skeleton {
-		@apply bg-neutral-200;
-	}
-
-	.dark .bo-skeleton {
-		@apply bg-neutral-700;
+		@apply bg-bo-accent;
 	}
 
 	.bo-skeleton--animated {
@@ -12,7 +8,7 @@
 	}
 
 	.bo-skeleton--text {
-		@apply rounded h-4 w-full;
+		@apply h-4 w-full rounded-bo-md;
 	}
 
 	.bo-skeleton--circle {
@@ -20,6 +16,6 @@
 	}
 
 	.bo-skeleton--rect {
-		@apply rounded-md w-full h-10;
+		@apply h-10 w-full rounded-bo-md;
 	}
 }

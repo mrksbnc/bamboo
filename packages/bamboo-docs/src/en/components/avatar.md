@@ -176,10 +176,10 @@ Use `customColor` and `customTextColor` for arbitrary colors. Accepts hex, RGB/R
 | `label`             | `string`                       | -               | The initials label of the avatar.                       |
 | `src`               | `string`                       | -               | The image URL for the avatar.                           |
 | `alt`               | `string`                       | -               | The alt text for the avatar image.                      |
-| `kind`              | `BoAvatarKind`                 | `'default'`     | The shape of the avatar.                                |
+| `kind`              | `BoAvatarKind`                 | `'circle'`      | The shape of the avatar.                                |
 | `size`              | `BoAvatarSize`                 | `'default'`     | The size of the avatar.                                 |
 | `cursor`            | `BoCursor`                     | `cursor-auto`   | The cursor style of the avatar.                         |
-| `variant`           | `BoAvatarVariant`              | `'primary'`     | The color variant of the avatar.                        |
+| `variant`           | `BoAvatarVariant`              | `'secondary'`   | The color variant of the avatar.                        |
 | `customColor`       | `string`                       | -               | Custom background color for the avatar.                 |
 | `customTextColor`   | `string`                       | -               | Custom text color for the avatar.                       |
 | `indicatorKind`     | `BoAvatarIndicatorKind`        | `'none'`        | The status indicator type.                              |

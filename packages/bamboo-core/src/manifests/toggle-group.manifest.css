@@ -18,9 +18,9 @@
 	}
 
 	.bo-toggle-group__item {
-		@apply inline-flex min-w-0 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-none text-sm font-medium whitespace-nowrap shadow-none transition-[color,box-shadow] outline-none;
+		@apply inline-flex min-w-0 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-none text-sm font-medium whitespace-nowrap shadow-none transition-[color,background-color,border-color];
 		@apply hover:bg-bo-muted hover:text-bo-muted-foreground;
-		@apply focus-visible:z-10 focus-visible:border-bo-ring focus-visible:ring-[3px] focus-visible:ring-bo-ring/50;
+		@apply focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bo-ring;
 		@apply disabled:pointer-events-none disabled:opacity-50;
 		@apply [&_svg]:pointer-events-none [&_svg]:shrink-0;
 	}
@@ -53,18 +53,16 @@
 		@apply border-t-0 first:border-t;
 	}
 
-	/* Items are square when they only hold an icon. */
-
 	.bo-toggle-group__item--sm {
-		@apply h-8 min-w-8 px-1.5;
+		@apply h-8 px-3;
 	}
 
 	.bo-toggle-group__item--default-size {
-		@apply h-9 min-w-9 px-2;
+		@apply h-9 px-3;
 	}
 
 	.bo-toggle-group__item--lg {
-		@apply h-10 min-w-10 px-2.5;
+		@apply h-10 px-3;
 	}
 
 	.bo-toggle-group__item[data-state='on'],

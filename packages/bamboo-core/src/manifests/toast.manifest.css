@@ -81,20 +81,11 @@
 	}
 
 	.bo-toast {
-		@apply pointer-events-auto relative grid w-full grid-cols-[auto_1fr_auto] items-start gap-3 rounded-lg border px-4 py-3 text-sm shadow-lg;
-		@apply border-neutral-300 bg-white text-neutral-900;
+		@apply pointer-events-auto relative grid w-full grid-cols-[auto_1fr_auto] items-start gap-3 rounded-bo-lg border border-bo-border bg-bo-popover px-4 py-3 text-sm text-bo-popover-foreground shadow-lg;
 	}
 
 	.bo-toast--default {
-		@apply border-neutral-300 bg-white text-neutral-900;
-	}
-
-	.dark .bo-toast {
-		@apply border-neutral-700 bg-neutral-900 text-neutral-100;
-	}
-
-	.dark .bo-toast--default {
-		@apply border-neutral-700 bg-neutral-900 text-neutral-100;
+		@apply border-bo-border bg-bo-popover text-bo-popover-foreground;
 	}
 
 	.bo-toast--primary {
@@ -142,11 +133,7 @@
 	}
 
 	.bo-toast__description {
-		@apply leading-relaxed text-neutral-500;
-	}
-
-	.dark .bo-toast__description {
-		@apply text-neutral-400;
+		@apply leading-relaxed text-bo-muted-foreground;
 	}
 
 	.bo-toast--primary .bo-toast__description {

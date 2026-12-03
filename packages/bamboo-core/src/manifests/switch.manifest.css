@@ -8,7 +8,7 @@
 	}
 
 	.bo-switch__control {
-		@apply inline-flex h-[1.15rem] w-8 shrink-0 cursor-pointer items-center rounded-full border border-transparent bg-bo-input shadow-xs transition-[color,box-shadow,background-color] outline-none;
+		@apply inline-flex h-[1.15rem] w-8 shrink-0 cursor-pointer items-center rounded-full border border-transparent bg-bo-input shadow-xs transition-[color,background-color,border-color];
 	}
 
 	.dark .bo-switch__control {
@@ -21,7 +21,7 @@
 	}
 
 	.bo-switch__control:focus-visible {
-		@apply border-bo-ring ring-[3px] ring-bo-ring/50;
+		@apply outline-2 outline-offset-2 outline-bo-ring;
 	}
 
 	.bo-switch__control:disabled {
@@ -29,7 +29,7 @@
 	}
 
 	.bo-switch__thumb {
-		@apply pointer-events-none block size-4 translate-x-0 rounded-full bg-bo-background ring-0 transition-transform;
+		@apply pointer-events-none block size-4 translate-x-0 rounded-full bg-bo-background transition-transform;
 	}
 
 	.bo-switch__thumb[data-state='checked'] {

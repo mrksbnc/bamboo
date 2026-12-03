@@ -1,6 +1,6 @@
 @layer components {
 	.bo-badge {
-		@apply inline-flex w-fit max-w-full shrink-0 items-center justify-center gap-1 overflow-hidden border border-transparent font-medium whitespace-nowrap transition-[color,box-shadow] select-none;
+		@apply inline-flex w-fit max-w-full shrink-0 items-center justify-center gap-1 overflow-hidden border border-transparent font-medium whitespace-nowrap transition-[color,background-color,border-color] select-none;
 		@apply [&_svg]:pointer-events-none [&_svg]:shrink-0;
 	}
 
@@ -14,7 +14,7 @@
 	}
 
 	.bo-badge--shape-default {
-		@apply rounded-bo-md;
+		@apply rounded-full;
 	}
 
 	.bo-badge--shape-pill,

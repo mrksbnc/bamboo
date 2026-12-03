@@ -3,16 +3,16 @@
 		@apply flex w-full flex-col gap-2;
 	}
 	.bo-dropzone__area {
-		@apply relative flex min-h-32 w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-bo-lg border border-dashed border-bo-input bg-transparent p-6 text-center text-bo-foreground transition-[color,box-shadow] hover:bg-bo-accent/50 dark:bg-bo-input/30 dark:hover:bg-bo-input/50;
+		@apply relative flex min-h-32 w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-bo-lg border border-dashed border-bo-input bg-transparent p-6 text-center text-bo-foreground transition-[color,background-color,border-color] hover:bg-bo-accent/50 dark:bg-bo-input/30 dark:hover:bg-bo-input/50;
 	}
 	.bo-dropzone__area:has(.bo-dropzone__input:focus-visible) {
-		@apply border-bo-ring ring-[3px] ring-bo-ring/50;
+		@apply border-bo-ring outline-2 -outline-offset-1 outline-bo-ring;
 	}
 	.bo-dropzone--dragging .bo-dropzone__area {
 		@apply border-bo-primary bg-bo-primary/5 dark:bg-bo-primary/10;
 	}
 	.bo-dropzone--invalid .bo-dropzone__area {
-		@apply border-bo-destructive ring-bo-destructive/20 dark:ring-bo-destructive/40;
+		@apply border-bo-destructive outline-bo-destructive;
 	}
 	.bo-dropzone--disabled .bo-dropzone__area {
 		@apply pointer-events-none cursor-not-allowed opacity-50;
@@ -45,7 +45,7 @@
 		@apply min-w-0 flex-1 truncate;
 	}
 	.bo-dropzone__remove {
-		@apply inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-bo-md text-bo-muted-foreground transition-[color,box-shadow] outline-none hover:bg-bo-destructive/10 hover:text-bo-destructive focus-visible:ring-[3px] focus-visible:ring-bo-ring/50 dark:hover:bg-bo-destructive/20;
+		@apply inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-bo-md text-bo-muted-foreground transition-[color,background-color,border-color] hover:bg-bo-destructive/10 hover:text-bo-destructive focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bo-ring dark:hover:bg-bo-destructive/20;
 	}
 	.bo-dropzone__remove .bo-icon {
 		@apply size-4;

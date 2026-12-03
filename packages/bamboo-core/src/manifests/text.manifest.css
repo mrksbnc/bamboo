@@ -124,11 +124,7 @@
 	}
 
 	.bo-text--variant-default {
-		@apply text-neutral-900;
-	}
-
-	.dark .bo-text--variant-default {
-		@apply text-neutral-100;
+		@apply text-bo-foreground;
 	}
 
 	.bo-text--variant-inherit {
@@ -140,51 +136,27 @@
 	}
 
 	.bo-text--variant-primary {
-		@apply text-blue-600;
-	}
-
-	.dark .bo-text--variant-primary {
-		@apply text-blue-500;
+		@apply text-bo-primary;
 	}
 
 	.bo-text--variant-secondary {
-		@apply text-neutral-500;
-	}
-
-	.dark .bo-text--variant-secondary {
-		@apply text-neutral-400;
+		@apply text-bo-muted-foreground;
 	}
 
 	.bo-text--variant-disabled {
-		@apply cursor-not-allowed select-none text-neutral-500 opacity-50;
-	}
-
-	.dark .bo-text--variant-disabled {
-		@apply text-neutral-300;
+		@apply cursor-not-allowed text-bo-muted-foreground opacity-50 select-none;
 	}
 
 	.bo-text--variant-success {
-		@apply text-green-600;
-	}
-
-	.dark .bo-text--variant-success {
-		@apply text-green-500;
+		@apply text-bo-success;
 	}
 
 	.bo-text--variant-warning {
-		@apply text-yellow-600;
-	}
-
-	.dark .bo-text--variant-warning {
-		@apply text-yellow-500;
+		@apply text-bo-warning-foreground dark:text-bo-warning;
 	}
 
 	.bo-text--variant-destructive {
-		@apply text-red-600;
-	}
-
-	.dark .bo-text--variant-destructive {
-		@apply text-red-500;
+		@apply text-bo-destructive;
 	}
 
 	.bo-text--variant-white {
@@ -192,11 +164,7 @@
 	}
 
 	.bo-text--variant-black {
-		@apply text-neutral-800;
-	}
-
-	.dark .bo-text--variant-black {
-		@apply text-neutral-400;
+		@apply text-neutral-800 dark:text-neutral-400;
 	}
 
 	.bo-text--transform-none {

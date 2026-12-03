@@ -16,16 +16,11 @@
 	}
 
 	.bo-resizable__handle--horizontal {
-		@apply relative flex w-px shrink-0 cursor-col-resize items-center justify-center bg-neutral-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blue-500;
+		@apply relative flex w-px shrink-0 cursor-col-resize items-center justify-center bg-bo-border focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-bo-ring;
 	}
 
 	.bo-resizable__handle--vertical {
-		@apply relative flex h-px shrink-0 cursor-row-resize items-center justify-center bg-neutral-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blue-500;
-	}
-
-	.dark .bo-resizable__handle--horizontal,
-	.dark .bo-resizable__handle--vertical {
-		@apply bg-neutral-800;
+		@apply relative flex h-px shrink-0 cursor-row-resize items-center justify-center bg-bo-border focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-bo-ring;
 	}
 
 	.bo-resizable__handle--horizontal::after {

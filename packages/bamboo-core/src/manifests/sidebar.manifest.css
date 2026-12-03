@@ -1,12 +1,6 @@
 @layer components {
 	.bo-sidebar {
-		@apply flex h-full shrink-0 flex-col gap-4 border-e bg-neutral-50 text-neutral-900;
-		@apply border-neutral-200;
-	}
-
-	.dark .bo-sidebar {
-		@apply bg-neutral-800 text-neutral-100;
-		@apply border-neutral-700;
+		@apply flex h-full shrink-0 flex-col gap-4 border-e border-bo-border bg-[color-mix(in_oklab,var(--color-bo-muted)_50%,var(--color-bo-background))] text-bo-foreground dark:bg-bo-card;
 	}
 
 	.bo-sidebar--left {
@@ -39,11 +33,7 @@
 	}
 
 	.bo-sidebar__group-label-container {
-		@apply flex h-8 shrink-0 items-center rounded-md px-3 text-xs font-medium text-neutral-900/70;
-	}
-
-	.dark .bo-sidebar__group-label-container {
-		@apply text-neutral-100/70;
+		@apply flex h-8 shrink-0 items-center rounded-bo-md px-2 text-xs font-medium text-bo-foreground/70;
 	}
 
 	.bo-sidebar__group-label {
@@ -51,8 +41,8 @@
 	}
 
 	.bo-sidebar__group-action {
-		@apply ms-auto inline-flex size-5 shrink-0 items-center justify-center rounded-md transition-transform focus-visible:outline-none focus-visible:ring-[3px];
-		@apply ring-blue-500;
+		@apply ms-auto inline-flex size-5 shrink-0 items-center justify-center rounded-bo-md transition-transform hover:bg-bo-accent hover:text-bo-accent-foreground;
+		@apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bo-ring;
 	}
 
 	.bo-sidebar__group-content {
@@ -80,15 +70,14 @@
 	}
 
 	.bo-sidebar__menu-button,
-	.bo-sidebar__menu-item,
 	.bo-sidebar__menu-item {
-		@apply flex h-9 w-full items-center gap-2 overflow-hidden rounded-lg px-3 py-2 text-start text-sm no-underline transition-colors hover:bg-neutral-100 disabled:pointer-events-none disabled:opacity-50;
+		@apply flex h-8 w-full items-center gap-2 overflow-hidden rounded-bo-md p-2 text-start text-sm no-underline transition-[color,background-color,border-color] hover:bg-bo-accent hover:text-bo-accent-foreground disabled:pointer-events-none disabled:opacity-50;
 		color: inherit;
 	}
 
 	.bo-sidebar__menu-sub-button,
 	.bo-sidebar__menu-sub-item {
-		@apply flex h-7 w-full items-center gap-2 overflow-hidden rounded-md px-2 text-start text-sm no-underline transition-colors hover:bg-neutral-100 disabled:pointer-events-none disabled:opacity-50;
+		@apply flex h-7 w-full items-center gap-2 overflow-hidden rounded-bo-md px-2 text-start text-sm no-underline transition-[color,background-color,border-color] hover:bg-bo-accent hover:text-bo-accent-foreground disabled:pointer-events-none disabled:opacity-50;
 		color: inherit;
 	}
 
@@ -96,16 +85,7 @@
 	.bo-sidebar__menu-item--active,
 	.bo-sidebar__menu-sub-button[data-active='true'],
 	.bo-sidebar__menu-sub-item[data-active='true'] {
-		@apply bg-neutral-100 font-medium;
-	}
-
-	.dark .bo-sidebar__menu-button:hover,
-	.dark .bo-sidebar__menu-item:hover,
-	.dark .bo-sidebar__menu-sub-button:hover,
-	.dark .bo-sidebar__menu-sub-item:hover,
-	.dark .bo-sidebar__menu-button--active,
-	.dark .bo-sidebar__menu-item--active {
-		@apply bg-neutral-800;
+		@apply bg-bo-accent font-medium text-bo-accent-foreground;
 	}
 
 	.bo-sidebar__menu-button:focus-visible,
@@ -114,8 +94,7 @@
 	.bo-sidebar__menu-sub-button:focus-visible,
 	.bo-sidebar__menu-sub-item:focus-visible,
 	.bo-sidebar__trigger:focus-visible {
-		@apply outline-none ring-[3px];
-		@apply ring-blue-500;
+		@apply outline-2 -outline-offset-2 outline-bo-ring;
 	}
 
 	.bo-sidebar__menu-item-label {
@@ -123,29 +102,24 @@
 	}
 
 	.bo-sidebar__menu-action {
-		@apply ms-auto inline-flex size-6 shrink-0 items-center justify-center rounded-md opacity-0 transition-opacity group-hover:opacity-100;
+		@apply ms-auto inline-flex size-5 shrink-0 items-center justify-center rounded-bo-md opacity-0 transition-opacity group-hover:opacity-100 hover:bg-bo-accent hover:text-bo-accent-foreground focus-visible:opacity-100;
 	}
 
 	.bo-sidebar__menu-badge {
-		@apply ms-auto inline-flex h-5 min-w-5 items-center justify-center rounded-md px-1 text-xs tabular-nums;
+		@apply ms-auto inline-flex h-5 min-w-5 items-center justify-center rounded-bo-md px-1 text-xs font-medium tabular-nums select-none;
 	}
 
 	.bo-sidebar__menu-sub {
-		@apply mx-3.5 flex min-w-0 list-none flex-col gap-1 border-s px-2.5 py-0.5;
-		@apply border-neutral-200;
-	}
-
-	.dark .bo-sidebar__menu-sub {
-		@apply border-neutral-700;
+		@apply mx-3.5 flex min-w-0 list-none flex-col gap-1 border-s border-bo-border px-2.5 py-0.5;
 	}
 
 	.bo-sidebar__rail {
-		@apply absolute inset-y-0 z-20 hidden w-4 -translate-x-1/2 border-s sm:flex;
-		@apply border-neutral-200;
+		@apply absolute inset-y-0 z-20 hidden w-4 -translate-x-1/2 border-s border-bo-border sm:flex;
+		@apply focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-bo-ring;
 	}
 
 	.bo-sidebar__trigger {
-		@apply inline-flex size-8 items-center justify-center rounded-md transition-colors hover:bg-neutral-100;
+		@apply inline-flex size-7 items-center justify-center rounded-bo-md transition-[color,background-color,border-color] hover:bg-bo-accent hover:text-bo-accent-foreground;
 	}
 
 	.bo-sidebar__inset {

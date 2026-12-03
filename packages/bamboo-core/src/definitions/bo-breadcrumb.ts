@@ -12,12 +12,11 @@ export interface BoBreadcrumbProps {
 	id?: HTMLElement['id'];
 	dataTestId?: string;
 	items: BoBreadcrumbItem[];
+	/** Text between two items. Without it, a chevron icon separates the items. */
 	separator?: string;
 	role?: HTMLAttributes['role'];
 	ariaLabel?: HTMLAttributes['aria-label'];
 }
-
-type BoBreadcrumbManifestDefaults = Pick<BoBreadcrumbProps, 'separator'>;
 
 export interface BoBreadcrumbStyleManifest {
 	readonly nav: 'bo-breadcrumb';
@@ -31,6 +30,6 @@ export interface BoBreadcrumbStyleManifest {
 
 export type BreadcrumbManifest = ComponentManifest<
 	BoBreadcrumbStyleManifest,
-	BoBreadcrumbManifestDefaults,
+	Record<string, never>,
 	'Breadcrumb'
 >;

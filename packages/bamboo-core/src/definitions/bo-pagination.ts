@@ -23,6 +23,9 @@ export interface BoPaginationStyleManifest {
 	readonly item: 'bo-pagination__item';
 	readonly button: 'bo-pagination__button';
 	readonly buttonActive: 'bo-pagination__button--active';
+	readonly buttonPrevious: 'bo-pagination__button--previous';
+	readonly buttonNext: 'bo-pagination__button--next';
+	readonly label: 'bo-pagination__label';
 	readonly ellipsis: 'bo-pagination__ellipsis';
 }
 

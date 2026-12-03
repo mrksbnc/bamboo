@@ -1,15 +1,10 @@
 @layer components {
 	.bo-empty {
-		@apply flex h-full w-full min-w-0 flex-1 flex-col items-center justify-center gap-4 rounded-lg border-dashed p-12 text-center text-balance;
-		@apply border-2 border-neutral-200;
-	}
-
-	.dark .bo-empty {
-		@apply border-neutral-700;
+		@apply flex h-full w-full min-w-0 flex-1 flex-col items-center justify-center gap-6 rounded-bo-lg border-dashed border-bo-border p-6 text-center text-balance md:p-12;
 	}
 
 	.bo-empty__media {
-		@apply mb-2 flex items-center justify-center text-neutral-400;
+		@apply mb-2 flex shrink-0 items-center justify-center text-bo-foreground;
 	}
 
 	.bo-empty__content {
@@ -17,19 +12,11 @@
 	}
 
 	.bo-empty__title {
-		@apply text-lg font-medium text-neutral-900;
-	}
-
-	.dark .bo-empty__title {
-		@apply text-neutral-100;
+		@apply text-lg font-medium tracking-tight text-bo-foreground;
 	}
 
 	.bo-empty__description {
-		@apply text-sm text-neutral-500;
-	}
-
-	.dark .bo-empty__description {
-		@apply text-neutral-400;
+		@apply text-sm/relaxed text-bo-muted-foreground;
 	}
 
 	.bo-empty__action {

@@ -11,7 +11,7 @@
 				<bo-text
 					v-if="title"
 					:class="CARD_MANIFEST.styles.title"
-					font-size="lg"
+					font-size="default"
 					font-weight="semibold"
 				>
 					{{ title }}

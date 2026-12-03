@@ -79,43 +79,23 @@
 	}
 
 	.bo-loading-spinner--primary {
-		@apply text-blue-600;
-	}
-
-	.dark .bo-loading-spinner--primary {
-		@apply text-blue-500;
+		@apply text-bo-primary;
 	}
 
 	.bo-loading-spinner--secondary {
-		@apply text-neutral-500;
-	}
-
-	.dark .bo-loading-spinner--secondary {
-		@apply text-neutral-500;
+		@apply text-bo-muted-foreground;
 	}
 
 	.bo-loading-spinner--success {
-		@apply text-green-600;
-	}
-
-	.dark .bo-loading-spinner--success {
-		@apply text-green-500;
+		@apply text-bo-success;
 	}
 
 	.bo-loading-spinner--warning {
-		@apply text-yellow-600;
-	}
-
-	.dark .bo-loading-spinner--warning {
-		@apply text-yellow-500;
+		@apply text-bo-warning;
 	}
 
 	.bo-loading-spinner--destructive {
-		@apply text-red-600;
-	}
-
-	.dark .bo-loading-spinner--destructive {
-		@apply text-red-500;
+		@apply text-bo-destructive;
 	}
 
 	.bo-loading-spinner--white {
@@ -208,39 +188,23 @@
 	}
 
 	.bo-loading-ring--primary {
-		@apply text-blue-600;
-	}
-
-	.dark .bo-loading-ring--primary {
-		@apply text-blue-500;
+		@apply text-bo-primary;
 	}
 
 	.bo-loading-ring--secondary {
-		@apply text-neutral-500;
+		@apply text-bo-muted-foreground;
 	}
 
 	.bo-loading-ring--success {
-		@apply text-green-600;
-	}
-
-	.dark .bo-loading-ring--success {
-		@apply text-green-500;
+		@apply text-bo-success;
 	}
 
 	.bo-loading-ring--warning {
-		@apply text-yellow-600;
-	}
-
-	.dark .bo-loading-ring--warning {
-		@apply text-yellow-500;
+		@apply text-bo-warning;
 	}
 
 	.bo-loading-ring--destructive {
-		@apply text-red-600;
-	}
-
-	.dark .bo-loading-ring--destructive {
-		@apply text-red-500;
+		@apply text-bo-destructive;
 	}
 
 	.bo-loading-ring--white {

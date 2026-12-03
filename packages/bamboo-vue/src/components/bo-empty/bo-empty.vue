@@ -15,8 +15,8 @@
 				<bo-text
 					v-if="title"
 					:class="EMPTY_MANIFEST.styles.title"
-					font-size="default"
-					font-weight="semibold"
+					font-size="lg"
+					font-weight="medium"
 					variant="default"
 				>
 					{{ title }}

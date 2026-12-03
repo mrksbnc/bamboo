@@ -36,43 +36,23 @@
 	}
 
 	.bo-icon--primary {
-		@apply text-blue-600;
-	}
-
-	.dark .bo-icon--primary {
-		@apply text-blue-400;
+		@apply text-bo-primary;
 	}
 
 	.bo-icon--secondary {
-		@apply text-neutral-500;
-	}
-
-	.dark .bo-icon--secondary {
-		@apply text-neutral-400;
+		@apply text-bo-muted-foreground;
 	}
 
 	.bo-icon--success {
-		@apply text-green-700;
-	}
-
-	.dark .bo-icon--success {
-		@apply text-green-400;
+		@apply text-bo-success;
 	}
 
 	.bo-icon--warning {
-		@apply text-yellow-700;
-	}
-
-	.dark .bo-icon--warning {
-		@apply text-yellow-400;
+		@apply text-bo-warning-foreground dark:text-bo-warning;
 	}
 
 	.bo-icon--destructive {
-		@apply text-red-600;
-	}
-
-	.dark .bo-icon--destructive {
-		@apply text-red-400;
+		@apply text-bo-destructive;
 	}
 
 	.bo-icon--white {
@@ -80,10 +60,6 @@
 	}
 
 	.bo-icon--black {
-		@apply text-neutral-800;
-	}
-
-	.dark .bo-icon--black {
-		@apply text-neutral-400;
+		@apply text-neutral-800 dark:text-neutral-400;
 	}
 }

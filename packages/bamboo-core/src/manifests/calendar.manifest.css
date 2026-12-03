@@ -12,7 +12,7 @@
 	}
 
 	.bo-calendar__nav-button {
-		@apply pointer-events-auto inline-flex size-8 shrink-0 items-center justify-center rounded-bo-md p-0 text-bo-foreground transition-[color,box-shadow] outline-none select-none hover:bg-bo-accent hover:text-bo-accent-foreground focus-visible:ring-[3px] focus-visible:ring-bo-ring/50 disabled:pointer-events-none disabled:opacity-50 dark:hover:bg-bo-accent/50;
+		@apply pointer-events-auto inline-flex size-8 shrink-0 items-center justify-center rounded-bo-md p-0 text-bo-foreground transition-[color,background-color,border-color] select-none hover:bg-bo-accent hover:text-bo-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bo-ring disabled:pointer-events-none disabled:opacity-50 dark:hover:bg-bo-accent/50;
 	}
 
 	.bo-calendar__nav-button .bo-icon {
@@ -61,7 +61,7 @@
 	}
 
 	.bo-calendar__day {
-		@apply inline-flex aspect-square size-full min-w-8 items-center justify-center rounded-bo-md text-sm leading-none font-normal text-bo-foreground transition-[color,box-shadow] outline-none select-none hover:bg-bo-accent hover:text-bo-accent-foreground focus-visible:relative focus-visible:z-10 focus-visible:ring-[3px] focus-visible:ring-bo-ring/50 dark:hover:bg-bo-accent/50;
+		@apply inline-flex aspect-square size-full min-w-8 items-center justify-center rounded-bo-md text-sm leading-none font-normal text-bo-foreground transition-[color,background-color,border-color] select-none hover:bg-bo-accent hover:text-bo-accent-foreground focus-visible:relative focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bo-ring dark:hover:bg-bo-accent/50;
 	}
 
 	.bo-calendar__day--today {
