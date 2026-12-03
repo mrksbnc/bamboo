@@ -14,7 +14,7 @@ export type BoBadgeVariant =
 	| 'light'
 	| 'black';
 
-export type BoBadgeKind = 'default' | 'outline';
+export type BoBadgeKind = 'default' | 'outline' | 'ghost' | 'link';
 
 export type BoBadgeShape = 'default' | 'pill' | 'flat' | 'circle';
 
@@ -28,7 +28,7 @@ export interface BoBadgeProps {
 	/** The label text to display on the badge. */
 	label?: string;
 	/**
-	 * The type of the badge (filled or outline).
+	 * The kind of the badge: filled, with a border, without a background, or like a link.
 	 * @default 'default'
 	 */
 	kind?: BoBadgeKind;
@@ -86,6 +86,8 @@ export interface BoBadgeStyleManifest {
 	variants: {
 		filled: BoBadgeVariantStyleMap;
 		outline: BoBadgeVariantStyleMap;
+		ghost: BoBadgeVariantStyleMap;
+		link: BoBadgeVariantStyleMap;
 	};
 	textColor: {
 		filled: BoBadgeVariantStyleMap;

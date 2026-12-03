@@ -96,4 +96,13 @@ describe('BoTabs', () => {
 		expect(triggers[2]!.attributes('aria-selected')).toBe('true');
 		wrapper.unmount();
 	});
+
+	it('applies the variant of the list', () => {
+		const list = mount(BoTabsList);
+		expect(list.classes()).toContain('bo-tabs__list--default');
+
+		const line = mount(BoTabsList, { props: { variant: 'line' } });
+		expect(line.classes()).toContain('bo-tabs__list--line');
+		expect(line.classes()).not.toContain('bo-tabs__list--default');
+	});
 });

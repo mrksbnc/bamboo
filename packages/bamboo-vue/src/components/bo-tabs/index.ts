@@ -10,4 +10,5 @@ export {
 	type BoTabsValue,
 	type BoTabsOrientation,
 	type BoTabsActivationMode,
+	type BoTabsListVariant,
 } from '@workspace/bamboo-core';

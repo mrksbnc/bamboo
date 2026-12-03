@@ -21,6 +21,9 @@ const example = `<bo-switch
 const controlledExample = `<bo-switch :model-value="locked" label="Required by your organisation" />
 <bo-switch :default-value="true" label="Starts on, then manages itself" />`;
 
+const sizesExample = `<bo-switch v-model="enabled" size="sm" label="Small" />
+<bo-switch v-model="enabled" label="Default" />`;
+
 const statesExample = `<bo-switch v-model="enabled" label="Vertical" orientation="vertical" />
 <bo-switch label="Unavailable" disabled />
 <bo-switch v-model="enabled" custom-color="#16a34a" label="Custom colour" />`;
@@ -53,6 +56,17 @@ If you pass `modelValue`, through `v-model` or one way with `:model-value`, the 
   </div>
 </ExampleFrame>
 
+## Sizes
+
+Set `size="sm"` for dense layouts, such as a settings list inside a popover.
+
+<ExampleFrame :code="sizesExample">
+  <div class="grid gap-3">
+    <bo-switch v-model="enabled" size="sm" label="Small" />
+    <bo-switch v-model="enabled" label="Default" />
+  </div>
+</ExampleFrame>
+
 ## Orientation and states
 
 Set `orientation="vertical"` to put the label below the control. If you set `disabled`, the control and its label are dimmed. Set `custom-color` to a colour to replace the checked track colour, or to an object to set colours per part and state.
@@ -82,6 +96,7 @@ Set `orientation="vertical"` to put the label below the control. If you set `dis
 | `modelValue`       | `boolean`                        | -              | The checked state. If you pass it, the parent controls the switch.       |
 | `defaultValue`     | `boolean`                        | `false`        | The initial state when you don't pass `modelValue`.                      |
 | `orientation`      | `'horizontal' \| 'vertical'`     | `'horizontal'` | The direction of the control and its label.                              |
+| `size`             | `'sm' \| 'default'`              | `'default'`    | The size of the track and the thumb.                                     |
 | `label`            | `string`                         | -              | The visible label. Clicking it toggles the switch.                       |
 | `description`      | `string`                         | -              | The supporting text below the label.                                     |
 | `disabled`         | `boolean`                        | `false`        | If `true`, the switch can't be focused or toggled.                       |

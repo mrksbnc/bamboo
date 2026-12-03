@@ -93,6 +93,30 @@
 			</bo-tabs>
 		</div>
 	</fixture-row>
+	<fixture-row title="line variant, horizontal" class="flex-col">
+		<div class="w-[480px]">
+			<bo-tabs default-value="lh-first">
+				<bo-tabs-list variant="line" aria-label="Line horizontal">
+					<bo-tabs-trigger value="lh-first">First</bo-tabs-trigger>
+					<bo-tabs-trigger value="lh-second">Second</bo-tabs-trigger>
+				</bo-tabs-list>
+				<bo-tabs-content value="lh-first">First panel.</bo-tabs-content>
+				<bo-tabs-content value="lh-second">Second panel.</bo-tabs-content>
+			</bo-tabs>
+		</div>
+	</fixture-row>
+	<fixture-row title="line variant, vertical" class="flex-col">
+		<div class="w-[480px]">
+			<bo-tabs default-value="lv-first" orientation="vertical">
+				<bo-tabs-list variant="line" aria-label="Line vertical">
+					<bo-tabs-trigger value="lv-first">First</bo-tabs-trigger>
+					<bo-tabs-trigger value="lv-second">Second</bo-tabs-trigger>
+				</bo-tabs-list>
+				<bo-tabs-content value="lv-first">First panel.</bo-tabs-content>
+				<bo-tabs-content value="lv-second">Second panel.</bo-tabs-content>
+			</bo-tabs>
+		</div>
+	</fixture-row>
 </template>
 
 <script setup lang="ts">

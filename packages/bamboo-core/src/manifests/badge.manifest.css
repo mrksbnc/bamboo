@@ -119,4 +119,49 @@
 	.bo-badge--outline-black {
 		@apply border-neutral-900 bg-transparent text-neutral-900 dark:border-neutral-300 dark:text-neutral-100;
 	}
+
+	/* Kinds: ghost and link. The secondary variant is neutral, like the shadcn/ui ghost badge. */
+
+	.bo-badge--ghost-primary,
+	.bo-badge--link-primary {
+		@apply bg-transparent text-bo-primary;
+	}
+
+	.bo-badge--ghost-secondary,
+	.bo-badge--link-secondary {
+		@apply bg-transparent text-bo-foreground;
+	}
+
+	.bo-badge--ghost-destructive,
+	.bo-badge--link-destructive {
+		@apply bg-transparent text-bo-destructive;
+	}
+
+	.bo-badge--ghost-warning,
+	.bo-badge--link-warning {
+		@apply bg-transparent text-bo-warning-foreground dark:text-bo-warning;
+	}
+
+	.bo-badge--ghost-success,
+	.bo-badge--link-success {
+		@apply bg-transparent text-bo-success;
+	}
+
+	.bo-badge--ghost-light,
+	.bo-badge--link-light {
+		@apply bg-transparent text-bo-muted-foreground;
+	}
+
+	.bo-badge--ghost-black,
+	.bo-badge--link-black {
+		@apply bg-transparent text-neutral-900 dark:text-neutral-100;
+	}
+
+	a:hover > .bo-badge[class*='bo-badge--ghost-'] {
+		@apply bg-bo-accent text-bo-accent-foreground;
+	}
+
+	a:hover > .bo-badge[class*='bo-badge--link-'] {
+		@apply underline underline-offset-4;
+	}
 }

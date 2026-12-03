@@ -5,6 +5,7 @@
 		role="tablist"
 		:aria-label="ariaLabel"
 		:aria-orientation="orientation"
+		:data-variant="variant"
 		:class="listClasses"
 	>
 		<slot />
@@ -25,6 +26,7 @@ import { tabsOrientationKey } from './keys.js';
 const props = withDefaults(defineProps<BoTabsListProps>(), {
 	id: () => generateComponentId('tabs-list'),
 	dataTestId: () => generateDataTestId('tabs-list'),
+	variant: () => TABS_MANIFEST.defaults.listVariant,
 });
 
 const orientation = inject(
@@ -36,6 +38,7 @@ const orientation = inject(
 const listClasses = computed(() => {
 	return mergeTwClasses(
 		TABS_MANIFEST.styles.list,
+		TABS_MANIFEST.styles.listVariant[props.variant],
 		TABS_MANIFEST.styles.listOrientation[orientation.value],
 	);
 });

@@ -3,6 +3,8 @@ import { ComponentManifest } from '../manifests/types.js';
 
 export type BoSwitchOrientation = 'horizontal' | 'vertical';
 
+export type BoSwitchSize = 'sm' | 'default';
+
 /** The colours that `customColor` can override, per part and state. */
 export interface BoSwitchCustomColors {
 	/** The track colour while the switch is off. */
@@ -42,6 +44,11 @@ export interface BoSwitchProps {
 	 * @default 'horizontal'
 	 */
 	orientation?: BoSwitchOrientation;
+	/**
+	 * The size of the track and the thumb.
+	 * @default 'default'
+	 */
+	size?: BoSwitchSize;
 	/** The visible label. Clicking it toggles the switch. */
 	label?: string;
 	/** The supporting text below the label. */
@@ -74,7 +81,7 @@ export interface BoSwitchProps {
 	ariaDescribedBy?: HTMLAttributes['aria-describedby'];
 }
 
-type BoSwitchManifestDefaults = Pick<BoSwitchProps, 'orientation' | 'role'>;
+type BoSwitchManifestDefaults = Pick<BoSwitchProps, 'orientation' | 'size' | 'role'>;
 
 export interface BoSwitchStyleManifest {
 	base: string;

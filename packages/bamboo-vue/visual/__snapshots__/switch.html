@@ -1,19 +1,19 @@
 <section class="flex flex-col gap-3">
   <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">states</h2>
   <div class="flex flex-wrap items-start gap-4 items-center">
-    <div data-testid="data-testid-switch-v-1" data-orientation="horizontal" class="bo-switch"><button id="switch-v-0" type="button" aria-checked="false" aria-label="Off" required="false" role="switch" data-state="unchecked" class="bo-switch__control"><span data-state="unchecked" class="bo-switch__thumb"></span></button>
+    <div data-testid="data-testid-switch-v-1" data-orientation="horizontal" data-size="default" class="bo-switch"><button id="switch-v-0" type="button" aria-checked="false" aria-label="Off" required="false" role="switch" data-state="unchecked" class="bo-switch__control"><span data-state="unchecked" class="bo-switch__thumb"></span></button>
       <!--v-if-->
     </div>
-    <div data-testid="data-testid-switch-v-3" data-orientation="horizontal" class="bo-switch"><button id="switch-v-2" type="button" aria-checked="true" aria-label="On" required="false" role="switch" data-state="checked" class="bo-switch__control"><span data-state="checked" class="bo-switch__thumb"></span></button>
+    <div data-testid="data-testid-switch-v-3" data-orientation="horizontal" data-size="default" class="bo-switch"><button id="switch-v-2" type="button" aria-checked="true" aria-label="On" required="false" role="switch" data-state="checked" class="bo-switch__control"><span data-state="checked" class="bo-switch__thumb"></span></button>
       <!--v-if-->
     </div>
-    <div data-testid="data-testid-switch-v-5" data-orientation="horizontal" class="bo-switch"><button id="switch-v-4" type="button" aria-checked="false" aria-label="Disabled off" disabled="" aria-disabled="true" required="false" role="switch" data-state="unchecked" class="bo-switch__control"><span data-state="unchecked" class="bo-switch__thumb"></span></button>
+    <div data-testid="data-testid-switch-v-5" data-orientation="horizontal" data-size="default" class="bo-switch"><button id="switch-v-4" type="button" aria-checked="false" aria-label="Disabled off" disabled="" aria-disabled="true" required="false" role="switch" data-state="unchecked" class="bo-switch__control"><span data-state="unchecked" class="bo-switch__thumb"></span></button>
       <!--v-if-->
     </div>
-    <div data-testid="data-testid-switch-v-7" data-orientation="horizontal" class="bo-switch"><button id="switch-v-6" type="button" aria-checked="true" aria-label="Disabled on" disabled="" aria-disabled="true" required="false" role="switch" data-state="checked" class="bo-switch__control"><span data-state="checked" class="bo-switch__thumb"></span></button>
+    <div data-testid="data-testid-switch-v-7" data-orientation="horizontal" data-size="default" class="bo-switch"><button id="switch-v-6" type="button" aria-checked="true" aria-label="Disabled on" disabled="" aria-disabled="true" required="false" role="switch" data-state="checked" class="bo-switch__control"><span data-state="checked" class="bo-switch__thumb"></span></button>
       <!--v-if-->
     </div>
-    <div data-testid="data-testid-switch-v-9" data-orientation="horizontal" class="bo-switch"><button id="switch-v-8" type="button" aria-checked="true" aria-label="Uncontrolled on" required="false" role="switch" data-state="checked" class="bo-switch__control"><span data-state="checked" class="bo-switch__thumb"></span></button>
+    <div data-testid="data-testid-switch-v-9" data-orientation="horizontal" data-size="default" class="bo-switch"><button id="switch-v-8" type="button" aria-checked="true" aria-label="Uncontrolled on" required="false" role="switch" data-state="checked" class="bo-switch__control"><span data-state="checked" class="bo-switch__thumb"></span></button>
       <!--v-if-->
     </div>
   </div>
@@ -21,28 +21,43 @@
 <section class="flex flex-col gap-3">
   <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">one-way :model-value="true" (should render checked)</h2>
   <div class="flex flex-wrap items-start gap-4 items-center">
-    <div data-testid="data-testid-switch-v-11" data-orientation="horizontal" class="bo-switch"><button id="switch-v-10" type="button" aria-checked="true" aria-labelledby="switch-v-10-label" required="false" role="switch" data-state="checked" class="bo-switch__control"><span data-state="checked" class="bo-switch__thumb"></span></button><span class="bo-switch__label-group"><label id="switch-v-10-label" for="switch-v-10" class="bo-switch__label">Checked via :model-value</label><!--v-if--><!--v-if--></span></div>
+    <div data-testid="data-testid-switch-v-11" data-orientation="horizontal" data-size="default" class="bo-switch"><button id="switch-v-10" type="button" aria-checked="true" aria-labelledby="switch-v-10-label" required="false" role="switch" data-state="checked" class="bo-switch__control"><span data-state="checked" class="bo-switch__thumb"></span></button><span class="bo-switch__label-group"><label id="switch-v-10-label" for="switch-v-10" class="bo-switch__label">Checked via :model-value</label><!--v-if--><!--v-if--></span></div>
   </div>
 </section>
 <section class="flex flex-col gap-3">
   <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">with label</h2>
   <div class="flex flex-wrap items-start gap-4">
-    <div data-testid="data-testid-switch-v-13" data-orientation="horizontal" class="bo-switch"><button id="switch-v-12" type="button" aria-checked="false" aria-labelledby="switch-v-12-label" required="false" role="switch" data-state="unchecked" class="bo-switch__control"><span data-state="unchecked" class="bo-switch__thumb"></span></button><span class="bo-switch__label-group"><label id="switch-v-12-label" for="switch-v-12" class="bo-switch__label">Airplane mode</label><!--v-if--><!--v-if--></span></div>
-    <div data-testid="data-testid-switch-v-15" data-orientation="horizontal" class="bo-switch"><button id="switch-v-14" type="button" aria-checked="true" aria-labelledby="switch-v-14-label" required="false" role="switch" data-state="checked" class="bo-switch__control"><span data-state="checked" class="bo-switch__thumb"></span></button><span class="bo-switch__label-group"><label id="switch-v-14-label" for="switch-v-14" class="bo-switch__label">Wi-Fi</label><!--v-if--><!--v-if--></span></div>
-    <div data-testid="data-testid-switch-v-17" data-orientation="horizontal" class="bo-switch"><button id="switch-v-16" type="button" aria-checked="true" aria-labelledby="switch-v-16-label" aria-required="true" required="true" role="switch" data-state="checked" class="bo-switch__control"><span data-state="checked" class="bo-switch__thumb"></span></button><span class="bo-switch__label-group"><label id="switch-v-16-label" for="switch-v-16" class="bo-switch__label">Required</label><!--v-if--><!--v-if--></span></div>
-    <div data-testid="data-testid-switch-v-19" data-orientation="horizontal" class="bo-switch"><button id="switch-v-18" type="button" aria-checked="true" aria-labelledby="switch-v-18-label" disabled="" aria-disabled="true" required="false" role="switch" data-state="checked" class="bo-switch__control"><span data-state="checked" class="bo-switch__thumb"></span></button><span class="bo-switch__label-group"><label id="switch-v-18-label" for="switch-v-18" class="bo-switch__label">Disabled</label><!--v-if--><!--v-if--></span></div>
+    <div data-testid="data-testid-switch-v-13" data-orientation="horizontal" data-size="default" class="bo-switch"><button id="switch-v-12" type="button" aria-checked="false" aria-labelledby="switch-v-12-label" required="false" role="switch" data-state="unchecked" class="bo-switch__control"><span data-state="unchecked" class="bo-switch__thumb"></span></button><span class="bo-switch__label-group"><label id="switch-v-12-label" for="switch-v-12" class="bo-switch__label">Airplane mode</label><!--v-if--><!--v-if--></span></div>
+    <div data-testid="data-testid-switch-v-15" data-orientation="horizontal" data-size="default" class="bo-switch"><button id="switch-v-14" type="button" aria-checked="true" aria-labelledby="switch-v-14-label" required="false" role="switch" data-state="checked" class="bo-switch__control"><span data-state="checked" class="bo-switch__thumb"></span></button><span class="bo-switch__label-group"><label id="switch-v-14-label" for="switch-v-14" class="bo-switch__label">Wi-Fi</label><!--v-if--><!--v-if--></span></div>
+    <div data-testid="data-testid-switch-v-17" data-orientation="horizontal" data-size="default" class="bo-switch"><button id="switch-v-16" type="button" aria-checked="true" aria-labelledby="switch-v-16-label" aria-required="true" required="true" role="switch" data-state="checked" class="bo-switch__control"><span data-state="checked" class="bo-switch__thumb"></span></button><span class="bo-switch__label-group"><label id="switch-v-16-label" for="switch-v-16" class="bo-switch__label">Required</label><!--v-if--><!--v-if--></span></div>
+    <div data-testid="data-testid-switch-v-19" data-orientation="horizontal" data-size="default" class="bo-switch"><button id="switch-v-18" type="button" aria-checked="true" aria-labelledby="switch-v-18-label" disabled="" aria-disabled="true" required="false" role="switch" data-state="checked" class="bo-switch__control"><span data-state="checked" class="bo-switch__thumb"></span></button><span class="bo-switch__label-group"><label id="switch-v-18-label" for="switch-v-18" class="bo-switch__label">Disabled</label><!--v-if--><!--v-if--></span></div>
+  </div>
+</section>
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">size sm</h2>
+  <div class="flex flex-wrap items-start gap-4 items-center">
+    <div data-testid="data-testid-switch-v-21" data-orientation="horizontal" data-size="sm" class="bo-switch"><button id="switch-v-20" type="button" aria-checked="false" aria-label="Small off" required="false" role="switch" data-state="unchecked" class="bo-switch__control"><span data-state="unchecked" class="bo-switch__thumb"></span></button>
+      <!--v-if-->
+    </div>
+    <div data-testid="data-testid-switch-v-23" data-orientation="horizontal" data-size="sm" class="bo-switch"><button id="switch-v-22" type="button" aria-checked="true" aria-label="Small on" required="false" role="switch" data-state="checked" class="bo-switch__control"><span data-state="checked" class="bo-switch__thumb"></span></button>
+      <!--v-if-->
+    </div>
+    <div data-testid="data-testid-switch-v-25" data-orientation="horizontal" data-size="sm" class="bo-switch"><button id="switch-v-24" type="button" aria-checked="true" aria-labelledby="switch-v-24-label" aria-describedby="switch-v-24-description" required="false" role="switch" data-state="checked" class="bo-switch__control"><span data-state="checked" class="bo-switch__thumb"></span></button><span class="bo-switch__label-group"><label id="switch-v-24-label" for="switch-v-24" class="bo-switch__label">Small</label><span id="switch-v-24-description" class="bo-switch__description">Centred on the first line.</span>
+      <!--v-if--></span>
+    </div>
+    <div data-testid="data-testid-switch-v-27" data-orientation="vertical" data-size="sm" class="bo-switch"><button id="switch-v-26" type="button" aria-checked="true" aria-labelledby="switch-v-26-label" required="false" role="switch" data-state="checked" class="bo-switch__control"><span data-state="checked" class="bo-switch__thumb"></span></button><span class="bo-switch__label-group"><label id="switch-v-26-label" for="switch-v-26" class="bo-switch__label">Small vertical</label><!--v-if--><!--v-if--></span></div>
   </div>
 </section>
 <section class="flex flex-col gap-3">
   <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">with label and description</h2>
   <div class="flex flex-wrap items-start gap-4">
     <div class="w-80">
-      <div data-testid="data-testid-switch-v-21" data-orientation="horizontal" class="bo-switch"><button id="switch-v-20" type="button" aria-checked="true" aria-labelledby="switch-v-20-label" aria-describedby="switch-v-20-description" required="false" role="switch" data-state="checked" class="bo-switch__control"><span data-state="checked" class="bo-switch__thumb"></span></button><span class="bo-switch__label-group"><label id="switch-v-20-label" for="switch-v-20" class="bo-switch__label">Marketing emails</label><span id="switch-v-20-description" class="bo-switch__description">Receive emails about new products, features, and more.</span>
+      <div data-testid="data-testid-switch-v-29" data-orientation="horizontal" data-size="default" class="bo-switch"><button id="switch-v-28" type="button" aria-checked="true" aria-labelledby="switch-v-28-label" aria-describedby="switch-v-28-description" required="false" role="switch" data-state="checked" class="bo-switch__control"><span data-state="checked" class="bo-switch__thumb"></span></button><span class="bo-switch__label-group"><label id="switch-v-28-label" for="switch-v-28" class="bo-switch__label">Marketing emails</label><span id="switch-v-28-description" class="bo-switch__description">Receive emails about new products, features, and more.</span>
         <!--v-if--></span>
       </div>
     </div>
     <div class="w-80">
-      <div data-testid="data-testid-switch-v-23" data-orientation="horizontal" class="bo-switch"><button id="switch-v-22" type="button" aria-checked="false" aria-labelledby="switch-v-22-label" aria-describedby="switch-v-22-description" disabled="" aria-disabled="true" required="false" role="switch" data-state="unchecked" class="bo-switch__control"><span data-state="unchecked" class="bo-switch__thumb"></span></button><span class="bo-switch__label-group"><label id="switch-v-22-label" for="switch-v-22" class="bo-switch__label">Security emails</label><span id="switch-v-22-description" class="bo-switch__description">Receive emails about your account security.</span>
+      <div data-testid="data-testid-switch-v-31" data-orientation="horizontal" data-size="default" class="bo-switch"><button id="switch-v-30" type="button" aria-checked="false" aria-labelledby="switch-v-30-label" aria-describedby="switch-v-30-description" disabled="" aria-disabled="true" required="false" role="switch" data-state="unchecked" class="bo-switch__control"><span data-state="unchecked" class="bo-switch__thumb"></span></button><span class="bo-switch__label-group"><label id="switch-v-30-label" for="switch-v-30" class="bo-switch__label">Security emails</label><span id="switch-v-30-description" class="bo-switch__description">Receive emails about your account security.</span>
         <!--v-if--></span>
       </div>
     </div>
@@ -51,13 +66,13 @@
 <section class="flex flex-col gap-3">
   <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">slot content</h2>
   <div class="flex flex-wrap items-start gap-4">
-    <div data-testid="data-testid-switch-v-25" data-orientation="horizontal" class="bo-switch"><button id="switch-v-24" type="button" aria-checked="true" aria-label="Sync" required="false" role="switch" data-state="checked" class="bo-switch__control"><span data-state="checked" class="bo-switch__thumb"></span></button><span class="bo-switch__label-group"><!--v-if--><!--v-if--><span><span class="text-sm">Sync across devices (slot)</span></span></span></div>
+    <div data-testid="data-testid-switch-v-33" data-orientation="horizontal" data-size="default" class="bo-switch"><button id="switch-v-32" type="button" aria-checked="true" aria-label="Sync" required="false" role="switch" data-state="checked" class="bo-switch__control"><span data-state="checked" class="bo-switch__thumb"></span></button><span class="bo-switch__label-group"><!--v-if--><!--v-if--><span><span class="text-sm">Sync across devices (slot)</span></span></span></div>
   </div>
 </section>
 <section class="flex flex-col gap-3">
   <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">vertical orientation</h2>
   <div class="flex flex-wrap items-start gap-4">
-    <div data-testid="data-testid-switch-v-27" data-orientation="vertical" class="bo-switch"><button id="switch-v-26" type="button" aria-checked="true" aria-labelledby="switch-v-26-label" aria-describedby="switch-v-26-description" required="false" role="switch" data-state="checked" class="bo-switch__control"><span data-state="checked" class="bo-switch__thumb"></span></button><span class="bo-switch__label-group"><label id="switch-v-26-label" for="switch-v-26" class="bo-switch__label">Vertical</label><span id="switch-v-26-description" class="bo-switch__description">Label below the control.</span>
+    <div data-testid="data-testid-switch-v-35" data-orientation="vertical" data-size="default" class="bo-switch"><button id="switch-v-34" type="button" aria-checked="true" aria-labelledby="switch-v-34-label" aria-describedby="switch-v-34-description" required="false" role="switch" data-state="checked" class="bo-switch__control"><span data-state="checked" class="bo-switch__thumb"></span></button><span class="bo-switch__label-group"><label id="switch-v-34-label" for="switch-v-34" class="bo-switch__label">Vertical</label><span id="switch-v-34-description" class="bo-switch__description">Label below the control.</span>
       <!--v-if--></span>
     </div>
   </div>
@@ -65,16 +80,16 @@
 <section class="flex flex-col gap-3">
   <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">custom colors</h2>
   <div class="flex flex-wrap items-start gap-4 items-center">
-    <div data-testid="data-testid-switch-v-29" data-orientation="horizontal" class="bo-switch"><button id="switch-v-28" type="button" aria-checked="true" aria-label="Custom string color on" required="false" role="switch" data-state="checked" class="bo-switch__control" style="background-color: rgb(22, 163, 74);"><span data-state="checked" class="bo-switch__thumb"></span></button>
+    <div data-testid="data-testid-switch-v-37" data-orientation="horizontal" data-size="default" class="bo-switch"><button id="switch-v-36" type="button" aria-checked="true" aria-label="Custom string color on" required="false" role="switch" data-state="checked" class="bo-switch__control" style="background-color: rgb(22, 163, 74);"><span data-state="checked" class="bo-switch__thumb"></span></button>
       <!--v-if-->
     </div>
-    <div data-testid="data-testid-switch-v-31" data-orientation="horizontal" class="bo-switch"><button id="switch-v-30" type="button" aria-checked="false" aria-label="Custom string color off" required="false" role="switch" data-state="unchecked" class="bo-switch__control"><span data-state="unchecked" class="bo-switch__thumb"></span></button>
+    <div data-testid="data-testid-switch-v-39" data-orientation="horizontal" data-size="default" class="bo-switch"><button id="switch-v-38" type="button" aria-checked="false" aria-label="Custom string color off" required="false" role="switch" data-state="unchecked" class="bo-switch__control"><span data-state="unchecked" class="bo-switch__thumb"></span></button>
       <!--v-if-->
     </div>
-    <div data-testid="data-testid-switch-v-33" data-orientation="horizontal" class="bo-switch"><button id="switch-v-32" type="button" aria-checked="true" aria-label="Custom object color on" required="false" role="switch" data-state="checked" class="bo-switch__control" style="background-color: rgb(147, 51, 234);"><span data-state="checked" class="bo-switch__thumb" style="background-color: rgb(253, 230, 138);"></span></button>
+    <div data-testid="data-testid-switch-v-41" data-orientation="horizontal" data-size="default" class="bo-switch"><button id="switch-v-40" type="button" aria-checked="true" aria-label="Custom object color on" required="false" role="switch" data-state="checked" class="bo-switch__control" style="background-color: rgb(147, 51, 234);"><span data-state="checked" class="bo-switch__thumb" style="background-color: rgb(253, 230, 138);"></span></button>
       <!--v-if-->
     </div>
-    <div data-testid="data-testid-switch-v-35" data-orientation="horizontal" class="bo-switch"><button id="switch-v-34" type="button" aria-checked="false" aria-label="Custom thumb color" required="false" role="switch" data-state="unchecked" class="bo-switch__control"><span data-state="unchecked" class="bo-switch__thumb" style="background-color: rgb(239, 68, 68);"></span></button>
+    <div data-testid="data-testid-switch-v-43" data-orientation="horizontal" data-size="default" class="bo-switch"><button id="switch-v-42" type="button" aria-checked="false" aria-label="Custom thumb color" required="false" role="switch" data-state="unchecked" class="bo-switch__control"><span data-state="unchecked" class="bo-switch__thumb" style="background-color: rgb(239, 68, 68);"></span></button>
       <!--v-if-->
     </div>
   </div>
@@ -83,7 +98,7 @@
   <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">long label</h2>
   <div class="flex flex-wrap items-start gap-4">
     <div class="w-64">
-      <div data-testid="data-testid-switch-v-37" data-orientation="horizontal" class="bo-switch"><button id="switch-v-36" type="button" aria-checked="true" aria-labelledby="switch-v-36-label" aria-describedby="switch-v-36-description" required="false" role="switch" data-state="checked" class="bo-switch__control"><span data-state="checked" class="bo-switch__thumb"></span></button><span class="bo-switch__label-group"><label id="switch-v-36-label" for="switch-v-36" class="bo-switch__label">Allow third-party integrations to read and modify your workspace settings on your behalf</label><span id="switch-v-36-description" class="bo-switch__description">This label is long enough to wrap onto several lines inside a narrow container.</span>
+      <div data-testid="data-testid-switch-v-45" data-orientation="horizontal" data-size="default" class="bo-switch"><button id="switch-v-44" type="button" aria-checked="true" aria-labelledby="switch-v-44-label" aria-describedby="switch-v-44-description" required="false" role="switch" data-state="checked" class="bo-switch__control"><span data-state="checked" class="bo-switch__thumb"></span></button><span class="bo-switch__label-group"><label id="switch-v-44-label" for="switch-v-44" class="bo-switch__label">Allow third-party integrations to read and modify your workspace settings on your behalf</label><span id="switch-v-44-description" class="bo-switch__description">This label is long enough to wrap onto several lines inside a narrow container.</span>
         <!--v-if--></span>
       </div>
     </div>

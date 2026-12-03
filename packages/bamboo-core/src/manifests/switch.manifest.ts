@@ -10,5 +10,5 @@ export const SWITCH_MANIFEST = {
 		label: 'bo-switch__label',
 		description: 'bo-switch__description',
 	},
-	defaults: { orientation: 'horizontal', role: 'switch' },
+	defaults: { orientation: 'horizontal', size: 'default', role: 'switch' },
 } as const satisfies SwitchManifest;

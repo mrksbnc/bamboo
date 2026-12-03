@@ -15,6 +15,12 @@
 		<bo-switch v-model="on" label="Required" required />
 		<bo-switch v-model="on" label="Disabled" disabled />
 	</fixture-row>
+	<fixture-row title="size sm" class="items-center">
+		<bo-switch v-model="off" size="sm" aria-label="Small off" />
+		<bo-switch v-model="on" size="sm" aria-label="Small on" />
+		<bo-switch v-model="on" size="sm" label="Small" description="Centred on the first line." />
+		<bo-switch v-model="on" size="sm" orientation="vertical" label="Small vertical" />
+	</fixture-row>
 	<fixture-row title="with label and description">
 		<div class="w-80">
 			<bo-switch

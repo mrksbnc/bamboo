@@ -44,6 +44,22 @@
 		@apply flex shrink-0 flex-col-reverse gap-2 sm:flex-row sm:justify-end;
 	}
 
+	.bo-alert-dialog--size-sm {
+		@apply max-w-xs sm:max-w-xs;
+	}
+
+	.bo-alert-dialog--size-sm .bo-alert-dialog-header {
+		@apply sm:text-center;
+	}
+
+	.bo-alert-dialog--size-sm:has(> .bo-alert-dialog-close) .bo-alert-dialog-header {
+		@apply px-6;
+	}
+
+	.bo-alert-dialog--size-sm .bo-alert-dialog-footer {
+		@apply grid auto-cols-fr grid-flow-col;
+	}
+
 	.bo-alert-dialog--destructive .bo-alert-dialog-title {
 		@apply text-bo-destructive;
 	}

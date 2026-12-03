@@ -46,6 +46,24 @@ export const BADGE_MANIFEST = {
 				light: 'bo-badge--outline-light',
 				black: 'bo-badge--outline-black',
 			},
+			ghost: {
+				primary: 'bo-badge--ghost-primary',
+				secondary: 'bo-badge--ghost-secondary',
+				destructive: 'bo-badge--ghost-destructive',
+				warning: 'bo-badge--ghost-warning',
+				success: 'bo-badge--ghost-success',
+				light: 'bo-badge--ghost-light',
+				black: 'bo-badge--ghost-black',
+			},
+			link: {
+				primary: 'bo-badge--link-primary',
+				secondary: 'bo-badge--link-secondary',
+				destructive: 'bo-badge--link-destructive',
+				warning: 'bo-badge--link-warning',
+				success: 'bo-badge--link-success',
+				light: 'bo-badge--link-light',
+				black: 'bo-badge--link-black',
+			},
 		},
 		textColor: {
 			filled: {

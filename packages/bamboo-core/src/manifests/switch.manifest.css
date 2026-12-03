@@ -44,6 +44,20 @@
 		@apply bg-bo-primary-foreground;
 	}
 
+	.bo-switch[data-size='sm'] .bo-switch__control {
+		@apply h-3.5 w-6;
+	}
+
+	.bo-switch[data-size='sm'] .bo-switch__thumb {
+		@apply size-3;
+	}
+
+	/* Centres the smaller track on the first line of the label. */
+	.bo-switch[data-size='sm'][data-orientation='horizontal']:has(.bo-switch__label)
+		.bo-switch__control {
+		@apply mt-[0.1375rem];
+	}
+
 	.bo-switch__label-group {
 		@apply flex min-w-0 flex-col gap-1.5 text-sm text-bo-foreground;
 	}
