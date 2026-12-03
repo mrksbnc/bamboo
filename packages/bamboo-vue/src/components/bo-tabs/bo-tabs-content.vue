@@ -16,14 +16,9 @@
 </template>
 
 <script setup lang="ts">
-import {
-	TABS_MANIFEST,
-	generateDataTestId,
-	type BoTabsContentProps,
-	type BoTabsValue,
-} from '@workspace/bamboo-core';
+import { TABS_MANIFEST, generateDataTestId, type BoTabsContentProps } from '@workspace/bamboo-core';
 import { computed, inject } from 'vue';
-import { tabsActiveValueKey, tabsItemsKey } from './keys.js';
+import { tabsActiveValueKey, tabsIdKey, tabsItemsKey, tabsValueKey } from './keys.js';
 
 const props = withDefaults(defineProps<BoTabsContentProps>(), {
 	dataTestId: () => generateDataTestId('tabs-content'),
@@ -32,23 +27,20 @@ const props = withDefaults(defineProps<BoTabsContentProps>(), {
 
 const activeValue = inject(tabsActiveValueKey);
 const items = inject(tabsItemsKey);
+const groupId = inject(tabsIdKey, undefined);
 
 const isActive = computed(() => {
 	return activeValue?.value === props.value;
 });
 const contentId = computed(() => {
-	return props.id ?? `tabs-content-${valueKey(props.value)}`;
+	return props.id ?? `${groupId?.value ?? 'tabs'}-content-${tabsValueKey(props.value)}`;
 });
 const triggerId = computed(() => {
 	return (
 		items?.value.find((item) => item.value === props.value)?.id ??
-		`tabs-trigger-${valueKey(props.value)}`
+		`${groupId?.value ?? 'tabs'}-trigger-${tabsValueKey(props.value)}`
 	);
 });
-
-function valueKey(value: BoTabsValue): string {
-	return String(value).replace(/[^a-zA-Z0-9_-]+/g, '-');
-}
 </script>
 
 <style>

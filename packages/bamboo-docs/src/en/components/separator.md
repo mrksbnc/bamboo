@@ -37,7 +37,7 @@ const labeledExample = `<div class="flex items-center gap-4"><span>Navigation</s
 ## Accessibility
 
 - A decorative separator has `role="none"`. Set `:decorative="false"` when the boundary has meaning, which sets `role="separator"` and `aria-orientation`.
-- A labeled separator is always drawn horizontally, even with `orientation="vertical"`.
+- The `label` is also the accessible name of a separator that isn't decorative. Set `aria-label` to override it.
 
 ## API reference
 

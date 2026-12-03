@@ -76,6 +76,7 @@ const iconValue = computed<Icon | null>(() => {
 
 	const map: Record<string, Icon> = {
 		primary: 'fa_regular_circle_question',
+		success: 'fa_regular_circle_check',
 		warning: 'fa_regular_circle_dot',
 		destructive: 'fa_regular_circle_xmark',
 	};
@@ -86,6 +87,7 @@ const iconValue = computed<Icon | null>(() => {
 const iconVariant = computed<BoIconVariant>(() => {
 	const map: Record<string, BoIconVariant> = {
 		primary: 'primary',
+		success: 'success',
 		warning: 'warning',
 		destructive: 'destructive',
 		default: 'secondary',

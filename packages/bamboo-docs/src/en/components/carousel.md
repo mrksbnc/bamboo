@@ -65,7 +65,7 @@ Slides can contain cards, images, and actions. Keep each slide's heading unique 
 
 ## Accessibility and responsive guidance
 
-Provide `aria-label` when the carousel context is not obvious. Ensure previous/next controls have text or an `aria-label`, preserve visible focus, and support arrow-key navigation. Use one slide on narrow screens; let slide content use `w-full` and cap the container rather than forcing a fixed width.
+Provide `aria-label` when the carousel context is not obvious. The arrow keys of the orientation move between slides, except in a text field. Hidden slides are inert. Autoplay pauses while the pointer or the focus is inside. Use one slide on narrow screens; let slide content use `w-full` and cap the container rather than forcing a fixed width.
 
 ## API reference
 

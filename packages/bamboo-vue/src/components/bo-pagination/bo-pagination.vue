@@ -9,30 +9,34 @@
 		<ul :class="PAGINATION_MANIFEST.styles.list">
 			<li :class="PAGINATION_MANIFEST.styles.item">
 				<button
+					type="button"
 					:class="[PAGINATION_MANIFEST.styles.button, PAGINATION_MANIFEST.styles.buttonPrevious]"
 					:disabled="disabled || page <= 1"
-					:aria-label="'Previous page'"
+					:aria-label="labels?.previousPage ?? DEFAULT_LABELS.previousPage"
 					@click="onPrev"
 				>
 					<slot name="previous">
 						<bo-icon icon="chevron_left" size="sm" variant="inherit" />
-						<span :class="PAGINATION_MANIFEST.styles.label">Previous</span>
+						<span :class="PAGINATION_MANIFEST.styles.label">{{
+							labels?.previous ?? DEFAULT_LABELS.previous
+						}}</span>
 					</slot>
 				</button>
 			</li>
 
-			<template v-for="p in visiblePages" :key="p">
+			<template v-for="(p, index) in visiblePages" :key="`${index}-${p}`">
 				<li :class="PAGINATION_MANIFEST.styles.item">
 					<span v-if="p === '...'" :class="PAGINATION_MANIFEST.styles.ellipsis">
 						<bo-icon icon="more_horizontal" size="sm" variant="inherit" />
 					</span>
 					<button
 						v-else
+						type="button"
 						:class="[
 							PAGINATION_MANIFEST.styles.button,
 							p === page ? PAGINATION_MANIFEST.styles.buttonActive : '',
 						]"
-						:aria-label="`Page ${p}`"
+						:aria-label="labels?.page?.(p as number) ?? `Page ${p}`"
 						:aria-current="p === page ? 'page' : undefined"
 						:disabled="disabled"
 						@click="() => onPage(p as number)"
@@ -44,13 +48,16 @@
 
 			<li :class="PAGINATION_MANIFEST.styles.item">
 				<button
+					type="button"
 					:class="[PAGINATION_MANIFEST.styles.button, PAGINATION_MANIFEST.styles.buttonNext]"
 					:disabled="disabled || page >= totalPages"
-					:aria-label="'Next page'"
+					:aria-label="labels?.nextPage ?? DEFAULT_LABELS.nextPage"
 					@click="onNext"
 				>
 					<slot name="next">
-						<span :class="PAGINATION_MANIFEST.styles.label">Next</span>
+						<span :class="PAGINATION_MANIFEST.styles.label">{{
+							labels?.next ?? DEFAULT_LABELS.next
+						}}</span>
 						<bo-icon icon="chevron_right" size="sm" variant="inherit" />
 					</slot>
 				</button>
@@ -68,6 +75,8 @@ import {
 } from '@workspace/bamboo-core';
 import { computed } from 'vue';
 import { BoIcon } from '../bo-icon';
+
+const DEFAULT_LABELS = PAGINATION_MANIFEST.defaults.labels;
 
 const props = withDefaults(defineProps<BoPaginationProps>(), {
 	id: () => generateComponentId('pagination'),

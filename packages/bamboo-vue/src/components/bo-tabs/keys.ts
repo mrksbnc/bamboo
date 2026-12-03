@@ -7,6 +7,13 @@ export interface TabsItem {
 	disabled: boolean;
 }
 
+/** Returns the part of an element id that identifies the tab with this value. */
+export function tabsValueKey(value: BoTabsValue): string {
+	return String(value).replace(/[^a-zA-Z0-9_-]+/g, '-');
+}
+
+/** The id of the tab group. Trigger and panel ids start with it, so that groups don't collide. */
+export const tabsIdKey: InjectionKey<ComputedRef<string | undefined>> = Symbol('tabsId');
 export const tabsActiveValueKey: InjectionKey<ComputedRef<BoTabsValue | undefined>> =
 	Symbol('tabsActiveValue');
 export const tabsSelectKey: InjectionKey<(value: BoTabsValue) => void> = Symbol('tabsSelect');

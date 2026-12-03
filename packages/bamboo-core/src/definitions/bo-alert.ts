@@ -2,7 +2,7 @@ import { HTMLAttributes } from 'vue';
 import { ComponentManifest, ManifestDefaults } from '../manifests/types.js';
 import { Icon } from './bo-icon.js';
 
-export type BoAlertVariant = 'default' | 'primary' | 'warning' | 'destructive';
+export type BoAlertVariant = 'default' | 'primary' | 'success' | 'warning' | 'destructive';
 
 export type BoAlertPosition =
 	| 'top-left'

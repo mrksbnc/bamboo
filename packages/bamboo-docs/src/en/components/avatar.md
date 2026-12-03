@@ -167,6 +167,7 @@ Use `customColor` and `customTextColor` for arbitrary colors. Accepts hex, RGB/R
 
 ## Accessibility
 
+- Without `src` and `label`, or when the image fails to load and there's no `label`, the avatar shows a user icon.
 - The avatar has `role="img"`. Set `aria-label` to the name of the person.
 - An indicator has no text. Name the status in the label, for example `aria-label="Ada Lovelace, online"`.
 

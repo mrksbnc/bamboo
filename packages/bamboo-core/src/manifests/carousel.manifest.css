@@ -6,10 +6,10 @@
 		@apply overflow-hidden;
 	}
 	.bo-carousel__content {
-		@apply flex transition-transform duration-300 ease-out;
+		@apply -ms-4 flex transition-transform duration-300 ease-out;
 	}
 	.bo-carousel__item {
-		@apply min-w-full shrink-0;
+		@apply min-w-full shrink-0 ps-4;
 	}
 	.bo-carousel__controls {
 		@apply mt-3 flex items-center justify-center gap-2;
@@ -29,9 +29,9 @@
 		@apply bg-bo-primary;
 	}
 	.bo-carousel[data-orientation='vertical'] .bo-carousel__content {
-		@apply flex-col;
+		@apply ms-0 grid;
 	}
 	.bo-carousel[data-orientation='vertical'] .bo-carousel__item {
-		@apply min-h-full;
+		@apply col-start-1 row-start-1 ps-0 transition-transform duration-300 ease-out;
 	}
 }

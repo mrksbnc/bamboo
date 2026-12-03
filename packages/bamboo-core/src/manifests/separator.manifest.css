@@ -20,6 +20,15 @@
 		@apply h-px flex-1 bg-bo-border content-[''];
 	}
 
+	.bo-separator--with-label[data-orientation='vertical'] {
+		@apply h-full w-fit flex-col;
+	}
+
+	.bo-separator--with-label[data-orientation='vertical']::before,
+	.bo-separator--with-label[data-orientation='vertical']::after {
+		@apply h-auto w-px;
+	}
+
 	.bo-separator__label {
 		@apply whitespace-nowrap text-xs text-bo-muted-foreground;
 	}

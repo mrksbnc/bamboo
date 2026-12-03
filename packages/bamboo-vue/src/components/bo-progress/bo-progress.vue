@@ -7,9 +7,9 @@
 		<div
 			:role="role"
 			:aria-label="ariaLabel ?? label"
-			:aria-valuenow="value"
+			:aria-valuenow="currentValue"
 			:aria-valuemin="0"
-			:aria-valuemax="max"
+			:aria-valuemax="maxValue"
 			:class="trackClasses"
 		>
 			<div :class="indicatorClasses" :style="{ transform: `translateX(-${100 - percentage}%)` }" />
@@ -39,8 +39,16 @@ const props = withDefaults(defineProps<BoProgressProps>(), {
 	value: 0,
 });
 
+const maxValue = computed<number>(() => {
+	return props.max > 0 ? props.max : PROGRESS_MANIFEST.defaults.max;
+});
+
+const currentValue = computed<number>(() => {
+	return Math.min(maxValue.value, Math.max(0, props.value));
+});
+
 const percentage = computed<number>(() => {
-	return Math.round(Math.min(100, Math.max(0, ((props.value ?? 0) / (props.max ?? 100)) * 100)));
+	return Math.round((currentValue.value / maxValue.value) * 100);
 });
 
 const trackClasses = computed<string>(() => {

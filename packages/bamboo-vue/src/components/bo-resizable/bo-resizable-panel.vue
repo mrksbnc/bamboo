@@ -1,9 +1,10 @@
 <template>
 	<div
 		:id="id"
+		ref="panelRef"
 		:data-testid="dataTestId"
 		data-resizable-panel
-		:data-size="defaultSize"
+		:data-size="size"
 		:style="panelStyle"
 		:class="RESIZABLE_MANIFEST.styles.panel"
 	>
@@ -15,8 +16,16 @@
 import type { BoResizablePanelProps } from '@workspace/bamboo-core';
 import { RESIZABLE_MANIFEST } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId } from '@workspace/bamboo-core';
-import { computed, inject, type StyleValue } from 'vue';
-import { resizableDirectionKey } from './keys.js';
+import {
+	computed,
+	inject,
+	onBeforeUnmount,
+	onMounted,
+	ref,
+	useTemplateRef,
+	type StyleValue,
+} from 'vue';
+import { resizableDirectionKey, resizablePanelsKey } from './keys.js';
 
 const props = withDefaults(defineProps<BoResizablePanelProps>(), {
 	id: () => generateComponentId('resizable-panel'),
@@ -26,11 +35,29 @@ const props = withDefaults(defineProps<BoResizablePanelProps>(), {
 });
 
 const direction = inject(resizableDirectionKey);
+const panels = inject(resizablePanelsKey, undefined);
+const panelRef = useTemplateRef<HTMLElement>('panelRef');
+const size = ref(props.defaultSize);
+const minSize = computed(() => {
+	return props.minSize;
+});
 const panelStyle = computed<StyleValue>(() => {
 	return {
-		flexBasis: `${props.defaultSize}%`,
+		flexBasis: `${size.value}%`,
 		minWidth: direction?.value === 'vertical' ? undefined : `${props.minSize}%`,
 		minHeight: direction?.value === 'vertical' ? `${props.minSize}%` : undefined,
 	};
+});
+
+onMounted(() => {
+	if (panelRef.value) {
+		panels?.set(panelRef.value, { size, minSize });
+	}
+});
+
+onBeforeUnmount(() => {
+	if (panelRef.value) {
+		panels?.delete(panelRef.value);
+	}
 });
 </script>

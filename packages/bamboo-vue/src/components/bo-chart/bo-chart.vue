@@ -43,7 +43,7 @@
 						v-for="(label, index) in labels"
 						:key="`x-${index}`"
 						:x="xLabel(index)"
-						:y="PLOT_BOTTOM + 24"
+						:y="plotBottom + 24"
 						text-anchor="middle"
 						:class="CHART_MANIFEST.styles.axis"
 					>
@@ -53,8 +53,8 @@
 						<rect
 							v-for="bar in bars"
 							:key="bar.key"
-							x="bar.x"
-							y="bar.y"
+							:x="bar.x"
+							:y="bar.y"
 							:width="bar.width"
 							:height="bar.height"
 							:fill="bar.color"
@@ -117,9 +117,8 @@ const WIDTH = 640;
 const PLOT_LEFT = 56;
 const PLOT_RIGHT = 616;
 const PLOT_TOP = 20;
-const PLOT_BOTTOM = 276;
+const AXIS_HEIGHT = 44;
 const PLOT_WIDTH = PLOT_RIGHT - PLOT_LEFT;
-const PLOT_HEIGHT = PLOT_BOTTOM - PLOT_TOP;
 const PALETTE = ['#2563eb', '#16a34a', '#d97706', '#dc2626', '#9333ea', '#0891b2'];
 
 interface Point {
@@ -186,6 +185,8 @@ const props = withDefaults(defineProps<ChartProps>(), {
 const id = computed(() => props.id);
 const type = computed(() => props.type ?? CHART_MANIFEST.defaults.type);
 const height = computed(() => Math.max(180, props.height ?? CHART_MANIFEST.defaults.height));
+const plotBottom = computed(() => height.value - AXIS_HEIGHT);
+const plotHeight = computed(() => plotBottom.value - PLOT_TOP);
 const labels = computed(() => {
 	const count = Math.max(
 		props.labels.length,
@@ -292,10 +293,7 @@ const slices = computed<SliceMark[]>(() => {
 		const slice = {
 			key: `slice-${index}`,
 			path: arcPath(angle, end, outerRadius, innerRadius),
-			color:
-				chartSeries.value[0]?.color && data.length === 1
-					? chartSeries.value[0].color
-					: paletteColor(index),
+			color: sliceColor(index, data.length),
 		};
 		angle = end;
 		return slice;
@@ -307,7 +305,7 @@ const legend = computed<LegendMark[]>(() => {
 		return labels.value.map((label, index) => ({
 			key: `legend-${index}`,
 			label,
-			color: paletteColor(index),
+			color: sliceColor(index, labels.value.length),
 		}));
 	}
 	return chartSeries.value.map((series, index) => ({
@@ -331,8 +329,13 @@ function paletteColor(index: number): string {
 	return PALETTE[index % PALETTE.length]!;
 }
 
+function sliceColor(index: number, count: number): string {
+	const seriesColor = props.series[0]?.color;
+	return count === 1 && seriesColor ? seriesColor : paletteColor(index);
+}
+
 function scaleY(value: number): number {
-	return PLOT_TOP + ((maxValue.value - value) / range.value) * PLOT_HEIGHT;
+	return PLOT_TOP + ((maxValue.value - value) / range.value) * plotHeight.value;
 }
 
 function xPosition(index: number, count = labels.value.length, centered = false): number {

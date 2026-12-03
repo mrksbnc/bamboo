@@ -14,6 +14,5 @@ export const SKELETON_MANIFEST = {
 	defaults: {
 		variant: 'rect',
 		animated: true,
-		role: 'status',
 	},
 } as const satisfies SkeletonManifest;

@@ -93,7 +93,6 @@ export const TEXT_MANIFEST = {
 	defaults: {
 		textAlign: 'left',
 		lineClamp: 'none',
-		role: 'paragraph',
 		fontFamily: 'sans',
 		variant: 'default',
 		fontSize: 'sm',

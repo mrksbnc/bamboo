@@ -93,6 +93,7 @@
 	}
 
 	.bo-avatar [data-slot='avatar-image'],
+	.bo-avatar [data-slot='avatar-fallback'],
 	.bo-avatar [data-slot='avatar-label'] {
 		@apply flex size-full items-center justify-center overflow-hidden;
 	}

@@ -9,4 +9,10 @@ describe('BoSkeleton', () => {
 		expect(w.attributes('aria-busy')).toBe('true');
 		expect(w.attributes('role')).toBe('status');
 	});
+
+	it('is hidden from assistive technology without a label', () => {
+		const w = mount(BoSkeleton);
+		expect(w.attributes('aria-hidden')).toBe('true');
+		expect(w.attributes('role')).toBeUndefined();
+	});
 });

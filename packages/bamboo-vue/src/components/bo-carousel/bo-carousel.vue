@@ -3,25 +3,36 @@
 		:id="id"
 		:data-testid="dataTestId"
 		:aria-label="ariaLabel"
+		aria-roledescription="carousel"
 		:data-orientation="orientation"
 		:class="CAROUSEL_MANIFEST.styles.base"
-		@mouseenter="pause"
-		@mouseleave="resume"
+		@mouseenter="onHover(true)"
+		@mouseleave="onHover(false)"
+		@focusin="onFocusin"
+		@focusout="onFocusout"
+		@keydown="onKeydown"
 	>
 		<div ref="viewportRef" :class="CAROUSEL_MANIFEST.styles.viewport">
 			<div
+				v-if="getItemCount()"
 				:class="CAROUSEL_MANIFEST.styles.content"
-				:style="transformStyle"
-				@keydown.left.prevent="previous"
-				@keydown.right.prevent="next"
+				:style="getContentStyle()"
 			>
-				<div v-for="(_, index) in itemCount" :key="index" :class="CAROUSEL_MANIFEST.styles.item">
+				<div
+					v-for="(_, index) in getItemCount()"
+					:key="index"
+					role="group"
+					aria-roledescription="slide"
+					:inert="index !== current || undefined"
+					:class="CAROUSEL_MANIFEST.styles.item"
+					:style="getItemStyle(index)"
+				>
 					<slot :name="`item-${index}`" :index="index" />
 				</div>
-				<slot v-if="!itemCount" />
 			</div>
+			<slot v-else />
 		</div>
-		<div v-if="itemCount > 1" :class="CAROUSEL_MANIFEST.styles.controls">
+		<div v-if="getItemCount() > 1" :class="CAROUSEL_MANIFEST.styles.controls">
 			<button
 				type="button"
 				:class="CAROUSEL_MANIFEST.styles.button"
@@ -32,7 +43,7 @@
 				<bo-icon icon="arrow_left" size="sm" aria-hidden="true" />
 			</button>
 			<button
-				v-for="index in itemCount"
+				v-for="index in getItemCount()"
 				:key="index"
 				type="button"
 				:class="[
@@ -46,7 +57,7 @@
 			<button
 				type="button"
 				:class="CAROUSEL_MANIFEST.styles.button"
-				:disabled="!loop && current === itemCount - 1"
+				:disabled="!loop && current === getItemCount() - 1"
 				aria-label="Next slide"
 				@click="next"
 			>
@@ -63,7 +74,15 @@ import {
 	generateDataTestId,
 	type BoCarouselProps,
 } from '@workspace/bamboo-core';
-import { computed, onMounted, onUnmounted, useSlots, useTemplateRef } from 'vue';
+import {
+	computed,
+	onMounted,
+	onUnmounted,
+	useSlots,
+	useTemplateRef,
+	watch,
+	type StyleValue,
+} from 'vue';
 import { BoIcon } from '../bo-icon';
 
 const props = withDefaults(defineProps<BoCarouselProps>(), {
@@ -80,43 +99,104 @@ const model = defineModel<number>({ default: 0 });
 const current = computed(() => {
 	return model.value;
 });
-const itemCount = computed(() => {
-	return Object.keys(slots).filter((name) => name.startsWith('item-')).length;
-});
-const transformStyle = computed(() => {
-	return {
-		transform:
-			props.orientation === 'vertical'
-				? `translateY(-${current.value * 100}%)`
-				: `translateX(-${current.value * 100}%)`,
-	};
-});
+let hovered = false;
+let focused = false;
 let timer: ReturnType<typeof setInterval> | undefined;
+
+/** Counts the slides. `slots` isn't reactive, so the count can't be a computed value. */
+function getItemCount(): number {
+	return Object.keys(slots).filter((name) => /^item-\d+$/.test(name)).length;
+}
+
+function getContentStyle(): StyleValue {
+	return props.orientation === 'vertical'
+		? undefined
+		: { transform: `translateX(-${current.value * 100}%)` };
+}
+
+/** Vertical slides share one grid cell, so each one moves on its own by its height and the gap. */
+function getItemStyle(index: number): StyleValue {
+	return props.orientation === 'vertical'
+		? { transform: `translateY(calc((100% + 1rem) * ${index - current.value}))` }
+		: undefined;
+}
+
 function goTo(index: number): void {
-	model.value = Math.max(0, Math.min(index, itemCount.value - 1));
+	model.value = Math.max(0, Math.min(index, getItemCount() - 1));
 }
 function next(): void {
-	if (itemCount.value)
-		goTo(
-			current.value === itemCount.value - 1 ? (props.loop ? 0 : current.value) : current.value + 1,
-		);
-}
-function previous(): void {
-	if (itemCount.value)
-		goTo(current.value === 0 ? (props.loop ? itemCount.value - 1 : 0) : current.value - 1);
-}
-function pause(): void {
-	if (timer) {
-		clearInterval(timer);
+	const count = getItemCount();
+	if (current.value < count - 1) {
+		goTo(current.value + 1);
+	} else if (count && props.loop) {
+		goTo(0);
 	}
+}
+
+function previous(): void {
+	const count = getItemCount();
+	if (current.value > 0) {
+		goTo(current.value - 1);
+	} else if (count && props.loop) {
+		goTo(count - 1);
+	}
+}
+
+function pause(): void {
+	clearInterval(timer);
 	timer = undefined;
 }
+
 function resume(): void {
+	pause();
 	if (props.autoplay) {
-		pause();
 		timer = setInterval(next, props.interval);
 	}
 }
+
+function updateAutoplay(): void {
+	if (hovered || focused) {
+		pause();
+	} else {
+		resume();
+	}
+}
+
+function onHover(value: boolean): void {
+	hovered = value;
+	updateAutoplay();
+}
+
+function onFocusin(): void {
+	focused = true;
+	updateAutoplay();
+}
+
+function onFocusout(event: FocusEvent): void {
+	const root = event.currentTarget as HTMLElement;
+	focused = root.contains(event.relatedTarget as Node | null);
+	updateAutoplay();
+}
+
+function onKeydown(event: KeyboardEvent): void {
+	const target = event.target as HTMLElement;
+	if (
+		event.defaultPrevented ||
+		target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])')
+	) {
+		return;
+	}
+	const vertical = props.orientation === 'vertical';
+	if (event.key === (vertical ? 'ArrowUp' : 'ArrowLeft')) {
+		event.preventDefault();
+		previous();
+	} else if (event.key === (vertical ? 'ArrowDown' : 'ArrowRight')) {
+		event.preventDefault();
+		next();
+	}
+}
+
+watch(() => [props.autoplay, props.interval], updateAutoplay);
 onMounted(resume);
 onUnmounted(pause);
 defineExpose({ next, previous, goTo, pause, resume, viewportRef });

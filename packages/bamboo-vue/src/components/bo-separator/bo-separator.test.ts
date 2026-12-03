@@ -11,4 +11,12 @@ describe('BoSeparator', () => {
 		expect(d.attributes('role')).toBe('none');
 		expect(d.attributes('aria-orientation')).toBeUndefined();
 	});
+
+	it('keeps the orientation and the name of a labelled separator', () => {
+		const w = mount(BoSeparator, {
+			props: { orientation: 'vertical', decorative: false, label: 'or' },
+		});
+		expect(w.attributes('data-orientation')).toBe('vertical');
+		expect(w.attributes('aria-label')).toBe('or');
+	});
 });

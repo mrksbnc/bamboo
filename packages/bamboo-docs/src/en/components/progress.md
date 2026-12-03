@@ -83,7 +83,7 @@ The percentage is calculated as `value / max * 100` and rounded to the nearest i
 
 ## Accessibility
 
-The track uses `role="progressbar"`, `aria-valuenow`, `aria-valuemin="0"`, and `aria-valuemax`. The visible `label` is used as the accessible label unless `ariaLabel` overrides it. If neither is provided, supply `ariaLabel` in production.
+The track uses `role="progressbar"`, `aria-valuenow`, `aria-valuemin="0"`, and `aria-valuemax`. The visible `label` is used as the accessible label unless `ariaLabel` overrides it. If neither is provided, supply `ariaLabel` in production. A `value` outside the range from `0` to `max` is clamped.
 
 ## Usage guidance
 
