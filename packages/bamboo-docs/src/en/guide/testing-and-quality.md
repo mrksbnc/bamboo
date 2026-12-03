@@ -21,6 +21,8 @@ pnpm build
 pnpm size
 ```
 
+`pnpm size` measures the files in `packages/bamboo-vue/dist`, so build the package first. It also bundles a few example imports, such as one component from the `slim` entry, to check that apps get only the code they import. The limits are in `packages/bamboo-vue/.size-limit.json`. If a change needs more room, raise the limit in the same pull request and say why.
+
 To check how components actually render, run the screenshot tests. They need Docker:
 
 ```bash
