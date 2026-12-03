@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import type { Component } from 'vue';
+import { type Component, nextTick } from 'vue';
 
 const fixtures = import.meta.glob<{ default: Component }>('./fixtures/*.vue', { eager: true });
 
@@ -24,6 +24,7 @@ describe('fixture markup', () => {
 		// One file per fixture keeps snapshot changes reviewable next to the component change.
 		it(`renders ${name}`, async () => {
 			const wrapper = mount(module.default, { attachTo: document.body });
+			await nextTick();
 			await expect(roundDecimals(wrapper.html())).toMatchFileSnapshot(
 				`./__snapshots__/${name}.html`,
 			);
