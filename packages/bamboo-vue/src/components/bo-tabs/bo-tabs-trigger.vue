@@ -24,18 +24,20 @@ import {
 	generateDataTestId,
 	mergeTwClasses,
 	type BoTabsTriggerProps,
-	type BoTabsValue,
 } from '@workspace/bamboo-core';
-import { computed, inject, onMounted, onUnmounted } from 'vue';
+import type { BoTabsValue } from '@workspace/bamboo-core';
+import { computed, inject, onMounted, onUnmounted, watch } from 'vue';
 import {
 	tabsActivationModeKey,
 	tabsActiveValueKey,
 	tabsDisabledKey,
+	tabsIdKey,
 	tabsItemsKey,
 	tabsOrientationKey,
 	tabsRegisterKey,
 	tabsSelectKey,
 	tabsUnregisterKey,
+	tabsValueKey,
 } from './keys.js';
 
 const props = withDefaults(defineProps<BoTabsTriggerProps>(), {
@@ -50,12 +52,13 @@ const unregister = inject(tabsUnregisterKey);
 const orientation = inject(tabsOrientationKey);
 const activationMode = inject(tabsActivationModeKey);
 const groupDisabled = inject(tabsDisabledKey);
+const groupId = inject(tabsIdKey, undefined);
 
 const triggerId = computed(() => {
-	return props.id ?? `tabs-trigger-${valueKey(props.value)}`;
+	return props.id ?? `${groupId?.value ?? 'tabs'}-trigger-${tabsValueKey(props.value)}`;
 });
 const contentId = computed(() => {
-	return `tabs-content-${valueKey(props.value)}`;
+	return `${groupId?.value ?? 'tabs'}-content-${tabsValueKey(props.value)}`;
 });
 const isActive = computed(() => {
 	return activeValue?.value === props.value;
@@ -69,10 +72,6 @@ const triggerClasses = computed(() => {
 		isActive.value ? TABS_MANIFEST.styles.triggerActive : '',
 	);
 });
-
-function valueKey(value: BoTabsValue): string {
-	return String(value).replace(/[^a-zA-Z0-9_-]+/g, '-');
-}
 
 function onClick(): void {
 	if (!isDisabled.value) {
@@ -129,8 +128,17 @@ function onKeydown(event: KeyboardEvent): void {
 	}
 }
 
-onMounted(() => {
+function registerTrigger(): void {
 	register?.({ value: props.value, id: triggerId.value, disabled: isDisabled.value });
+}
+
+onMounted(registerTrigger);
+
+watch([() => props.value, triggerId, isDisabled], (_current, [previousValue]) => {
+	if (previousValue !== props.value) {
+		unregister?.(previousValue);
+	}
+	registerTrigger();
 });
 
 onUnmounted(() => unregister?.(props.value));

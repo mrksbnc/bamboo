@@ -26,13 +26,16 @@ export interface BoSkeletonProps {
 	 * @default true
 	 */
 	animated?: boolean;
-	/** The accessible label of the skeleton. */
+	/**
+	 * The accessible label of the skeleton. Without a label, the skeleton is hidden from assistive
+	 * technology.
+	 */
 	ariaLabel?: HTMLAttributes['aria-label'];
-	/** The role of the element. */
+	/** The role of the element. The default is `status` if the skeleton has a label. */
 	role?: HTMLAttributes['role'];
 }
 
-type BoSkeletonManifestDefaults = Pick<BoSkeletonProps, 'variant' | 'animated' | 'role'>;
+type BoSkeletonManifestDefaults = Pick<BoSkeletonProps, 'variant' | 'animated'>;
 
 export interface BoSkeletonStyleManifest {
 	base: string;

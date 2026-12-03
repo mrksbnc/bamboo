@@ -49,7 +49,7 @@ const verticalExample = `<bo-tabs v-model="active" orientation="vertical" activa
 
 - Give `bo-tabs-list` an `aria-label`.
 - Only the active trigger is in the tab order. The arrow keys, <kbd>Home</kbd>, and <kbd>End</kbd> move between triggers.
-- Ids come from the `value` of a tab. Use values that are unique on the page, because two tab sets with the same values get the same ids.
+- Every tab set has its own ids, so two sets on a page can use the same values.
 
 ## API reference
 

@@ -37,7 +37,6 @@ const props = withDefaults(defineProps<BoTextProps>(), {
 	whiteSpace: () => TEXT_MANIFEST.defaults.whiteSpace,
 	fontFamily: () => TEXT_MANIFEST.defaults.fontFamily,
 	textTransform: () => TEXT_MANIFEST.defaults.textTransform,
-	role: () => TEXT_MANIFEST.defaults.role,
 });
 
 const cursor = computed<string>(() => {

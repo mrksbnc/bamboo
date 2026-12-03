@@ -10,6 +10,7 @@ export const ALERT_MANIFEST = {
 		variant: {
 			default: 'bo-alert--default',
 			primary: 'bo-alert--primary',
+			success: 'bo-alert--success',
 			warning: 'bo-alert--warning',
 			destructive: 'bo-alert--destructive',
 		},

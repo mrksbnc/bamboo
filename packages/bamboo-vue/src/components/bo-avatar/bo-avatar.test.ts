@@ -11,13 +11,20 @@ describe('BoAvatar', () => {
 		expect(wrapper.find('div').exists()).toBe(true);
 	});
 
-	it('renders with default avatar image when no src or label provided', () => {
+	it('renders an icon when no src or label is provided', () => {
 		const wrapper = mount(BoAvatar);
-		const img = wrapper.find('img');
 
-		expect(img.exists()).toBe(true);
-		expect(img.attributes('src')).toContain('avatar.png');
-		expect(img.attributes('alt')).toBe('avatar');
+		expect(wrapper.find('img').exists()).toBe(false);
+		expect(wrapper.find('[data-slot="avatar-fallback"] svg').exists()).toBe(true);
+	});
+
+	it('tries the image again when src changes after an error', async () => {
+		const wrapper = mount(BoAvatar, { props: { src: 'missing.png', label: 'AB' } });
+		await wrapper.find('img').trigger('error');
+		expect(wrapper.find('img').exists()).toBe(false);
+
+		await wrapper.setProps({ src: 'found.png' });
+		expect(wrapper.find('img').attributes('src')).toBe('found.png');
 	});
 
 	it('renders with custom image src', () => {

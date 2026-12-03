@@ -11,4 +11,17 @@ describe('BoPagination', () => {
 		await w.find('[aria-label="Previous page"]').trigger('click');
 		expect(w.emitted('update:page')).toEqual([[3], [2]]);
 	});
+
+	it('renders buttons that do not submit a form and accepts other labels', () => {
+		const wrapper = mount(BoPagination, {
+			props: {
+				total: 30,
+				labels: { previousPage: 'Back', page: (page: number) => `Show page ${page}` },
+			},
+		});
+		const buttons = wrapper.findAll('button');
+		expect(buttons.every((button) => button.attributes('type') === 'button')).toBe(true);
+		expect(buttons[0]!.attributes('aria-label')).toBe('Back');
+		expect(buttons[1]!.attributes('aria-label')).toBe('Show page 1');
+	});
 });

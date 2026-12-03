@@ -52,6 +52,10 @@
 		@apply border-bo-primary/50;
 	}
 
+	.bo-alert--success {
+		@apply border-bo-success/50;
+	}
+
 	.bo-alert--warning {
 		@apply border-bo-warning/50;
 	}

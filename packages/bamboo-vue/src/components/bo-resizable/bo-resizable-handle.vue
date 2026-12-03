@@ -1,13 +1,14 @@
 <template>
 	<div
 		:id="id"
+		ref="handleRef"
 		:data-testid="dataTestId"
 		data-slot="resizable-handle"
 		role="separator"
 		:aria-orientation="direction === 'horizontal' ? 'vertical' : 'horizontal'"
-		:aria-valuenow="firstPanelPercent"
-		aria-valuemin="10"
-		aria-valuemax="90"
+		:aria-valuenow="previous ? Math.round(previous.size.value) : undefined"
+		:aria-valuemin="previous?.minSize.value"
+		:aria-valuemax="previous ? Math.round(getMaxSize()) : undefined"
 		tabindex="0"
 		:class="RESIZABLE_MANIFEST.styles.handle[direction]"
 		@pointerdown="onPointerDown"
@@ -20,8 +21,17 @@ import { useEventListener } from '@vueuse/core';
 import type { BoResizableDirection, BoResizableHandleProps } from '@workspace/bamboo-core';
 import { RESIZABLE_MANIFEST } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId } from '@workspace/bamboo-core';
-import { computed, inject, ref } from 'vue';
-import { resizableDirectionKey } from './keys.js';
+import { computed, inject, onMounted, shallowRef, useTemplateRef } from 'vue';
+import { resizableDirectionKey, resizablePanelsKey, type ResizablePanelState } from './keys.js';
+
+const KEYBOARD_STEP = 5;
+
+interface DragState {
+	startPosition: number;
+	startSize: number;
+	groupSize: number;
+	sign: 1 | -1;
+}
 
 withDefaults(defineProps<BoResizableHandleProps>(), {
 	id: () => generateComponentId('resizable-handle'),
@@ -29,58 +39,91 @@ withDefaults(defineProps<BoResizableHandleProps>(), {
 });
 
 const injectedDirection = inject(resizableDirectionKey);
+const panels = inject(resizablePanelsKey, undefined);
+const handleRef = useTemplateRef<HTMLElement>('handleRef');
+const previous = shallowRef<ResizablePanelState>();
+const next = shallowRef<ResizablePanelState>();
+let drag: DragState | undefined;
+
 const direction = computed<BoResizableDirection>(() => {
 	return injectedDirection?.value || 'horizontal';
 });
-const firstPanelPercent = ref(50);
-let groupRect: DOMRect | undefined;
-let panels: [HTMLElement, HTMLElement] | undefined;
 
-function getPanels(event: Event): [HTMLElement, HTMLElement] | undefined {
-	const group = (event.currentTarget as HTMLElement).parentElement;
-	if (!group) {
-		return undefined;
+function findPanel(side: 'previous' | 'next'): ResizablePanelState | undefined {
+	const step = side === 'previous' ? 'previousElementSibling' : 'nextElementSibling';
+	let element = handleRef.value?.[step] ?? null;
+	while (element) {
+		const panel = panels?.get(element);
+		if (panel) {
+			return panel;
+		}
+		element = element[step];
 	}
-	const found = Array.from(group.querySelectorAll<HTMLElement>('[data-resizable-panel]'));
-	return found.length >= 2 ? [found[0]!, found[1]!] : undefined;
+	return undefined;
 }
 
-function setPercent(found: [HTMLElement, HTMLElement], percent: number): void {
-	const value = Math.min(Math.max(percent, 10), 90);
-	found[0].style.flexBasis = `${value}%`;
-	found[1].style.flexBasis = `${100 - value}%`;
-	firstPanelPercent.value = value;
+/** Finds the panels on both sides of the handle. Returns `false` if one is missing. */
+function updatePanels(): boolean {
+	previous.value = findPanel('previous');
+	next.value = findPanel('next');
+	return Boolean(previous.value && next.value);
 }
 
-function onPointerMove(event: PointerEvent): void {
-	if (!groupRect || !panels) {
+function getMaxSize(): number {
+	if (!previous.value || !next.value) {
+		return 100;
+	}
+	return previous.value.size.value + next.value.size.value - next.value.minSize.value;
+}
+
+/** Sets the size of the previous panel. The next panel takes the rest of the space of both. */
+function resize(size: number): void {
+	if (!previous.value || !next.value) {
 		return;
 	}
-	const position =
-		direction.value === 'horizontal'
-			? event.clientX - groupRect.left
-			: event.clientY - groupRect.top;
-	const size = direction.value === 'horizontal' ? groupRect.width : groupRect.height;
-	setPercent(panels, (position / Math.max(size, 1)) * 100);
+	const total = previous.value.size.value + next.value.size.value;
+	const value = Math.max(Math.min(size, getMaxSize()), previous.value.minSize.value);
+	previous.value.size.value = value;
+	next.value.size.value = total - value;
 }
 
-function onPointerUp(): void {
-	groupRect = undefined;
-	panels = undefined;
+function isRtl(): boolean {
+	return (
+		direction.value === 'horizontal' &&
+		handleRef.value !== null &&
+		getComputedStyle(handleRef.value).direction === 'rtl'
+	);
+}
+
+function getPosition(event: PointerEvent): number {
+	return direction.value === 'horizontal' ? event.clientX : event.clientY;
 }
 
 function onPointerDown(event: PointerEvent): void {
 	event.preventDefault();
-	const found = getPanels(event);
-	if (!found) {
+	const group = handleRef.value?.parentElement?.getBoundingClientRect();
+	if (!group || !updatePanels() || !previous.value) {
 		return;
 	}
-	groupRect = (event.currentTarget as HTMLElement).parentElement?.getBoundingClientRect();
-	if (!groupRect) {
+	handleRef.value?.focus();
+	drag = {
+		startPosition: getPosition(event),
+		startSize: previous.value.size.value,
+		groupSize: Math.max(direction.value === 'horizontal' ? group.width : group.height, 1),
+		sign: isRtl() ? -1 : 1,
+	};
+}
+
+function onPointerMove(event: PointerEvent): void {
+	if (!drag) {
 		return;
 	}
-	panels = found;
-	firstPanelPercent.value = Number.parseFloat(found[0].style.flexBasis || '50') || 50;
+	const distance = (getPosition(event) - drag.startPosition) * drag.sign;
+	resize(drag.startSize + (distance / drag.groupSize) * 100);
+}
+
+function onPointerUp(): void {
+	drag = undefined;
 }
 
 useEventListener('pointermove', onPointerMove);
@@ -88,22 +131,25 @@ useEventListener('pointerup', onPointerUp);
 useEventListener('pointercancel', onPointerUp);
 
 function onKeydown(event: KeyboardEvent): void {
-	const decreases =
-		direction.value === 'horizontal' ? event.key === 'ArrowLeft' : event.key === 'ArrowUp';
-	const increases =
-		direction.value === 'horizontal' ? event.key === 'ArrowRight' : event.key === 'ArrowDown';
-	if (!['Home', 'End'].includes(event.key) && !decreases && !increases) {
+	const horizontal = direction.value === 'horizontal';
+	const decreaseKey = horizontal ? (isRtl() ? 'ArrowRight' : 'ArrowLeft') : 'ArrowUp';
+	const increaseKey = horizontal ? (isRtl() ? 'ArrowLeft' : 'ArrowRight') : 'ArrowDown';
+	if (!['Home', 'End', decreaseKey, increaseKey].includes(event.key)) {
 		return;
 	}
 	event.preventDefault();
-	const found = getPanels(event);
-	if (!found) {
+	if (!updatePanels() || !previous.value) {
 		return;
 	}
-	const current = Number.parseFloat(found[0].style.flexBasis || '50') || 50;
-	setPercent(
-		found,
-		event.key === 'Home' ? 10 : event.key === 'End' ? 90 : current + (decreases ? -5 : 5),
-	);
+	const current = previous.value.size.value;
+	if (event.key === 'Home') {
+		resize(previous.value.minSize.value);
+	} else if (event.key === 'End') {
+		resize(getMaxSize());
+	} else {
+		resize(current + (event.key === decreaseKey ? -KEYBOARD_STEP : KEYBOARD_STEP));
+	}
 }
+
+onMounted(updatePanels);
 </script>

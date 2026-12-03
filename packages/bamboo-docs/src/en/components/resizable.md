@@ -44,8 +44,8 @@ const verticalExample = `<bo-resizable direction="vertical" class="min-h-64 w-fu
 ## Accessibility
 
 - The handle has `role="separator"`, and it's focusable. Give it a name with `aria-label`.
-- The arrow keys resize by a fixed step, and <kbd>Home</kbd> and <kbd>End</kbd> move to the limits.
-- Use two panels for each group. Handles in a group of three or more panels resize the wrong panels. Nest a group in a panel instead.
+- The arrow keys resize by a fixed step, and <kbd>Home</kbd> and <kbd>End</kbd> move to the limits. In a right-to-left layout, the left and right arrow keys swap.
+- A handle resizes the panel before it and the panel after it. The other panels keep their size.
 
 ## API reference
 
@@ -59,4 +59,4 @@ const verticalExample = `<bo-resizable direction="vertical" class="min-h-64 w-fu
 | `minSize`           | `number`                     | `10`         | Minimum percentage size.                  |
 | `BoResizableHandle` | component                    | -            | Separator handle between panels.          |
 
-The handle clamps the first panel between 10% and 90% and exposes separator value attributes.
+A handle keeps both panels at or above their `minSize`, and it reports the size of the panel before it and the limits as separator values.

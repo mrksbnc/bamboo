@@ -27,8 +27,8 @@
 				<img :src="src" :alt="alt" @error="onImageError" />
 			</span>
 
-			<span v-if="!renderWithImage && !renderWithLabel" data-slot="avatar-image">
-				<img alt="avatar" src="./avatar.png" />
+			<span v-if="!renderWithImage && !renderWithLabel" data-slot="avatar-fallback">
+				<bo-icon icon="user" size="sm" variant="inherit" aria-hidden="true" />
 			</span>
 		</div>
 
@@ -53,7 +53,8 @@ import {
 	type BoAvatarProps,
 	type BoFontSize,
 } from '@workspace/bamboo-core';
-import { computed, ref, type StyleValue } from 'vue';
+import { computed, ref, watch, type StyleValue } from 'vue';
+import { BoIcon } from '../bo-icon';
 import { BoText } from '../bo-text';
 
 const props = withDefaults(defineProps<BoAvatarProps>(), {
@@ -168,6 +169,13 @@ const styleValues = computed<StyleValue>(() => {
 
 	return style;
 });
+
+watch(
+	() => props.src,
+	() => {
+		imgError.value = false;
+	},
+);
 
 function onImageError($event: Event): void {
 	imgError.value = true;

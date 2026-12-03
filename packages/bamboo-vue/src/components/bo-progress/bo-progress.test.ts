@@ -12,4 +12,12 @@ describe('BoProgress', () => {
 		expect(bar.attributes('aria-valuemax')).toBe('50');
 		expect(w.text()).toContain('50%');
 	});
+
+	it('clamps the reported value to the range', async () => {
+		const w = mount(BoProgress, { props: { value: 150 } });
+		expect(w.find('[role="progressbar"]').attributes('aria-valuenow')).toBe('100');
+
+		await w.setProps({ value: -5 });
+		expect(w.find('[role="progressbar"]').attributes('aria-valuenow')).toBe('0');
+	});
 });

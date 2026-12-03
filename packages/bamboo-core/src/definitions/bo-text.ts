@@ -162,7 +162,6 @@ export interface BoTextProps {
 
 type BoTextManifestDefaults = Pick<
 	BoTextProps,
-	| 'role'
 	| 'variant'
 	| 'fontSize'
 	| 'textAlign'

@@ -17,5 +17,11 @@ export const PAGINATION_MANIFEST = {
 		pageSize: 10,
 		siblingCount: 1,
 		role: 'navigation',
+		labels: {
+			previous: 'Previous',
+			next: 'Next',
+			previousPage: 'Previous page',
+			nextPage: 'Next page',
+		},
 	},
 } as const satisfies PaginationManifest;

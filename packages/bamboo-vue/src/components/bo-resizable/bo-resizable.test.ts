@@ -45,11 +45,13 @@ describe('BoResizable', () => {
 		const handle = wrapper.find('[role="separator"]');
 		handle.element.dispatchEvent(pointerEvent('pointerdown', { clientX: 50 }));
 		document.dispatchEvent(pointerEvent('pointermove', { clientX: 95 }));
+		await wrapper.vm.$nextTick();
 		const panels = wrapper.findAll('[data-resizable-panel]');
 		expect(panels[0]?.attributes('style')).toContain('flex-basis: 90%');
 		expect(panels[1]?.attributes('style')).toContain('flex-basis: 10%');
 		document.dispatchEvent(pointerEvent('pointerup'));
 		document.dispatchEvent(pointerEvent('pointermove', { clientX: 20 }));
+		await wrapper.vm.$nextTick();
 		expect(panels[0]?.attributes('style')).toContain('flex-basis: 90%');
 		wrapper.unmount();
 	});
@@ -76,5 +78,25 @@ describe('BoResizable', () => {
 		expect(wrapper.findAll('[data-resizable-panel]')[0]?.attributes('style')).toContain(
 			'flex-basis: 85%',
 		);
+	});
+
+	it('resizes the panels next to each handle and respects their minimum sizes', async () => {
+		const wrapper = mount(BoResizable, {
+			global: { components: { BoResizablePanel, BoResizableHandle } },
+			slots: {
+				default:
+					'<bo-resizable-panel :default-size="20" /><bo-resizable-handle /><bo-resizable-panel :default-size="40" :min-size="30" /><bo-resizable-handle /><bo-resizable-panel :default-size="40" />',
+			},
+		});
+		const handle = wrapper.findAll('[role="separator"]')[1]!;
+		const sizes = () =>
+			wrapper.findAll('[data-resizable-panel]').map((panel) => panel.attributes('data-size'));
+
+		await handle.trigger('keydown', { key: 'ArrowRight' });
+		expect(sizes()).toEqual(['20', '45', '35']);
+		await handle.trigger('keydown', { key: 'Home' });
+		expect(sizes()).toEqual(['20', '30', '50']);
+		expect(handle.attributes('aria-valuenow')).toBe('30');
+		expect(handle.attributes('aria-valuemax')).toBe('70');
 	});
 });

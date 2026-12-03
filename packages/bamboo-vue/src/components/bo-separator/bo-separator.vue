@@ -5,6 +5,8 @@
 		:data-testid="dataTestId"
 		:role="decorative ? 'none' : 'separator'"
 		:aria-orientation="decorative ? undefined : orientation"
+		:aria-label="decorative ? undefined : (ariaLabel ?? label)"
+		:data-orientation="orientation"
 		:class="SEPARATOR_MANIFEST.styles.withLabel"
 	>
 		<span :class="SEPARATOR_MANIFEST.styles.label">{{ label }}</span>
@@ -15,6 +17,7 @@
 		:data-testid="dataTestId"
 		:role="decorative ? 'none' : 'separator'"
 		:aria-orientation="decorative ? undefined : orientation"
+		:aria-label="decorative ? undefined : ariaLabel"
 		:class="classValues"
 	/>
 </template>

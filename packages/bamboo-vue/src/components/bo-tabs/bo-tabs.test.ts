@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
-import { defineComponent, h, ref } from 'vue';
+import { defineComponent, h, nextTick, ref } from 'vue';
 import BoTabsContent from './bo-tabs-content.vue';
 import BoTabsList from './bo-tabs-list.vue';
 import BoTabsTrigger from './bo-tabs-trigger.vue';
@@ -59,5 +59,41 @@ describe('BoTabs', () => {
 		await triggers[2]!.trigger('keydown', { key: 'Enter' });
 		expect(triggers[2]?.attributes('aria-selected')).toBe('true');
 		expect(wrapper.findAll('[role="tabpanel"]')).toHaveLength(2);
+	});
+
+	it('gives every group its own ids', () => {
+		const wrapper = mount(() => [h(TabsFixture), h(TabsFixture)]);
+		const ids = wrapper.findAll('[role="tab"]').map((tab) => tab.attributes('id'));
+		expect(new Set(ids).size).toBe(4);
+	});
+
+	it('links each trigger to its panel', () => {
+		const wrapper = mount(TabsFixture);
+		expect(wrapper.find('[role="tab"]').attributes('aria-controls')).toBe(
+			wrapper.find('[role="tabpanel"]').attributes('id'),
+		);
+	});
+
+	it('skips a tab that becomes disabled after it mounts', async () => {
+		const disabled = ref(false);
+		const wrapper = mount(
+			defineComponent({
+				setup: () => () =>
+					h(BoTabs, { defaultValue: 'a' }, () => [
+						h(BoTabsList, null, () => [
+							h(BoTabsTrigger, { value: 'a' }, () => 'A'),
+							h(BoTabsTrigger, { value: 'b', disabled: disabled.value }, () => 'B'),
+							h(BoTabsTrigger, { value: 'c' }, () => 'C'),
+						]),
+					]),
+			}),
+			{ attachTo: document.body },
+		);
+		disabled.value = true;
+		await nextTick();
+		const triggers = wrapper.findAll('[role="tab"]');
+		await triggers[0]!.trigger('keydown', { key: 'ArrowRight' });
+		expect(triggers[2]!.attributes('aria-selected')).toBe('true');
+		wrapper.unmount();
 	});
 });

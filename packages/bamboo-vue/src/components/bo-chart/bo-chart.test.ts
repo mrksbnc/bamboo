@@ -59,4 +59,28 @@ describe('BoChart', () => {
 		expect(wrapper.text()).toContain('No chart data');
 		expect(wrapper.attributes('aria-label')).toBe('line chart');
 	});
+
+	it('positions bars and keeps the axis labels inside the view box', () => {
+		const wrapper = mount(BoChart, {
+			props: { type: 'bar', height: 200, labels: ['A'], series: [{ name: 'S', data: [4] }] },
+		});
+
+		expect(Number(wrapper.find('rect').attributes('x'))).toBeGreaterThan(0);
+		for (const text of wrapper.findAll('text')) {
+			expect(Number(text.attributes('y'))).toBeLessThan(200);
+		}
+	});
+
+	it('uses one color for a slice and its legend entry', () => {
+		const wrapper = mount(BoChart, {
+			props: {
+				type: 'pie',
+				labels: ['All'],
+				series: [{ name: 'S', data: [1], color: 'rgb(1, 2, 3)' }],
+			},
+		});
+
+		expect(wrapper.find('path').attributes('fill')).toBe('rgb(1, 2, 3)');
+		expect(wrapper.find('.bo-chart__legend-swatch').attributes('style')).toContain('rgb(1, 2, 3)');
+	});
 });

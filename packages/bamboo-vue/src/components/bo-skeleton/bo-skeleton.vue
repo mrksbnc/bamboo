@@ -2,9 +2,10 @@
 	<div
 		:id="id"
 		:data-testid="dataTestId"
-		:role="role"
-		:aria-label="ariaLabel ?? 'Loading...'"
-		:aria-busy="true"
+		:role="role ?? (ariaLabel ? 'status' : undefined)"
+		:aria-label="ariaLabel"
+		:aria-busy="ariaLabel ? 'true' : undefined"
+		:aria-hidden="role || ariaLabel ? undefined : 'true'"
 		:class="classValues"
 		:style="styleValues"
 	/>
@@ -25,7 +26,6 @@ const props = withDefaults(defineProps<BoSkeletonProps>(), {
 	dataTestId: () => generateDataTestId('skeleton'),
 	variant: () => SKELETON_MANIFEST.defaults.variant,
 	animated: () => SKELETON_MANIFEST.defaults.animated,
-	role: () => SKELETON_MANIFEST.defaults.role,
 });
 
 const classValues = computed<string>(() => {

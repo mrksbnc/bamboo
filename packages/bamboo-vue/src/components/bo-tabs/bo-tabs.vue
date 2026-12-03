@@ -23,6 +23,7 @@ import {
 	tabsActivationModeKey,
 	tabsActiveValueKey,
 	tabsDisabledKey,
+	tabsIdKey,
 	tabsItemsKey,
 	tabsOrientationKey,
 	tabsRegisterKey,
@@ -60,9 +61,9 @@ function select(value: BoTabsValue): void {
 }
 
 function register(item: TabsItem): void {
-	if (!items.value.some((current) => current.value === item.value)) {
-		items.value = [...items.value, item];
-	}
+	const index = items.value.findIndex((current) => current.value === item.value);
+	items.value =
+		index === -1 ? [...items.value, item] : items.value.map((c, i) => (i === index ? item : c));
 
 	if (activeValue.value === undefined && !item.disabled) {
 		select(item.value);
@@ -73,6 +74,12 @@ function unregister(value: BoTabsValue): void {
 	items.value = items.value.filter((item) => item.value !== value);
 }
 
+provide(
+	tabsIdKey,
+	computed(() => {
+		return props.id;
+	}),
+);
 provide(tabsActiveValueKey, activeValue);
 provide(tabsSelectKey, select);
 provide(tabsItemsKey, items);
