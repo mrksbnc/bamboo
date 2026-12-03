@@ -36,7 +36,7 @@
 	"scripts": {
 		"build": "pnpm type-check && vite build --mode production",
 		"dev": "vite build --watch",
-		"test": "vitest --coverage",
+		"test": "vitest run --coverage",
 		"type-check": "tsc --noEmit",
 		"purge": "rm -rf dist .turbo coverage"
 	},

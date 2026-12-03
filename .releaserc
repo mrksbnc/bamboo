@@ -33,7 +33,7 @@
 		[
 			"@semantic-release/git",
 			{
-				"assets": ["packages/bamboo-vue/CHANGELOG.md"],
+				"assets": ["packages/bamboo-vue/CHANGELOG.md", "packages/bamboo-vue/package.json"],
 				"message": "patch(release): ${nextRelease.version} [skip ci]"
 			}
 		],

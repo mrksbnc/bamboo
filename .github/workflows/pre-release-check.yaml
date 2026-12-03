@@ -6,21 +6,26 @@ permissions:
 on:
   pull_request:
     paths:
+      - 'packages/bamboo-core/**'
       - 'packages/bamboo-vue/**'
+      - 'pnpm-lock.yaml'
+      - '.releaserc'
+      - '.github/workflows/pre-release-check.yaml'
       - '.github/workflows/release.yaml'
 
 jobs:
   build-check:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 'lts/*'
           cache: 'pnpm'
@@ -40,6 +45,7 @@ jobs:
           test -f dist/index.umd.cjs || (echo "Missing index.umd.cjs" && exit 1)
           test -f dist/index.d.ts || (echo "Missing index.d.ts" && exit 1)
           test -f dist/lib.css || (echo "Missing lib.css" && exit 1)
+          test -f dist/theme.css || (echo "Missing theme.css" && exit 1)
           echo "✓ All required files present"
 
       - name: Test package.json exports
@@ -51,5 +57,6 @@ jobs:
             if (!pkg.exports) throw new Error('Missing exports field');
             if (!pkg.exports['.']) throw new Error('Missing main export');
             if (!pkg.exports['./lib.css']) throw new Error('Missing CSS export');
+            if (!pkg.exports['./theme.css']) throw new Error('Missing theme export');
             console.log('✓ Package exports configured correctly');
           "
