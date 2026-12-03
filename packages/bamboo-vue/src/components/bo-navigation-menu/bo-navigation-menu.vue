@@ -1,23 +1,16 @@
 <template>
 	<nav
+		ref="rootRef"
 		:id="id"
 		:data-testid="dataTestId"
 		:aria-label="ariaLabel"
 		:class="NAVIGATION_MENU_MANIFEST.styles.base"
 		@keydown="onKeydown"
+		@focusout="onFocusout"
 	>
 		<ul :class="NAVIGATION_MENU_MANIFEST.styles.list">
 			<slot />
 		</ul>
-		<div
-			:data-state="activeId ? 'open' : 'closed'"
-			:class="NAVIGATION_MENU_MANIFEST.styles.viewport"
-			aria-hidden="true"
-		>
-			<div :class="NAVIGATION_MENU_MANIFEST.styles.indicator">
-				<div :class="NAVIGATION_MENU_MANIFEST.styles.indicatorInner" />
-			</div>
-		</div>
 	</nav>
 </template>
 
@@ -25,7 +18,7 @@
 import type { BoNavigationMenuProps } from '@workspace/bamboo-core';
 import { NAVIGATION_MENU_MANIFEST } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId } from '@workspace/bamboo-core';
-import { provide, ref } from 'vue';
+import { onMounted, onUnmounted, provide, ref, useTemplateRef } from 'vue';
 import { navigationMenuContextKey } from './keys.js';
 
 withDefaults(defineProps<BoNavigationMenuProps>(), {
@@ -33,6 +26,8 @@ withDefaults(defineProps<BoNavigationMenuProps>(), {
 	dataTestId: () => generateDataTestId('navigation-menu'),
 	ariaLabel: 'Navigation',
 });
+const TRIGGER = '[data-slot="navigation-menu-trigger"]';
+const rootRef = useTemplateRef<HTMLElement>('rootRef');
 const activeId = ref<string | null>(null);
 function open(id: string): void {
 	activeId.value = id;
@@ -45,19 +40,23 @@ function toggle(id: string): void {
 }
 
 function onKeydown(event: KeyboardEvent): void {
-	if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) {
+	const target = event.target as HTMLElement;
+	if (event.key === 'Escape' && activeId.value) {
+		event.preventDefault();
+		event.stopPropagation();
+		rootRef.value?.querySelector<HTMLElement>(`${TRIGGER}[aria-expanded="true"]`)?.focus();
+		close();
 		return;
 	}
-	const triggers = Array.from(
-		(event.currentTarget as HTMLElement).querySelectorAll<HTMLElement>(
-			'[data-slot="navigation-menu-trigger"]:not(:disabled)',
-		),
-	);
-	if (!triggers.length) {
+	// The content of a panel keeps its own keys, such as the arrow keys of a text field.
+	if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key) || !target.matches(TRIGGER)) {
 		return;
 	}
+	const triggers = [
+		...(rootRef.value?.querySelectorAll<HTMLElement>(`${TRIGGER}:not(:disabled)`) ?? []),
+	];
 	event.preventDefault();
-	const current = triggers.indexOf(document.activeElement as HTMLElement);
+	const current = triggers.indexOf(target);
 	const next =
 		event.key === 'Home'
 			? 0
@@ -67,6 +66,21 @@ function onKeydown(event: KeyboardEvent): void {
 	triggers[next]?.focus();
 }
 
+function onFocusout(event: FocusEvent): void {
+	const next = event.relatedTarget as Node | null;
+	if (next && !rootRef.value?.contains(next)) {
+		close();
+	}
+}
+
+function onPointerdown(event: PointerEvent): void {
+	if (activeId.value && !rootRef.value?.contains(event.target as Node)) {
+		close();
+	}
+}
+
+onMounted(() => document.addEventListener('pointerdown', onPointerdown));
+onUnmounted(() => document.removeEventListener('pointerdown', onPointerdown));
 provide(navigationMenuContextKey, { activeId, open, close, toggle });
 </script>
 

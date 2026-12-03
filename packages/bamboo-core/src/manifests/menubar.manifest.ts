@@ -15,6 +15,7 @@ export const MENUBAR_MANIFEST = {
 		separator: 'bo-menubar__separator',
 		label: 'bo-menubar__label',
 		subTrigger: 'bo-menubar__sub-trigger',
+		subTriggerIcon: 'bo-menubar__sub-trigger-icon',
 		subContent: 'bo-menubar__sub-content',
 	},
 	defaults: { placement: 'top' },

@@ -93,8 +93,9 @@ Items close the menu after selection. Checkbox items use `v-model:checked`; radi
 
 ## Accessibility
 
-- The arrow keys, <kbd>Home</kbd>, and <kbd>End</kbd> move between plain items. <kbd>Escape</kbd> closes the menu.
-- The arrow keys skip checkbox and radio items. Don't rely on these items for an action that has no other control.
+- The arrow keys, <kbd>Home</kbd>, and <kbd>End</kbd> move between all enabled items, including checkbox and radio items. <kbd>Escape</kbd> closes the menu. <kbd>Tab</kbd> doesn't leave an open menu.
+- Focus moves into the menu when it opens. When it closes, focus returns to the element that had it before.
+- The menu moves back into view when it would cross an edge of the viewport.
 - Offer every action somewhere else too, because a context menu isn't visible until someone opens it.
 
 ## API reference

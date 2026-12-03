@@ -2,6 +2,7 @@
 	<button
 		type="button"
 		role="menuitem"
+		tabindex="-1"
 		:disabled="disabled"
 		:class="[
 			DROPDOWN_MANIFEST.styles.item,

@@ -58,9 +58,9 @@ The default trigger is `hover`. Use `focus`, `click`, or `manual` with `visible`
 
 ## Accessibility
 
-- A tooltip with the default trigger opens on hover only. Set the trigger to focus for controls that people reach with the keyboard, and don't put essential information in it.
-- <kbd>Escape</kbd> doesn't close the tooltip.
-- The tooltip sets `aria-describedby` on its trigger and replaces a value that you set yourself.
+- A tooltip with the default trigger opens on hover and on keyboard focus. Don't put essential information in it.
+- The tooltip stays open while the pointer is over it, and <kbd>Escape</kbd> closes it.
+- While it's open, the tooltip adds its id to the `aria-describedby` of its trigger. Ids that you set yourself stay.
 
 ## API reference
 

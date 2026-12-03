@@ -161,8 +161,8 @@ Outside pointer interaction and Escape close the popover by default. Set `closeO
 ## Accessibility
 
 - <kbd>Escape</kbd> and a pointer interaction outside close the popover.
-- Focus doesn't move into the content when it opens, and it doesn't return to the trigger when it closes.
-- The content has `role="dialog"` without a name.
+- When the popover opens, focus moves to the first focusable element in the content, or to the content itself. When it closes while focus is inside, focus returns to the trigger.
+- The trigger names the content. Set `aria-label` or `aria-labelledby` on `bo-popover-content` to use another name.
 
 ## API reference
 

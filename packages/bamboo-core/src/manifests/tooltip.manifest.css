@@ -8,54 +8,6 @@
 		@apply animate-in fade-in-0 zoom-in-95;
 	}
 
-	.bo-tooltip--top {
-		@apply mb-2;
-	}
-
-	.bo-tooltip--top-start {
-		@apply mb-2;
-	}
-
-	.bo-tooltip--top-end {
-		@apply mb-2;
-	}
-
-	.bo-tooltip--bottom {
-		@apply mt-2;
-	}
-
-	.bo-tooltip--bottom-start {
-		@apply mt-2;
-	}
-
-	.bo-tooltip--bottom-end {
-		@apply mt-2;
-	}
-
-	.bo-tooltip--left {
-		@apply mr-2;
-	}
-
-	.bo-tooltip--left-start {
-		@apply mr-2;
-	}
-
-	.bo-tooltip--left-end {
-		@apply mr-2;
-	}
-
-	.bo-tooltip--right {
-		@apply ml-2;
-	}
-
-	.bo-tooltip--right-start {
-		@apply ml-2;
-	}
-
-	.bo-tooltip--right-end {
-		@apply ml-2;
-	}
-
 	.bo-tooltip__arrow {
 		@apply absolute size-2.5 rotate-45 rounded-[2px] bg-bo-foreground;
 	}

@@ -67,16 +67,16 @@ Give each menu an `aria-label`, and set `active` on the link to the current page
 | <kbd>Arrow Down</kbd>                         | Opens the panel of the focused trigger.           |
 | <kbd>Arrow Right</kbd>, <kbd>Arrow Left</kbd> | Moves focus to the next or previous trigger.      |
 | <kbd>Home</kbd>, <kbd>End</kbd>               | Moves focus to the first or last trigger.         |
-| <kbd>Escape</kbd>                             | Closes the panel when focus is on its trigger.    |
+| <kbd>Escape</kbd>                             | Closes the open panel and focuses its trigger.    |
 
-The arrow keys, <kbd>Home</kbd>, and <kbd>End</kbd> also move focus to a trigger while focus is inside a panel. Don't put text fields in a panel.
+Inside a panel, the arrow keys, <kbd>Home</kbd>, and <kbd>End</kbd> keep their usual action.
 
 ## Accessibility
 
 - The menu renders a `nav` landmark. Use a unique `aria-label` for each one on a page.
 - An active link has `aria-current="page"`.
-- The trigger has `aria-haspopup="menu"` and `aria-expanded`.
-- A click outside the menu doesn't close an open panel.
+- The trigger has `aria-expanded`, and `aria-controls` while its panel is open. The panel has no menu role, because it holds links.
+- A click outside the menu, or focus that moves out of it, closes an open panel.
 
 ## API reference
 

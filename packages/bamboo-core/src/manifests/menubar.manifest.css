@@ -39,6 +39,15 @@
 		@apply absolute z-50 max-h-[calc(100vh-1rem)] w-max max-w-[calc(100vw-1rem)] min-w-48 overflow-auto rounded-bo-md border border-bo-border bg-bo-popover p-1 text-sm text-bo-popover-foreground shadow-md;
 	}
 
+	/* A scroll container would clip the submenu. */
+	.bo-menubar__content:has(> .bo-menubar__menu) {
+		@apply max-h-none overflow-visible;
+	}
+
+	.bo-menubar__content > .bo-menubar__menu {
+		@apply block;
+	}
+
 	.bo-menubar__content {
 		@apply start-0 top-full mt-2;
 	}
@@ -81,6 +90,11 @@
 
 	.bo-menubar__sub-trigger[data-state='open'] {
 		@apply bg-bo-accent text-bo-accent-foreground;
+	}
+
+	/* The parent selector outranks the size class of `bo-icon`. */
+	.bo-menubar__item > .bo-menubar__sub-trigger-icon {
+		@apply ms-auto size-4;
 	}
 
 	.bo-menubar-enter-active,

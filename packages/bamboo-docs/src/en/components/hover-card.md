@@ -125,7 +125,7 @@ Bind `v-model:open` to read or change the open state.
 
 ## Accessibility
 
-- Focus on the trigger opens the content, and moving focus away closes it. Escape doesn't close it.
+- Focus on the trigger opens the content, and moving focus away closes it. <kbd>Escape</kbd> closes it at once.
 - Focus doesn't move into the content. Keep links and buttons out of it.
 - The content has `role="dialog"` by default and no accessible name. Set a different `role` on `bo-hover-card-content` if another role describes your content better.
 
@@ -137,7 +137,7 @@ Bind `v-model:open` to read or change the open state.
 | ------------ | -------------------- | -------- | ------------------------------------------------ |
 | `open`       | `boolean`            | `false`  | Visibility, used by `v-model:open`.              |
 | `placement`  | `BoPopoverPlacement` | `bottom` | One of twelve positions relative to the trigger. |
-| `offset`     | `number`             | `8`      | Gap from the trigger in pixels.                  |
+| `offset`     | `number`             | `4`      | Gap from the trigger in pixels.                  |
 | `openDelay`  | `number`             | `700`    | Milliseconds before the content opens.           |
 | `closeDelay` | `number`             | `300`    | Milliseconds before the content closes.          |
 

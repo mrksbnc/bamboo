@@ -4,7 +4,7 @@
 
 <script setup lang="ts">
 import { HOVER_CARD_MANIFEST, type BoHoverCardProps } from '@workspace/bamboo-core';
-import { computed, onUnmounted, provide, ref } from 'vue';
+import { computed, onMounted, onUnmounted, provide, ref } from 'vue';
 import { hoverCardContextKey } from './keys';
 
 const props = withDefaults(defineProps<BoHoverCardProps>(), {
@@ -47,6 +47,13 @@ function scheduleClose(): void {
 	}, props.closeDelay);
 }
 
+function onKeydown(event: KeyboardEvent): void {
+	if (event.key === 'Escape') {
+		clearTimers();
+		open.value = false;
+	}
+}
+
 provide(hoverCardContextKey, {
 	open,
 	placement,
@@ -56,7 +63,11 @@ provide(hoverCardContextKey, {
 	scheduleOpen,
 	scheduleClose,
 });
-onUnmounted(clearTimers);
+onMounted(() => document.addEventListener('keydown', onKeydown));
+onUnmounted(() => {
+	clearTimers();
+	document.removeEventListener('keydown', onKeydown);
+});
 </script>
 
 <style>

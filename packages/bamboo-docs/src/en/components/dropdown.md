@@ -227,7 +227,8 @@ The trigger and menu support keyboard navigation:
 ## Accessibility
 
 - The content is a menu. Use it for actions, not for navigation or form fields.
-- <kbd>Tab</kbd> doesn't close the menu. Use <kbd>Escape</kbd>.
+- The menu is one tab stop. <kbd>Tab</kbd> closes it and moves focus on from the trigger.
+- The trigger has `aria-haspopup`, `aria-expanded`, and `aria-controls`, and it names the menu.
 - Give an icon-only trigger an `aria-label`.
 
 ## API reference
@@ -243,11 +244,11 @@ The trigger and menu support keyboard navigation:
 
 ### `BoDropdown` Events and Slots
 
-| Name          | Type      | Description                         |
-| ------------- | --------- | ----------------------------------- |
-| `update:open` | `boolean` | Emitted when visibility changes.    |
-| `trigger`     | slot      | Content of the root trigger button. |
-| `default`     | slot      | Menu content.                       |
+| Name          | Type      | Description                                                     |
+| ------------- | --------- | --------------------------------------------------------------- |
+| `update:open` | `boolean` | Emitted when visibility changes.                                |
+| `trigger`     | slot      | Content of the trigger button that the root renders.            |
+| `default`     | slot      | Menu items, or a `BoDropdownTrigger` and a `BoDropdownContent`. |
 
 ### `BoDropdownItem` Props and Events
 
@@ -260,9 +261,9 @@ The trigger and menu support keyboard navigation:
 
 ### Content Primitives
 
-| Component             | Props | Description                                      |
-| --------------------- | ----- | ------------------------------------------------ |
-| `BoDropdownTrigger`   | -     | Exported trigger primitive for dropdown context. |
-| `BoDropdownContent`   | -     | Exported menu-content primitive.                 |
-| `BoDropdownLabel`     | -     | Non-interactive group label with a default slot. |
-| `BoDropdownSeparator` | -     | Visual and semantic separator between groups.    |
+| Component             | Props | Description                                             |
+| --------------------- | ----- | ------------------------------------------------------- |
+| `BoDropdownTrigger`   | -     | Trigger button. Replaces the one that the root renders. |
+| `BoDropdownContent`   | -     | Menu surface. Replaces the one that the root renders.   |
+| `BoDropdownLabel`     | -     | Non-interactive group label with a default slot.        |
+| `BoDropdownSeparator` | -     | Visual and semantic separator between groups.           |

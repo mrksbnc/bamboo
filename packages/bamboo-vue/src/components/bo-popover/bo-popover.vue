@@ -13,7 +13,7 @@
 <script setup lang="ts">
 import type { BoPopoverProps } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId, POPOVER_MANIFEST } from '@workspace/bamboo-core';
-import { computed, onMounted, onUnmounted, provide, ref } from 'vue';
+import { computed, onMounted, onUnmounted, provide, ref, useId } from 'vue';
 import { popoverContextKey } from './keys';
 
 const props = withDefaults(defineProps<BoPopoverProps>(), {
@@ -30,6 +30,7 @@ const open = defineModel<boolean>('open', { default: false });
 const triggerRef = ref<HTMLElement | null>(null);
 const contentRef = ref<HTMLElement | null>(null);
 const contentId = ref(generateComponentId('popover-content'));
+const triggerId = ref(`${useId()}-trigger`);
 const placement = computed(() => {
 	return props.placement || POPOVER_MANIFEST.defaults.placement;
 });
@@ -58,7 +59,17 @@ function onKeydown(event: KeyboardEvent): void {
 	}
 }
 
-provide(popoverContextKey, { open, placement, offset, contentId, triggerRef, contentRef, close });
+provide(popoverContextKey, {
+	open,
+	placement,
+	offset,
+	closeOnEscape: computed(() => props.closeOnEscape),
+	triggerId,
+	contentId,
+	triggerRef,
+	contentRef,
+	close,
+});
 onMounted(() => {
 	document.addEventListener('pointerdown', onPointerDown);
 	document.addEventListener('keydown', onKeydown);

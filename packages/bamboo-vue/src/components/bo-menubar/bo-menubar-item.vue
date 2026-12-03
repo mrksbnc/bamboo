@@ -4,6 +4,7 @@
 		:data-testid="dataTestId"
 		type="button"
 		role="menuitem"
+		tabindex="-1"
 		:disabled="disabled"
 		:data-disabled="disabled ? 'true' : undefined"
 		:data-inset="inset ? 'true' : undefined"
@@ -43,7 +44,7 @@ function select(): void {
 		return;
 	}
 	emit('select', props.value);
-	context?.closeAll();
+	context?.closeAndFocusTrigger();
 }
 
 function onKeydown(event: KeyboardEvent): void {

@@ -22,7 +22,7 @@ function close(): void {
 }
 
 function openAt(x: number, y: number): void {
-	position.value = { x: Math.max(8, x), y: Math.max(8, y) };
+	position.value = { x, y };
 	open.value = true;
 }
 
@@ -38,6 +38,7 @@ function onPointerDown(event: PointerEvent): void {
 function onKeydown(event: KeyboardEvent): void {
 	if (event.key === 'Escape' && open.value && props.closeOnEscape) {
 		event.preventDefault();
+		event.stopPropagation();
 		close();
 	}
 }

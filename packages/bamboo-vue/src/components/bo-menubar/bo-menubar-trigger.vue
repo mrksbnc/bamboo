@@ -6,6 +6,7 @@
 			:data-testid="dataTestId"
 			type="button"
 			role="menuitem"
+			:tabindex="isTabStop ? 0 : -1"
 			:disabled="disabled"
 			:aria-haspopup="'menu'"
 			:aria-expanded="model ? 'true' : 'false'"
@@ -14,6 +15,8 @@
 			:data-menubar-trigger="true"
 			:class="triggerClasses"
 			@click="toggle"
+			@focus="context?.setTabStop(id)"
+			@mouseenter="onPointerEnter"
 			@keydown="onTriggerKeydown"
 		>
 			<slot name="trigger">{{ label }}</slot>
@@ -23,6 +26,7 @@
 				v-if="model"
 				:id="contentId"
 				role="menu"
+				:aria-labelledby="id"
 				:data-state="model ? 'open' : 'closed'"
 				:class="MENUBAR_MANIFEST.styles.content"
 				@keydown="onContentKeydown"
@@ -38,6 +42,7 @@ import type { BoMenubarTriggerProps } from '@workspace/bamboo-core';
 import { MENUBAR_MANIFEST } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId } from '@workspace/bamboo-core';
 import { computed, inject, nextTick, onMounted, onUnmounted, useTemplateRef } from 'vue';
+import { getMenuItems, moveMenuFocus } from '../../composables/internal/menu';
 import { menubarContextKey } from './keys';
 
 const props = withDefaults(defineProps<BoMenubarTriggerProps>(), {
@@ -52,6 +57,10 @@ const wrapperId = computed(() => {
 });
 const contentId = computed(() => {
 	return `${props.id}-content`;
+});
+const isTabStop = computed(() => {
+	const tabStopId = context?.tabStopId.value;
+	return !tabStopId || tabStopId === props.id;
 });
 const triggerClasses = computed(() => {
 	return [
@@ -104,65 +113,48 @@ function onTriggerKeydown(event: KeyboardEvent): void {
 		event.preventDefault();
 		close();
 		triggerRef.value?.focus();
+	} else if (event.key === 'Tab') {
+		close();
 	}
 }
 function onContentKeydown(event: KeyboardEvent): void {
+	if (moveMenuFocus(event, event.currentTarget as HTMLElement)) {
+		return;
+	}
 	if (event.key === 'Escape') {
 		event.preventDefault();
+		event.stopPropagation();
 		close();
 		triggerRef.value?.focus();
-		return;
-	}
-
-	if (event.key === 'ArrowLeft') {
+	} else if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
 		event.preventDefault();
-		close();
+		context?.openNext(event.key === 'ArrowRight' ? 1 : -1);
+	} else if (event.key === 'Tab') {
+		// Focus the trigger first, so that the browser moves on from there.
 		triggerRef.value?.focus();
-		return;
+		close();
 	}
-
-	if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
-		return;
-	}
-	event.preventDefault();
-	const items = menuItems(event.currentTarget as HTMLElement);
-	if (!items.length) {
-		return;
-	}
-	const current = items.indexOf(
-		(event.target as HTMLElement).closest('[role="menuitem"]') as HTMLElement,
-	);
-	const next =
-		event.key === 'Home'
-			? 0
-			: event.key === 'End'
-				? items.length - 1
-				: (current + (event.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
-	items[next < 0 ? items.length - 1 : next]?.focus();
 }
 
-function menuItems(container: HTMLElement): HTMLElement[] {
-	return Array.from(container.querySelectorAll<HTMLElement>('[role="menuitem"]')).filter(
-		(item) =>
-			item.closest('[role="menu"]') === container &&
-			!item.hasAttribute('disabled') &&
-			item.getAttribute('aria-disabled') !== 'true',
-	);
+/** While one menu is open, pointing at another trigger switches to its menu. */
+function onPointerEnter(): void {
+	if (!props.disabled && context?.activeId.value && context.activeId.value !== props.id) {
+		context.openTrigger(props.id, true);
+		triggerRef.value?.focus();
+	}
 }
 
 function focusMenuItem(index: number): void {
-	const content = document.getElementById(contentId.value);
-	const item = content ? menuItems(content)[index] : undefined;
-	if (index < 0 && content) {
-		const items = menuItems(content);
-		items[items.length - 1]?.focus();
-		return;
-	}
-	item?.focus();
+	getMenuItems(document.getElementById(contentId.value)).at(index)?.focus();
 }
 
 onMounted(() => {
-	context?.register({ id: props.id, open: model, element: triggerRef });
+	context?.register({
+		id: props.id,
+		open: model,
+		disabled: () => Boolean(props.disabled),
+		element: triggerRef,
+	});
 });
 
 onUnmounted(() => context?.unregister(props.id));

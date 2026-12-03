@@ -1,12 +1,13 @@
 <template>
 	<Teleport to="body">
-		<Transition name="bo-hover-card">
+		<Transition name="bo-hover-card" @before-leave="markClosed">
 			<div
 				v-if="context.open.value"
+				v-bind="$attrs"
 				:id="id"
 				:data-testid="dataTestId"
 				:role="role"
-				:data-state="'open'"
+				data-state="open"
 				:class="contentClasses"
 				:style="contentStyle"
 				ref="contentRef"
@@ -28,8 +29,10 @@ import {
 	type BoHoverCardProps,
 } from '@workspace/bamboo-core';
 import { computed, inject, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
+import { getFloatingPosition } from '../../composables/internal/floating';
 import { hoverCardContextKey } from './keys';
 
+defineOptions({ inheritAttrs: false });
 const props = withDefaults(defineProps<BoHoverCardProps>(), {
 	id: () => generateComponentId('hover-card-content'),
 	dataTestId: () => generateDataTestId('hover-card-content'),
@@ -57,45 +60,27 @@ function updatePosition(): void {
 	if (!trigger || !content) {
 		return;
 	}
-	const triggerRect = trigger.getBoundingClientRect();
-	const contentRect = content.getBoundingClientRect();
-	const gap = props.offset ?? hoverContext.offset.value;
-	let top = triggerRect.bottom + gap;
-	let left = triggerRect.left + (triggerRect.width - contentRect.width) / 2;
-	const value = placement.value;
-	if (value.startsWith('top')) {
-		top = triggerRect.top - contentRect.height - gap;
-	}
-	if (value.startsWith('left')) {
-		top = triggerRect.top + (triggerRect.height - contentRect.height) / 2;
-		left = triggerRect.left - contentRect.width - gap;
-	}
-	if (value.startsWith('right')) {
-		top = triggerRect.top + (triggerRect.height - contentRect.height) / 2;
-		left = triggerRect.right + gap;
-	}
-	if (value.endsWith('-start')) {
-		top = value.startsWith('top') ? triggerRect.top - contentRect.height - gap : triggerRect.top;
-		left = value.startsWith('left') ? triggerRect.left - contentRect.width - gap : triggerRect.left;
-	}
-	if (value.endsWith('-end')) {
-		top = value.startsWith('top')
-			? triggerRect.top - contentRect.height - gap
-			: triggerRect.bottom - contentRect.height;
-		left = value.startsWith('right')
-			? triggerRect.right + gap
-			: triggerRect.right - contentRect.width;
-	}
-	contentStyle.value = { top: `${Math.max(8, top)}px`, left: `${Math.max(8, left)}px` };
+	const point = getFloatingPosition(
+		trigger.getBoundingClientRect(),
+		content,
+		placement.value,
+		props.offset ?? hoverContext.offset.value,
+	);
+	contentStyle.value = { top: `${point.top}px`, left: `${point.left}px` };
+}
+
+function markClosed(element: Element): void {
+	(element as HTMLElement).dataset['state'] = 'closed';
 }
 
 watch(
 	() => hoverContext.open.value,
 	(isOpen) => {
 		if (isOpen) {
-			nextTick(updatePosition);
+			void nextTick(updatePosition);
 		}
 	},
+	{ immediate: true },
 );
 watch(
 	contentRef,
