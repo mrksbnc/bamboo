@@ -11,6 +11,8 @@ export {
 export {
 	type BoAvatarSize,
 	type BoAvatarProps,
+	type BoAvatarGroupProps,
+	type BoAvatarGroupCountProps,
 	type BoAvatarKind,
 	type BoAvatarColor,
 	type BoAvatarVariant,
@@ -204,7 +206,12 @@ export {
 } from './bo-toast.js';
 
 // # bo-empty
-export { type BoEmptyProps, type BoEmptyStyleManifest, type EmptyManifest } from './bo-empty.js';
+export {
+	type BoEmptyMediaVariant,
+	type BoEmptyProps,
+	type BoEmptyStyleManifest,
+	type EmptyManifest,
+} from './bo-empty.js';
 
 // # bo-pagination
 export {

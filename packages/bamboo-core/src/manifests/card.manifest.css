@@ -7,6 +7,14 @@
 		@apply flex flex-col gap-2 px-6;
 	}
 
+	.bo-card__header:has(> .bo-card__action) {
+		@apply grid grid-cols-[1fr_auto] grid-rows-[auto_auto] items-start;
+	}
+
+	.bo-card__header > .bo-card__action {
+		@apply col-start-2 row-span-2 row-start-1 self-start justify-self-end;
+	}
+
 	.bo-card__title {
 		@apply leading-none font-semibold;
 	}

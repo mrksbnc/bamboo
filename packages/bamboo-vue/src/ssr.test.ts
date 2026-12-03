@@ -45,6 +45,10 @@ const renderCases: RenderCase[] = [
 		() =>
 			h(Bamboo.BoInputGroup, () => [h(Bamboo.BoInputGroupAddon, () => 'addon'), h(Bamboo.BoInput)]),
 	],
+	[
+		'avatar group',
+		() => h(Bamboo.BoAvatarGroup, null, () => h(Bamboo.BoAvatarGroupCount, null, () => '+3')),
+	],
 	['icon', () => h(Bamboo.BoIcon, { icon: 'home' })],
 	['input', () => h(Bamboo.BoInput)],
 	['item', () => h(Bamboo.BoItemGroup, () => [h(Bamboo.BoItem, { title: 'Item', href: '#' })])],

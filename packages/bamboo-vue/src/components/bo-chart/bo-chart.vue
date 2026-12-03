@@ -119,7 +119,14 @@ const PLOT_RIGHT = 616;
 const PLOT_TOP = 20;
 const AXIS_HEIGHT = 44;
 const PLOT_WIDTH = PLOT_RIGHT - PLOT_LEFT;
-const PALETTE = ['#2563eb', '#16a34a', '#d97706', '#dc2626', '#9333ea', '#0891b2'];
+const PALETTE = [
+	'var(--bo-chart-1)',
+	'var(--bo-chart-2)',
+	'var(--bo-chart-3)',
+	'var(--bo-chart-4)',
+	'var(--bo-chart-5)',
+	'var(--bo-muted-foreground)',
+];
 
 interface Point {
 	key: string;

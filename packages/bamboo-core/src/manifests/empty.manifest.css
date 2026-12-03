@@ -7,6 +7,10 @@
 		@apply mb-2 flex shrink-0 items-center justify-center text-bo-foreground;
 	}
 
+	.bo-empty__media--icon {
+		@apply size-10 rounded-bo-lg bg-bo-muted [&_.bo-icon]:size-6;
+	}
+
 	.bo-empty__content {
 		@apply flex w-full max-w-sm flex-col items-center gap-2 text-center;
 	}

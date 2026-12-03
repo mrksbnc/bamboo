@@ -53,4 +53,15 @@ describe('BoAlertDialog', () => {
 		expect(panel?.classList.contains('bo-alert-dialog--size-sm')).toBe(true);
 		wrapper.unmount();
 	});
+
+	it('renders the media in the header', () => {
+		const wrapper = mount(BoAlertDialog, {
+			props: { open: true, title: 'Share?' },
+			slots: { media: '<i class="media" />' },
+			global: { stubs: { teleport: true } },
+		});
+		expect(wrapper.find('.bo-alert-dialog-header > .bo-alert-dialog-media .media').exists()).toBe(
+			true,
+		);
+	});
 });

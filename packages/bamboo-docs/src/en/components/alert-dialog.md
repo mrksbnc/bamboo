@@ -7,7 +7,7 @@ tags: [alert-dialog, dialog, confirmation, overlay]
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { BoAlertDialog, BoButton } from '@mrksbnc/bamboo-vue';
+import { BoAlertDialog, BoButton, BoIcon } from '@mrksbnc/bamboo-vue';
 
 const open = ref(false);
 const result = ref('No decision yet');
@@ -32,6 +32,16 @@ const smallExample = `<bo-button kind="outline" @click="smallOpen = true">Connec
   description="The accessory can then read the battery level."
   confirm-text="Connect"
 />`;
+const mediaOpen = ref(false);
+const mediaExample = `<bo-button kind="outline" @click="mediaOpen = true">Share project</bo-button>
+<bo-alert-dialog
+  v-model:open="mediaOpen"
+  title="Share this project?"
+  description="Anyone with the link can view the project and make changes."
+  confirm-text="Share"
+>
+  <template #media><bo-icon icon="share" aria-hidden="true" /></template>
+</bo-alert-dialog>`;
 const destructiveExample = `<bo-button variant="destructive" @click="destructiveOpen = true">Delete project</bo-button>
 <bo-alert-dialog
   v-model:open="destructiveOpen"
@@ -94,6 +104,22 @@ For a short question, set `size="sm"`. The panel is narrower, the text is centre
   />
 </ExampleFrame>
 
+## Media
+
+Use the `media` slot for an icon or an image. It appears beside the text, and above the text on a narrow screen and in the small size.
+
+<ExampleFrame :code="mediaExample">
+  <bo-button kind="outline" @click="mediaOpen = true">Share project</bo-button>
+  <bo-alert-dialog
+    v-model:open="mediaOpen"
+    title="Share this project?"
+    description="Anyone with the link can view the project and make changes."
+    confirm-text="Share"
+  >
+    <template #media><bo-icon icon="share" aria-hidden="true" /></template>
+  </bo-alert-dialog>
+</ExampleFrame>
+
 ## Accessibility
 
 - The panel has `role="alertdialog"` and `aria-modal="true"`. The title labels the panel and the description describes it.
@@ -138,4 +164,5 @@ For a short question, set `size="sm"`. The panel is narrower, the text is centre
 | Name      | Description                                      |
 | --------- | ------------------------------------------------ |
 | `default` | Extra content between the header and the footer. |
+| `media`   | An icon or an image beside the text.             |
 | `header`  | Extra content below the title and description.   |

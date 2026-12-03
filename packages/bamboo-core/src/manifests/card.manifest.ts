@@ -7,6 +7,7 @@ export const CARD_MANIFEST = {
 		header: 'bo-card__header',
 		title: 'bo-card__title',
 		description: 'bo-card__description',
+		action: 'bo-card__action',
 		media: 'bo-card__media',
 		body: 'bo-card__body',
 		footer: 'bo-card__footer',

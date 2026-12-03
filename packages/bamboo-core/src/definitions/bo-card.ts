@@ -23,6 +23,7 @@ export interface BoCardStyleManifest {
 	readonly header: 'bo-card__header';
 	readonly title: 'bo-card__title';
 	readonly description: 'bo-card__description';
+	readonly action: 'bo-card__action';
 	readonly media: 'bo-card__media';
 	readonly body: 'bo-card__body';
 	readonly footer: 'bo-card__footer';

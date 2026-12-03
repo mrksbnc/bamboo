@@ -43,6 +43,12 @@
 		--bo-input: oklch(0.922 0 0);
 		--bo-ring: oklch(0.623 0.214 259.815);
 		--bo-overlay: oklch(0 0 0 / 50%);
+		--bo-chart-1: oklch(0.646 0.222 41.116);
+		--bo-chart-2: oklch(0.6 0.118 184.704);
+		--bo-chart-3: oklch(0.398 0.07 227.392);
+		--bo-chart-4: oklch(0.828 0.189 84.429);
+		--bo-chart-5: oklch(0.769 0.188 70.08);
+		--bo-sidebar: color-mix(in oklab, var(--bo-muted) 50%, var(--bo-background));
 	}
 
 	.dark {
@@ -71,6 +77,12 @@
 		--bo-input: oklch(1 0 0 / 15%);
 		--bo-ring: oklch(0.707 0.165 254.624);
 		--bo-overlay: oklch(0 0 0 / 50%);
+		--bo-chart-1: oklch(0.488 0.243 264.376);
+		--bo-chart-2: oklch(0.696 0.17 162.48);
+		--bo-chart-3: oklch(0.769 0.188 70.08);
+		--bo-chart-4: oklch(0.627 0.265 303.9);
+		--bo-chart-5: oklch(0.645 0.246 16.439);
+		--bo-sidebar: var(--bo-card);
 	}
 }
 

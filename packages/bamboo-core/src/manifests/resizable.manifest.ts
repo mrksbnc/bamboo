@@ -13,6 +13,7 @@ export const RESIZABLE_MANIFEST = {
 			horizontal: 'bo-resizable__handle--horizontal',
 			vertical: 'bo-resizable__handle--vertical',
 		},
+		grip: 'bo-resizable__grip',
 	},
 	defaults: { role: 'group', direction: 'horizontal' },
 } as const satisfies ResizableManifest;

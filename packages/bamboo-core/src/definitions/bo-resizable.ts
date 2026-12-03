@@ -17,6 +17,7 @@ export interface BoResizableStyleManifest {
 	readonly direction: Readonly<Record<BoResizableDirection, `bo-resizable--${string}`>>;
 	readonly panel: 'bo-resizable__panel';
 	readonly handle: Readonly<Record<BoResizableDirection, `bo-resizable__handle--${string}`>>;
+	readonly grip: 'bo-resizable__grip';
 }
 
 export type ResizableManifest = ComponentManifest<
@@ -35,4 +36,9 @@ export interface BoResizablePanelProps {
 export interface BoResizableHandleProps {
 	id?: HTMLElement['id'];
 	dataTestId?: string;
+	/**
+	 * If `true`, the handle shows a grip.
+	 * @default false
+	 */
+	withHandle?: boolean;
 }

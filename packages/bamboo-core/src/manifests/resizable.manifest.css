@@ -32,4 +32,12 @@
 		@apply absolute inset-x-0 top-1/2 h-1 -translate-y-1/2;
 		content: '';
 	}
+
+	.bo-resizable__grip {
+		@apply z-10 flex h-4 w-3 shrink-0 items-center justify-center rounded-xs border border-bo-border bg-bo-border [&_svg]:size-2.5;
+	}
+
+	.bo-resizable__handle--vertical > .bo-resizable__grip {
+		@apply rotate-90;
+	}
 }

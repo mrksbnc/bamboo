@@ -157,4 +157,27 @@
 	.bo-avatar-indicator[data-position='bottom-right'] {
 		@apply -end-0.5 -bottom-0.5;
 	}
+
+	.bo-avatar-group {
+		@apply flex -space-x-2 rtl:space-x-reverse;
+	}
+
+	/* The gap between two avatars takes the color of the page. */
+	.bo-avatar-group .bo-avatar,
+	.bo-avatar-group-count {
+		box-shadow: 0 0 0 2px var(--bo-background);
+	}
+
+	.bo-avatar-group-count {
+		@apply relative flex shrink-0 items-center justify-center rounded-full bg-bo-muted text-sm whitespace-nowrap text-bo-muted-foreground select-none [&_.bo-icon]:size-4;
+	}
+
+	.bo-avatar-group-count[data-size='xs'],
+	.bo-avatar-group-count[data-size='sm'] {
+		@apply text-xs;
+	}
+
+	.bo-avatar-group-count[data-size='xl'] {
+		@apply text-base;
+	}
 }

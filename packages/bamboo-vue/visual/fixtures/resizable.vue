@@ -56,6 +56,22 @@
 			</bo-resizable>
 		</div>
 	</fixture-row>
+	<fixture-row title="grip, horizontal and vertical">
+		<div class="h-40 w-80 rounded-lg border border-neutral-200 dark:border-neutral-800">
+			<bo-resizable>
+				<bo-resizable-panel><div :class="cell">One</div></bo-resizable-panel>
+				<bo-resizable-handle with-handle />
+				<bo-resizable-panel><div :class="cell">Two</div></bo-resizable-panel>
+			</bo-resizable>
+		</div>
+		<div class="h-40 w-80 rounded-lg border border-neutral-200 dark:border-neutral-800">
+			<bo-resizable direction="vertical">
+				<bo-resizable-panel><div :class="cell">One</div></bo-resizable-panel>
+				<bo-resizable-handle with-handle />
+				<bo-resizable-panel><div :class="cell">Two</div></bo-resizable-panel>
+			</bo-resizable>
+		</div>
+	</fixture-row>
 </template>
 
 <script setup lang="ts">

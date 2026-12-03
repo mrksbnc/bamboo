@@ -51,6 +51,13 @@ const footerExample = `<bo-card title="Invite team">
   </template>
 </bo-card>`;
 
+const actionExample = `<bo-card title="Sign in" description="Enter your email address.">
+  <template #action>
+    <bo-button kind="link" size="sm">Sign up</bo-button>
+  </template>
+  <p>The form goes here.</p>
+</bo-card>`;
+
 const contentExample = `<bo-card title="Usage">
   <div class="grid gap-3">
     <p>Monthly usage is shown here.</p>
@@ -113,6 +120,19 @@ Use media together with a generated header and body content for previews, summar
         <div class="h-2 w-3/4 rounded-full bg-blue-600" />
       </div>
     </div>
+  </bo-card>
+</ExampleFrame>
+
+## Header action
+
+Use the `action` slot for a control in the top corner of the header, next to the title and the description.
+
+<ExampleFrame :code="actionExample">
+  <bo-card title="Sign in" description="Enter your email address.">
+    <template #action>
+      <bo-button kind="link" size="sm">Sign up</bo-button>
+    </template>
+    <p>The form goes here.</p>
   </bo-card>
 </ExampleFrame>
 
@@ -183,6 +203,7 @@ The default slot accepts arbitrary content. Cards do not impose a data model or 
 | Name      | Description                                                   |
 | --------- | ------------------------------------------------------------- |
 | `header`  | Replaces the generated title and description header.          |
+| `action`  | A control in the top corner of the header.                    |
 | `media`   | Content rendered above the body.                              |
 | `default` | Card body content.                                            |
 | `footer`  | Content rendered below the body, usually actions or metadata. |

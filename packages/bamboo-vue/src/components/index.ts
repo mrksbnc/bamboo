@@ -2,7 +2,7 @@ export { BoAccordion, BoAccordionItem } from './bo-accordion/index.js';
 export { BoAlert, BoAlertContainer } from './bo-alert/index.js';
 export { BoAlertDialog } from './bo-alert-dialog/index.js';
 export { BoAspectRatio } from './bo-aspect-ratio/index.js';
-export { BoAvatar } from './bo-avatar/index.js';
+export { BoAvatar, BoAvatarGroup, BoAvatarGroupCount } from './bo-avatar/index.js';
 export { BoBadge } from './bo-badge/index.js';
 export { BoChart } from './bo-chart/index.js';
 export { BoBreadcrumb } from './bo-breadcrumb/index.js';

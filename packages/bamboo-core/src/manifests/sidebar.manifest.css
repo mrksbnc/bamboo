@@ -4,7 +4,7 @@
 	}
 
 	.bo-sidebar {
-		@apply relative flex h-full shrink-0 flex-col gap-4 border-bo-border bg-[color-mix(in_oklab,var(--color-bo-muted)_50%,var(--color-bo-background))] text-bo-foreground dark:bg-bo-card;
+		@apply relative flex h-full shrink-0 flex-col gap-4 border-bo-sidebar-border bg-bo-sidebar text-bo-sidebar-foreground;
 	}
 
 	.bo-sidebar--left {
@@ -43,7 +43,7 @@
 	}
 
 	.bo-sidebar__group-label-container {
-		@apply flex h-8 shrink-0 items-center rounded-bo-md px-2 text-xs font-medium text-bo-foreground/70;
+		@apply flex h-8 shrink-0 items-center rounded-bo-md px-2 text-xs font-medium text-bo-sidebar-foreground/70;
 	}
 
 	.bo-sidebar__group-label {
@@ -51,8 +51,8 @@
 	}
 
 	.bo-sidebar__group-action {
-		@apply ms-auto inline-flex size-5 shrink-0 items-center justify-center rounded-bo-md transition-transform hover:bg-bo-accent hover:text-bo-accent-foreground;
-		@apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bo-ring;
+		@apply ms-auto inline-flex size-5 shrink-0 items-center justify-center rounded-bo-md transition-transform hover:bg-bo-sidebar-accent hover:text-bo-sidebar-accent-foreground;
+		@apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bo-sidebar-ring;
 	}
 
 	.bo-sidebar__group-toggle-icon {
@@ -85,13 +85,13 @@
 
 	.bo-sidebar__menu-button,
 	.bo-sidebar__menu-item {
-		@apply flex h-8 w-full items-center gap-2 overflow-hidden rounded-bo-md p-2 text-start text-sm no-underline transition-[color,background-color,border-color] hover:bg-bo-accent hover:text-bo-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50;
+		@apply flex h-8 w-full items-center gap-2 overflow-hidden rounded-bo-md p-2 text-start text-sm no-underline transition-[color,background-color,border-color] hover:bg-bo-sidebar-accent hover:text-bo-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50;
 		color: inherit;
 	}
 
 	.bo-sidebar__menu-sub-button,
 	.bo-sidebar__menu-sub-item {
-		@apply flex h-7 w-full items-center gap-2 overflow-hidden rounded-bo-md px-2 text-start text-sm no-underline transition-[color,background-color,border-color] hover:bg-bo-accent hover:text-bo-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50;
+		@apply flex h-7 w-full items-center gap-2 overflow-hidden rounded-bo-md px-2 text-start text-sm no-underline transition-[color,background-color,border-color] hover:bg-bo-sidebar-accent hover:text-bo-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50;
 		color: inherit;
 	}
 
@@ -99,7 +99,7 @@
 	.bo-sidebar__menu-item--active,
 	.bo-sidebar__menu-sub-button[data-active='true'],
 	.bo-sidebar__menu-sub-item[data-active='true'] {
-		@apply bg-bo-accent font-medium text-bo-accent-foreground;
+		@apply bg-bo-sidebar-accent font-medium text-bo-sidebar-accent-foreground;
 	}
 
 	.bo-sidebar__menu-button:focus-visible,
@@ -108,7 +108,7 @@
 	.bo-sidebar__menu-sub-button:focus-visible,
 	.bo-sidebar__menu-sub-item:focus-visible,
 	.bo-sidebar__trigger:focus-visible {
-		@apply outline-2 -outline-offset-2 outline-bo-ring;
+		@apply outline-2 -outline-offset-2 outline-bo-sidebar-ring;
 	}
 
 	.bo-sidebar__menu-item-label {
@@ -124,7 +124,7 @@
 	}
 
 	.bo-sidebar__menu-action {
-		@apply ms-auto inline-flex size-5 shrink-0 items-center justify-center rounded-bo-md transition-[color,background-color,opacity] hover:bg-bo-accent hover:text-bo-accent-foreground disabled:pointer-events-none disabled:opacity-50;
+		@apply ms-auto inline-flex size-5 shrink-0 items-center justify-center rounded-bo-md transition-[color,background-color,opacity] hover:bg-bo-sidebar-accent hover:text-bo-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50;
 	}
 
 	.bo-sidebar__menu-row > .bo-sidebar__menu-action {
@@ -146,13 +146,13 @@
 	}
 
 	.bo-sidebar__menu-sub {
-		@apply mx-3.5 flex min-w-0 list-none flex-col gap-1 border-s border-bo-border px-2.5 py-0.5;
+		@apply mx-3.5 flex min-w-0 list-none flex-col gap-1 border-s border-bo-sidebar-border px-2.5 py-0.5;
 	}
 
 	.bo-sidebar__rail {
 		@apply absolute inset-y-0 -end-2 z-20 hidden w-4 cursor-pointer justify-center sm:flex;
-		@apply after:h-full after:w-0.5 after:transition-colors hover:after:bg-bo-border;
-		@apply focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-bo-ring;
+		@apply after:h-full after:w-0.5 after:transition-colors hover:after:bg-bo-sidebar-border;
+		@apply focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-bo-sidebar-ring;
 	}
 
 	.bo-sidebar--right > .bo-sidebar__rail {
@@ -164,7 +164,7 @@
 	}
 
 	.bo-sidebar__trigger {
-		@apply inline-flex size-7 items-center justify-center rounded-bo-md transition-[color,background-color,border-color] hover:bg-bo-accent hover:text-bo-accent-foreground;
+		@apply inline-flex size-7 items-center justify-center rounded-bo-md transition-[color,background-color,border-color] hover:bg-bo-sidebar-accent hover:text-bo-sidebar-accent-foreground;
 	}
 
 	.bo-sidebar__inset {

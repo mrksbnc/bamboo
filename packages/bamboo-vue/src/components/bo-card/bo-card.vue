@@ -6,7 +6,10 @@
 		:aria-label="ariaLabel"
 		:class="CARD_MANIFEST.styles.base"
 	>
-		<div v-if="title || description || $slots['header']" :class="CARD_MANIFEST.styles.header">
+		<div
+			v-if="title || description || $slots['header'] || $slots['action']"
+			:class="CARD_MANIFEST.styles.header"
+		>
 			<slot name="header">
 				<bo-text
 					v-if="title"
@@ -25,6 +28,9 @@
 					{{ description }}
 				</bo-text>
 			</slot>
+			<div v-if="$slots['action']" data-slot="card-action" :class="CARD_MANIFEST.styles.action">
+				<slot name="action" />
+			</div>
 		</div>
 
 		<div v-if="$slots['media']" :class="CARD_MANIFEST.styles.media">
@@ -57,6 +63,7 @@ const props = withDefaults(defineProps<BoCardProps>(), {
 
 defineSlots<{
 	header?: () => unknown;
+	action?: () => unknown;
 	media?: () => unknown;
 	default?: () => unknown;
 	footer?: () => unknown;
