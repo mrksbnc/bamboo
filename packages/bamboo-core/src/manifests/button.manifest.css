@@ -9,12 +9,12 @@
 
 	.bo-button:focus-visible {
 		@apply border-blue-500;
-		box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-blue-500) 50%, transparent);
+		@apply ring-3 ring-blue-500/50;
 	}
 
 	.dark .bo-button:focus-visible {
 		@apply border-blue-400;
-		box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-blue-400) 50%, transparent);
+		@apply ring-3 ring-blue-400/50;
 	}
 
 	.bo-button--cursor-default {

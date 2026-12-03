@@ -53,7 +53,7 @@
 
 	.bo-textarea__container--default:focus-within {
 		@apply border-blue-500;
-		box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-blue-500) 50%, transparent);
+		@apply ring-3 ring-blue-500/50;
 	}
 
 	.dark .bo-textarea__container--default {
@@ -66,7 +66,7 @@
 
 	.dark .bo-textarea__container--default:focus-within {
 		@apply border-blue-400;
-		box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-blue-400) 50%, transparent);
+		@apply ring-3 ring-blue-400/50;
 	}
 
 	.bo-textarea__container--valid {
@@ -74,7 +74,7 @@
 	}
 
 	.bo-textarea__container--valid:focus-within {
-		box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-green-500) 50%, transparent);
+		@apply ring-3 ring-green-500/50;
 	}
 
 	.bo-textarea__container--invalid {
@@ -82,7 +82,7 @@
 	}
 
 	.bo-textarea__container--invalid:focus-within {
-		box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-red-500) 20%, transparent);
+		@apply ring-3 ring-red-500/20;
 	}
 
 	.dark .bo-textarea__container--valid {

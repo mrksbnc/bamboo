@@ -18,12 +18,12 @@
 	.bo-radio-group-item__input:focus-visible + .bo-radio-group-item__indicator {
 		@apply outline-none ring-[3px];
 		@apply border-blue-500;
-		box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-blue-500) 50%, transparent);
+		@apply ring-3 ring-blue-500/50;
 	}
 
 	.dark .bo-radio-group-item__input:focus-visible + .bo-radio-group-item__indicator {
 		@apply border-blue-400;
-		box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-blue-400) 50%, transparent);
+		@apply ring-3 ring-blue-400/50;
 	}
 
 	.bo-radio-group-item__input:checked + .bo-radio-group-item__indicator {

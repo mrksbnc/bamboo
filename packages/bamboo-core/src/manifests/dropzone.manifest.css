@@ -2,6 +2,12 @@
 	.bo-dropzone {
 		@apply relative flex min-h-28 w-full cursor-pointer flex-col items-center justify-center rounded-md border border-dashed border-neutral-300 bg-white p-4 text-center text-neutral-700 transition-colors hover:border-neutral-400 hover:bg-neutral-50 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:border-neutral-600 dark:hover:bg-neutral-800;
 	}
+	.bo-dropzone:has(.bo-dropzone__input:focus-visible) {
+		@apply border-blue-500 ring-3 ring-blue-500/50;
+	}
+	.dark .bo-dropzone:has(.bo-dropzone__input:focus-visible) {
+		@apply border-blue-400 ring-blue-400/50;
+	}
 	.bo-dropzone--dragging {
 		@apply border-neutral-500 bg-neutral-100 dark:border-neutral-500 dark:bg-neutral-800;
 	}
