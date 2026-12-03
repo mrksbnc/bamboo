@@ -7,8 +7,10 @@ outline: deep
 ---
 
 <script setup lang="ts">
+import { BoIcon, BoVisuallyHidden } from '@mrksbnc/bamboo-vue';
+
 const basicExample = `<bo-visually-hidden>Additional context for screen readers.</bo-visually-hidden>`;
-const labelExample = `<button type="button" class="rounded-md border p-2"><bo-visually-hidden>Close dialog</bo-visually-hidden><bo-icon icon="x" aria-hidden="true" /></button>`;
+const labelExample = `<button type="button" class="rounded-md border border-bo-border p-2"><bo-visually-hidden>Close dialog</bo-visually-hidden><bo-icon icon="x" aria-hidden="true" /></button>`;
 </script>
 
 # Visually Hidden
@@ -21,7 +23,7 @@ Use `bo-visually-hidden` for text that should remain available to assistive tech
 
 ## Icon-only controls
 
-<ExampleFrame :code="labelExample"><button type="button" class="rounded-md border p-2"><bo-visually-hidden>Close dialog</bo-visually-hidden><bo-icon icon="x" aria-hidden="true" /></button></ExampleFrame>
+<ExampleFrame :code="labelExample"><button type="button" class="rounded-md border border-bo-border p-2"><bo-visually-hidden>Close dialog</bo-visually-hidden><bo-icon icon="x" aria-hidden="true" /></button></ExampleFrame>
 
 Do not use visually hidden text as a substitute for visible instructions when all users need the information.
 

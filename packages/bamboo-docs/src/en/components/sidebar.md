@@ -32,7 +32,7 @@ import { ref } from 'vue';
 const collapsed = ref(false);
 const helpOpen = ref(false);
 
-const basicExample = `<div class="flex h-96 w-full overflow-hidden rounded-lg border">
+const basicExample = `<div class="flex h-96 w-full overflow-hidden rounded-lg border border-bo-border">
   <bo-sidebar aria-label="Workspace">
     <bo-sidebar-header>
       <bo-sidebar-menu>
@@ -55,7 +55,7 @@ const basicExample = `<div class="flex h-96 w-full overflow-hidden rounded-lg bo
       </bo-sidebar-menu>
     </bo-sidebar-footer>
   </bo-sidebar>
-  <bo-sidebar-inset>Page content</bo-sidebar-inset>
+  <bo-sidebar-inset class="p-4">Page content</bo-sidebar-inset>
 </div>`;
 
 const groupExample = `<bo-sidebar aria-label="Projects">
@@ -85,7 +85,7 @@ const collapseExample = `<bo-sidebar-provider v-model:collapsed="collapsed" clas
       </bo-sidebar-menu>
     </bo-sidebar-content>
   </bo-sidebar>
-  <bo-sidebar-inset>
+  <bo-sidebar-inset class="p-4">
     <bo-sidebar-trigger />
   </bo-sidebar-inset>
 </bo-sidebar-provider>`;
@@ -98,7 +98,7 @@ const actionExample = `<bo-sidebar-menu>
   </bo-sidebar-menu-item>
 </bo-sidebar-menu>`;
 
-const sideExample = `<bo-sidebar-inset>Page content</bo-sidebar-inset>
+const sideExample = `<bo-sidebar-inset class="p-4">Page content</bo-sidebar-inset>
 <bo-sidebar side="right" width="12rem" aria-label="Inspector">
   <bo-sidebar-content>
     <bo-sidebar-menu>
@@ -118,7 +118,7 @@ Use `bo-sidebar` for the main navigation of an application. It's a set of parts 
 Place the sidebar and the inset next to each other in a flex container that sets the height.
 
 <ExampleFrame :code="basicExample">
-  <div class="flex h-96 w-full overflow-hidden rounded-lg border">
+  <div class="flex h-96 w-full overflow-hidden rounded-lg border border-bo-border">
     <bo-sidebar aria-label="Workspace">
       <bo-sidebar-header>
         <bo-sidebar-menu>
@@ -141,7 +141,7 @@ Place the sidebar and the inset next to each other in a flex container that sets
         </bo-sidebar-menu>
       </bo-sidebar-footer>
     </bo-sidebar>
-    <bo-sidebar-inset>Page content</bo-sidebar-inset>
+    <bo-sidebar-inset class="p-4">Page content</bo-sidebar-inset>
   </div>
 </ExampleFrame>
 
@@ -152,7 +152,7 @@ Use `bo-sidebar-menu-item` for a link and `bo-sidebar-menu-button` for an action
 A group has a label and its own menu. Set `collapsible` to let people close the group, and bind `v-model:open` to control it. Nest `bo-sidebar-menu-sub` in a menu for a second level.
 
 <ExampleFrame :code="groupExample">
-  <div class="flex h-80 overflow-hidden rounded-lg border">
+  <div class="flex h-80 overflow-hidden rounded-lg border border-bo-border">
     <bo-sidebar aria-label="Projects">
       <bo-sidebar-content>
         <bo-sidebar-group label="Projects">
@@ -179,7 +179,7 @@ A group has a label and its own menu. Set `collapsible` to let people close the 
 Use the `action` slot of `bo-sidebar-menu-item` or `bo-sidebar-menu-button` for a second control in the same row. The slot renders next to the link or button, not inside it. Set `show-on-hover` to hide the action until the row is hovered or focused. Touch screens always show it.
 
 <ExampleFrame :code="actionExample">
-  <div class="flex h-32 w-64 overflow-hidden rounded-lg border p-2">
+  <div class="flex h-32 w-64 overflow-hidden rounded-lg border border-bo-border p-2">
     <bo-sidebar-menu>
       <bo-sidebar-menu-item href="#" icon="folder" label="Website">
         <template #action>
@@ -195,7 +195,7 @@ Use the `action` slot of `bo-sidebar-menu-item` or `bo-sidebar-menu-button` for 
 Put the sidebar and the page in a `bo-sidebar-provider`, and set `collapsible` on the sidebar. The provider holds the state, so `bo-sidebar-trigger` and `useSidebar()` work anywhere inside it. Bind `v-model:collapsed` on the provider to read or set the state.
 
 <ExampleFrame :code="collapseExample">
-  <bo-sidebar-provider v-model:collapsed="collapsed" class="h-64 overflow-hidden rounded-lg border">
+  <bo-sidebar-provider v-model:collapsed="collapsed" class="h-64 overflow-hidden rounded-lg border border-bo-border">
     <bo-sidebar collapsible aria-label="Workspace">
       <bo-sidebar-content>
         <bo-sidebar-menu>
@@ -203,7 +203,7 @@ Put the sidebar and the page in a `bo-sidebar-provider`, and set `collapsible` o
         </bo-sidebar-menu>
       </bo-sidebar-content>
     </bo-sidebar>
-    <bo-sidebar-inset>
+    <bo-sidebar-inset class="p-4">
       <bo-sidebar-trigger />
     </bo-sidebar-inset>
   </bo-sidebar-provider>
@@ -218,8 +218,8 @@ Without a provider, bind `v-model:collapsed` on `bo-sidebar` itself and toggle t
 Set `side` to `left`, `right`, or `top`, and `width` to any CSS length. `width` has no effect on a `top` sidebar.
 
 <ExampleFrame :code="sideExample">
-  <div class="flex h-64 w-full overflow-hidden rounded-lg border">
-    <bo-sidebar-inset>Page content</bo-sidebar-inset>
+  <div class="flex h-64 w-full overflow-hidden rounded-lg border border-bo-border">
+    <bo-sidebar-inset class="p-4">Page content</bo-sidebar-inset>
     <bo-sidebar side="right" width="12rem" aria-label="Inspector">
       <bo-sidebar-content>
         <bo-sidebar-menu>

@@ -112,7 +112,7 @@ The root supports twelve placements: `top`, `top-start`, `top-end`, `bottom`, `b
 Popover content is positioned against the trigger and recalculated after opening, on resize, and while the window or an ancestor scrolls. This keeps teleported content anchored to a moving trigger.
 
 <ExampleFrame :code="scrollExample">
-  <div class="h-48 max-w-md overflow-y-auto rounded-md border p-4">
+  <div class="h-48 max-w-md overflow-y-auto rounded-md border border-bo-border p-4">
     <div class="h-64 pt-40">
       <bo-popover v-model:open="scrollOpen">
         <template #trigger>
