@@ -15,9 +15,9 @@ describe('BoNumberField', () => {
 
 	it('steps within the configured bounds', async () => {
 		const wrapper = mount(BoNumberField, { props: { modelValue: 2, min: '0', max: '3' } });
-		await wrapper.findAll('button')[1].trigger('click');
+		await wrapper.findAll('button')[1]!.trigger('click');
 		expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([3]);
-		await wrapper.findAll('button')[1].trigger('click');
+		await wrapper.findAll('button')[1]!.trigger('click');
 		expect(wrapper.emitted('update:modelValue')).toHaveLength(1);
 	});
 
@@ -66,8 +66,8 @@ describe('BoNumberField', () => {
 	it('renders icon stepper buttons with accessible names', () => {
 		const wrapper = mount(BoNumberField);
 		const buttons = wrapper.findAll('button');
-		expect(buttons[0].attributes('aria-label')).toBe('Decrease value');
-		expect(buttons[0].find('.bo-icon').exists()).toBe(true);
-		expect(buttons[1].text()).toBe('');
+		expect(buttons[0]!.attributes('aria-label')).toBe('Decrease value');
+		expect(buttons[0]!.find('.bo-icon').exists()).toBe(true);
+		expect(buttons[1]!.text()).toBe('');
 	});
 });

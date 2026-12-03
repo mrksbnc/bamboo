@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it, vi } from 'vitest';
-import { nextTick } from 'vue';
+import { defineComponent, nextTick } from 'vue';
 import BoPopoverContent from './bo-popover-content.vue';
 import BoPopoverTrigger from './bo-popover-trigger.vue';
 import BoPopover from './bo-popover.vue';
@@ -10,11 +10,11 @@ describe('BoPopover', () => {
 		const wrapper = mount(BoPopover, {
 			global: { components: { BoPopoverTrigger, BoPopoverContent } },
 			slots: {
-				default: {
+				default: defineComponent({
 					components: { BoPopoverTrigger, BoPopoverContent },
 					template:
 						'<BoPopoverTrigger>Open</BoPopoverTrigger><BoPopoverContent>Details</BoPopoverContent>',
-				},
+				}),
 			},
 		});
 
@@ -32,11 +32,11 @@ describe('BoPopover', () => {
 			props: { placement: 'bottom-start', offset: 8 },
 			global: { components: { BoPopoverTrigger, BoPopoverContent } },
 			slots: {
-				default: {
+				default: defineComponent({
 					components: { BoPopoverTrigger, BoPopoverContent },
 					template:
 						'<BoPopoverTrigger>Open</BoPopoverTrigger><BoPopoverContent>Details</BoPopoverContent>',
-				},
+				}),
 			},
 		});
 		const trigger = wrapper.find('button');
@@ -65,8 +65,7 @@ describe('BoPopover', () => {
 		expect(content?.style.top).toBe('168px');
 		expect(content?.style.left).toBe('50px');
 
-		triggerRect.top = 60;
-		triggerRect.bottom = 100;
+		triggerRect = { ...triggerRect, top: 60, bottom: 100 };
 		window.dispatchEvent(new Event('scroll'));
 		await nextTick();
 		expect(content?.style.top).toBe('128px');
@@ -80,11 +79,11 @@ describe('BoPopover', () => {
 			attachTo: document.body,
 			props,
 			slots: {
-				default: {
+				default: defineComponent({
 					components: { BoPopoverTrigger, BoPopoverContent },
 					template:
 						'<BoPopoverTrigger id="opener">Open</BoPopoverTrigger><BoPopoverContent data-extra="yes"><input id="first" /></BoPopoverContent>',
-				},
+				}),
 			},
 		});
 	}
@@ -97,7 +96,7 @@ describe('BoPopover', () => {
 		const content = document.body.querySelector<HTMLElement>('[data-slot="popover-content"]')!;
 		expect(document.activeElement?.id).toBe('first');
 		expect(content.getAttribute('aria-labelledby')).toBe('opener');
-		expect(content.dataset.extra).toBe('yes');
+		expect(content.dataset['extra']).toBe('yes');
 		document.activeElement?.dispatchEvent(
 			new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
 		);

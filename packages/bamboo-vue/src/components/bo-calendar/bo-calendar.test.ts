@@ -120,17 +120,17 @@ describe('BoCalendar', () => {
 	});
 
 	describe('in a time zone ahead of UTC', () => {
-		const originalTz = process.env.TZ;
+		const originalTz = process.env['TZ'];
 
 		beforeEach(() => {
 			vi.useRealTimers();
 			// UTC+14: the local midnight of a day is still the previous day in UTC.
-			process.env.TZ = 'Pacific/Kiritimati';
+			process.env['TZ'] = 'Pacific/Kiritimati';
 			vi.useFakeTimers({ now: new Date(2026, 2, 18, 10), toFake: ['Date'] });
 		});
 
 		afterEach(() => {
-			process.env.TZ = originalTz;
+			process.env['TZ'] = originalTz;
 		});
 
 		it('builds day ids from local date parts', async () => {

@@ -1,4 +1,5 @@
 import { mount } from '@vue/test-utils';
+import type { BoTabsValue } from '@workspace/bamboo-core';
 import { describe, expect, it } from 'vitest';
 import { defineComponent, h, nextTick, ref } from 'vue';
 import BoTabsContent from './bo-tabs-content.vue';
@@ -8,11 +9,14 @@ import BoTabs from './bo-tabs.vue';
 
 const TabsFixture = defineComponent({
 	setup() {
-		const value = ref('first');
+		const value = ref<BoTabsValue | undefined>('first');
 		return () =>
 			h(
 				BoTabs,
-				{ modelValue: value.value, 'onUpdate:modelValue': (next: string) => (value.value = next) },
+				{
+					modelValue: value.value,
+					'onUpdate:modelValue': (next: BoTabsValue | undefined) => (value.value = next),
+				},
 				{
 					default: () => [
 						h(BoTabsList, null, {
@@ -34,9 +38,9 @@ describe('BoTabs', () => {
 		const wrapper = mount(TabsFixture);
 		const triggers = wrapper.findAll('[role="tab"]');
 
-		expect(triggers[0].attributes('aria-selected')).toBe('true');
-		await triggers[1].trigger('click');
-		expect(triggers[1].attributes('aria-selected')).toBe('true');
+		expect(triggers[0]!.attributes('aria-selected')).toBe('true');
+		await triggers[1]!.trigger('click');
+		expect(triggers[1]!.attributes('aria-selected')).toBe('true');
 		expect(wrapper.find('[role="tabpanel"]')?.text()).toContain('Second content');
 	});
 

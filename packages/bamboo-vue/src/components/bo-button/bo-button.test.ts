@@ -68,7 +68,7 @@ describe('BoButton', () => {
 			'warning',
 			'success',
 			'light',
-			'black',
+			'dark',
 		] as const;
 		variants.forEach((variant) => {
 			const wrapper = mount(BoButton, {

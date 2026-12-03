@@ -6,5 +6,6 @@
 		"rootDir": "./src"
 	},
 	"extends": "@workspace/config/tsconfig.vue.json",
-	"include": ["src/env.d.ts", "src/**/*.ts", "src/**/*.vue"]
+	"include": ["src/env.d.ts", "src/**/*.ts", "src/**/*.vue"],
+	"exclude": ["src/**/*.test.ts"]
 }
