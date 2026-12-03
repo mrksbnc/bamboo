@@ -1,4 +1,4 @@
-import { describe, it, expect, suite } from 'vitest';
+import { describe, it, expect, suite, vi } from 'vitest';
 import { generateComponentId, generateDataTestId } from './identity-utils.js';
 
 describe('identity-utils', () => {
@@ -180,6 +180,11 @@ describe('identity-utils', () => {
 			const longDescriptor = 'a'.repeat(100);
 			const id = generateComponentId(longDescriptor);
 			expect(id).toMatch(new RegExp(`^${longDescriptor}-[a-z0-9]{9}$`));
+		});
+
+		it('should keep the length of the suffix for a short random number', () => {
+			vi.spyOn(Math, 'random').mockReturnValueOnce(0.5);
+			expect(generateComponentId('short')).toBe('short-i00000000');
 		});
 
 		it('should handle descriptors with spaces', () => {
