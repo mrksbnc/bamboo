@@ -4,10 +4,14 @@
 			v-if="label || required || $slots['topRightContent']"
 			:class="INPUT_MANIFEST.styles.labels.container"
 		>
-			<label :for="id" :class="INPUT_MANIFEST.styles.labels.label">
-				<span v-if="label">{{ label }}</span>
-				<span v-if="required" :class="INPUT_MANIFEST.styles.labels.required">*</span>
-			</label>
+			<bo-label
+				:for="id"
+				:required="required"
+				:disabled="disabled"
+				:class="INPUT_MANIFEST.styles.labels.label"
+			>
+				{{ label }}
+			</bo-label>
 			<slot name="topRightContent"></slot>
 		</div>
 
@@ -17,7 +21,7 @@
 				:class="INPUT_MANIFEST.styles.icons.prefix"
 				@click="emit('prefixIconClick')"
 			>
-				<bo-icon :icon="prefixIcon" size="sm" aria-hidden="true" />
+				<bo-icon :icon="prefixIcon" aria-hidden="true" />
 			</div>
 
 			<input
@@ -37,7 +41,7 @@
 				:class="INPUT_MANIFEST.styles.input.base"
 				:aria-label="ariaLabel"
 				:aria-describedby="ariaDescribedBy ?? (hasHelper ? helperTextId : undefined)"
-				:aria-invalid="ariaInvalid || (state === 'invalid' ? 'true' : undefined)"
+				:aria-invalid="ariaInvalidValue"
 				:aria-errormessage="error ? helperTextId : undefined"
 				@focus="emit('focus')"
 				@blur="emit('blur', $event)"
@@ -49,12 +53,7 @@
 				:class="INPUT_MANIFEST.styles.icons.suffix"
 				@click="emit('suffixIconClick')"
 			>
-				<bo-icon
-					v-if="suffixIcon && !showPasswordToggle"
-					:icon="suffixIcon"
-					size="sm"
-					aria-hidden="true"
-				/>
+				<bo-icon v-if="suffixIcon && !showPasswordToggle" :icon="suffixIcon" aria-hidden="true" />
 				<button
 					v-if="showPasswordToggle"
 					type="button"
@@ -63,16 +62,15 @@
 					:aria-pressed="passwordVisible ? 'true' : 'false'"
 					@click="togglePasswordVisibility"
 				>
-					<bo-icon :icon="passwordVisible ? 'eye_off' : 'eye'" size="sm" aria-hidden="true" />
+					<bo-icon :icon="passwordVisible ? 'eye_off' : 'eye'" aria-hidden="true" />
 				</button>
 			</div>
 		</div>
 
 		<div v-if="description || error || hint" :class="INPUT_MANIFEST.styles.helpers.container">
-			<div v-if="error" :class="INPUT_MANIFEST.styles.helpers.error">
-				<bo-icon size="sm" icon="alert_circle" />
-				<span :id="helperTextId">{{ error }}</span>
-			</div>
+			<span v-if="error" :id="helperTextId" :class="INPUT_MANIFEST.styles.helpers.error">
+				{{ error }}
+			</span>
 			<span v-else :id="helperTextId" :class="INPUT_MANIFEST.styles.helpers.hint">
 				{{ description || hint }}
 			</span>
@@ -90,11 +88,11 @@ import {
 } from '@workspace/bamboo-core';
 import { computed, onMounted, ref, useTemplateRef } from 'vue';
 import { BoIcon } from '../bo-icon';
+import { BoLabel } from '../bo-label';
 
 const props = withDefaults(defineProps<BoInputProps>(), {
 	id: () => generateComponentId('input'),
 	dataTestId: () => generateDataTestId('input'),
-	role: () => INPUT_MANIFEST.defaults.role,
 	state: () => INPUT_MANIFEST.defaults.state,
 	type: () => INPUT_MANIFEST.defaults.type,
 });
@@ -126,6 +124,22 @@ const helperTextId = computed<string>(() => {
 });
 const hasHelper = computed(() => Boolean(props.description || props.error || props.hint));
 
+const invalid = computed<boolean>(() => {
+	const ariaInvalid = props.ariaInvalid;
+	return (
+		props.state === 'invalid' ||
+		Boolean(props.error) ||
+		(Boolean(ariaInvalid) && ariaInvalid !== 'false')
+	);
+});
+
+const ariaInvalidValue = computed<BoInputProps['ariaInvalid']>(() => {
+	if (!invalid.value) {
+		return undefined;
+	}
+	return typeof props.ariaInvalid === 'string' ? props.ariaInvalid : 'true';
+});
+
 const inputType = computed<string>(() => {
 	if (props.type === 'password' && passwordVisible.value) {
 		return 'text';
@@ -143,7 +157,7 @@ const baseClasses = computed<string>(() => {
 const containerClasses = computed<string>(() => {
 	const classes: string[] = [
 		INPUT_MANIFEST.styles.container.base,
-		INPUT_MANIFEST.styles.state[props.state || 'default'],
+		INPUT_MANIFEST.styles.state[invalid.value ? 'invalid' : props.state || 'default'],
 	];
 
 	if (props.disabled) {

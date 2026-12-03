@@ -87,6 +87,44 @@
 						:rows="3"
 					/>
 				</bo-form-field>
+				<bo-form-field
+					v-slot="{ id, ariaDescribedBy, ariaInvalid }"
+					label="Verification code"
+					error="The code is incorrect."
+				>
+					<bo-input-otp
+						:id="id"
+						v-model="code"
+						:aria-described-by="ariaDescribedBy"
+						:aria-invalid="ariaInvalid"
+					/>
+				</bo-form-field>
+				<bo-form-field
+					v-slot="{ id, ariaDescribedBy, ariaInvalid }"
+					label="Guests"
+					error="Choose at most 12 guests."
+				>
+					<bo-number-field
+						:id="id"
+						:model-value="20"
+						:aria-described-by="ariaDescribedBy"
+						:aria-invalid="ariaInvalid"
+					/>
+				</bo-form-field>
+				<bo-form-field
+					v-slot="{ id, ariaDescribedBy, ariaInvalid }"
+					label="Country"
+					error="Choose a country."
+				>
+					<bo-native-select
+						:id="id"
+						:aria-described-by="ariaDescribedBy"
+						:aria-invalid="ariaInvalid"
+						:options="countries"
+						placeholder="Select a country"
+						full-width
+					/>
+				</bo-form-field>
 				<bo-form-field v-slot="{ id, ariaDescribedBy }" error="You must accept the terms.">
 					<bo-checkbox :id="id" :aria-described-by="ariaDescribedBy" label="I agree to the terms" />
 				</bo-form-field>
@@ -137,6 +175,8 @@ import {
 	BoFormField,
 	BoInput,
 	BoInputOtp,
+	BoNativeSelect,
+	BoNumberField,
 	BoSelect,
 	BoTextarea,
 } from '../../src/index.js';
@@ -148,6 +188,10 @@ const bio = ref('Mathematician and writer.');
 const code = ref('123');
 const terms = ref(true);
 const password = ref('abc');
+const countries = [
+	{ value: 'hu', label: 'Hungary' },
+	{ value: 'de', label: 'Germany' },
+];
 const roles: BoSelectOptionItem[] = [
 	{ value: 'viewer', label: 'Viewer' },
 	{ value: 'editor', label: 'Editor' },

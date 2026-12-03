@@ -317,4 +317,32 @@ describe('BoInput', () => {
 		expect(wrapper.vm.focus).toBeDefined();
 		expect(typeof wrapper.vm.focus).toBe('function');
 	});
+
+	it('keeps the implicit textbox role', () => {
+		const wrapper = mount(BoInput);
+		expect(wrapper.find('input').attributes('role')).toBeUndefined();
+	});
+
+	it('marks the input invalid when it has an error without a state', () => {
+		const wrapper = mount(BoInput, { props: { error: 'Required.' } });
+		expect(wrapper.find('input').attributes('aria-invalid')).toBe('true');
+		expect(wrapper.find('.bo-input__container').classes()).toContain(
+			'bo-input__container--invalid',
+		);
+	});
+
+	it('marks the input invalid when ariaInvalid is passed', () => {
+		const wrapper = mount(BoInput, { props: { ariaInvalid: 'true' } });
+		expect(wrapper.find('input').attributes('aria-invalid')).toBe('true');
+		expect(wrapper.find('.bo-input__container').classes()).toContain(
+			'bo-input__container--invalid',
+		);
+	});
+
+	it('renders the required marker inside the label', () => {
+		const wrapper = mount(BoInput, { props: { label: 'Email', required: true } });
+		const label = wrapper.find('label');
+		expect(label.classes()).toContain('bo-label');
+		expect(label.find('.bo-label__required').text()).toBe('*');
+	});
 });

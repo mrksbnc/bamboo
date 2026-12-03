@@ -28,6 +28,9 @@
 		<div class="w-64">
 			<bo-input label="Error without invalid state" error="Something went wrong." />
 		</div>
+		<div class="w-64">
+			<bo-input label="Invalid through aria-invalid" aria-invalid="true" model-value="abc" />
+		</div>
 	</fixture-row>
 	<fixture-row title="disabled and read-only">
 		<div class="w-64">

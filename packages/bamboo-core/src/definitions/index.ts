@@ -303,6 +303,7 @@ export * from './bo-hover-card.js';
 export * from './bo-label.js';
 export * from './bo-marker.js';
 export * from './bo-navigation-menu.js';
+export * from './bo-native-select.js';
 export * from './bo-pin-input.js';
 export * from './bo-select.js';
 export * from './bo-sheet.js';

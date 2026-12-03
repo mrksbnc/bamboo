@@ -1,0 +1,74 @@
+@layer components {
+	.bo-native-select {
+		@apply flex w-fit max-w-full min-w-0 flex-col gap-2;
+	}
+
+	.bo-native-select--full-width {
+		@apply w-full;
+	}
+
+	.bo-native-select__wrapper {
+		@apply relative w-full min-w-0;
+	}
+
+	.bo-native-select__wrapper--disabled {
+		@apply opacity-50;
+	}
+
+	.bo-native-select__field {
+		@apply w-full min-w-0 appearance-none rounded-bo-md border border-bo-input bg-transparent ps-3 pe-9 text-sm text-bo-foreground shadow-xs transition-[color,box-shadow] outline-none;
+		@apply dark:bg-bo-input/30 dark:hover:bg-bo-input/50;
+		@apply selection:bg-bo-primary selection:text-bo-primary-foreground;
+	}
+
+	.bo-native-select__field--default {
+		@apply h-9 py-2;
+	}
+
+	.bo-native-select__field--sm {
+		@apply h-8 py-1;
+	}
+
+	.bo-native-select__field--placeholder {
+		@apply text-bo-muted-foreground;
+	}
+
+	.bo-native-select__field:focus-visible {
+		@apply border-bo-ring ring-[3px] ring-bo-ring/50;
+	}
+
+	.bo-native-select__field[aria-invalid='true'] {
+		@apply border-bo-destructive ring-bo-destructive/20 dark:ring-bo-destructive/40;
+	}
+
+	.bo-native-select__field:disabled {
+		@apply pointer-events-none cursor-not-allowed;
+	}
+
+	/* The open list is drawn by the browser; give it the popover colours in both themes. */
+	.bo-native-select__field option,
+	.bo-native-select__field optgroup {
+		@apply bg-bo-popover text-bo-popover-foreground;
+	}
+
+	.bo-native-select__icon {
+		@apply pointer-events-none absolute end-3.5 top-1/2 flex size-4 -translate-y-1/2 text-bo-muted-foreground opacity-50 select-none;
+	}
+
+	.bo-native-select__icon .bo-icon {
+		@apply size-4;
+	}
+
+	.bo-native-select__helpers {
+		@apply flex flex-col gap-1;
+	}
+
+	.bo-native-select__description,
+	.bo-native-select__hint {
+		@apply text-sm text-bo-muted-foreground;
+	}
+
+	.bo-native-select__error {
+		@apply text-sm text-bo-destructive;
+	}
+}

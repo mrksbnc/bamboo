@@ -7,34 +7,52 @@ tags: [form, validation]
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { BoButton, BoForm, BoFormField, BoInput } from '@mrksbnc/bamboo-vue';
+import { BoButton, BoForm, BoFormField, BoInput, BoInputOtp } from '@mrksbnc/bamboo-vue';
 
 const email = ref('');
+const code = ref('');
 const submitted = ref(false);
-const example = `<bo-form @submit.prevent="submitted = true">
-  <bo-form-field v-slot="{ id, ariaDescribedBy, ariaInvalid }" label="Email" description="Use your work address." required>
-    <bo-input :id="id" :aria-described-by="ariaDescribedBy" :aria-invalid="ariaInvalid" v-model="email" type="email" />
+const example = `<div class="grid w-full max-w-md gap-3">
+  <bo-form @submit.prevent="submitted = true">
+    <bo-form-field v-slot="{ id, ariaDescribedBy, ariaInvalid }" label="Email" description="Use your work address." required>
+      <bo-input :id="id" v-model="email" :aria-described-by="ariaDescribedBy" :aria-invalid="ariaInvalid" type="email" required />
+    </bo-form-field>
+    <bo-form-field v-slot="{ id, ariaDescribedBy, ariaInvalid }" label="Verification code">
+      <bo-input-otp :id="id" v-model="code" :aria-described-by="ariaDescribedBy" :aria-invalid="ariaInvalid" />
+    </bo-form-field>
+    <div>
+      <bo-button type="submit">Save</bo-button>
+    </div>
+  </bo-form>
+  <span class="text-sm text-neutral-500">{{ submitted ? 'Saved' : 'Not submitted' }}</span>
+</div>`;
+const errorExample = `<div class="w-full max-w-md">
+  <bo-form-field v-slot="{ id, ariaDescribedBy, ariaInvalid }" label="Password" error="Use at least 8 characters." required>
+    <bo-input :id="id" :aria-described-by="ariaDescribedBy" :aria-invalid="ariaInvalid" type="password" required />
   </bo-form-field>
-  <bo-button class="mt-4" type="submit">Save</bo-button>
-</bo-form>`;
-const errorExample = `<bo-form-field v-slot="{ id, ariaDescribedBy, ariaInvalid }" label="Password" error="Use at least 8 characters." required>
-  <bo-input :id="id" :aria-described-by="ariaDescribedBy" :aria-invalid="ariaInvalid" type="password" />
-</bo-form-field>`;
+</div>`;
 </script>
 
 # Form
 
-Use `bo-form` as the form element and `bo-form-field` to group a label, description, control, and error.
+Use `bo-form` as the form element and `bo-form-field` to group a label, a control, a description, and an error, in that order, like the shadcn/ui form item.
 
 ## Usage
+
+`bo-form-field` passes `id`, `ariaDescribedBy`, and `ariaInvalid` to its default slot. Bind them to the control so the label points at it and screen readers announce its description and error. Bamboo controls that render several inputs, such as `bo-input-otp`, put `id` on the first input, so the label still points at it.
 
 <ExampleFrame :code="example">
   <div class="grid w-full max-w-md gap-3">
     <bo-form @submit.prevent="submitted = true">
       <bo-form-field v-slot="{ id, ariaDescribedBy, ariaInvalid }" label="Email" description="Use your work address." required>
-        <bo-input :id="id" :aria-described-by="ariaDescribedBy" :aria-invalid="ariaInvalid" v-model="email" type="email" />
+        <bo-input :id="id" v-model="email" :aria-described-by="ariaDescribedBy" :aria-invalid="ariaInvalid" type="email" required />
       </bo-form-field>
-      <bo-button class="mt-4" type="submit">Save</bo-button>
+      <bo-form-field v-slot="{ id, ariaDescribedBy, ariaInvalid }" label="Verification code">
+        <bo-input-otp :id="id" v-model="code" :aria-described-by="ariaDescribedBy" :aria-invalid="ariaInvalid" />
+      </bo-form-field>
+      <div>
+        <bo-button type="submit">Save</bo-button>
+      </div>
     </bo-form>
     <span class="text-sm text-neutral-500">{{ submitted ? 'Saved' : 'Not submitted' }}</span>
   </div>
@@ -42,29 +60,37 @@ Use `bo-form` as the form element and `bo-form-field` to group a label, descript
 
 ## Error state
 
-Pass the validation message to `error` on the field.
+If you set `error`, the field shows the message below the control, turns the label destructive, and passes `ariaInvalid: 'true'` to the slot. Bamboo controls that receive it render the invalid border.
 
 <ExampleFrame :code="errorExample">
   <div class="w-full max-w-md">
     <bo-form-field v-slot="{ id, ariaDescribedBy, ariaInvalid }" label="Password" error="Use at least 8 characters." required>
-      <bo-input :id="id" :aria-described-by="ariaDescribedBy" :aria-invalid="ariaInvalid" type="password" />
+      <bo-input :id="id" :aria-described-by="ariaDescribedBy" :aria-invalid="ariaInvalid" type="password" required />
     </bo-form-field>
   </div>
 </ExampleFrame>
 
 ## API
 
-| Component / prop / event / slot   | Type                         | Default                                | Description                                           |
-| --------------------------------- | ---------------------------- | -------------------------------------- | ----------------------------------------------------- |
-| `BoForm`                          | component                    | -                                      | Native form wrapper.                                  |
-| `id` / `dataTestId`               | `string`                     | autogenerated                          | Form attributes.                                      |
-| `ariaLabel`                       | `string`                     | -                                      | Accessible form name.                                 |
-| `novalidate`                      | `boolean`                    | `false`                                | Disables the browser's native validation UI.          |
-| `submit`                          | `(event: SubmitEvent)` event | -                                      | Emitted on submit.                                    |
-| `reset`                           | `(event: Event)` event       | -                                      | Emitted when the form resets.                         |
-| `default`                         | slot                         | -                                      | Form fields and actions.                              |
-| `BoFormField`                     | component                    | -                                      | Groups field content and its messages.                |
-| `id` / `dataTestId`               | `string`                     | autogenerated                          | Field attributes and generated control prefix.        |
-| `label` / `description` / `error` | `string`                     | -                                      | Field label, supporting text, and validation message. |
-| `required` / `disabled`           | `boolean`                    | `false`                                | Field state flags.                                    |
-| `default`                         | scoped slot                  | `{ id, ariaDescribedBy, ariaInvalid }` | Bind these values to the field control.               |
+### `BoForm` props and events
+
+| Name                | Kind                         | Default       | Description                                                     |
+| ------------------- | ---------------------------- | ------------- | --------------------------------------------------------------- |
+| `id` / `dataTestId` | `string`                     | autogenerated | The id and test id of the form.                                 |
+| `ariaLabel`         | `string`                     | -             | The accessible name of the form.                                |
+| `novalidate`        | `boolean`                    | `false`       | If `true`, the browser skips its built-in validation on submit. |
+| `submit`            | `(event: SubmitEvent)` event | -             | The form was submitted.                                         |
+| `reset`             | `(event: Event)` event       | -             | The form was reset.                                             |
+| `default`           | slot                         | -             | The fields and actions.                                         |
+
+### `BoFormField` props and slot
+
+| Name                | Kind        | Default                                | Description                                                                      |
+| ------------------- | ----------- | -------------------------------------- | -------------------------------------------------------------------------------- |
+| `id` / `dataTestId` | `string`    | autogenerated                          | The id and test id of the field. The control id is `<id>-control`.               |
+| `label`             | `string`    | -                                      | The visible label.                                                               |
+| `description`       | `string`    | -                                      | The supporting text below the control.                                           |
+| `error`             | `string`    | -                                      | The error message below the control. If you set it, the label turns destructive. |
+| `required`          | `boolean`   | `false`                                | If `true`, the label shows a required marker.                                    |
+| `disabled`          | `boolean`   | `false`                                | If `true`, every control in the field is disabled and the label is dimmed.       |
+| `default`           | scoped slot | `{ id, ariaDescribedBy, ariaInvalid }` | The control. Bind the slot values to it.                                         |

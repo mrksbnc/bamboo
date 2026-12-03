@@ -44,6 +44,7 @@ export * from './bo-hover-card/index.js';
 export * from './bo-input-otp/index.js';
 export * from './bo-menubar/index.js';
 export * from './bo-navigation-menu/index.js';
+export * from './bo-native-select/index.js';
 export * from './bo-navbar/index.js';
 export * from './bo-pin-input/index.js';
 export * from './bo-form/index.js';

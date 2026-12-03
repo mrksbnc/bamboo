@@ -4,11 +4,7 @@ export const PIN_INPUT_MANIFEST = {
 	meta: { name: 'PIN Input', version: '1.0.0' },
 	styles: {
 		base: 'bo-pin-input',
-		labels: {
-			container: 'bo-pin-input__label-container',
-			label: 'bo-pin-input__label',
-			required: 'bo-pin-input__required',
-		},
+		label: 'bo-pin-input__label',
 		group: 'bo-pin-input__group',
 		input: 'bo-pin-input__input',
 		helpers: {
@@ -18,5 +14,5 @@ export const PIN_INPUT_MANIFEST = {
 			hint: 'bo-pin-input__hint',
 		},
 	},
-	defaults: { length: 4, type: 'password', inputMode: 'numeric', pattern: '[0-9]' },
+	defaults: { length: 6, type: 'text', inputMode: 'numeric', pattern: '[0-9]', role: 'group' },
 } as const satisfies PinInputManifest;

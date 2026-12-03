@@ -15,46 +15,70 @@ import { ref } from 'vue';
 import { BoNumberField } from '@mrksbnc/bamboo-vue';
 
 const quantity = ref(2);
-const basicExample = `<bo-number-field v-model="quantity" label="Quantity" :min="1" :max="10" hint="Choose between 1 and 10." />`;
-const statesExample = `<div class="grid gap-4"><bo-number-field label="Seats" :min="1" :step="2" description="Changes in increments of two." /><bo-number-field label="Read-only value" :model-value="8" read-only /><bo-number-field label="Invalid value" error="Enter a valid quantity." /></div>`;
+const basicExample = `<div class="grid w-full max-w-xs gap-2">
+  <bo-number-field v-model="quantity" label="Quantity" min="1" max="10" hint="Choose between 1 and 10." />
+  <span class="text-sm text-neutral-500">Value: {{ quantity }}</span>
+</div>`;
+const statesExample = `<div class="grid w-full max-w-xs gap-4">
+  <bo-number-field label="Seats" min="1" step="2" description="Changes in increments of two." />
+  <bo-number-field label="Read-only value" :model-value="8" read-only />
+  <bo-number-field label="Invalid value" :model-value="0" error="Enter a valid quantity." />
+</div>`;
 </script>
 
 # Number Field
 
-`bo-number-field` combines a native number input with increment and decrement buttons. Its model is `number | undefined`; empty input produces `undefined`. Alphabetic characters, including exponent notation, are rejected by default; set `allow-exponent` when scientific notation is required.
+`bo-number-field` combines a native number input with decrement and increment buttons. Its model is `number | undefined`, and an empty input produces `undefined`. Letters, including exponent notation, are rejected unless you set `allow-exponent`.
 
-## Basic Usage
+## Usage
 
 <ExampleFrame :code="basicExample">
-  <div><bo-number-field v-model="quantity" label="Quantity" :min="1" :max="10" hint="Choose between 1 and 10." /><p class="mt-2 text-sm text-neutral-500">Value: {{ quantity }}</p></div>
+  <div class="grid w-full max-w-xs gap-2">
+    <bo-number-field v-model="quantity" label="Quantity" min="1" max="10" hint="Choose between 1 and 10." />
+    <span class="text-sm text-neutral-500">Value: {{ quantity }}</span>
+  </div>
 </ExampleFrame>
 
-## Form States
+## Bounds and states
 
-`min`, `max`, and `step` constrain the stepper buttons. `description`, `error`, and `hint` share one helper-text region, with error taking precedence.
+`min`, `max`, and `step` constrain the buttons, and a button is disabled when the next step would leave the range. If you set `error`, the field renders the invalid border and sets `aria-invalid="true"`.
 
 <ExampleFrame :code="statesExample">
-  <div class="grid gap-4"><bo-number-field label="Seats" :min="1" :step="2" description="Changes in increments of two." /><bo-number-field label="Read-only value" :model-value="8" read-only /><bo-number-field label="Invalid value" error="Enter a valid quantity." /></div>
+  <div class="grid w-full max-w-xs gap-4">
+    <bo-number-field label="Seats" min="1" step="2" description="Changes in increments of two." />
+    <bo-number-field label="Read-only value" :model-value="8" read-only />
+    <bo-number-field label="Invalid value" :model-value="0" error="Enter a valid quantity." />
+  </div>
 </ExampleFrame>
 
-## API Reference
+## API
 
-| Prop                                               | Type                               | Default      | Description                                     |
-| -------------------------------------------------- | ---------------------------------- | ------------ | ----------------------------------------------- |
-| `modelValue`                                       | `number \| undefined`              | `undefined`  | Value used by `v-model`.                        |
-| `min` / `max`                                      | `string`                           | -            | Native numeric bounds.                          |
-| `step`                                             | `string`                           | -            | Stepper increment; non-positive values use `1`. |
-| `allowExponent`                                    | `boolean`                          | `false`      | Allows exponent notation such as `1e3`.         |
-| `placeholder`                                      | `string`                           | -            | Input placeholder.                              |
-| `inputMode`                                        | `InputHTMLAttributes['inputmode']` | `decimal`    | Keyboard hint.                                  |
-| `label`                                            | `string`                           | -            | Visible label.                                  |
-| `description` / `error` / `hint`                   | `string`                           | -            | Helper text; error wins.                        |
-| `required`                                         | `boolean`                          | `false`      | Native required state.                          |
-| `disabled`                                         | `boolean`                          | `false`      | Disables input and buttons.                     |
-| `readOnly`                                         | `boolean`                          | `false`      | Prevents editing and stepping.                  |
-| `name`                                             | `string`                           | -            | Native form name.                               |
-| `autofocus`                                        | `boolean`                          | `false`      | Focuses on mount.                               |
-| `role`                                             | `HTMLAttributes['role']`           | `spinbutton` | Input role.                                     |
-| `ariaLabel` / `ariaLabelledBy` / `ariaDescribedBy` | `string`                           | -            | Accessible naming and description.              |
+### Props
 
-The component emits `update:modelValue`, `focus`, `blur`, and `change`. It exposes `focus()`.
+| Prop                                               | Type                  | Default        | Description                                                                                 |
+| -------------------------------------------------- | --------------------- | -------------- | ------------------------------------------------------------------------------------------- |
+| `id` / `dataTestId`                                | `string`              | autogenerated  | The id of the native input and the test id of the root.                                     |
+| `modelValue`                                       | `number \| undefined` | `undefined`    | The value bound with `v-model`.                                                             |
+| `min` / `max`                                      | `string`              | -              | The native bounds. The buttons don't step past them.                                        |
+| `step`                                             | `string`              | `'1'`          | The amount the buttons add or remove. A value of zero or less falls back to `1`.            |
+| `allowExponent`                                    | `boolean`             | `false`        | If `true`, the input accepts exponent notation such as `1e3`.                               |
+| `placeholder` / `name`                             | `string`              | -              | The native placeholder and form name.                                                       |
+| `inputMode`                                        | native input mode     | `'decimal'`    | The virtual keyboard hint.                                                                  |
+| `label`                                            | `string`              | -              | The visible label.                                                                          |
+| `description` / `hint`                             | `string`              | -              | The supporting text below the field.                                                        |
+| `error`                                            | `string`              | -              | The error message. If you set it, the field is invalid and the message replaces other text. |
+| `required`                                         | `boolean`             | `false`        | If `true`, the input is required and the label shows a marker.                              |
+| `disabled`                                         | `boolean`             | `false`        | If `true`, the input and buttons are disabled and the field is dimmed.                      |
+| `readOnly`                                         | `boolean`             | `false`        | If `true`, the user can't edit or step the value.                                           |
+| `autofocus`                                        | `boolean`             | `false`        | If `true`, the input receives focus on mount.                                               |
+| `role`                                             | `string`              | `'spinbutton'` | The ARIA role of the input.                                                                 |
+| `ariaLabel` / `ariaLabelledBy` / `ariaDescribedBy` | `string`              | -              | The accessible name and description.                                                        |
+| `ariaInvalid`                                      | `boolean \| string`   | -              | The invalid state. If it's `true` or `'true'`, the field renders the invalid border.        |
+
+### Events and methods
+
+| Name                        | Kind           | Description                         |
+| --------------------------- | -------------- | ----------------------------------- |
+| `update:modelValue`         | event          | The value changed.                  |
+| `focus` / `blur` / `change` | event          | The native input emitted the event. |
+| `focus`                     | exposed method | Moves focus to the native input.    |

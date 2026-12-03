@@ -1,73 +1,44 @@
 @layer components {
 	.bo-pin-input {
-		@apply flex w-full flex-col gap-2;
-	}
-
-	.bo-pin-input__label-container {
-		@apply flex items-center justify-between;
-	}
-
-	.bo-pin-input__label {
-		@apply text-sm font-medium;
-		@apply text-neutral-900;
-	}
-
-	.bo-pin-input__required {
-		@apply ms-1 text-red-600;
+		@apply flex w-full min-w-0 flex-col gap-2;
 	}
 
 	.bo-pin-input__group {
-		@apply flex gap-2;
+		@apply flex items-center;
 	}
 
 	.bo-pin-input__input {
-		@apply size-9 rounded-md border bg-transparent text-center text-sm outline-none transition-[color,box-shadow];
-		@apply border-neutral-300;
-		@apply text-neutral-900;
+		@apply relative flex size-9 items-center justify-center border-y border-e border-bo-input bg-transparent p-0 text-center text-sm text-bo-foreground shadow-xs transition-[color,box-shadow] outline-none;
+		@apply first:rounded-s-bo-md first:border-s last:rounded-e-bo-md;
+		@apply dark:bg-bo-input/30;
 	}
 
-	.bo-pin-input__input:focus {
-		@apply border-blue-500;
-		@apply ring-3 ring-blue-500/30;
+	.bo-pin-input__input::placeholder {
+		@apply text-bo-muted-foreground;
+	}
+
+	.bo-pin-input__input:focus-visible {
+		@apply z-10 border-bo-ring ring-[3px] ring-bo-ring/50;
+	}
+
+	.bo-pin-input__input[aria-invalid='true'] {
+		@apply border-bo-destructive ring-bo-destructive/20 dark:ring-bo-destructive/40;
 	}
 
 	.bo-pin-input__input:disabled {
 		@apply cursor-not-allowed opacity-50;
-		@apply bg-neutral-50;
-	}
-
-	.dark .bo-pin-input__input {
-		@apply border-neutral-700;
-		@apply text-neutral-100;
-	}
-
-	.dark .bo-pin-input__input:disabled {
-		@apply bg-neutral-800;
 	}
 
 	.bo-pin-input__helpers {
-		@apply flex flex-col gap-1 text-sm;
+		@apply flex flex-col gap-1;
 	}
 
 	.bo-pin-input__description,
 	.bo-pin-input__hint {
-		@apply text-neutral-600;
+		@apply text-sm text-bo-muted-foreground;
 	}
 
 	.bo-pin-input__error {
-		@apply text-red-600;
-	}
-
-	.dark .bo-pin-input__label {
-		@apply text-neutral-100;
-	}
-
-	.dark .bo-pin-input__description,
-	.dark .bo-pin-input__hint {
-		@apply text-neutral-400;
-	}
-
-	.dark .bo-pin-input__error {
-		@apply text-red-400;
+		@apply text-sm text-bo-destructive;
 	}
 }

@@ -39,6 +39,11 @@
 			/>
 		</div>
 	</fixture-row>
+	<fixture-row title="invalid through aria-invalid">
+		<div class="w-80">
+			<bo-tags-input v-model="frameworks" label="Invalid" aria-invalid="true" />
+		</div>
+	</fixture-row>
 	<fixture-row title="disabled and read-only">
 		<div class="w-80">
 			<bo-tags-input v-model="frameworks" label="Disabled" disabled placeholder="Disabled" />

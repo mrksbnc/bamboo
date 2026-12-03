@@ -22,7 +22,10 @@ export interface BoNumberFieldProps {
 	label?: string;
 	/** Description displayed below the control. */
 	description?: string;
-	/** Error message displayed below the control. */
+	/**
+	 * The error message shown below the control. If you set it, the control
+	 * renders the invalid border and `aria-invalid`.
+	 */
 	error?: string;
 	/** Hint displayed below the control. */
 	hint?: string;
@@ -44,12 +47,17 @@ export interface BoNumberFieldProps {
 	ariaLabelledBy?: HTMLAttributes['aria-labelledby'];
 	/** Accessible description reference for the control. */
 	ariaDescribedBy?: HTMLAttributes['aria-describedby'];
+	/**
+	 * Marks the control invalid without an error message, for example when a
+	 * form field passes it.
+	 */
+	ariaInvalid?: HTMLAttributes['aria-invalid'];
 }
 
 export interface BoNumberFieldStyleManifest {
 	base: string;
-	labels: { container: string; label: string; required: string };
-	container: string;
+	label: string;
+	container: { base: string; invalid: string; disabled: string };
 	input: string;
 	button: string;
 	buttons: { container: string; decrement: string; increment: string };
@@ -58,5 +66,5 @@ export interface BoNumberFieldStyleManifest {
 
 export type NumberFieldManifest = ComponentManifest<
 	BoNumberFieldStyleManifest,
-	Record<string, never>
+	Required<Pick<BoNumberFieldProps, 'inputMode' | 'role' | 'allowExponent'>>
 >;

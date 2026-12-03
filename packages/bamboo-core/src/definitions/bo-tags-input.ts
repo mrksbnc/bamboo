@@ -22,7 +22,10 @@ export interface BoTagsInputProps {
 	label?: string;
 	/** Description displayed below the control. */
 	description?: string;
-	/** Error message displayed below the control. */
+	/**
+	 * The error message shown below the control. If you set it, the control
+	 * renders the invalid border and `aria-invalid`.
+	 */
 	error?: string;
 	/** Hint displayed below the control. */
 	hint?: string;
@@ -34,7 +37,10 @@ export interface BoTagsInputProps {
 	readOnly?: boolean;
 	/** Whether the input should receive focus on mount. */
 	autofocus?: boolean;
-	/** The role of the control. */
+	/**
+	 * The ARIA role of the text input. Leave it unset so the input stays a
+	 * plain text box inside the tag group.
+	 */
 	role?: HTMLAttributes['role'];
 	/** Accessible name for the control. */
 	ariaLabel?: HTMLAttributes['aria-label'];
@@ -42,18 +48,26 @@ export interface BoTagsInputProps {
 	ariaLabelledBy?: HTMLAttributes['aria-labelledby'];
 	/** Accessible description reference for the control. */
 	ariaDescribedBy?: HTMLAttributes['aria-describedby'];
+	/**
+	 * Marks the control invalid without an error message, for example when a
+	 * form field passes it.
+	 */
+	ariaInvalid?: HTMLAttributes['aria-invalid'];
 }
 
 export interface BoTagsInputStyleManifest {
 	base: string;
-	labels: { container: string; label: string; required: string };
-	container: string;
-	invalid: string;
+	label: string;
+	container: { base: string; invalid: string; disabled: string };
 	tags: string;
 	tag: string;
+	tagText: string;
 	remove: string;
 	input: string;
 	helpers: { container: string; description: string; error: string; hint: string };
 }
 
-export type TagsInputManifest = ComponentManifest<BoTagsInputStyleManifest, Record<string, never>>;
+export type TagsInputManifest = ComponentManifest<
+	BoTagsInputStyleManifest,
+	Required<Pick<BoTagsInputProps, 'delimiters' | 'allowDuplicates' | 'inputMode'>>
+>;

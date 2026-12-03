@@ -1,13 +1,16 @@
 <template>
 	<div :data-testid="dataTestId" :class="NUMBER_FIELD_MANIFEST.styles.base">
-		<div v-if="label || required" :class="NUMBER_FIELD_MANIFEST.styles.labels.container">
-			<label :for="id" :class="NUMBER_FIELD_MANIFEST.styles.labels.label">
-				{{ label
-				}}<span v-if="required" :class="NUMBER_FIELD_MANIFEST.styles.labels.required">*</span>
-			</label>
-		</div>
+		<bo-label
+			v-if="label || required"
+			:for="id"
+			:required="required"
+			:disabled="disabled"
+			:class="NUMBER_FIELD_MANIFEST.styles.label"
+		>
+			{{ label }}
+		</bo-label>
 
-		<div :class="NUMBER_FIELD_MANIFEST.styles.container">
+		<div :class="containerClasses">
 			<input
 				ref="inputRef"
 				:id="id"
@@ -28,7 +31,7 @@
 				:aria-label="ariaLabel"
 				:aria-labelledby="ariaLabelledBy"
 				:aria-describedby="describedBy"
-				:aria-invalid="error ? 'true' : undefined"
+				:aria-invalid="invalid ? 'true' : undefined"
 				:aria-valuemin="min"
 				:aria-valuemax="max"
 				:aria-valuenow="model"
@@ -50,7 +53,7 @@
 					aria-label="Decrease value"
 					@click="stepValue(-1)"
 				>
-					-
+					<bo-icon icon="minus" aria-hidden="true" />
 				</button>
 				<button
 					type="button"
@@ -62,7 +65,7 @@
 					aria-label="Increase value"
 					@click="stepValue(1)"
 				>
-					+
+					<bo-icon icon="plus" aria-hidden="true" />
 				</button>
 			</div>
 		</div>
@@ -92,13 +95,15 @@ import type { BoNumberFieldProps } from '@workspace/bamboo-core';
 import { NUMBER_FIELD_MANIFEST } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId } from '@workspace/bamboo-core';
 import { computed, onMounted, useTemplateRef } from 'vue';
+import { BoIcon } from '../bo-icon';
+import { BoLabel } from '../bo-label';
 
 const props = withDefaults(defineProps<BoNumberFieldProps>(), {
 	id: () => generateComponentId('number-field'),
 	dataTestId: () => generateDataTestId('number-field'),
-	inputMode: 'decimal',
-	role: 'spinbutton',
-	allowExponent: false,
+	inputMode: () => NUMBER_FIELD_MANIFEST.defaults.inputMode,
+	role: () => NUMBER_FIELD_MANIFEST.defaults.role,
+	allowExponent: () => NUMBER_FIELD_MANIFEST.defaults.allowExponent,
 });
 
 const emit = defineEmits<{
@@ -117,6 +122,22 @@ const describedBy = computed(() => {
 		props.ariaDescribedBy ||
 		(props.description || props.error || props.hint ? helperTextId.value : undefined)
 	);
+});
+
+const invalid = computed<boolean>(() => {
+	const ariaInvalid = props.ariaInvalid;
+	return Boolean(props.error) || (Boolean(ariaInvalid) && ariaInvalid !== 'false');
+});
+
+const containerClasses = computed<string[]>(() => {
+	const classes: string[] = [NUMBER_FIELD_MANIFEST.styles.container.base];
+	if (invalid.value) {
+		classes.push(NUMBER_FIELD_MANIFEST.styles.container.invalid);
+	}
+	if (props.disabled) {
+		classes.push(NUMBER_FIELD_MANIFEST.styles.container.disabled);
+	}
+	return classes;
 });
 
 const minimum = computed(() => {

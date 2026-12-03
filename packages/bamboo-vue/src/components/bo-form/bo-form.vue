@@ -20,7 +20,7 @@ import { computed } from 'vue';
 const props = withDefaults(defineProps<BoFormProps>(), {
 	id: () => generateComponentId('form'),
 	dataTestId: () => generateDataTestId('form'),
-	novalidate: false,
+	novalidate: () => FORM_MANIFEST.defaults.novalidate,
 });
 
 const emit = defineEmits<{

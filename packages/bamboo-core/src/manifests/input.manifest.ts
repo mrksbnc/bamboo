@@ -37,7 +37,6 @@ export const INPUT_MANIFEST = {
 		labels: {
 			container: 'bo-input__label-container',
 			label: 'bo-input__label',
-			required: 'bo-input__required',
 		},
 
 		helpers: {
@@ -48,7 +47,6 @@ export const INPUT_MANIFEST = {
 	},
 	defaults: {
 		type: 'text',
-		role: 'textbox',
 		state: 'default',
 	},
 } as const satisfies InputManifest;

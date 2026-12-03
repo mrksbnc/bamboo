@@ -4,66 +4,23 @@
 	}
 
 	.bo-form-field {
-		@apply flex w-full flex-col gap-1.5;
+		@apply m-0 flex w-full min-w-0 flex-col gap-2 border-0 p-0;
 	}
 
-	.bo-form-field__label {
-		@apply text-sm font-medium text-neutral-900;
-	}
-
-	.dark .bo-form-field__label {
-		@apply text-neutral-100;
+	/* Two classes, so it wins over the label's own colour whatever order the styles load in. */
+	.bo-label.bo-form-field__label--invalid {
+		@apply text-bo-destructive;
 	}
 
 	.bo-form-field__description {
-		@apply text-sm text-neutral-500;
-	}
-
-	.dark .bo-form-field__description {
-		@apply text-neutral-400;
+		@apply m-0 text-sm text-bo-muted-foreground;
 	}
 
 	.bo-form-field__error {
-		@apply text-sm text-red-600;
-	}
-
-	.dark .bo-form-field__error {
-		@apply text-red-400;
+		@apply m-0 text-sm text-bo-destructive;
 	}
 
 	.bo-form-field__control {
 		@apply min-w-0;
-	}
-
-	.bo-form-field__control--invalid {
-		@apply text-red-600;
-	}
-
-	.bo-form-field__control--invalid :where(input, textarea, select) {
-		@apply border-red-500;
-	}
-
-	.bo-form-field__control--invalid :where(input, textarea, select):focus,
-	.bo-form-field__control--invalid :where(input, textarea, select):focus-visible {
-		@apply border-red-500;
-		@apply ring-3 ring-red-500/20;
-	}
-
-	.bo-form-field__control--invalid .bo-input__container,
-	.bo-form-field__control--invalid .bo-textarea__container {
-		@apply border-red-500;
-	}
-
-	.dark .bo-form-field__control--invalid {
-		@apply text-red-400;
-	}
-
-	.dark .bo-form-field__control--invalid :where(input, textarea, select) {
-		@apply border-red-400;
-	}
-
-	.dark .bo-form-field__control--invalid .bo-input__container,
-	.dark .bo-form-field__control--invalid .bo-textarea__container {
-		@apply border-red-400;
 	}
 }

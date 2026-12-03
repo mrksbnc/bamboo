@@ -251,4 +251,30 @@ describe('BoTextarea', () => {
 		expect(wrapper.vm.focus).toBeDefined();
 		expect(typeof wrapper.vm.focus).toBe('function');
 	});
+
+	it('honours rows and only sizes to content when autoResize is set', async () => {
+		const wrapper = mount(BoTextarea, { props: { rows: 2 } });
+		const textarea = wrapper.find('textarea');
+		expect(textarea.attributes('rows')).toBe('2');
+		expect(textarea.classes()).not.toContain('bo-textarea__field--auto-resize');
+		expect(textarea.classes()).not.toContain('bo-textarea__field--min-height');
+
+		await wrapper.setProps({ autoResize: true });
+		expect(wrapper.find('textarea').classes()).toContain('bo-textarea__field--auto-resize');
+	});
+
+	it('renders the label with the shared label component', () => {
+		const wrapper = mount(BoTextarea, { props: { label: 'Bio', required: true } });
+		const label = wrapper.find('label');
+		expect(label.classes()).toContain('bo-label');
+		expect(label.text()).toBe('Bio*');
+	});
+
+	it('marks the textarea invalid when it has an error without a state', () => {
+		const wrapper = mount(BoTextarea, { props: { error: 'Required.' } });
+		expect(wrapper.find('textarea').attributes('aria-invalid')).toBe('true');
+		expect(wrapper.find('.bo-textarea__container').classes()).toContain(
+			'bo-textarea__container--invalid',
+		);
+	});
 });

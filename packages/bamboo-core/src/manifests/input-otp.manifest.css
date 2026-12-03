@@ -1,74 +1,52 @@
 @layer components {
 	.bo-input-otp {
-		@apply flex w-full flex-col gap-2;
-	}
-
-	.bo-input-otp__label-container {
-		@apply flex items-center justify-between;
-	}
-
-	.bo-input-otp__label {
-		@apply text-sm font-medium text-neutral-900;
-	}
-
-	.dark .bo-input-otp__label {
-		@apply text-neutral-100;
-	}
-
-	.bo-input-otp__required {
-		@apply ms-1 text-red-600;
+		@apply flex w-full min-w-0 flex-col gap-2;
 	}
 
 	.bo-input-otp__group {
-		@apply flex gap-2;
+		@apply flex items-center gap-2;
+	}
+
+	.bo-input-otp__slots {
+		@apply flex items-center;
+	}
+
+	.bo-input-otp__separator {
+		@apply flex items-center text-bo-muted-foreground;
+	}
+
+	.bo-input-otp__separator .bo-icon {
+		@apply size-4;
 	}
 
 	.bo-input-otp__input {
-		@apply size-9 rounded-md border border-neutral-300 bg-transparent text-center text-sm text-neutral-900 outline-none transition-[color,box-shadow];
+		@apply relative flex size-9 items-center justify-center border-y border-e border-bo-input bg-transparent p-0 text-center text-sm text-bo-foreground shadow-xs transition-[color,box-shadow] outline-none;
+		@apply first:rounded-s-bo-md first:border-s last:rounded-e-bo-md;
+		@apply dark:bg-bo-input/30;
 	}
 
-	.bo-input-otp__input:focus {
-		@apply border-blue-500;
-		@apply ring-3 ring-blue-500/30;
+	.bo-input-otp__input:focus-visible {
+		@apply z-10 border-bo-ring ring-[3px] ring-bo-ring/50;
 	}
 
-	.dark .bo-input-otp__input:focus {
-		@apply border-blue-400;
-		@apply ring-3 ring-blue-400/30;
+	.bo-input-otp__input[aria-invalid='true'] {
+		@apply border-bo-destructive ring-bo-destructive/20 dark:ring-bo-destructive/40;
 	}
 
 	.bo-input-otp__input:disabled {
 		@apply cursor-not-allowed opacity-50;
-		@apply bg-neutral-50;
-	}
-
-	.dark .bo-input-otp__input {
-		@apply border-neutral-700 text-neutral-100;
-	}
-
-	.dark .bo-input-otp__input:disabled {
-		@apply bg-neutral-800;
 	}
 
 	.bo-input-otp__helpers {
-		@apply flex flex-col gap-1 text-sm;
+		@apply flex flex-col gap-1;
 	}
 
 	.bo-input-otp__description,
 	.bo-input-otp__hint {
-		@apply text-neutral-500;
+		@apply text-sm text-bo-muted-foreground;
 	}
 
 	.bo-input-otp__error {
-		@apply text-red-600;
-	}
-
-	.dark .bo-input-otp__description,
-	.dark .bo-input-otp__hint {
-		@apply text-neutral-400;
-	}
-
-	.dark .bo-input-otp__error {
-		@apply text-red-400;
+		@apply text-sm text-bo-destructive;
 	}
 }

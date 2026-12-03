@@ -5,12 +5,15 @@
 		:disabled="disabled"
 		:class="FORM_FIELD_MANIFEST.styles.base"
 	>
-		<label v-if="label || required" :for="controlId" :class="FORM_FIELD_MANIFEST.styles.label">
-			{{ label }}<span v-if="required" aria-hidden="true"> *</span>
-		</label>
-		<p v-if="description" :id="descriptionId" :class="FORM_FIELD_MANIFEST.styles.description">
-			{{ description }}
-		</p>
+		<bo-label
+			v-if="label || required"
+			:for="controlId"
+			:required="required"
+			:disabled="disabled"
+			:class="labelClasses"
+		>
+			{{ label }}
+		</bo-label>
 		<div
 			:class="[
 				FORM_FIELD_MANIFEST.styles.control,
@@ -24,6 +27,9 @@
 				:ariaInvalid="error ? 'true' : undefined"
 			/>
 		</div>
+		<p v-if="description" :id="descriptionId" :class="FORM_FIELD_MANIFEST.styles.description">
+			{{ description }}
+		</p>
 		<p v-if="error" :id="errorId" :class="FORM_FIELD_MANIFEST.styles.error" role="alert">
 			{{ error }}
 		</p>
@@ -38,12 +44,13 @@ import {
 	generateDataTestId,
 } from '@workspace/bamboo-core';
 import { computed } from 'vue';
+import { BoLabel } from '../bo-label';
 
 const props = withDefaults(defineProps<BoFormFieldProps>(), {
 	id: () => generateComponentId('form-field'),
 	dataTestId: () => generateDataTestId('form-field'),
-	required: false,
-	disabled: false,
+	required: () => FORM_FIELD_MANIFEST.defaults.required,
+	disabled: () => FORM_FIELD_MANIFEST.defaults.disabled,
 });
 
 const id = computed(() => {
@@ -51,6 +58,12 @@ const id = computed(() => {
 });
 const dataTestId = computed(() => {
 	return props.dataTestId;
+});
+const labelClasses = computed(() => {
+	return [
+		FORM_FIELD_MANIFEST.styles.label,
+		props.error ? FORM_FIELD_MANIFEST.styles.labelInvalid : '',
+	];
 });
 const controlId = computed(() => {
 	return `${props.id}-control`;

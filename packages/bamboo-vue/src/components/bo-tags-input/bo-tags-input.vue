@@ -1,18 +1,23 @@
 <template>
-	<div :id="id" :data-testid="dataTestId" :class="TAGS_INPUT_MANIFEST.styles.base">
-		<div v-if="label || required" :class="TAGS_INPUT_MANIFEST.styles.labels.container">
-			<label :for="inputId" :class="TAGS_INPUT_MANIFEST.styles.labels.label">
-				{{ label
-				}}<span v-if="required" :class="TAGS_INPUT_MANIFEST.styles.labels.required">*</span>
-			</label>
-		</div>
+	<div :data-testid="dataTestId" :class="TAGS_INPUT_MANIFEST.styles.base">
+		<bo-label
+			v-if="label || required"
+			:id="labelId"
+			:for="inputId"
+			:required="required"
+			:disabled="disabled"
+			:class="TAGS_INPUT_MANIFEST.styles.label"
+		>
+			{{ label }}
+		</bo-label>
 
 		<div
-			:data-invalid="error ? 'true' : undefined"
-			:class="[
-				TAGS_INPUT_MANIFEST.styles.container,
-				error ? TAGS_INPUT_MANIFEST.styles.invalid : '',
-			]"
+			role="group"
+			:aria-labelledby="label ? labelId : undefined"
+			:aria-label="label ? undefined : ariaLabel"
+			:aria-disabled="disabled ? 'true' : undefined"
+			:data-invalid="invalid ? 'true' : undefined"
+			:class="containerClasses"
 		>
 			<input
 				v-if="name"
@@ -26,7 +31,7 @@
 					:key="`${tag}-${index}`"
 					:class="TAGS_INPUT_MANIFEST.styles.tag"
 				>
-					{{ tag }}
+					<span :class="TAGS_INPUT_MANIFEST.styles.tagText">{{ tag }}</span>
 					<button
 						type="button"
 						:class="TAGS_INPUT_MANIFEST.styles.remove"
@@ -34,7 +39,7 @@
 						:aria-label="`Remove ${tag}`"
 						@click="removeTag(index)"
 					>
-						x
+						<bo-icon icon="x" aria-hidden="true" />
 					</button>
 				</span>
 			</div>
@@ -42,6 +47,7 @@
 				ref="inputRef"
 				:id="inputId"
 				:data-testid="`${dataTestId}-input`"
+				type="text"
 				:placeholder="placeholder"
 				:inputmode="inputMode"
 				:value="draft"
@@ -49,12 +55,11 @@
 				:readonly="readOnly"
 				:required="required && model.length === 0"
 				:autofocus="autofocus"
-				:role="role || 'combobox'"
+				:role="role"
 				:aria-label="ariaLabel"
 				:aria-labelledby="ariaLabelledBy"
 				:aria-describedby="describedBy"
-				:aria-invalid="error ? 'true' : undefined"
-				:aria-expanded="false"
+				:aria-invalid="invalid ? 'true' : undefined"
 				:class="TAGS_INPUT_MANIFEST.styles.input"
 				@input="onInput"
 				@keydown="onKeydown"
@@ -85,14 +90,15 @@ import type { BoTagsInputProps } from '@workspace/bamboo-core';
 import { TAGS_INPUT_MANIFEST } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId } from '@workspace/bamboo-core';
 import { computed, onMounted, ref, useTemplateRef } from 'vue';
+import { BoIcon } from '../bo-icon';
+import { BoLabel } from '../bo-label';
 
 const props = withDefaults(defineProps<BoTagsInputProps>(), {
 	id: () => generateComponentId('tags-input'),
 	dataTestId: () => generateDataTestId('tags-input'),
-	delimiters: () => [','],
-	allowDuplicates: false,
-	inputMode: 'text',
-	role: 'combobox',
+	delimiters: () => [...TAGS_INPUT_MANIFEST.defaults.delimiters],
+	allowDuplicates: () => TAGS_INPUT_MANIFEST.defaults.allowDuplicates,
+	inputMode: () => TAGS_INPUT_MANIFEST.defaults.inputMode,
 });
 
 const emit = defineEmits<{
@@ -102,8 +108,26 @@ const emit = defineEmits<{
 const model = defineModel<string[]>({ default: () => [] });
 const draft = ref('');
 const inputRef = useTemplateRef<HTMLInputElement>('inputRef');
+// The text input carries `id`, so a `<label for>` outside the component (a form field) targets it.
 const inputId = computed(() => {
-	return `${props.id}-input`;
+	return props.id;
+});
+const labelId = computed(() => {
+	return `${props.id}-label`;
+});
+const invalid = computed<boolean>(() => {
+	const ariaInvalid = props.ariaInvalid;
+	return Boolean(props.error) || (Boolean(ariaInvalid) && ariaInvalid !== 'false');
+});
+const containerClasses = computed<string[]>(() => {
+	const classes: string[] = [TAGS_INPUT_MANIFEST.styles.container.base];
+	if (invalid.value) {
+		classes.push(TAGS_INPUT_MANIFEST.styles.container.invalid);
+	}
+	if (props.disabled) {
+		classes.push(TAGS_INPUT_MANIFEST.styles.container.disabled);
+	}
+	return classes;
 });
 const helperTextId = computed(() => {
 	return `${props.id}-helper`;
@@ -116,19 +140,35 @@ const describedBy = computed(() => {
 });
 
 function addTag(value = draft.value): void {
-	const tag = value.trim();
-	if (!tag || props.disabled || props.readOnly) {
+	addTags([value]);
+}
+
+// Builds the next list locally, because with `v-model` the model only updates after the parent
+// re-renders, so reading `model.value` between several additions would drop all but the last.
+function addTags(values: string[]): void {
+	if (props.disabled || props.readOnly) {
 		return;
 	}
-	if (props.maxTags !== undefined && model.value.length >= props.maxTags) {
-		return;
+	const next = [...model.value];
+	let limitReached = false;
+	for (const value of values) {
+		const tag = value.trim();
+		if (!tag || (!props.allowDuplicates && next.includes(tag))) {
+			continue;
+		}
+		if (props.maxTags !== undefined && next.length >= props.maxTags) {
+			limitReached = true;
+			break;
+		}
+		next.push(tag);
 	}
-	if (!props.allowDuplicates && model.value.includes(tag)) {
+	// Keep what the user typed when the limit stops it, so the text isn't lost.
+	if (!limitReached) {
 		draft.value = '';
-		return;
 	}
-	model.value = [...model.value, tag];
-	draft.value = '';
+	if (next.length !== model.value.length) {
+		model.value = next;
+	}
 }
 
 function removeTag(index: number): void {
@@ -143,7 +183,7 @@ function onInput(event: Event): void {
 	const delimiter = props.delimiters.find((item) => item && value.includes(item));
 	if (delimiter) {
 		const parts = value.split(delimiter);
-		parts.slice(0, -1).forEach((part) => addTag(part));
+		addTags(parts.slice(0, -1));
 		draft.value = parts.at(-1) || '';
 		return;
 	}

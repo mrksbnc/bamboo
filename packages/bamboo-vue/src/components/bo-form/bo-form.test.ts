@@ -1,6 +1,7 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
 import { h } from 'vue';
+import { BoInputOtp } from '../bo-input-otp';
 import BoFormField from './bo-form-field.vue';
 import BoForm from './bo-form.vue';
 
@@ -46,5 +47,17 @@ describe('BoFormField', () => {
 		expect(input.attributes('id')).toMatch(/^form-field-.+-control$/);
 		expect(input.attributes('aria-describedby')).toMatch(/-error$/);
 		expect(input.attributes('aria-invalid')).toBe('true');
+	});
+
+	it('points the label at the first cell of an input OTP', async () => {
+		const wrapper = mount(BoFormField, {
+			props: { label: 'Code', error: 'Wrong.' },
+			slots: {
+				default: (slotProps: { id: string }) => h(BoInputOtp, { id: slotProps.id, length: 2 }),
+			},
+		});
+		const label = wrapper.find('label');
+		expect(label.attributes('for')).toBe(wrapper.find('input').attributes('id'));
+		expect(label.classes()).toContain('bo-form-field__label--invalid');
 	});
 });

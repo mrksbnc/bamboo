@@ -1,41 +1,37 @@
 @layer components {
 	.bo-number-field {
-		@apply flex w-full flex-col gap-2;
-	}
-
-	.bo-number-field__label-container {
-		@apply flex items-center justify-between;
-	}
-
-	.bo-number-field__label {
-		@apply text-sm font-medium text-neutral-900;
-	}
-
-	.dark .bo-number-field__label {
-		@apply text-neutral-100;
-	}
-
-	.bo-number-field__required {
-		@apply ms-1 text-red-600;
+		@apply flex w-full min-w-0 flex-col gap-2;
 	}
 
 	.bo-number-field__container {
-		@apply flex h-9 w-full items-center overflow-hidden rounded-md border bg-transparent shadow-xs transition-[color,box-shadow];
-		@apply border-neutral-300;
+		@apply flex h-9 w-full min-w-0 items-center overflow-hidden rounded-bo-md border border-bo-input bg-transparent text-bo-foreground shadow-xs transition-[color,box-shadow] outline-none;
+		@apply dark:bg-bo-input/30;
 	}
 
 	.bo-number-field__container:focus-within {
-		@apply border-blue-500;
-		@apply ring-3 ring-blue-500/30;
+		@apply border-bo-ring ring-[3px] ring-bo-ring/50;
 	}
 
-	.dark .bo-number-field__container:focus-within {
-		@apply border-blue-400;
-		@apply ring-3 ring-blue-400/30;
+	.bo-number-field__container--invalid {
+		@apply border-bo-destructive ring-bo-destructive/20 dark:ring-bo-destructive/40;
+	}
+
+	.bo-number-field__container--invalid:focus-within {
+		@apply border-bo-destructive ring-bo-destructive/20 dark:ring-bo-destructive/40;
+	}
+
+	.bo-number-field__container--disabled {
+		@apply pointer-events-none cursor-not-allowed opacity-50;
 	}
 
 	.bo-number-field__input {
-		@apply min-w-0 flex-1 border-none bg-transparent px-3 py-1 text-base text-neutral-900 outline-none md:text-sm;
+		@apply h-full min-w-0 flex-1 border-none bg-transparent px-3 py-1 text-base text-bo-foreground tabular-nums outline-none md:text-sm;
+		@apply selection:bg-bo-primary selection:text-bo-primary-foreground;
+		-moz-appearance: textfield;
+	}
+
+	.bo-number-field__input::placeholder {
+		@apply text-bo-muted-foreground;
 	}
 
 	.bo-number-field__input::-webkit-inner-spin-button,
@@ -44,54 +40,39 @@
 	}
 
 	.bo-number-field__buttons {
-		@apply flex h-full;
+		@apply flex h-full shrink-0;
 	}
 
 	.bo-number-field__button {
-		@apply flex w-10 items-center justify-center border-s-1 border-neutral-300 text-lg leading-none text-neutral-500 transition-colors;
+		@apply flex h-full w-9 items-center justify-center border-s border-bo-input text-bo-muted-foreground transition-colors outline-none;
+	}
+
+	.bo-number-field__button .bo-icon {
+		@apply size-4;
 	}
 
 	.bo-number-field__button:hover:not(:disabled) {
-		@apply bg-neutral-100 text-neutral-900;
+		@apply bg-bo-accent text-bo-accent-foreground dark:bg-bo-input/50;
+	}
+
+	.bo-number-field__button:focus-visible {
+		@apply bg-bo-accent text-bo-accent-foreground;
 	}
 
 	.bo-number-field__button:disabled {
-		@apply cursor-not-allowed opacity-40;
+		@apply cursor-not-allowed opacity-50;
 	}
 
 	.bo-number-field__helpers {
-		@apply flex flex-col gap-1 text-sm;
+		@apply flex flex-col gap-1;
 	}
 
 	.bo-number-field__description,
 	.bo-number-field__hint {
-		@apply text-neutral-500;
+		@apply text-sm text-bo-muted-foreground;
 	}
 
 	.bo-number-field__error {
-		@apply text-red-600;
-	}
-
-	.dark .bo-number-field__label,
-	.dark .bo-number-field__input {
-		@apply text-neutral-100;
-	}
-
-	.dark .bo-number-field__container,
-	.dark .bo-number-field__button {
-		@apply border-neutral-700;
-	}
-
-	.dark .bo-number-field__button:hover:not(:disabled) {
-		@apply bg-neutral-800 text-neutral-100;
-	}
-
-	.dark .bo-number-field__description,
-	.dark .bo-number-field__hint {
-		@apply text-neutral-400;
-	}
-
-	.dark .bo-number-field__error {
-		@apply text-red-400;
+		@apply text-sm text-bo-destructive;
 	}
 }

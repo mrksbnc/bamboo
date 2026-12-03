@@ -5,6 +5,7 @@ export const LABEL_MANIFEST = {
 	styles: {
 		base: 'bo-label',
 		required: 'bo-label__required',
+		requiredAfterContent: 'bo-label__required--after-content',
 		disabled: 'bo-label--disabled',
 		size: {
 			sm: 'bo-label--sm',
