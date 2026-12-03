@@ -1,13 +1,7 @@
 {
 	"$schema": "./node_modules/turbo/schema.json",
 	"concurrency": "100%",
-	"globalDependencies": [
-		"tsconfig.json",
-		"turbo.json",
-		".prettierrc.yaml",
-		".oxlintrc.json",
-		".oxfmtrc.json"
-	],
+	"globalDependencies": ["tsconfig.json", "turbo.json", ".oxlintrc.json", ".oxfmtrc.json"],
 	"globalEnv": ["NODE_ENV", "VP_BASE"],
 	"tasks": {
 		"build": {
@@ -30,13 +24,20 @@
 		},
 		"test": {
 			"dependsOn": ["^build"],
-			"inputs": ["src/**", "**/*.test.ts", "vitest.config.ts"],
+			"inputs": [
+				"src/**",
+				"visual/**",
+				"package.json",
+				"tsconfig*.json",
+				"vite.config.ts",
+				"vitest.config.ts"
+			],
 			"outputs": ["coverage/**"],
 			"outputLogs": "new-only"
 		},
 		"type-check": {
 			"dependsOn": ["^build"],
-			"inputs": ["src/**", "tsconfig*.json", "package.json"],
+			"inputs": ["src/**", "tsconfig*.json", "package.json", "*.config.ts"],
 			"outputLogs": "new-only"
 		},
 		"purge": {
