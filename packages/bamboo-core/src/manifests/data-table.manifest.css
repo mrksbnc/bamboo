@@ -1,0 +1,29 @@
+@layer components {
+	.bo-data-table {
+		@apply flex w-full min-w-0 flex-col gap-4;
+	}
+
+	.bo-data-table__toolbar {
+		@apply flex flex-wrap items-center gap-2;
+	}
+
+	.bo-data-table__search {
+		@apply w-full max-w-sm;
+	}
+
+	.bo-data-table__columns {
+		@apply ms-auto;
+	}
+
+	.bo-data-table__footer {
+		@apply flex flex-wrap items-center justify-end gap-2;
+	}
+
+	.bo-data-table__status {
+		@apply flex-1 text-sm text-bo-muted-foreground;
+	}
+
+	.bo-data-table__page {
+		@apply text-sm font-medium;
+	}
+}

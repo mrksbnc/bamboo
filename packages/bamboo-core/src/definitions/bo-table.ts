@@ -12,6 +12,11 @@ export type BoTableSortDirection = 'asc' | 'desc';
 /** The value that identifies a row for selection. */
 export type BoTableRowKey = string | number;
 
+/** The row property that holds the key of a row, or a function that returns the key. */
+export type BoTableRowKeySource =
+	| string
+	| ((row: Record<string, unknown>, index: number) => BoTableRowKey);
+
 /** The sorted column and its direction. */
 export interface BoTableSort {
 	/** The `key` of the sorted column. */
@@ -120,10 +125,10 @@ export interface BoTableProps {
 	 */
 	selectable?: boolean;
 	/**
-	 * The row property that identifies a row in `selected`. If you don't set it, the table
-	 * uses the row's index in `rows`.
+	 * The row property that identifies a row in `selected`, or a function that returns the key
+	 * of a row. If you don't set it, the table uses the row's index in `rows`.
 	 */
-	rowKey?: string;
+	rowKey?: BoTableRowKeySource;
 	/** The keys of the selected rows. Bind it with `v-model:selected`. */
 	selected?: BoTableRowKey[];
 	/** The sorted column and direction. Bind it with `v-model:sort`. */

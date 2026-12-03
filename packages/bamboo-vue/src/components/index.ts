@@ -69,3 +69,4 @@ export * from './bo-field/index.js';
 export * from './bo-input-group/index.js';
 export * from './bo-command/index.js';
 export * from './bo-combobox/index.js';
+export * from './bo-data-table/index.js';

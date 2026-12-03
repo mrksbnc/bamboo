@@ -281,6 +281,7 @@ export {
 	type BoTableAction,
 	type BoTableProps,
 	type BoTableRowKey,
+	type BoTableRowKeySource,
 	type BoTableSort,
 	type BoTableSortDirection,
 	type BoTableStyleManifest,
@@ -322,6 +323,7 @@ export * from './bo-field.js';
 export * from './bo-input-group.js';
 export * from './bo-command.js';
 export * from './bo-combobox.js';
+export * from './bo-data-table.js';
 
 // # component-types
 export {

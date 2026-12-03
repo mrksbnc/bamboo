@@ -1,0 +1,245 @@
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">search, columns, selection, sorting, pages</h2>
+  <div class="flex flex-wrap items-start gap-4 flex-col">
+    <div id="data-table-v-0" data-testid="data-testid-data-table-v-1" data-slot="data-table" class="bo-data-table w-full">
+      <div data-slot="data-table-toolbar" class="bo-data-table__toolbar">
+        <div class="bo-data-table__search">
+          <div class="bo-input bo-input--full-width">
+            <!--v-if-->
+            <div class="bo-input__container">
+              <!--v-if--><input id="data-table-v-0-search" data-testid="data-testid-input-v-2" type="search" placeholder="Search" class="bo-input__field" aria-label="Search">
+              <!--v-if-->
+            </div>
+            <!--v-if-->
+          </div>
+        </div>
+        <div id="data-table-v-0-columns" data-testid="data-testid-dropdown-v-3" class="bo-dropdown bo-data-table__columns"><button id="v-4-trigger" type="button" class="bo-dropdown__trigger" aria-haspopup="menu" aria-expanded="false">Columns <span id="icon-v-5" data-testid="data-testid-icon-v-6" class="bo-icon bo-icon--inherit bo-icon--sm" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-chevron-down"><polyline points="6 9 12 15 18 9"></polyline></svg></span></button>
+          <!--v-if-->
+        </div>
+      </div>
+      <div id="data-table-v-0-table" data-testid="data-testid-table-v-7" role="table" class="bo-table bo-table--outlined" style="grid-template-columns: max-content auto auto auto max-content;" aria-label="Payments" aria-rowcount="5" aria-colcount="5">
+        <!--v-if-->
+        <div role="rowgroup" class="bo-table__head">
+          <div role="row" aria-rowindex="1" class="bo-table__row">
+            <div role="columnheader" aria-colindex="1" class="bo-table__header bo-table__cell--select">
+              <div class="bo-checkbox"><label for="checkbox-v-8" class="bo-checkbox__container"><input id="checkbox-v-8" data-testid="data-testid-checkbox-v-9" type="checkbox" class="bo-checkbox__input" aria-label="Select all rows" data-state="indeterminate"><span class="bo-checkbox__box--default" data-state="indeterminate" aria-hidden="true"><span id="icon-v-10" data-testid="data-testid-icon-v-11" class="bo-icon bo-icon--current bo-icon--default bo-checkbox__icon--default" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-minus"><line x1="5" y1="12" x2="19" y2="12"></line></svg></span></span>
+                  <!--v-if-->
+                </label>
+                <!--v-if-->
+              </div>
+            </div>
+            <div role="columnheader" aria-colindex="2" class="bo-table__header bo-table__cell--start">Status</div>
+            <div role="columnheader" aria-colindex="3" class="bo-table__header bo-table__cell--start"><button type="button" class="bo-table__sort">Email <svg class="bo-table__sort-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m7 15 5 5 5-5"></path>
+                  <path d="m7 9 5-5 5 5"></path>
+                </svg></button></div>
+            <div role="columnheader" aria-colindex="4" aria-sort="descending" class="bo-table__header bo-table__cell--end"><button type="button" class="bo-table__sort">Amount <svg class="bo-table__sort-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 5v14"></path>
+                  <path d="m19 12-7 7-7-7"></path>
+                </svg></button></div>
+            <div role="columnheader" aria-colindex="5" class="bo-table__header bo-table__cell--action"></div>
+          </div>
+        </div>
+        <div role="rowgroup" class="bo-table__body">
+          <div role="row" aria-rowindex="2" class="bo-table__row">
+            <div role="cell" class="bo-table__cell bo-table__cell--select">
+              <div class="bo-checkbox"><label for="checkbox-v-12" class="bo-checkbox__container"><input id="checkbox-v-12" data-testid="data-testid-checkbox-v-13" type="checkbox" class="bo-checkbox__input" aria-label="Select row 1" data-state="unchecked"><span class="bo-checkbox__box--default" data-state="unchecked" aria-hidden="true"><!--v-if--></span>
+                  <!--v-if-->
+                </label>
+                <!--v-if-->
+              </div>
+            </div>
+            <div role="cell" class="bo-table__cell bo-table__cell--start"><span class="capitalize">success</span></div>
+            <div role="cell" class="bo-table__cell bo-table__cell--start"><span class="bo-table__value">silas@example.com</span></div>
+            <div role="cell" class="bo-table__cell bo-table__cell--end"><span class="bo-table__value">874</span></div>
+            <div role="cell" class="bo-table__cell bo-table__cell--action">
+              <div class="bo-table__actions"><button id="button-v-14" data-testid="data-testid-button-v-15" type="button" class="bo-button bo-button--icon-only-sm bo-button--shape-default bo-button--ghost-secondary bo-button--cursor-default" aria-label="Open menu">
+                  <!--v-if--><span id="icon-v-16" data-testid="data-testid-icon-v-17" class="bo-icon bo-icon--current bo-icon--sm bo-button__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-more-horizontal"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg></span>
+                  <!--v-if-->
+                </button></div>
+            </div>
+          </div>
+          <div role="row" aria-rowindex="3" data-state="selected" class="bo-table__row">
+            <div role="cell" class="bo-table__cell bo-table__cell--select">
+              <div class="bo-checkbox"><label for="checkbox-v-18" class="bo-checkbox__container"><input id="checkbox-v-18" data-testid="data-testid-checkbox-v-19" type="checkbox" checked="" class="bo-checkbox__input" aria-label="Select row 2" data-state="checked"><span class="bo-checkbox__box--default" data-state="checked" aria-hidden="true"><span id="icon-v-20" data-testid="data-testid-icon-v-21" class="bo-icon bo-icon--current bo-icon--default bo-checkbox__icon--default" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-check"><polyline points="20 6 9 17 4 12"></polyline></svg></span></span>
+                  <!--v-if-->
+                </label>
+                <!--v-if-->
+              </div>
+            </div>
+            <div role="cell" class="bo-table__cell bo-table__cell--start"><span class="capitalize">processing</span></div>
+            <div role="cell" class="bo-table__cell bo-table__cell--start"><span class="bo-table__value">monserrat@example.com</span></div>
+            <div role="cell" class="bo-table__cell bo-table__cell--end"><span class="bo-table__value">837</span></div>
+            <div role="cell" class="bo-table__cell bo-table__cell--action">
+              <div class="bo-table__actions"><button id="button-v-22" data-testid="data-testid-button-v-23" type="button" class="bo-button bo-button--icon-only-sm bo-button--shape-default bo-button--ghost-secondary bo-button--cursor-default" aria-label="Open menu">
+                  <!--v-if--><span id="icon-v-24" data-testid="data-testid-icon-v-25" class="bo-icon bo-icon--current bo-icon--sm bo-button__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-more-horizontal"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg></span>
+                  <!--v-if-->
+                </button></div>
+            </div>
+          </div>
+          <div role="row" aria-rowindex="4" class="bo-table__row">
+            <div role="cell" class="bo-table__cell bo-table__cell--select">
+              <div class="bo-checkbox"><label for="checkbox-v-26" class="bo-checkbox__container"><input id="checkbox-v-26" data-testid="data-testid-checkbox-v-27" type="checkbox" class="bo-checkbox__input" aria-label="Select row 3" data-state="unchecked"><span class="bo-checkbox__box--default" data-state="unchecked" aria-hidden="true"><!--v-if--></span>
+                  <!--v-if-->
+                </label>
+                <!--v-if-->
+              </div>
+            </div>
+            <div role="cell" class="bo-table__cell bo-table__cell--start"><span class="capitalize">failed</span></div>
+            <div role="cell" class="bo-table__cell bo-table__cell--start"><span class="bo-table__value">carmella@example.com</span></div>
+            <div role="cell" class="bo-table__cell bo-table__cell--end"><span class="bo-table__value">721</span></div>
+            <div role="cell" class="bo-table__cell bo-table__cell--action">
+              <div class="bo-table__actions"><button id="button-v-28" data-testid="data-testid-button-v-29" type="button" class="bo-button bo-button--icon-only-sm bo-button--shape-default bo-button--ghost-secondary bo-button--cursor-default" aria-label="Open menu">
+                  <!--v-if--><span id="icon-v-30" data-testid="data-testid-icon-v-31" class="bo-icon bo-icon--current bo-icon--sm bo-button__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-more-horizontal"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg></span>
+                  <!--v-if-->
+                </button></div>
+            </div>
+          </div>
+          <div role="row" aria-rowindex="5" class="bo-table__row">
+            <div role="cell" class="bo-table__cell bo-table__cell--select">
+              <div class="bo-checkbox"><label for="checkbox-v-32" class="bo-checkbox__container"><input id="checkbox-v-32" data-testid="data-testid-checkbox-v-33" type="checkbox" class="bo-checkbox__input" aria-label="Select row 4" data-state="unchecked"><span class="bo-checkbox__box--default" data-state="unchecked" aria-hidden="true"><!--v-if--></span>
+                  <!--v-if-->
+                </label>
+                <!--v-if-->
+              </div>
+            </div>
+            <div role="cell" class="bo-table__cell bo-table__cell--start"><span class="capitalize">success</span></div>
+            <div role="cell" class="bo-table__cell bo-table__cell--start"><span class="bo-table__value">ken@example.com</span></div>
+            <div role="cell" class="bo-table__cell bo-table__cell--end"><span class="bo-table__value">316</span></div>
+            <div role="cell" class="bo-table__cell bo-table__cell--action">
+              <div class="bo-table__actions"><button id="button-v-34" data-testid="data-testid-button-v-35" type="button" class="bo-button bo-button--icon-only-sm bo-button--shape-default bo-button--ghost-secondary bo-button--cursor-default" aria-label="Open menu">
+                  <!--v-if--><span id="icon-v-36" data-testid="data-testid-icon-v-37" class="bo-icon bo-icon--current bo-icon--sm bo-button__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-more-horizontal"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg></span>
+                  <!--v-if-->
+                </button></div>
+            </div>
+          </div>
+        </div>
+        <!--v-if-->
+      </div>
+      <div data-slot="data-table-footer" class="bo-data-table__footer">
+        <div class="bo-data-table__status" role="status">1 of 6 row(s) selected.</div><span class="bo-data-table__page" aria-live="polite">Page 1 of 2</span><button id="button-v-38" data-testid="data-testid-button-v-39" type="button" disabled="" class="bo-button bo-button--sm bo-button--shape-default bo-button--outline-secondary bo-button--cursor-disabled" aria-disabled="true">
+          <!--v-if-->
+          <!--v-if-->Previous
+          <!--v-if-->
+        </button><button id="button-v-40" data-testid="data-testid-button-v-41" type="button" class="bo-button bo-button--sm bo-button--shape-default bo-button--outline-secondary bo-button--cursor-default">
+          <!--v-if-->
+          <!--v-if-->Next
+          <!--v-if-->
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">second page, hidden column, toolbar slot</h2>
+  <div class="flex flex-wrap items-start gap-4 flex-col">
+    <div id="data-table-v-42" data-testid="data-testid-data-table-v-43" data-slot="data-table" class="bo-data-table w-full">
+      <div data-slot="data-table-toolbar" class="bo-data-table__toolbar">
+        <div class="bo-data-table__search">
+          <div class="bo-input bo-input--full-width">
+            <!--v-if-->
+            <div class="bo-input__container">
+              <!--v-if--><input id="data-table-v-42-search" data-testid="data-testid-input-v-44" type="search" placeholder="Search" class="bo-input__field" aria-label="Search">
+              <!--v-if-->
+            </div>
+            <!--v-if-->
+          </div>
+        </div><button id="button-v-45" data-testid="data-testid-button-v-46" type="button" class="bo-button bo-button--default bo-button--shape-default bo-button--outline-secondary bo-button--cursor-default">
+          <!--v-if-->
+          <!--v-if-->Export
+          <!--v-if-->
+        </button>
+        <div id="data-table-v-42-columns" data-testid="data-testid-dropdown-v-47" class="bo-dropdown bo-data-table__columns"><button id="v-48-trigger" type="button" class="bo-dropdown__trigger" aria-haspopup="menu" aria-expanded="false">Columns <span id="icon-v-49" data-testid="data-testid-icon-v-50" class="bo-icon bo-icon--inherit bo-icon--sm" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-chevron-down"><polyline points="6 9 12 15 18 9"></polyline></svg></span></button>
+          <!--v-if-->
+        </div>
+      </div>
+      <div id="data-table-v-42-table" data-testid="data-testid-table-v-51" role="table" class="bo-table bo-table--outlined" style="grid-template-columns: auto auto;" aria-label="More payments" aria-rowcount="3" aria-colcount="2">
+        <!--v-if-->
+        <div role="rowgroup" class="bo-table__head">
+          <div role="row" aria-rowindex="1" class="bo-table__row">
+            <!--v-if-->
+            <div role="columnheader" aria-colindex="1" class="bo-table__header bo-table__cell--start">Status</div>
+            <div role="columnheader" aria-colindex="2" class="bo-table__header bo-table__cell--start"><button type="button" class="bo-table__sort">Email <svg class="bo-table__sort-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m7 15 5 5 5-5"></path>
+                  <path d="m7 9 5-5 5 5"></path>
+                </svg></button></div>
+            <!--v-if-->
+          </div>
+        </div>
+        <div role="rowgroup" class="bo-table__body">
+          <div role="row" aria-rowindex="2" class="bo-table__row">
+            <!--v-if-->
+            <div role="cell" class="bo-table__cell bo-table__cell--start"><span class="bo-table__value">failed</span></div>
+            <div role="cell" class="bo-table__cell bo-table__cell--start"><span class="bo-table__value">carmella@example.com</span></div>
+            <!--v-if-->
+          </div>
+          <div role="row" aria-rowindex="3" class="bo-table__row">
+            <!--v-if-->
+            <div role="cell" class="bo-table__cell bo-table__cell--start"><span class="bo-table__value">pending</span></div>
+            <div role="cell" class="bo-table__cell bo-table__cell--start"><span class="bo-table__value">nora@example.com</span></div>
+            <!--v-if-->
+          </div>
+        </div>
+        <!--v-if-->
+      </div>
+      <div data-slot="data-table-footer" class="bo-data-table__footer">
+        <div class="bo-data-table__status" role="status">
+          <!--v-if-->
+        </div><span class="bo-data-table__page" aria-live="polite">Page 2 of 2</span><button id="button-v-52" data-testid="data-testid-button-v-53" type="button" class="bo-button bo-button--sm bo-button--shape-default bo-button--outline-secondary bo-button--cursor-default">
+          <!--v-if-->
+          <!--v-if-->Previous
+          <!--v-if-->
+        </button><button id="button-v-54" data-testid="data-testid-button-v-55" type="button" disabled="" class="bo-button bo-button--sm bo-button--shape-default bo-button--outline-secondary bo-button--cursor-disabled" aria-disabled="true">
+          <!--v-if-->
+          <!--v-if-->Next
+          <!--v-if-->
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">no results, no pages</h2>
+  <div class="flex flex-wrap items-start gap-4 flex-col">
+    <div id="data-table-v-56" data-testid="data-testid-data-table-v-57" data-slot="data-table" class="bo-data-table w-full">
+      <div data-slot="data-table-toolbar" class="bo-data-table__toolbar">
+        <div class="bo-data-table__search">
+          <div class="bo-input bo-input--full-width">
+            <!--v-if-->
+            <div class="bo-input__container">
+              <!--v-if--><input id="data-table-v-56-search" data-testid="data-testid-input-v-58" type="search" placeholder="Search" class="bo-input__field" aria-label="Search">
+              <!--v-if-->
+            </div>
+            <!--v-if-->
+          </div>
+        </div>
+        <!--v-if-->
+      </div>
+      <div id="data-table-v-56-table" data-testid="data-testid-table-v-59" role="table" class="bo-table bo-table--outlined" style="grid-template-columns: auto auto auto;" aria-label="No payments" aria-rowcount="2" aria-colcount="3">
+        <!--v-if-->
+        <div role="rowgroup" class="bo-table__head">
+          <div role="row" aria-rowindex="1" class="bo-table__row">
+            <!--v-if-->
+            <div role="columnheader" aria-colindex="1" class="bo-table__header bo-table__cell--start">Status</div>
+            <div role="columnheader" aria-colindex="2" class="bo-table__header bo-table__cell--start"><button type="button" class="bo-table__sort">Email <svg class="bo-table__sort-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m7 15 5 5 5-5"></path>
+                  <path d="m7 9 5-5 5 5"></path>
+                </svg></button></div>
+            <div role="columnheader" aria-colindex="3" class="bo-table__header bo-table__cell--end"><button type="button" class="bo-table__sort">Amount <svg class="bo-table__sort-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m7 15 5 5 5-5"></path>
+                  <path d="m7 9 5-5 5 5"></path>
+                </svg></button></div>
+            <!--v-if-->
+          </div>
+        </div>
+        <div role="rowgroup" class="bo-table__body">
+          <div role="row" aria-rowindex="2" class="bo-table__row">
+            <div role="cell" aria-colspan="3" class="bo-table__cell bo-table__empty">No results.</div>
+          </div>
+        </div>
+        <!--v-if-->
+      </div>
+      <!--v-if-->
+    </div>
+  </div>
+</section>

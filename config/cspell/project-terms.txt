@@ -342,3 +342,4 @@ budapest
 debrecen
 vienna
 multiselectable
+hideable

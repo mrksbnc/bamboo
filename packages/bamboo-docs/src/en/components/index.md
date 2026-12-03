@@ -32,6 +32,7 @@ The following component families are currently exported by `@mrksbnc/bamboo-vue`
 | [`bo-combobox`](./combobox)               | Select with a search field, for one or several values.         |
 | [`bo-command`](./command)                 | Searchable list of commands, inline or in a dialog.            |
 | [`bo-context-menu`](./context-menu)       | Pointer and keyboard context menu.                             |
+| [`bo-data-table`](./data-table)           | Search, sort, select and paginate rows of data.                |
 | [`bo-date-picker`](./date-picker)         | Single date, range calendar, and range picker primitives.      |
 | [`bo-dialog`](./dialog)                   | Modal dialog surface.                                          |
 | [`bo-drawer`](./drawer)                   | Panel that slides in from any edge, bottom by default.         |
