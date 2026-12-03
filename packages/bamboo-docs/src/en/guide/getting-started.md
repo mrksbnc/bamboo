@@ -109,6 +109,21 @@ createApp(App).use(BambooVue).mount('#app');
 
 The plugin registers every `Bo*` component and provides the shared state that `useToast`, `useDrawer`, and `useModal` use. It doesn't add a router or change your application styles.
 
+### Ship only the icons you use
+
+The main entry contains every icon, so that any icon name works without setup. The icons are most of its size. If you use only some of them, import the components from the `slim` entry instead, and register the icons that you need:
+
+```ts [main.ts]
+import { registerIcons } from '@mrksbnc/bamboo-vue/slim';
+import { iconDownload, iconSettings } from '@mrksbnc/bamboo-vue/icons';
+
+registerIcons({ download: iconDownload, settings: iconSettings });
+```
+
+The `slim` entry has the same exports as the main entry. The icons that the components themselves render, such as the chevron of a select, are always available. An icon that you didn't register renders nothing.
+
+Import from one entry only. Each entry has its own plugin state and icons, so a component from one doesn't see what you registered in the other.
+
 ## Build a first form
 
 Use labels, a `form` element, and an explicit submit button. When you set `label` and `error`, Bamboo connects them to the native control for assistive technologies.

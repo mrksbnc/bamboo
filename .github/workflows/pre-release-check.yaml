@@ -45,6 +45,9 @@ jobs:
           test -f dist/index.umd.cjs || (echo "Missing index.umd.cjs" && exit 1)
           test -f dist/index.d.ts || (echo "Missing index.d.ts" && exit 1)
           test -f dist/lib.css || (echo "Missing lib.css" && exit 1)
+          test -f dist/slim.es.js || (echo "Missing slim.es.js" && exit 1)
+          test -f dist/slim.d.ts || (echo "Missing slim.d.ts" && exit 1)
+          test -f dist/icons.es.js || (echo "Missing icons.es.js" && exit 1)
           test -f dist/theme.css || (echo "Missing theme.css" && exit 1)
           echo "✓ All required files present"
 

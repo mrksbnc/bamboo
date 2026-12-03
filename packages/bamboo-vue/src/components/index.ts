@@ -12,7 +12,7 @@ export { BoCard } from './bo-card/index.js';
 export { BoCheckbox } from './bo-checkbox/index.js';
 export { BoDialog } from './bo-dialog/index.js';
 export { BoEmpty } from './bo-empty/index.js';
-export { BoIcon } from './bo-icon/index.js';
+export { BoIcon, registerIcons } from './bo-icon/index.js';
 export { BoInput } from './bo-input/index.js';
 export { BoLabel } from './bo-label/index.js';
 export { BoFileInput } from './bo-file-input/index.js';
