@@ -39,8 +39,8 @@ const loopExample = `<bo-carousel v-model="compactSlide" loop aria-label="Releas
 <ExampleFrame :code="loopExample">
   <div class="w-full max-w-xl">
     <bo-carousel v-model="compactSlide" loop aria-label="Release highlights">
-      <template #item-0><div class="rounded-md border p-8 text-center">Faster builds</div></template>
-      <template #item-1><div class="rounded-md border p-8 text-center">New integrations</div></template>
+      <template #item-0><div class="rounded-md border border-bo-border p-8 text-center">Faster builds</div></template>
+      <template #item-1><div class="rounded-md border border-bo-border p-8 text-center">New integrations</div></template>
     </bo-carousel>
   </div>
 </ExampleFrame>

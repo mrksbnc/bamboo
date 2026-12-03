@@ -185,7 +185,7 @@ The Bamboo icon set includes the following icons:
     <input v-model="searchString" class="rounded-md border border-neutral-700 px-2 py-1" type="text" placeholder="Search icons" />
   </div>
   <div class="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-2">
-    <div v-for="icon in filteredIconNames" :key="icon" class="flex flex-col gap-2 items-center border rounded-md px-4 pt-4">
+    <div v-for="icon in filteredIconNames" :key="icon" class="flex flex-col gap-2 items-center border border-bo-border rounded-md px-4 pt-4">
       <bo-icon :icon="icon" size="xl"/>
       <p class="font-semibold text-xs cursor-default">{{ icon }}</p>
     </div>
