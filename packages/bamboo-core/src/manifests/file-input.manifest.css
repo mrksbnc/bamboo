@@ -22,13 +22,13 @@
 		@apply sr-only;
 	}
 	.bo-file-input__trigger {
-		@apply flex min-h-16 w-full cursor-pointer items-center gap-3 rounded-bo-md border border-dashed border-bo-input bg-transparent px-4 py-3 text-start shadow-xs transition-[color,box-shadow] hover:bg-bo-accent/50 dark:bg-bo-input/30 dark:hover:bg-bo-input/50;
+		@apply flex min-h-16 w-full cursor-pointer items-center gap-3 rounded-bo-md border border-dashed border-bo-input bg-transparent px-4 py-3 text-start shadow-xs transition-[color,background-color,border-color] hover:bg-bo-accent/50 dark:bg-bo-input/30 dark:hover:bg-bo-input/50;
 	}
 	.bo-file-input__input:focus-visible + .bo-file-input__trigger {
-		@apply border-bo-ring ring-[3px] ring-bo-ring/50;
+		@apply border-bo-ring outline-2 -outline-offset-1 outline-bo-ring;
 	}
 	.bo-file-input__input[aria-invalid='true'] + .bo-file-input__trigger {
-		@apply border-bo-destructive ring-bo-destructive/20 dark:ring-bo-destructive/40;
+		@apply border-bo-destructive outline-bo-destructive;
 	}
 	.bo-file-input__trigger[data-disabled='true'] {
 		@apply pointer-events-none cursor-not-allowed opacity-50;
@@ -58,7 +58,7 @@
 		@apply min-w-0 flex-1 truncate;
 	}
 	.bo-file-input__remove {
-		@apply inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-bo-md text-bo-muted-foreground transition-[color,box-shadow] outline-none hover:bg-bo-destructive/10 hover:text-bo-destructive focus-visible:ring-[3px] focus-visible:ring-bo-ring/50 dark:hover:bg-bo-destructive/20;
+		@apply inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-bo-md text-bo-muted-foreground transition-[color,background-color,border-color] hover:bg-bo-destructive/10 hover:text-bo-destructive focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bo-ring dark:hover:bg-bo-destructive/20;
 	}
 	.bo-file-input__remove .bo-icon {
 		@apply size-4;

@@ -4,13 +4,8 @@
 	}
 
 	.bo-tooltip {
-		@apply fixed z-50 inline-flex w-fit max-w-xs items-center gap-1.5 rounded-md border border-neutral-700/60 bg-neutral-950/90 px-3 py-1.5 text-xs font-medium text-white shadow-md text-balance;
+		@apply fixed z-50 w-fit max-w-xs rounded-bo-md bg-bo-foreground px-3 py-1.5 text-xs text-balance text-bo-background;
 		@apply animate-in fade-in-0 zoom-in-95;
-		@apply bg-neutral-900;
-	}
-
-	.dark .bo-tooltip {
-		@apply border-neutral-600/60 bg-neutral-800/95;
 	}
 
 	.bo-tooltip--top {
@@ -62,11 +57,7 @@
 	}
 
 	.bo-tooltip__arrow {
-		@apply absolute size-2.5 rotate-45 rounded-[2px] border-0 bg-neutral-900;
-	}
-
-	.dark .bo-tooltip__arrow {
-		@apply border-0 bg-neutral-800;
+		@apply absolute size-2.5 rotate-45 rounded-[2px] bg-bo-foreground;
 	}
 
 	.bo-tooltip__arrow--top {

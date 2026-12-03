@@ -1,23 +1,18 @@
 @layer components {
 	.bo-progress__track {
-		@apply relative w-full overflow-hidden rounded-full;
-		@apply bg-neutral-200;
-	}
-
-	.dark .bo-progress__track {
-		@apply bg-neutral-700;
+		@apply relative w-full overflow-hidden rounded-full bg-bo-primary/20;
 	}
 
 	.bo-progress__track--sm {
-		@apply h-2;
+		@apply h-1.5;
 	}
 
 	.bo-progress__track--default {
-		@apply h-3;
+		@apply h-2;
 	}
 
 	.bo-progress__track--lg {
-		@apply h-4;
+		@apply h-3;
 	}
 
 	.bo-progress__indicator {
@@ -26,50 +21,43 @@
 	}
 
 	.bo-progress__indicator--primary {
-		@apply bg-blue-600;
-	}
-
-	.dark .bo-progress__indicator--primary {
-		@apply bg-blue-500;
+		@apply bg-bo-primary;
 	}
 
 	.bo-progress__indicator--secondary {
-		@apply bg-neutral-600;
-	}
-
-	.dark .bo-progress__indicator--secondary {
-		@apply bg-neutral-400;
+		@apply bg-bo-muted-foreground;
 	}
 
 	.bo-progress__indicator--destructive {
-		@apply bg-red-600;
-	}
-
-	.dark .bo-progress__indicator--destructive {
-		@apply bg-red-500;
+		@apply bg-bo-destructive;
 	}
 
 	.bo-progress__indicator--warning {
-		@apply bg-yellow-500;
-	}
-
-	.dark .bo-progress__indicator--warning {
-		@apply bg-yellow-400;
+		@apply bg-bo-warning;
 	}
 
 	.bo-progress__indicator--success {
-		@apply bg-green-600;
+		@apply bg-bo-success;
 	}
 
-	.dark .bo-progress__indicator--success {
-		@apply bg-green-500;
+	/* The track is a tint of the indicator. */
+	.bo-progress__track:has(> .bo-progress__indicator--secondary) {
+		@apply bg-bo-muted-foreground/20;
+	}
+
+	.bo-progress__track:has(> .bo-progress__indicator--destructive) {
+		@apply bg-bo-destructive/20;
+	}
+
+	.bo-progress__track:has(> .bo-progress__indicator--warning) {
+		@apply bg-bo-warning/20;
+	}
+
+	.bo-progress__track:has(> .bo-progress__indicator--success) {
+		@apply bg-bo-success/20;
 	}
 
 	.bo-progress__label {
-		@apply mb-1.5 flex items-center gap-2 text-sm text-neutral-700;
-	}
-
-	.dark .bo-progress__label {
-		@apply text-neutral-300;
+		@apply mb-1.5 flex items-center gap-2 text-sm text-bo-foreground;
 	}
 }

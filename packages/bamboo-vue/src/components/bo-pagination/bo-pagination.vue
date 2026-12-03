@@ -9,18 +9,23 @@
 		<ul :class="PAGINATION_MANIFEST.styles.list">
 			<li :class="PAGINATION_MANIFEST.styles.item">
 				<button
-					:class="PAGINATION_MANIFEST.styles.button"
+					:class="[PAGINATION_MANIFEST.styles.button, PAGINATION_MANIFEST.styles.buttonPrevious]"
 					:disabled="disabled || page <= 1"
 					:aria-label="'Previous page'"
 					@click="onPrev"
 				>
-					<bo-icon icon="chevron_left" size="sm" variant="inherit" />
+					<slot name="previous">
+						<bo-icon icon="chevron_left" size="sm" variant="inherit" />
+						<span :class="PAGINATION_MANIFEST.styles.label">Previous</span>
+					</slot>
 				</button>
 			</li>
 
 			<template v-for="p in visiblePages" :key="p">
 				<li :class="PAGINATION_MANIFEST.styles.item">
-					<span v-if="p === '...'" :class="PAGINATION_MANIFEST.styles.ellipsis">…</span>
+					<span v-if="p === '...'" :class="PAGINATION_MANIFEST.styles.ellipsis">
+						<bo-icon icon="more_horizontal" size="sm" variant="inherit" />
+					</span>
 					<button
 						v-else
 						:class="[
@@ -39,12 +44,15 @@
 
 			<li :class="PAGINATION_MANIFEST.styles.item">
 				<button
-					:class="PAGINATION_MANIFEST.styles.button"
+					:class="[PAGINATION_MANIFEST.styles.button, PAGINATION_MANIFEST.styles.buttonNext]"
 					:disabled="disabled || page >= totalPages"
 					:aria-label="'Next page'"
 					@click="onNext"
 				>
-					<bo-icon icon="chevron_right" size="sm" variant="inherit" />
+					<slot name="next">
+						<span :class="PAGINATION_MANIFEST.styles.label">Next</span>
+						<bo-icon icon="chevron_right" size="sm" variant="inherit" />
+					</slot>
 				</button>
 			</li>
 		</ul>
@@ -68,6 +76,13 @@ const props = withDefaults(defineProps<BoPaginationProps>(), {
 	siblingCount: () => PAGINATION_MANIFEST.defaults.siblingCount,
 	role: () => PAGINATION_MANIFEST.defaults.role,
 });
+
+defineSlots<{
+	/** Replaces the content of the button that goes to the previous page. */
+	previous?: () => unknown;
+	/** Replaces the content of the button that goes to the next page. */
+	next?: () => unknown;
+}>();
 
 const page = defineModel<number>('page', { default: 1 });
 

@@ -16,7 +16,7 @@
 	}
 
 	.bo-native-select__field {
-		@apply w-full min-w-0 appearance-none rounded-bo-md border border-bo-input bg-transparent ps-3 pe-9 text-sm text-bo-foreground shadow-xs transition-[color,box-shadow] outline-none;
+		@apply w-full min-w-0 appearance-none rounded-bo-md border border-bo-input bg-transparent ps-3 pe-9 text-sm text-bo-foreground shadow-xs transition-[color,background-color,border-color];
 		@apply dark:bg-bo-input/30 dark:hover:bg-bo-input/50;
 		@apply selection:bg-bo-primary selection:text-bo-primary-foreground;
 	}
@@ -34,11 +34,11 @@
 	}
 
 	.bo-native-select__field:focus-visible {
-		@apply border-bo-ring ring-[3px] ring-bo-ring/50;
+		@apply border-bo-ring outline-2 -outline-offset-1 outline-bo-ring;
 	}
 
 	.bo-native-select__field[aria-invalid='true'] {
-		@apply border-bo-destructive ring-bo-destructive/20 dark:ring-bo-destructive/40;
+		@apply border-bo-destructive outline-bo-destructive;
 	}
 
 	.bo-native-select__field:disabled {

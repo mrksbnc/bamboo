@@ -4,7 +4,7 @@
 	}
 
 	.bo-navigation-menu__list {
-		@apply m-0 flex flex-1 list-none items-center justify-center gap-0 p-0;
+		@apply m-0 flex flex-1 list-none items-center justify-center gap-1 p-0;
 	}
 
 	.bo-navigation-menu__item {
@@ -12,56 +12,35 @@
 	}
 
 	.bo-navigation-menu__trigger {
-		@apply inline-flex h-9 w-max items-center justify-center gap-1.5 rounded-2xl px-4 py-[10px] text-sm font-medium no-underline transition-colors hover:bg-neutral-100 disabled:pointer-events-none disabled:opacity-50;
+		@apply inline-flex h-9 w-max items-center justify-center rounded-bo-md bg-bo-background px-4 py-2 text-sm font-medium text-bo-foreground no-underline transition-[color,background-color,border-color];
+		@apply hover:bg-bo-accent hover:text-bo-accent-foreground focus-visible:bg-bo-accent focus-visible:text-bo-accent-foreground;
+		@apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bo-ring;
+		@apply disabled:pointer-events-none disabled:opacity-50;
+	}
+
+	.bo-navigation-menu__trigger[data-state='open'] {
+		@apply bg-bo-accent/50 text-bo-accent-foreground hover:bg-bo-accent;
+	}
+
+	/* The parent selector outranks the size class of `bo-icon`. */
+	.bo-navigation-menu__trigger > .bo-icon {
+		@apply relative top-px ms-1 size-3;
 	}
 
 	.bo-navigation-menu__link {
-		@apply inline-flex items-center gap-1.5 rounded-2xl p-3 text-sm font-medium no-underline transition-colors hover:bg-neutral-100 disabled:pointer-events-none disabled:opacity-50;
-		@apply text-neutral-900;
+		@apply inline-flex items-center gap-1 rounded-bo-sm p-2 text-sm text-bo-foreground no-underline transition-[color,background-color,border-color];
+		@apply hover:bg-bo-accent hover:text-bo-accent-foreground focus-visible:bg-bo-accent focus-visible:text-bo-accent-foreground;
+		@apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bo-ring;
+		@apply disabled:pointer-events-none disabled:opacity-50;
+		@apply [&_svg]:size-4 [&_svg]:text-bo-muted-foreground;
 	}
 
-	.bo-navigation-menu__trigger {
-		@apply text-neutral-900;
-	}
-
-	.bo-navigation-menu__link > svg,
-	.bo-navigation-menu__trigger > svg {
-		@apply size-4;
-	}
-
-	.dark .bo-navigation-menu__link,
-	.dark .bo-navigation-menu__trigger {
-		@apply text-neutral-100;
-	}
-
-	.bo-navigation-menu__link:focus-visible,
-	.bo-navigation-menu__trigger:focus-visible {
-		@apply outline-none ring-[3px];
-		@apply ring-blue-500;
-	}
-
-	.bo-navigation-menu__link:hover,
-	.bo-navigation-menu__trigger:hover,
-	.bo-navigation-menu__trigger[data-state='open'] {
-		@apply bg-neutral-100;
-	}
-
-	.dark .bo-navigation-menu__link:hover,
-	.dark .bo-navigation-menu__trigger:hover,
-	.dark .bo-navigation-menu__trigger[data-state='open'] {
-		@apply bg-neutral-800;
+	.bo-navigation-menu__link[data-active='true'] {
+		@apply bg-bo-accent/50 text-bo-accent-foreground hover:bg-bo-accent;
 	}
 
 	.bo-navigation-menu__viewport {
-		@apply absolute top-full z-20 mt-1.5 min-h-10 w-max min-w-48 overflow-hidden rounded-2xl border bg-white shadow-sm;
-		@apply border-neutral-200;
-		@apply text-neutral-900;
-	}
-
-	.dark .bo-navigation-menu__viewport {
-		@apply bg-neutral-900;
-		@apply border-neutral-800;
-		@apply text-neutral-100;
+		@apply absolute top-full z-20 mt-1.5 min-h-10 w-max min-w-48 overflow-hidden rounded-bo-md border border-bo-border bg-bo-popover text-bo-popover-foreground shadow;
 	}
 
 	.bo-navigation-menu__content {
@@ -69,14 +48,10 @@
 	}
 
 	.bo-navigation-menu__indicator {
-		@apply absolute -bottom-1.5 start-0 z-10 flex h-1.5 w-full items-end justify-center;
+		@apply absolute start-0 -bottom-1.5 z-10 flex h-1.5 w-full items-end justify-center;
 	}
 
 	.bo-navigation-menu__indicator-inner {
-		@apply size-2 rotate-45 rounded-tl-sm border border-neutral-200 bg-white shadow-md;
-	}
-
-	.dark .bo-navigation-menu__indicator-inner {
-		@apply border-neutral-800 bg-neutral-900;
+		@apply size-2 rotate-45 rounded-tl-bo-sm bg-bo-border shadow-md;
 	}
 }

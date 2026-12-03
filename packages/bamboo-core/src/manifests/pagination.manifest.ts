@@ -8,6 +8,9 @@ export const PAGINATION_MANIFEST = {
 		item: 'bo-pagination__item',
 		button: 'bo-pagination__button',
 		buttonActive: 'bo-pagination__button--active',
+		buttonPrevious: 'bo-pagination__button--previous',
+		buttonNext: 'bo-pagination__button--next',
+		label: 'bo-pagination__label',
 		ellipsis: 'bo-pagination__ellipsis',
 	},
 	defaults: {

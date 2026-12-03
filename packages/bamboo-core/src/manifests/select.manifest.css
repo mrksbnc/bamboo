@@ -38,7 +38,7 @@
 	}
 
 	.bo-select__trigger {
-		@apply flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-bo-md border border-bo-input bg-transparent px-3 py-2 text-start text-sm whitespace-nowrap text-bo-foreground shadow-xs transition-[color,box-shadow] outline-none;
+		@apply flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-bo-md border border-bo-input bg-transparent px-3 py-2 text-start text-sm whitespace-nowrap text-bo-foreground shadow-xs transition-[color,background-color,border-color];
 	}
 
 	.dark .bo-select__trigger {
@@ -50,15 +50,11 @@
 	}
 
 	.bo-select__trigger:focus-visible {
-		@apply border-bo-ring ring-[3px] ring-bo-ring/50;
+		@apply border-bo-ring outline-2 -outline-offset-1 outline-bo-ring;
 	}
 
 	.bo-select__trigger[aria-invalid='true'] {
-		@apply border-bo-destructive ring-bo-destructive/20;
-	}
-
-	.dark .bo-select__trigger[aria-invalid='true'] {
-		@apply ring-bo-destructive/40;
+		@apply border-bo-destructive outline-bo-destructive;
 	}
 
 	.bo-select__trigger:disabled {

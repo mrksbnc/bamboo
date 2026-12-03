@@ -38,7 +38,7 @@
 
 	.bo-avatar[data-kind='default'],
 	.bo-avatar[data-kind='outline'] {
-		@apply rounded-md;
+		@apply rounded-bo-md;
 	}
 
 	.bo-avatar[data-kind='flat'],
@@ -51,65 +51,41 @@
 	}
 
 	.bo-avatar[data-kind^='outline'][data-variant='primary'] {
-		@apply border-blue-600 text-blue-600;
+		@apply border-bo-primary text-bo-primary;
 	}
-	.dark .bo-avatar[data-kind^='outline'][data-variant='primary'] {
-		@apply border-blue-500 text-blue-500;
-	}
-
 	.bo-avatar[data-kind^='outline'][data-variant='secondary'] {
-		@apply border-neutral-300 text-neutral-500;
+		@apply border-bo-border text-bo-muted-foreground;
 	}
-	.dark .bo-avatar[data-kind^='outline'][data-variant='secondary'] {
-		@apply border-neutral-700 text-neutral-400;
-	}
-
 	.bo-avatar[data-kind^='outline'][data-variant='destructive'] {
-		@apply border-red-600 text-red-600;
+		@apply border-bo-destructive text-bo-destructive;
 	}
-	.dark .bo-avatar[data-kind^='outline'][data-variant='destructive'] {
-		@apply border-red-500 text-red-500;
-	}
-
 	.bo-avatar[data-kind^='outline'][data-variant='warning'] {
-		@apply border-yellow-600 text-yellow-600;
+		@apply border-bo-warning text-bo-warning-foreground dark:text-bo-warning;
 	}
-	.dark .bo-avatar[data-kind^='outline'][data-variant='warning'] {
-		@apply border-yellow-500 text-yellow-500;
-	}
-
 	.bo-avatar[data-kind^='outline'][data-variant='success'] {
-		@apply border-green-600 text-green-600;
+		@apply border-bo-success text-bo-success;
 	}
-	.dark .bo-avatar[data-kind^='outline'][data-variant='success'] {
-		@apply border-green-500 text-green-500;
-	}
-
 	.bo-avatar[data-kind^='outline'][data-variant='dark'] {
-		@apply border-neutral-800 text-neutral-800;
+		@apply border-neutral-800 text-neutral-800 dark:border-neutral-600 dark:text-neutral-400;
 	}
-	.dark .bo-avatar[data-kind^='outline'][data-variant='dark'] {
-		@apply border-neutral-600 text-neutral-400;
-	}
-
 	.bo-avatar[data-kind]:not([data-kind^='outline'])[data-variant='primary'] {
-		@apply bg-blue-600 text-white dark:bg-blue-700;
+		@apply bg-bo-primary text-bo-primary-foreground;
 	}
 
 	.bo-avatar[data-kind]:not([data-kind^='outline'])[data-variant='secondary'] {
-		@apply bg-neutral-600 text-white dark:bg-neutral-700;
+		@apply bg-bo-muted text-bo-muted-foreground;
 	}
 
 	.bo-avatar[data-kind]:not([data-kind^='outline'])[data-variant='destructive'] {
-		@apply bg-red-600 text-white dark:bg-red-700;
+		@apply bg-bo-destructive text-white dark:bg-bo-destructive/60;
 	}
 
 	.bo-avatar[data-kind]:not([data-kind^='outline'])[data-variant='warning'] {
-		@apply bg-yellow-600 text-neutral-950 dark:bg-yellow-600;
+		@apply bg-bo-warning text-bo-warning-foreground;
 	}
 
 	.bo-avatar[data-kind]:not([data-kind^='outline'])[data-variant='success'] {
-		@apply bg-green-600 text-white dark:bg-green-700;
+		@apply bg-bo-success text-bo-success-foreground;
 	}
 
 	.bo-avatar[data-kind]:not([data-kind^='outline'])[data-variant='dark'] {
@@ -126,7 +102,7 @@
 	}
 
 	.bo-avatar-indicator {
-		@apply absolute z-10 rounded-full border-2 border-white dark:border-neutral-800;
+		@apply absolute z-10 rounded-full border-2 border-bo-background;
 	}
 
 	.bo-avatar-indicator[data-size='xs'] {
@@ -150,19 +126,19 @@
 	}
 
 	.bo-avatar-indicator[data-kind='online'] {
-		@apply bg-green-500 dark:bg-green-400;
+		@apply bg-bo-success;
 	}
 
 	.bo-avatar-indicator[data-kind='offline'] {
-		@apply bg-neutral-400 dark:bg-neutral-500;
+		@apply bg-bo-muted-foreground;
 	}
 
 	.bo-avatar-indicator[data-kind='busy'] {
-		@apply bg-red-500 dark:bg-red-400;
+		@apply bg-bo-destructive;
 	}
 
 	.bo-avatar-indicator[data-kind='away'] {
-		@apply bg-yellow-500 dark:bg-yellow-400;
+		@apply bg-bo-warning;
 	}
 
 	.bo-avatar-indicator[data-position='top-left'] {

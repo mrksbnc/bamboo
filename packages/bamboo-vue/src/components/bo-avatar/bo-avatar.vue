@@ -16,7 +16,7 @@
 				<bo-text
 					:cursor="cursor"
 					variant="inherit"
-					font-weight="semibold"
+					font-weight="regular"
 					:font-size="labelFontSize"
 				>
 					{{ label }}
@@ -100,7 +100,7 @@ const fontColor = computed<string>(() => {
 		return '';
 	}
 
-	const variant = props.variant || 'primary';
+	const variant = props.variant || AVATAR_MANIFEST.defaults.variant;
 
 	if (isOutlineKind.value) {
 		return AVATAR_MANIFEST.styles.textColor.outline[variant];
@@ -114,7 +114,7 @@ const backgroundClassValues = computed<string>(() => {
 		return '';
 	}
 
-	const variant = props.variant || 'primary';
+	const variant = props.variant || AVATAR_MANIFEST.defaults.variant;
 
 	if (isOutlineKind.value) {
 		return AVATAR_MANIFEST.styles.variants.outline[variant];
@@ -143,7 +143,7 @@ const containerClassValues = computed<string>(() => {
 		backgroundClassValues.value,
 		props.cursor || AVATAR_MANIFEST.styles.cursor.default,
 		AVATAR_MANIFEST.styles.size[props.size || 'default'],
-		AVATAR_MANIFEST.styles.kind[props.kind || 'default'],
+		AVATAR_MANIFEST.styles.kind[props.kind || AVATAR_MANIFEST.defaults.kind],
 	);
 });
 

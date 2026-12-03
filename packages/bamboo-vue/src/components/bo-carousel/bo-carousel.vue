@@ -29,7 +29,7 @@
 				aria-label="Previous slide"
 				@click="previous"
 			>
-				‹
+				<bo-icon icon="arrow_left" size="sm" aria-hidden="true" />
 			</button>
 			<button
 				v-for="index in itemCount"
@@ -50,7 +50,7 @@
 				aria-label="Next slide"
 				@click="next"
 			>
-				›
+				<bo-icon icon="arrow_right" size="sm" aria-hidden="true" />
 			</button>
 		</div>
 	</section>
@@ -64,6 +64,7 @@ import {
 	type BoCarouselProps,
 } from '@workspace/bamboo-core';
 import { computed, onMounted, onUnmounted, useSlots, useTemplateRef } from 'vue';
+import { BoIcon } from '../bo-icon';
 
 const props = withDefaults(defineProps<BoCarouselProps>(), {
 	id: () => generateComponentId('carousel'),

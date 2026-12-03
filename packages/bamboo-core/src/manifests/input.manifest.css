@@ -12,28 +12,28 @@
 	}
 
 	.bo-input__container {
-		@apply relative flex h-9 w-full min-w-0 items-center gap-2 rounded-bo-md border border-bo-input bg-transparent px-3 py-1 text-bo-foreground shadow-xs transition-[color,box-shadow] outline-none;
+		@apply relative flex h-9 w-full min-w-0 items-center gap-2 rounded-bo-md border border-bo-input bg-transparent px-3 py-1 text-bo-foreground shadow-xs transition-[color,background-color,border-color];
 		@apply dark:bg-bo-input/30;
 	}
 
-	.bo-input__container:focus-within {
-		@apply border-bo-ring ring-[3px] ring-bo-ring/50;
+	.bo-input__container:has(.bo-input__field:focus-visible) {
+		@apply border-bo-ring outline-2 -outline-offset-1 outline-bo-ring;
 	}
 
 	.bo-input__container--valid {
 		@apply border-bo-success;
 	}
 
-	.bo-input__container--valid:focus-within {
-		@apply border-bo-success ring-bo-success/20 dark:ring-bo-success/40;
+	.bo-input__container--valid:has(.bo-input__field:focus-visible) {
+		@apply border-bo-success outline-bo-success;
 	}
 
 	.bo-input__container--invalid {
-		@apply border-bo-destructive ring-bo-destructive/20 dark:ring-bo-destructive/40;
+		@apply border-bo-destructive outline-bo-destructive;
 	}
 
-	.bo-input__container--invalid:focus-within {
-		@apply border-bo-destructive ring-bo-destructive/20 dark:ring-bo-destructive/40;
+	.bo-input__container--invalid:has(.bo-input__field:focus-visible) {
+		@apply border-bo-destructive outline-bo-destructive;
 	}
 
 	.bo-input__container--disabled {
@@ -65,8 +65,8 @@
 	}
 
 	.bo-input__password-toggle {
-		@apply flex cursor-pointer items-center justify-center rounded-bo-sm text-bo-muted-foreground transition-[color,box-shadow] outline-none;
-		@apply hover:text-bo-foreground focus-visible:ring-[3px] focus-visible:ring-bo-ring/50;
+		@apply flex cursor-pointer items-center justify-center rounded-bo-sm text-bo-muted-foreground transition-[color,background-color,border-color];
+		@apply hover:text-bo-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bo-ring;
 	}
 
 	.bo-input__helpers {

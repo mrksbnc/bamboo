@@ -72,7 +72,7 @@ Use native elements for custom application controls whenever possible. If a comp
 
 Focus should tell the user where the next action will occur.
 
-- Keep the default focus ring unless the replacement is at least as visible.
+- Keep the default focus outline unless the replacement is at least as visible.
 - Do not remove outlines with `outline-none` without a replacement focus style.
 - Return focus to the trigger after a modal, drawer, menu, or popover closes.
 - When content is added after an action, announce it or move focus only when the user needs to act immediately.

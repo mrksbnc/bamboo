@@ -1,7 +1,6 @@
 @layer components {
 	.bo-menubar {
-		@apply fixed left-1/2 top-4 z-40 box-border flex min-h-12 w-fit max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-1 rounded-xl border bg-white/95 px-2 py-1.5 shadow-lg backdrop-blur;
-		@apply border-neutral-200 text-neutral-900;
+		@apply fixed top-4 left-1/2 z-40 box-border flex min-h-9 w-fit max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-1 rounded-bo-md border border-bo-border bg-bo-background p-1 text-bo-foreground shadow-xs;
 	}
 
 	.bo-menubar--top {
@@ -10,10 +9,6 @@
 
 	.bo-menubar--bottom {
 		@apply bottom-4 top-auto;
-	}
-
-	.dark .bo-menubar {
-		@apply border-neutral-800 bg-neutral-950/95 text-neutral-100;
 	}
 
 	.bo-menubar__start,
@@ -30,69 +25,38 @@
 	}
 
 	.bo-menubar__trigger {
-		@apply inline-flex shrink-0 cursor-default select-none items-center justify-center rounded-md border border-transparent px-2.5 py-1.5 text-center text-sm font-medium text-neutral-700 transition-colors hover:bg-neutral-100 hover:text-neutral-950 disabled:pointer-events-none disabled:opacity-50;
-	}
-
-	.dark .bo-menubar__trigger {
-		@apply text-neutral-300 hover:bg-neutral-800 hover:text-neutral-100;
+		@apply inline-flex shrink-0 cursor-default items-center justify-center rounded-bo-sm px-2 py-1 text-center text-sm font-medium transition-[color,background-color,border-color] select-none hover:bg-bo-accent hover:text-bo-accent-foreground disabled:pointer-events-none disabled:opacity-50;
+		@apply focus-visible:bg-bo-accent focus-visible:text-bo-accent-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-bo-ring;
 	}
 
 	.bo-menubar__trigger--active,
 	.bo-menubar__trigger[data-state='open'] {
-		@apply bg-neutral-100 text-neutral-950;
-	}
-
-	.dark .bo-menubar__trigger--active,
-	.dark .bo-menubar__trigger[data-state='open'] {
-		@apply bg-neutral-800 text-neutral-100;
-	}
-
-	.bo-menubar__trigger:focus-visible,
-	.bo-menubar__item:focus-visible {
-		@apply outline-none;
-		@apply border-blue-500;
-		@apply ring-3 ring-blue-500/50;
-	}
-
-	.dark .bo-menubar__trigger:focus-visible,
-	.dark .bo-menubar__item:focus-visible {
-		@apply border-blue-400;
-		@apply ring-3 ring-blue-400/50;
+		@apply bg-bo-accent text-bo-accent-foreground;
 	}
 
 	.bo-menubar__content,
 	.bo-menubar__sub-content {
-		@apply absolute z-50 max-h-[calc(100vh-1rem)] min-w-48 overflow-auto rounded-md border bg-white p-1.5 text-sm shadow-lg;
-		@apply border-neutral-200 text-neutral-900;
+		@apply absolute z-50 max-h-[calc(100vh-1rem)] w-max max-w-[calc(100vw-1rem)] min-w-48 overflow-auto rounded-bo-md border border-bo-border bg-bo-popover p-1 text-sm text-bo-popover-foreground shadow-md;
 	}
 
 	.bo-menubar__content {
-		@apply start-0 top-full mt-1;
+		@apply start-0 top-full mt-2;
 	}
 
 	.bo-menubar--bottom .bo-menubar__content {
-		@apply bottom-full top-auto mb-1 mt-0;
+		@apply bottom-full top-auto mb-2 mt-0;
 	}
 
 	.bo-menubar__sub-content {
-		@apply start-full top-0 ms-1;
+		@apply start-full top-0 ms-1 min-w-32 shadow-lg;
 	}
 
-	.dark .bo-menubar__content,
-	.dark .bo-menubar__sub-content {
-		@apply border-neutral-800 bg-neutral-900 text-neutral-100;
-	}
-
+	/* The focused item is the highlighted one, so the background is the focus indicator. */
 	.bo-menubar__item {
-		@apply relative flex w-full cursor-default select-none items-center gap-2.5 rounded-sm border border-transparent px-3 py-2 text-start text-sm text-neutral-700 outline-none transition-colors hover:bg-neutral-100 hover:text-neutral-950 disabled:pointer-events-none disabled:opacity-50;
-	}
-
-	.dark .bo-menubar__item {
-		@apply text-neutral-200 hover:bg-neutral-800 hover:text-neutral-100;
-	}
-
-	.bo-menubar__item > svg {
-		@apply size-4;
+		@apply relative flex w-full cursor-default items-center gap-2 rounded-bo-sm px-2 py-1.5 text-start text-sm outline-hidden select-none;
+		@apply hover:bg-bo-accent hover:text-bo-accent-foreground focus-visible:bg-bo-accent focus-visible:text-bo-accent-foreground;
+		@apply disabled:pointer-events-none disabled:opacity-50;
+		@apply [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-bo-muted-foreground;
 	}
 
 	.bo-menubar__item[data-inset='true'] {
@@ -100,35 +64,23 @@
 	}
 
 	.bo-menubar__item[data-variant='destructive'] {
-		@apply text-red-600;
-	}
-
-	.dark .bo-menubar__item[data-variant='destructive'] {
-		@apply text-red-400;
+		@apply text-bo-destructive hover:bg-bo-destructive/10 hover:text-bo-destructive focus-visible:bg-bo-destructive/10 focus-visible:text-bo-destructive dark:hover:bg-bo-destructive/20 dark:focus-visible:bg-bo-destructive/20 [&_svg]:text-bo-destructive;
 	}
 
 	.bo-menubar__item-shortcut {
-		@apply ms-auto text-xs tracking-widest text-neutral-500;
+		@apply ms-auto text-xs tracking-widest text-bo-muted-foreground;
 	}
 
 	.bo-menubar__separator {
-		@apply -mx-1.5 my-1.5 h-px bg-neutral-200;
-	}
-
-	.dark .bo-menubar__separator {
-		@apply bg-neutral-800;
+		@apply -mx-1 my-1 h-px bg-bo-border;
 	}
 
 	.bo-menubar__label {
-		@apply px-3.5 py-2.5 text-xs font-medium text-neutral-500;
+		@apply px-2 py-1.5 text-sm font-medium text-bo-foreground;
 	}
 
 	.bo-menubar__sub-trigger[data-state='open'] {
-		@apply bg-neutral-100 text-neutral-950;
-	}
-
-	.dark .bo-menubar__sub-trigger[data-state='open'] {
-		@apply bg-neutral-800 text-neutral-100;
+		@apply bg-bo-accent text-bo-accent-foreground;
 	}
 
 	.bo-menubar-enter-active,

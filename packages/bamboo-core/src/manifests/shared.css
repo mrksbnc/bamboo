@@ -1,16 +1,6 @@
 @layer components {
-	.bo-focus-visible {
-		@apply outline-none;
-	}
-
 	.bo-focus-visible:focus-visible {
-		@apply border-blue-500;
-		@apply ring-3 ring-blue-500/50;
-	}
-
-	.dark .bo-focus-visible:focus-visible {
-		@apply border-blue-400;
-		@apply ring-3 ring-blue-400/50;
+		@apply outline-2 outline-offset-2 outline-bo-ring;
 	}
 
 	.bo-floating-state-animation {
@@ -46,26 +36,14 @@
 	}
 
 	.bo-menu-item-state[data-highlighted] {
-		@apply bg-neutral-100;
-	}
-
-	.dark .bo-menu-item-state[data-highlighted] {
-		@apply bg-neutral-800;
+		@apply bg-bo-accent text-bo-accent-foreground;
 	}
 
 	.bo-menu-item-destructive[data-variant='destructive'] {
-		@apply text-red-600;
-	}
-
-	.dark .bo-menu-item-destructive[data-variant='destructive'] {
-		@apply text-red-400;
+		@apply text-bo-destructive;
 	}
 
 	.bo-menu-item-destructive[data-variant='destructive']:hover {
-		@apply bg-red-50;
-	}
-
-	.dark .bo-menu-item-destructive[data-variant='destructive']:hover {
-		@apply bg-red-950;
+		@apply bg-bo-destructive/10 dark:bg-bo-destructive/20;
 	}
 }

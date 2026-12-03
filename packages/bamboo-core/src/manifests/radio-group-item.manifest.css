@@ -12,7 +12,7 @@
 	}
 
 	.bo-radio-group-item__indicator {
-		@apply relative flex aspect-square size-4 shrink-0 items-center justify-center rounded-full border border-bo-input bg-transparent text-bo-primary shadow-xs transition-[color,box-shadow] outline-none;
+		@apply relative flex aspect-square size-4 shrink-0 items-center justify-center rounded-full border border-bo-input bg-transparent text-bo-primary shadow-xs transition-[color,background-color,border-color];
 	}
 
 	.dark .bo-radio-group-item__indicator {
@@ -20,7 +20,7 @@
 	}
 
 	.bo-radio-group-item__input:focus-visible + .bo-radio-group-item__indicator {
-		@apply border-bo-ring ring-[3px] ring-bo-ring/50;
+		@apply outline-2 outline-offset-2 outline-bo-ring;
 	}
 
 	.bo-radio-group-item__dot {
@@ -36,7 +36,7 @@
 	}
 
 	.bo-radio-group-item__label {
-		@apply text-sm leading-4 font-medium text-bo-foreground select-none;
+		@apply mt-px text-sm leading-none font-medium text-bo-foreground select-none;
 	}
 
 	.bo-radio-group-item__description {

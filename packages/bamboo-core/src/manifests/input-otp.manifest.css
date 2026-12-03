@@ -20,17 +20,17 @@
 	}
 
 	.bo-input-otp__input {
-		@apply relative flex size-9 items-center justify-center border-y border-e border-bo-input bg-transparent p-0 text-center text-sm text-bo-foreground shadow-xs transition-[color,box-shadow] outline-none;
+		@apply relative flex size-9 items-center justify-center border-y border-e border-bo-input bg-transparent p-0 text-center text-sm text-bo-foreground shadow-xs transition-[color,background-color,border-color];
 		@apply first:rounded-s-bo-md first:border-s last:rounded-e-bo-md;
 		@apply dark:bg-bo-input/30;
 	}
 
 	.bo-input-otp__input:focus-visible {
-		@apply z-10 border-bo-ring ring-[3px] ring-bo-ring/50;
+		@apply z-10 border-bo-ring outline-2 -outline-offset-1 outline-bo-ring;
 	}
 
 	.bo-input-otp__input[aria-invalid='true'] {
-		@apply border-bo-destructive ring-bo-destructive/20 dark:ring-bo-destructive/40;
+		@apply border-bo-destructive outline-bo-destructive;
 	}
 
 	.bo-input-otp__input:disabled {

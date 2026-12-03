@@ -81,7 +81,7 @@ If you set `multiple`, `v-model` holds a `string[]`.
 
 ## Icon items
 
-An item that only holds an icon is square. Give each one an accessible name with `ariaLabel`.
+An item can hold only an icon. Give each one an accessible name with `ariaLabel`.
 
 <ExampleFrame :code="iconExample">
   <bo-toggle-group size="sm" variant="outline" default-value="center" aria-label="Text alignment">

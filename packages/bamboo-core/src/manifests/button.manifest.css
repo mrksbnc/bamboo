@@ -1,12 +1,9 @@
 @layer components {
-	/*
-	 * Every kind has a 1px border so that all kinds have the same box size. Only the
-	 * outline kind (and the light variant) gives the border a color.
-	 */
+	/* Only the outline kind (and the light variant) has a border, like shadcn/ui. */
 	.bo-button {
-		@apply inline-flex shrink-0 items-center justify-center gap-2 border border-transparent font-medium whitespace-nowrap transition-[color,background-color,border-color,box-shadow] outline-none;
-		@apply focus-visible:border-bo-ring focus-visible:ring-[3px] focus-visible:ring-bo-ring/50;
-		@apply aria-invalid:border-bo-destructive aria-invalid:ring-bo-destructive/20 dark:aria-invalid:ring-bo-destructive/40;
+		@apply inline-flex shrink-0 items-center justify-center gap-2 font-medium whitespace-nowrap transition-[color,background-color,border-color];
+		@apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bo-ring;
+		@apply aria-invalid:border-bo-destructive aria-invalid:outline-bo-destructive;
 		@apply disabled:pointer-events-none disabled:opacity-50;
 		@apply aria-disabled:opacity-50;
 		@apply [&_svg]:pointer-events-none [&_svg]:shrink-0;
@@ -59,7 +56,7 @@
 	/* Sizes. A button with an icon uses a smaller inline padding, like shadcn/ui. */
 
 	.bo-button--xs {
-		@apply h-7 gap-1 px-2.5 text-xs has-[>.bo-icon]:px-2;
+		@apply h-6 gap-1 px-2 text-xs has-[>.bo-icon]:px-1.5;
 	}
 
 	.bo-button--sm {
@@ -79,7 +76,7 @@
 	}
 
 	.bo-button--icon-only-xs {
-		@apply size-7 text-xs;
+		@apply size-6 text-xs;
 	}
 
 	.bo-button--icon-only-sm {
@@ -100,7 +97,7 @@
 
 	.bo-button--xs > .bo-button__icon,
 	.bo-button--icon-only-xs > .bo-button__icon {
-		@apply size-3.5;
+		@apply size-3;
 	}
 
 	.bo-button--xl > .bo-button__icon,
@@ -118,61 +115,61 @@
 	 */
 
 	.bo-button--default-primary {
-		@apply bg-bo-primary text-bo-primary-foreground shadow-xs hover:not-aria-disabled:bg-bo-primary/90;
+		@apply bg-bo-primary text-bo-primary-foreground hover:not-aria-disabled:bg-bo-primary/90;
 	}
 
 	.bo-button--default-secondary {
-		@apply bg-bo-secondary text-bo-secondary-foreground shadow-xs hover:not-aria-disabled:bg-bo-secondary/80;
+		@apply bg-bo-secondary text-bo-secondary-foreground hover:not-aria-disabled:bg-bo-secondary/80;
 	}
 
 	.bo-button--default-destructive {
-		@apply bg-bo-destructive text-white shadow-xs hover:not-aria-disabled:bg-bo-destructive/90 focus-visible:ring-bo-destructive/20 dark:bg-bo-destructive/60 dark:focus-visible:ring-bo-destructive/40;
+		@apply bg-bo-destructive text-white hover:not-aria-disabled:bg-bo-destructive/90 focus-visible:outline-bo-destructive dark:bg-bo-destructive/60;
 	}
 
 	.bo-button--default-success {
-		@apply bg-bo-success text-bo-success-foreground shadow-xs hover:not-aria-disabled:bg-bo-success/90;
+		@apply bg-bo-success text-bo-success-foreground hover:not-aria-disabled:bg-bo-success/90;
 	}
 
 	.bo-button--default-warning {
-		@apply bg-bo-warning text-bo-warning-foreground shadow-xs hover:not-aria-disabled:bg-bo-warning/90;
+		@apply bg-bo-warning text-bo-warning-foreground hover:not-aria-disabled:bg-bo-warning/90;
 	}
 
 	.bo-button--default-light {
-		@apply border-bo-border bg-white text-neutral-950 shadow-xs hover:not-aria-disabled:bg-neutral-100;
+		@apply border border-bo-border bg-white text-neutral-950 hover:not-aria-disabled:bg-neutral-100;
 	}
 
 	.bo-button--default-dark {
-		@apply bg-neutral-900 text-white shadow-xs hover:not-aria-disabled:bg-neutral-900/90;
+		@apply bg-neutral-900 text-white hover:not-aria-disabled:bg-neutral-900/90;
 	}
 
 	/* Kind: outline. The secondary variant is the neutral shadcn/ui outline button. */
 
 	.bo-button--outline-primary {
-		@apply border-bo-primary bg-bo-background text-bo-primary shadow-xs hover:not-aria-disabled:bg-bo-primary/10 dark:bg-bo-input/30 dark:hover:not-aria-disabled:bg-bo-primary/20;
+		@apply border border-bo-primary bg-bo-background text-bo-primary shadow-xs hover:not-aria-disabled:bg-bo-primary/10 dark:bg-bo-input/30 dark:hover:not-aria-disabled:bg-bo-primary/20;
 	}
 
 	.bo-button--outline-secondary {
-		@apply border-bo-border bg-bo-background text-bo-foreground shadow-xs hover:not-aria-disabled:bg-bo-accent hover:not-aria-disabled:text-bo-accent-foreground dark:border-bo-input dark:bg-bo-input/30 dark:hover:not-aria-disabled:bg-bo-input/50;
+		@apply border border-bo-border bg-bo-background text-bo-foreground shadow-xs hover:not-aria-disabled:bg-bo-accent hover:not-aria-disabled:text-bo-accent-foreground dark:border-bo-input dark:bg-bo-input/30 dark:hover:not-aria-disabled:bg-bo-input/50;
 	}
 
 	.bo-button--outline-destructive {
-		@apply border-bo-destructive bg-bo-background text-bo-destructive shadow-xs hover:not-aria-disabled:bg-bo-destructive/10 focus-visible:ring-bo-destructive/20 dark:bg-bo-input/30 dark:hover:not-aria-disabled:bg-bo-destructive/20 dark:focus-visible:ring-bo-destructive/40;
+		@apply border border-bo-destructive bg-bo-background text-bo-destructive shadow-xs hover:not-aria-disabled:bg-bo-destructive/10 focus-visible:outline-bo-destructive dark:bg-bo-input/30 dark:hover:not-aria-disabled:bg-bo-destructive/20;
 	}
 
 	.bo-button--outline-success {
-		@apply border-bo-success bg-bo-background text-bo-success shadow-xs hover:not-aria-disabled:bg-bo-success/10 dark:bg-bo-input/30 dark:hover:not-aria-disabled:bg-bo-success/20;
+		@apply border border-bo-success bg-bo-background text-bo-success shadow-xs hover:not-aria-disabled:bg-bo-success/10 dark:bg-bo-input/30 dark:hover:not-aria-disabled:bg-bo-success/20;
 	}
 
 	.bo-button--outline-warning {
-		@apply border-bo-warning bg-bo-background text-bo-warning-foreground shadow-xs hover:not-aria-disabled:bg-bo-warning/15 dark:bg-bo-input/30 dark:text-bo-warning dark:hover:not-aria-disabled:bg-bo-warning/20;
+		@apply border border-bo-warning bg-bo-background text-bo-warning-foreground shadow-xs hover:not-aria-disabled:bg-bo-warning/15 dark:bg-bo-input/30 dark:text-bo-warning dark:hover:not-aria-disabled:bg-bo-warning/20;
 	}
 
 	.bo-button--outline-light {
-		@apply border-bo-border bg-white text-neutral-950 shadow-xs hover:not-aria-disabled:bg-neutral-100;
+		@apply border border-bo-border bg-white text-neutral-950 shadow-xs hover:not-aria-disabled:bg-neutral-100;
 	}
 
 	.bo-button--outline-dark {
-		@apply border-neutral-700 bg-neutral-900 text-white shadow-xs hover:not-aria-disabled:bg-neutral-800;
+		@apply border border-neutral-700 bg-neutral-900 text-white shadow-xs hover:not-aria-disabled:bg-neutral-800;
 	}
 
 	/* Kind: ghost. The secondary variant is the neutral shadcn/ui ghost button. */

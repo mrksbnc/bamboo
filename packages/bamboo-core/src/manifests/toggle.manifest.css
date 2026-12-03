@@ -1,9 +1,9 @@
 @layer components {
 	.bo-toggle {
-		@apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-bo-md text-sm font-medium whitespace-nowrap transition-[color,box-shadow] outline-none;
+		@apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-bo-md text-sm font-medium whitespace-nowrap transition-[color,background-color,border-color];
 		@apply hover:bg-bo-muted hover:text-bo-muted-foreground;
-		@apply focus-visible:border-bo-ring focus-visible:ring-[3px] focus-visible:ring-bo-ring/50;
-		@apply aria-invalid:border-bo-destructive aria-invalid:ring-bo-destructive/20 dark:aria-invalid:ring-bo-destructive/40;
+		@apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bo-ring;
+		@apply aria-invalid:border-bo-destructive aria-invalid:outline-bo-destructive;
 		@apply disabled:pointer-events-none disabled:opacity-50;
 		@apply [&_svg]:pointer-events-none [&_svg]:shrink-0;
 	}

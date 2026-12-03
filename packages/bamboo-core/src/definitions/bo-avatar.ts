@@ -52,7 +52,7 @@ export interface BoAvatarProps {
 	alt?: string;
 	/**
 	 * The shape of the avatar.
-	 * @default 'rounded'
+	 * @default 'circle'
 	 */
 	kind?: BoAvatarKind;
 	/**
@@ -64,7 +64,7 @@ export interface BoAvatarProps {
 	cursor?: BoCursor;
 	/**
 	 * The color variant of the avatar.
-	 * @default 'primary'
+	 * @default 'secondary'
 	 */
 	variant?: BoAvatarVariant;
 	/** Custom background color for the avatar. */

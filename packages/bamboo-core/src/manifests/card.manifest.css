@@ -1,27 +1,18 @@
 @layer components {
 	.bo-card {
-		@apply flex w-full min-w-0 flex-col overflow-hidden rounded-lg border text-sm shadow-sm;
-		@apply border-neutral-200 bg-white text-neutral-900;
-	}
-
-	.dark .bo-card {
-		@apply border-neutral-800 bg-neutral-900 text-neutral-100;
+		@apply flex w-full min-w-0 flex-col gap-6 rounded-bo-xl border border-bo-border bg-bo-card py-6 text-sm text-bo-card-foreground shadow-sm;
 	}
 
 	.bo-card__header {
-		@apply flex flex-col gap-1.5 p-6;
+		@apply flex flex-col gap-2 px-6;
 	}
 
 	.bo-card__title {
-		@apply text-2xl font-semibold leading-none tracking-tight;
+		@apply leading-none font-semibold;
 	}
 
 	.bo-card__description {
-		@apply text-sm text-neutral-500;
-	}
-
-	.dark .bo-card__description {
-		@apply text-neutral-400;
+		@apply text-sm text-bo-muted-foreground;
 	}
 
 	.bo-card__media {
@@ -29,14 +20,10 @@
 	}
 
 	.bo-card__body {
-		@apply min-h-0 flex-1 p-6 pt-0;
-	}
-
-	.bo-card > .bo-card__body:first-child {
-		@apply pt-6;
+		@apply min-h-0 flex-1 px-6;
 	}
 
 	.bo-card__footer {
-		@apply flex items-center gap-2 p-6 pt-0;
+		@apply flex items-center gap-2 px-6;
 	}
 }

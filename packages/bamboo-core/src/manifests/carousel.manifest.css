@@ -15,22 +15,18 @@
 		@apply mt-3 flex items-center justify-center gap-2;
 	}
 	.bo-carousel__button {
-		@apply inline-flex size-8 items-center justify-center rounded-md border border-neutral-200 text-sm transition-colors hover:bg-neutral-100 disabled:pointer-events-none disabled:opacity-50;
-	}
-	.dark .bo-carousel__button {
-		@apply border-neutral-800 hover:bg-neutral-800;
+		@apply inline-flex size-8 items-center justify-center rounded-full border border-bo-border bg-bo-background text-bo-foreground shadow-xs transition-[color,background-color,border-color];
+		@apply hover:bg-bo-accent hover:text-bo-accent-foreground;
+		@apply dark:border-bo-input dark:bg-bo-input/30 dark:hover:bg-bo-input/50;
+		@apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bo-ring;
+		@apply disabled:pointer-events-none disabled:opacity-50;
 	}
 	.bo-carousel__indicator {
-		@apply size-2 rounded-full bg-neutral-300 transition-colors;
+		@apply size-2 rounded-full bg-bo-border transition-[color,background-color,border-color];
+		@apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bo-ring;
 	}
 	.bo-carousel__indicator--active {
-		@apply bg-blue-600;
-	}
-	.dark .bo-carousel__indicator {
-		@apply bg-neutral-700;
-	}
-	.dark .bo-carousel__indicator--active {
-		@apply bg-blue-400;
+		@apply bg-bo-primary;
 	}
 	.bo-carousel[data-orientation='vertical'] .bo-carousel__content {
 		@apply flex-col;

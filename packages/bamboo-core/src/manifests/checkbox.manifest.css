@@ -18,7 +18,7 @@
 	.bo-checkbox__box--sm,
 	.bo-checkbox__box--default,
 	.bo-checkbox__box--lg {
-		@apply flex shrink-0 items-center justify-center rounded-[4px] border border-bo-input bg-transparent text-bo-primary-foreground shadow-xs transition-[color,box-shadow,background-color,border-color] outline-none;
+		@apply flex shrink-0 items-center justify-center rounded-[4px] border border-bo-input bg-transparent text-bo-primary-foreground shadow-xs transition-[color,background-color,border-color];
 	}
 
 	.dark .bo-checkbox__box--sm,
@@ -27,7 +27,7 @@
 		@apply bg-bo-input/30;
 	}
 
-	/* Each box is centred on the 16px first line of the label. */
+	/* Each box is centred on the first line of the label. */
 	.bo-checkbox__box--sm {
 		@apply mt-px size-3.5;
 	}
@@ -52,19 +52,13 @@
 	.bo-checkbox__input:focus-visible + .bo-checkbox__box--sm,
 	.bo-checkbox__input:focus-visible + .bo-checkbox__box--default,
 	.bo-checkbox__input:focus-visible + .bo-checkbox__box--lg {
-		@apply border-bo-ring ring-[3px] ring-bo-ring/50;
+		@apply outline-2 outline-offset-2 outline-bo-ring;
 	}
 
 	.bo-checkbox__input[aria-invalid='true'] + .bo-checkbox__box--sm,
 	.bo-checkbox__input[aria-invalid='true'] + .bo-checkbox__box--default,
 	.bo-checkbox__input[aria-invalid='true'] + .bo-checkbox__box--lg {
-		@apply border-bo-destructive ring-bo-destructive/20;
-	}
-
-	.dark .bo-checkbox__input[aria-invalid='true'] + .bo-checkbox__box--sm,
-	.dark .bo-checkbox__input[aria-invalid='true'] + .bo-checkbox__box--default,
-	.dark .bo-checkbox__input[aria-invalid='true'] + .bo-checkbox__box--lg {
-		@apply ring-bo-destructive/40;
+		@apply border-bo-destructive outline-bo-destructive;
 	}
 
 	.bo-icon.bo-checkbox__icon--sm {
@@ -84,7 +78,7 @@
 	}
 
 	.bo-checkbox__label {
-		@apply text-sm leading-4 font-medium text-bo-foreground select-none;
+		@apply mt-px text-sm leading-none font-medium text-bo-foreground select-none;
 	}
 
 	.bo-checkbox__required {

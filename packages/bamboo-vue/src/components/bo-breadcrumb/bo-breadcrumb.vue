@@ -45,7 +45,8 @@
 					:class="BREADCRUMB_MANIFEST.styles.separator"
 					aria-hidden="true"
 				>
-					{{ separator }}
+					<template v-if="separator">{{ separator }}</template>
+					<bo-icon v-else icon="chevron_right" size="sm" variant="inherit" />
 				</span>
 			</li>
 		</ol>
@@ -64,7 +65,6 @@ import { BoIcon } from '../bo-icon';
 const props = withDefaults(defineProps<BoBreadcrumbProps>(), {
 	id: () => generateComponentId('breadcrumb'),
 	dataTestId: () => generateDataTestId('breadcrumb'),
-	separator: () => BREADCRUMB_MANIFEST.defaults.separator,
 });
 </script>
 

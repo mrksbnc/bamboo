@@ -5,16 +5,16 @@
 
 	/* An item looks like a neutral outline button until it's selected. */
 	.bo-button-group__item {
-		@apply inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-bo-md border border-bo-border bg-bo-background font-medium whitespace-nowrap text-bo-foreground shadow-xs transition-[color,background-color,border-color,box-shadow] outline-none;
+		@apply inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-bo-md border border-bo-border bg-bo-background font-medium whitespace-nowrap text-bo-foreground shadow-xs transition-[color,background-color,border-color];
 		@apply hover:bg-bo-accent hover:text-bo-accent-foreground;
 		@apply dark:border-bo-input dark:bg-bo-input/30 dark:hover:bg-bo-input/50;
-		@apply focus-visible:border-bo-ring focus-visible:ring-[3px] focus-visible:ring-bo-ring/50;
+		@apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bo-ring;
 		@apply disabled:pointer-events-none disabled:opacity-50;
 		@apply [&_svg]:pointer-events-none [&_svg]:shrink-0;
 	}
 
 	.bo-button-group__item--xs {
-		@apply h-7 gap-1 px-2.5 text-xs has-[>.bo-icon]:px-2;
+		@apply h-6 gap-1 px-2 text-xs has-[>.bo-icon]:px-1.5;
 	}
 
 	.bo-button-group__item--sm {
@@ -40,7 +40,7 @@
 	}
 
 	.bo-button-group__item--icon-only.bo-button-group__item--xs {
-		@apply w-7;
+		@apply w-6;
 	}
 
 	.bo-button-group__item--icon-only.bo-button-group__item--sm {

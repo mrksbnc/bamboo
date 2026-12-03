@@ -69,14 +69,14 @@
 	}
 
 	.bo-modal-close {
-		@apply absolute end-4 top-4 inline-flex items-center justify-center rounded-xs text-current opacity-70 transition-opacity outline-none hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-bo-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bo-background disabled:pointer-events-none;
+		@apply absolute end-4 top-4 inline-flex items-center justify-center rounded-xs text-current opacity-70 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bo-ring disabled:pointer-events-none;
 	}
 
 	.bo-modal-close .bo-icon {
 		@apply pointer-events-none size-4 shrink-0;
 	}
 
-	/* The negative margin and the padding cancel out; they keep focus rings inside the scroll box. */
+	/* The negative margin and the padding cancel out; they keep focus outlines inside the scroll box. */
 	.bo-modal-body {
 		@apply -m-1 min-h-0 flex-1 overflow-y-auto overscroll-contain p-1 text-sm;
 	}

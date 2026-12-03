@@ -4,20 +4,20 @@
 	}
 
 	.bo-tags-input__container {
-		@apply flex min-h-9 w-full max-w-full min-w-0 flex-wrap items-center gap-1.5 rounded-bo-md border border-bo-input bg-transparent px-2 py-1 text-bo-foreground shadow-xs transition-[color,box-shadow] outline-none;
+		@apply flex min-h-9 w-full max-w-full min-w-0 flex-wrap items-center gap-1.5 rounded-bo-md border border-bo-input bg-transparent px-2 py-1 text-bo-foreground shadow-xs transition-[color,background-color,border-color];
 		@apply dark:bg-bo-input/30;
 	}
 
-	.bo-tags-input__container:focus-within {
-		@apply border-bo-ring ring-[3px] ring-bo-ring/50;
+	.bo-tags-input__container:has(.bo-tags-input__input:focus-visible) {
+		@apply border-bo-ring outline-2 -outline-offset-1 outline-bo-ring;
 	}
 
 	.bo-tags-input__container--invalid {
-		@apply border-bo-destructive ring-bo-destructive/20 dark:ring-bo-destructive/40;
+		@apply border-bo-destructive outline-bo-destructive;
 	}
 
-	.bo-tags-input__container--invalid:focus-within {
-		@apply border-bo-destructive ring-bo-destructive/20 dark:ring-bo-destructive/40;
+	.bo-tags-input__container--invalid:has(.bo-tags-input__input:focus-visible) {
+		@apply border-bo-destructive outline-bo-destructive;
 	}
 
 	.bo-tags-input__container--disabled {
@@ -37,7 +37,7 @@
 	}
 
 	.bo-tags-input__remove {
-		@apply inline-flex size-4 shrink-0 items-center justify-center rounded-bo-sm text-bo-muted-foreground transition-[color,box-shadow] outline-none;
+		@apply inline-flex size-4 shrink-0 items-center justify-center rounded-bo-sm text-bo-muted-foreground transition-[color,background-color,border-color];
 	}
 
 	.bo-tags-input__remove .bo-icon {
@@ -49,7 +49,7 @@
 	}
 
 	.bo-tags-input__remove:focus-visible {
-		@apply ring-[3px] ring-bo-ring/50;
+		@apply outline-2 outline-offset-2 outline-bo-ring;
 	}
 
 	.bo-tags-input__remove:disabled {

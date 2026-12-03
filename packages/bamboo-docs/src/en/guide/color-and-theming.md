@@ -43,7 +43,7 @@ Without Tailwind, use the variables directly, for example `background: var(--bo-
 | `--bo-warning`, `--bo-warning-foreground`         | `bo-warning`, `bo-warning-foreground`         | States that need attention before something fails.   |
 | `--bo-border`                                     | `bo-border`                                   | Borders and separators.                              |
 | `--bo-input`                                      | `bo-input`                                    | The borders of form controls.                        |
-| `--bo-ring`                                       | `bo-ring`                                     | Focus rings.                                         |
+| `--bo-ring`                                       | `bo-ring`                                     | Focus outlines.                                      |
 | `--bo-overlay`                                    | `bo-overlay`                                  | The backdrop behind dialogs, sheets, and drawers.    |
 
 ## Radius
@@ -127,12 +127,12 @@ Don't use a custom color to show a state that already has a variant, such as an 
 ## Contrast and non-color cues
 
 - Don't use color as the only way to show an error, a success, or a selection. Add text, an icon, or a border.
-- Keep focus rings visible on every surface in both themes.
+- Keep focus outlines visible on every surface in both themes.
 - Test disabled controls separately. Reduced opacity can fail contrast even when the base color passes.
 
 ## Dark mode checklist
 
-- Test text, surfaces, borders, focus rings, placeholders, and helper text.
+- Test text, surfaces, borders, focus outlines, placeholders, and helper text.
 - Check images, charts, and custom SVG colors, not only text.
 - Don't hard-code `white` or `black`. Use `bo-background` and `bo-foreground` instead.
 - Follow the system setting by default, and let users choose a theme explicitly.

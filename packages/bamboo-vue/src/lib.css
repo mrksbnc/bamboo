@@ -70,7 +70,7 @@
 		--bo-border: oklch(1 0 0 / 10%);
 		--bo-input: oklch(1 0 0 / 15%);
 		--bo-ring: oklch(0.707 0.165 254.624);
-		--bo-overlay: oklch(0 0 0 / 60%);
+		--bo-overlay: oklch(0 0 0 / 50%);
 	}
 }
 

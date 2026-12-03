@@ -4,50 +4,26 @@
 	}
 
 	.bo-marker--default {
-		@apply bg-neutral-400;
-	}
-
-	.dark .bo-marker--default {
-		@apply bg-neutral-500;
+		@apply bg-bo-muted-foreground;
 	}
 
 	.bo-marker--primary {
-		@apply bg-blue-600;
-	}
-
-	.dark .bo-marker--primary {
-		@apply bg-blue-400;
+		@apply bg-bo-primary;
 	}
 
 	.bo-marker--secondary {
-		@apply bg-neutral-600;
-	}
-
-	.dark .bo-marker--secondary {
-		@apply bg-neutral-400;
+		@apply bg-bo-foreground/70;
 	}
 
 	.bo-marker--destructive {
-		@apply bg-red-600;
-	}
-
-	.dark .bo-marker--destructive {
-		@apply bg-red-400;
+		@apply bg-bo-destructive;
 	}
 
 	.bo-marker--warning {
-		@apply bg-yellow-500;
-	}
-
-	.dark .bo-marker--warning {
-		@apply bg-yellow-400;
+		@apply bg-bo-warning;
 	}
 
 	.bo-marker--success {
-		@apply bg-green-600;
-	}
-
-	.dark .bo-marker--success {
-		@apply bg-green-400;
+		@apply bg-bo-success;
 	}
 }
