@@ -320,6 +320,8 @@ export * from './bo-kbd.js';
 export * from './bo-item.js';
 export * from './bo-field.js';
 export * from './bo-input-group.js';
+export * from './bo-command.js';
+export * from './bo-combobox.js';
 
 // # component-types
 export {

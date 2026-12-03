@@ -1,0 +1,74 @@
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">groups, icons, shortcuts, disabled item</h2>
+  <div class="flex flex-wrap items-start gap-4">
+    <div id="command-v-0" data-testid="data-testid-command-v-1" data-slot="command" class="bo-command w-96 border border-bo-border shadow-md">
+      <div class="bo-command__input-wrapper" data-slot="command-input-wrapper"><span id="icon-v-4" data-testid="data-testid-icon-v-5" class="bo-icon bo-icon--current bo-icon--default bo-command__input-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-search"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span><input id="command-input-v-2" data-testid="data-testid-command-input-v-3" data-slot="command-input" type="text" role="combobox" autocomplete="off" autocorrect="off" spellcheck="false" aria-autocomplete="list" aria-expanded="true" aria-controls="command-v-0-list" aria-label="Commands" placeholder="Type a command or search..." class="bo-command__input"></div>
+      <div id="command-v-0-list" data-testid="data-testid-command-list-v-6" data-slot="command-list" role="listbox" aria-label="Commands" class="bo-command__list">
+        <!--v-if-->
+        <!-- A hidden group stays in the document, so that its items keep taking part in the search. -->
+        <div id="command-group-v-9" data-testid="data-testid-command-group-v-10" data-slot="command-group" role="group" aria-labelledby="command-group-v-9-heading" class="bo-command__group">
+          <div id="command-group-v-9-heading" class="bo-command__group-heading">Suggestions</div>
+          <div id="command-item-v-11" data-testid="data-testid-command-item-v-12" data-slot="command-item" role="option" aria-selected="false" class="bo-command__item"><span id="icon-v-13" data-testid="data-testid-icon-v-14" class="bo-icon bo-icon--current bo-icon--default" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-calendar"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg></span>Calendar</div>
+          <div id="command-item-v-15" data-testid="data-testid-command-item-v-16" data-slot="command-item" role="option" aria-selected="false" class="bo-command__item"><span id="icon-v-17" data-testid="data-testid-icon-v-18" class="bo-icon bo-icon--current bo-icon--default" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-smile"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg></span>Search Emoji</div>
+          <div id="command-item-v-19" data-testid="data-testid-command-item-v-20" data-slot="command-item" role="option" aria-selected="false" aria-disabled="true" class="bo-command__item"><span id="icon-v-21" data-testid="data-testid-icon-v-22" class="bo-icon bo-icon--current bo-icon--default" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-hash"><line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line></svg></span>Calculator </div>
+        </div>
+        <div id="command-separator-v-23" data-testid="data-testid-command-separator-v-24" data-slot="command-separator" aria-hidden="true" class="bo-command__separator"></div><!-- A hidden group stays in the document, so that its items keep taking part in the search. -->
+        <div id="command-group-v-25" data-testid="data-testid-command-group-v-26" data-slot="command-group" role="group" aria-labelledby="command-group-v-25-heading" class="bo-command__group">
+          <div id="command-group-v-25-heading" class="bo-command__group-heading">Settings</div>
+          <div id="command-item-v-27" data-testid="data-testid-command-item-v-28" data-slot="command-item" role="option" aria-selected="false" class="bo-command__item"><span id="icon-v-29" data-testid="data-testid-icon-v-30" class="bo-icon bo-icon--current bo-icon--default" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-user"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></span>Profile<span id="command-shortcut-v-31" data-testid="data-testid-command-shortcut-v-32" data-slot="command-shortcut" class="bo-command__shortcut">⌘P</span></div>
+          <div id="command-item-v-33" data-testid="data-testid-command-item-v-34" data-slot="command-item" role="option" aria-selected="false" class="bo-command__item"><span id="icon-v-35" data-testid="data-testid-icon-v-36" class="bo-icon bo-icon--current bo-icon--default" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-settings"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span>Settings<span id="command-shortcut-v-37" data-testid="data-testid-command-shortcut-v-38" data-slot="command-shortcut" class="bo-command__shortcut">⌘S</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">search</h2>
+  <div class="flex flex-wrap items-start gap-4">
+    <div id="command-v-39" data-testid="data-testid-command-v-40" data-slot="command" class="bo-command w-96 border border-bo-border shadow-md">
+      <div class="bo-command__input-wrapper" data-slot="command-input-wrapper"><span id="icon-v-43" data-testid="data-testid-icon-v-44" class="bo-icon bo-icon--current bo-icon--default bo-command__input-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-search"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span><input id="command-input-v-41" data-testid="data-testid-command-input-v-42" data-slot="command-input" type="text" role="combobox" autocomplete="off" autocorrect="off" spellcheck="false" aria-autocomplete="list" aria-expanded="true" aria-controls="command-v-39-list" aria-label="Commands" placeholder="Type a command or search..." class="bo-command__input"></div>
+      <div id="command-v-39-list" data-testid="data-testid-command-list-v-45" data-slot="command-list" role="listbox" aria-label="Commands" class="bo-command__list">
+        <!--v-if-->
+        <!-- A hidden group stays in the document, so that its items keep taking part in the search. -->
+        <div id="command-group-v-48" data-testid="data-testid-command-group-v-49" data-slot="command-group" role="group" aria-labelledby="command-group-v-48-heading" class="bo-command__group" style="display: none;">
+          <div id="command-group-v-48-heading" class="bo-command__group-heading">Suggestions</div>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if-->
+        </div>
+        <!--v-if-->
+        <!-- A hidden group stays in the document, so that its items keep taking part in the search. -->
+        <div id="command-group-v-58" data-testid="data-testid-command-group-v-59" data-slot="command-group" role="group" aria-labelledby="command-group-v-58-heading" class="bo-command__group" style="display: none;">
+          <div id="command-group-v-58-heading" class="bo-command__group-heading">Settings</div>
+          <div id="command-item-v-60" data-testid="data-testid-command-item-v-61" data-slot="command-item" role="option" aria-selected="false" class="bo-command__item"><span id="icon-v-62" data-testid="data-testid-icon-v-63" class="bo-icon bo-icon--current bo-icon--default" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-user"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></span>Profile<span id="command-shortcut-v-64" data-testid="data-testid-command-shortcut-v-65" data-slot="command-shortcut" class="bo-command__shortcut">⌘P</span></div>
+          <!--v-if-->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">no results</h2>
+  <div class="flex flex-wrap items-start gap-4">
+    <div id="command-v-68" data-testid="data-testid-command-v-69" data-slot="command" class="bo-command w-96 border border-bo-border shadow-md">
+      <div class="bo-command__input-wrapper" data-slot="command-input-wrapper"><span id="icon-v-72" data-testid="data-testid-icon-v-73" class="bo-icon bo-icon--current bo-icon--default bo-command__input-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-search"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span><input id="command-input-v-70" data-testid="data-testid-command-input-v-71" data-slot="command-input" type="text" role="combobox" autocomplete="off" autocorrect="off" spellcheck="false" aria-autocomplete="list" aria-expanded="true" aria-controls="command-v-68-list" aria-label="Commands" placeholder="Type a command or search..." class="bo-command__input"></div>
+      <div id="command-v-68-list" data-testid="data-testid-command-list-v-74" data-slot="command-list" role="listbox" aria-label="Commands" class="bo-command__list">
+        <!--v-if-->
+        <!-- A hidden group stays in the document, so that its items keep taking part in the search. -->
+        <div id="command-group-v-77" data-testid="data-testid-command-group-v-78" data-slot="command-group" role="group" aria-labelledby="command-group-v-77-heading" class="bo-command__group" style="display: none;">
+          <div id="command-group-v-77-heading" class="bo-command__group-heading">Suggestions</div>
+          <!--v-if-->
+          <!--v-if-->
+          <!--v-if-->
+        </div>
+        <!--v-if-->
+        <!-- A hidden group stays in the document, so that its items keep taking part in the search. -->
+        <div id="command-group-v-87" data-testid="data-testid-command-group-v-88" data-slot="command-group" role="group" aria-labelledby="command-group-v-87-heading" class="bo-command__group" style="display: none;">
+          <div id="command-group-v-87-heading" class="bo-command__group-heading">Settings</div>
+          <!--v-if-->
+          <!--v-if-->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

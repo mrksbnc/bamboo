@@ -1,0 +1,85 @@
+@layer components {
+	.bo-combobox {
+		@apply relative flex w-50 max-w-full;
+	}
+
+	.bo-combobox--full-width {
+		@apply w-full;
+	}
+
+	.bo-combobox__trigger {
+		@apply flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-bo-md border border-bo-input bg-transparent px-3 py-2 text-start text-sm whitespace-nowrap text-bo-foreground shadow-xs transition-[color,background-color,border-color];
+	}
+
+	.dark .bo-combobox__trigger {
+		@apply bg-bo-input/30;
+	}
+
+	.dark .bo-combobox__trigger:not(:disabled):hover {
+		@apply bg-bo-input/50;
+	}
+
+	.bo-combobox__trigger:focus-visible {
+		@apply border-bo-ring outline-2 -outline-offset-1 outline-bo-ring;
+	}
+
+	.bo-combobox__trigger[aria-invalid='true'] {
+		@apply border-bo-destructive outline-bo-destructive;
+	}
+
+	.bo-combobox__trigger:disabled {
+		@apply cursor-not-allowed opacity-50;
+	}
+
+	.bo-combobox__trigger--sm {
+		@apply h-8;
+	}
+
+	.bo-combobox__trigger--default {
+		@apply h-9;
+	}
+
+	.bo-combobox__trigger--lg {
+		@apply h-10;
+	}
+
+	.bo-combobox__trigger-text {
+		@apply min-w-0 flex-1 truncate;
+	}
+
+	.bo-combobox__placeholder {
+		@apply text-bo-muted-foreground;
+	}
+
+	.bo-icon.bo-combobox__icon {
+		@apply pointer-events-none size-4 shrink-0 opacity-50;
+	}
+
+	.bo-combobox__panel {
+		@apply absolute start-0 top-full z-50 mt-1 w-max max-w-[min(24rem,calc(100vw-2rem))] min-w-[max(12.5rem,100%)] overflow-hidden rounded-bo-md border border-bo-border bg-bo-popover text-bo-popover-foreground shadow-md;
+	}
+
+	.bo-combobox__panel[data-side='top'] {
+		@apply top-auto bottom-full mt-0 mb-1;
+	}
+
+	.bo-combobox__panel[data-align='end'] {
+		@apply start-auto end-0;
+	}
+
+	.bo-combobox__option-text {
+		@apply flex min-w-0 flex-1 flex-col gap-0.5;
+	}
+
+	.bo-combobox__option-description {
+		@apply text-xs text-bo-muted-foreground;
+	}
+
+	.bo-combobox__option-indicator {
+		@apply ms-auto flex size-4 shrink-0 items-center justify-center;
+	}
+
+	.bo-combobox__option-indicator .bo-icon {
+		@apply text-current;
+	}
+}

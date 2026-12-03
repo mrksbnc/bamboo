@@ -67,3 +67,5 @@ export * from './bo-kbd/index.js';
 export * from './bo-item/index.js';
 export * from './bo-field/index.js';
 export * from './bo-input-group/index.js';
+export * from './bo-command/index.js';
+export * from './bo-combobox/index.js';
