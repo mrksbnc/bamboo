@@ -247,9 +247,6 @@ importers:
       '@vue/test-utils':
         specifier: ^2.5.0
         version: 2.5.0(@vue/compiler-dom@3.5.42)(@vue/server-renderer@3.5.42)(vue@3.5.42(typescript@6.0.3))
-      '@vueuse/core':
-        specifier: ^14.4.0
-        version: 14.4.0(vue@3.5.42(typescript@6.0.3))
       cspell:
         specifier: ^10.3.1
         version: 10.3.1
@@ -335,9 +332,6 @@ importers:
       '@mrksbnc/bamboo-vue':
         specifier: workspace:*
         version: link:../bamboo-vue
-      '@vueuse/core':
-        specifier: ^14.4.0
-        version: 14.4.0(vue@3.5.42(typescript@6.0.3))
       '@workspace/bamboo-core':
         specifier: workspace:*
         version: link:../bamboo-core
@@ -356,9 +350,6 @@ importers:
 
   packages/bamboo-vue:
     dependencies:
-      '@vueuse/core':
-        specifier: ^14.4.0
-        version: 14.4.0(vue@3.5.42(typescript@6.0.3))
       vue:
         specifier: ^3.5.42
         version: 3.5.42(typescript@6.0.3)

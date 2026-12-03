@@ -48,7 +48,7 @@ body:
     id: system-info
     attributes:
       label: System Info
-      description: Output of `npx envinfo --system --npmPackages vue,@vueuse/core,@workspace/bamboo-core,@mrksbnc/bamboo-vue --binaries --browsers`
+      description: Output of `npx envinfo --system --npmPackages vue,@workspace/bamboo-core,@mrksbnc/bamboo-vue --binaries --browsers`
       render: bash
       placeholder: System, Binaries, Browsers
     validations:

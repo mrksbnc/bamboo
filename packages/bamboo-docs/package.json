@@ -19,7 +19,6 @@
 	},
 	"devDependencies": {
 		"@mrksbnc/bamboo-vue": "workspace:*",
-		"@vueuse/core": "^14.4.0",
 		"@workspace/bamboo-core": "workspace:*",
 		"@workspace/config": "workspace:*",
 		"vitepress": "2.0.0-alpha.20",

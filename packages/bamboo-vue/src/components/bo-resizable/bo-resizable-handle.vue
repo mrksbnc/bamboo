@@ -30,11 +30,10 @@
 </template>
 
 <script setup lang="ts">
-import { useEventListener } from '@vueuse/core';
 import type { BoResizableDirection, BoResizableHandleProps } from '@workspace/bamboo-core';
 import { RESIZABLE_MANIFEST } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId } from '@workspace/bamboo-core';
-import { computed, inject, onMounted, shallowRef, useTemplateRef } from 'vue';
+import { computed, inject, onBeforeUnmount, onMounted, shallowRef, useTemplateRef } from 'vue';
 import { resizableDirectionKey, resizablePanelsKey, type ResizablePanelState } from './keys.js';
 
 const KEYBOARD_STEP = 5;
@@ -140,9 +139,17 @@ function onPointerUp(): void {
 	drag = undefined;
 }
 
-useEventListener('pointermove', onPointerMove);
-useEventListener('pointerup', onPointerUp);
-useEventListener('pointercancel', onPointerUp);
+onMounted(() => {
+	window.addEventListener('pointermove', onPointerMove);
+	window.addEventListener('pointerup', onPointerUp);
+	window.addEventListener('pointercancel', onPointerUp);
+});
+
+onBeforeUnmount(() => {
+	window.removeEventListener('pointermove', onPointerMove);
+	window.removeEventListener('pointerup', onPointerUp);
+	window.removeEventListener('pointercancel', onPointerUp);
+});
 
 function onKeydown(event: KeyboardEvent): void {
 	const horizontal = direction.value === 'horizontal';
