@@ -1,77 +1,92 @@
 <template>
-	<div ref="rootRef" :id="id" :data-testid="dataTestId" :class="baseClasses" @keydown="onKeydown">
+	<div
+		ref="rootRef"
+		:id="id"
+		:data-testid="dataTestId"
+		:class="baseClasses"
+		@keydown="onKeydown"
+		@focusout="onFocusout"
+	>
 		<div v-if="label || description" :class="SELECT_MANIFEST.styles.labels.container">
-			<label :for="triggerId" :class="SELECT_MANIFEST.styles.labels.label">
-				{{ label }}
-				<span v-if="required" :class="SELECT_MANIFEST.styles.labels.required">*</span>
-			</label>
-			<span v-if="description" :class="SELECT_MANIFEST.styles.labels.description">
+			<label
+				v-if="label"
+				:id="labelId"
+				:for="triggerId"
+				:class="SELECT_MANIFEST.styles.labels.label"
+				>{{ label
+				}}<span v-if="required" :class="SELECT_MANIFEST.styles.labels.required" aria-hidden="true"
+					>*</span
+				></label
+			>
+			<span
+				v-if="description"
+				:id="descriptionId"
+				:class="SELECT_MANIFEST.styles.labels.description"
+			>
 				{{ description }}
 			</span>
 		</div>
 
-		<bo-button
-			:id="triggerId"
-			:data-testid="`${dataTestId}-trigger`"
-			:disabled="disabled"
-			:aria-label="ariaLabel"
-			:aria-labelledby="ariaLabelledBy"
-			:aria-describedby="ariaDescribedBy || helperTextId"
-			:aria-expanded="open"
-			:aria-controls="menuId"
-			:role="role"
-			aria-haspopup="listbox"
-			:class="triggerClasses"
-			@click="toggle"
-		>
-			<span :class="triggerContentClasses">
-				<span v-if="selectedOption">{{ selectedOption.label }}</span>
-				<span v-else :class="SELECT_MANIFEST.styles.placeholder">{{ placeholder }}</span>
-			</span>
-			<bo-icon
-				:class="SELECT_MANIFEST.styles.icon"
-				icon="chevron_down"
-				size="sm"
-				aria-hidden="true"
-			/>
-		</bo-button>
+		<div :class="SELECT_MANIFEST.styles.control">
+			<button
+				:id="triggerId"
+				ref="triggerRef"
+				type="button"
+				:data-testid="`${dataTestId}-trigger`"
+				:role="role"
+				:disabled="disabled"
+				:aria-label="ariaLabel"
+				:aria-labelledby="ariaLabelledBy"
+				:aria-describedby="describedBy"
+				:aria-expanded="open ? 'true' : 'false'"
+				:aria-controls="menuId"
+				:aria-activedescendant="open ? highlightedId : undefined"
+				:aria-invalid="error ? 'true' : undefined"
+				:aria-required="required ? 'true' : undefined"
+				aria-haspopup="listbox"
+				:data-state="open ? 'open' : 'closed'"
+				:data-placeholder="selectedLabel === undefined ? '' : undefined"
+				:class="triggerClasses"
+				@click="toggle"
+			>
+				<span :class="SELECT_MANIFEST.styles.triggerContent">
+					<span v-if="selectedLabel !== undefined">{{ selectedLabel }}</span>
+					<span v-else :class="SELECT_MANIFEST.styles.placeholder">{{ placeholder }}</span>
+				</span>
+				<bo-icon :class="SELECT_MANIFEST.styles.icon" icon="chevron_down" aria-hidden="true" />
+			</button>
 
-		<div
-			v-if="open"
-			:id="menuId"
-			:class="SELECT_MANIFEST.styles.menu"
-			role="listbox"
-			:aria-label="ariaLabel"
-			:aria-labelledby="ariaLabelledBy"
-			:aria-activedescendant="activeOptionId"
-		>
-			<template v-if="options?.length">
-				<button
-					v-for="(option, index) in options"
-					:id="optionId(index)"
-					:key="String(option.value)"
-					type="button"
-					role="option"
-					:disabled="option.disabled || disabled"
-					:aria-selected="isSelected(option.value) ? 'true' : 'false'"
-					:data-state="isSelected(option.value) ? 'checked' : 'unchecked'"
-					:class="optionClasses(option.value)"
-					@click="selectOption(option.value, option.disabled)"
-				>
-					<span :class="SELECT_MANIFEST.styles.optionLabel">
-						<span>{{ option.label }}</span>
-						<bo-icon v-if="isSelected(option.value)" icon="check" size="sm" aria-hidden="true" />
-					</span>
-					<span v-if="option.description" :class="SELECT_MANIFEST.styles.optionDescription">
-						{{ option.description }}
-					</span>
-				</button>
-			</template>
-			<slot v-else />
-			<span v-if="!options?.length && !$slots['default']" :class="SELECT_MANIFEST.styles.empty">
-				No options
-			</span>
+			<div
+				v-show="open"
+				ref="menuRef"
+				:id="menuId"
+				role="listbox"
+				:aria-label="ariaLabel"
+				:aria-labelledby="listboxLabelledBy"
+				:data-state="open ? 'open' : 'closed'"
+				:class="SELECT_MANIFEST.styles.menu"
+				@mousedown.prevent
+			>
+				<template v-if="options?.length">
+					<bo-select-option
+						v-for="(option, index) in options"
+						:id="optionId(index)"
+						:key="String(option.value)"
+						:data-test-id="`${dataTestId}-option-${index}`"
+						:value="option.value"
+						:label="option.label"
+						:description="option.description"
+						:disabled="option.disabled"
+					/>
+				</template>
+				<slot v-else />
+				<span v-if="!options?.length && !$slots['default']" :class="SELECT_MANIFEST.styles.empty">
+					No options
+				</span>
+			</div>
 		</div>
+
+		<input v-if="name" type="hidden" :name="name" :value="model ?? ''" />
 
 		<div v-if="error || hint" :class="SELECT_MANIFEST.styles.helpers.container">
 			<span v-if="error" :id="helperTextId" :class="SELECT_MANIFEST.styles.helpers.error">
@@ -85,45 +100,88 @@
 </template>
 
 <script setup lang="ts">
-import { generateComponentId, generateDataTestId, mergeTwClasses } from '@workspace/bamboo-core';
-import type { BoSelectProps } from '@workspace/bamboo-core';
-import { SELECT_MANIFEST } from '@workspace/bamboo-core';
-import { computed, onBeforeUnmount, onMounted, provide, ref } from 'vue';
-import { BoButton } from '../bo-button';
+import {
+	SELECT_MANIFEST,
+	generateComponentId,
+	generateDataTestId,
+	mergeTwClasses,
+	type BoSelectProps,
+} from '@workspace/bamboo-core';
+import {
+	computed,
+	nextTick,
+	onBeforeUnmount,
+	onMounted,
+	provide,
+	ref,
+	shallowReactive,
+	useTemplateRef,
+	watch,
+	type Ref,
+} from 'vue';
 import { BoIcon } from '../bo-icon';
-import { selectContextKey } from './keys.js';
+import BoSelectOption from './bo-select-option.vue';
+import { selectContextKey, type SelectOptionRecord } from './keys.js';
 
-const props = withDefaults(defineProps<BoSelectProps>(), {
+const props = withDefaults(defineProps<Omit<BoSelectProps, 'modelValue' | 'open'>>(), {
 	id: () => generateComponentId('select'),
 	dataTestId: () => generateDataTestId('select'),
-	placeholder: 'Select an option',
+	placeholder: () => SELECT_MANIFEST.defaults.placeholder,
 	size: () => SELECT_MANIFEST.defaults.size,
 	role: () => SELECT_MANIFEST.defaults.role,
 });
 
 const model = defineModel<string | number>();
-const rootRef = ref<HTMLElement | null>(null);
-const open = ref(false);
-const highlightedIndex = ref(-1);
+/** If `true`, the list is open. Bind it with `v-model:open`. */
+const open = defineModel<boolean>('open', { default: false });
+
+const rootRef = useTemplateRef<HTMLElement>('rootRef');
+const triggerRef = useTemplateRef<HTMLButtonElement>('triggerRef');
+const menuRef = useTemplateRef<HTMLElement>('menuRef');
+const highlightedId = ref<string>();
+const registered = shallowReactive(new Map<string, Readonly<Ref<SelectOptionRecord>>>());
 
 const triggerId = computed(() => `${props.id}-trigger`);
+const labelId = computed(() => `${props.id}-label`);
+const descriptionId = computed(() => `${props.id}-description`);
 const menuId = computed(() => `${props.id}-menu`);
 const helperTextId = computed(() => `${props.id}-helper`);
-const options = computed(() => props.options || []);
-const selectedOption = computed(() => options.value.find((option) => option.value === model.value));
-const activeOptionId = computed(() =>
-	highlightedIndex.value >= 0 ? optionId(highlightedIndex.value) : undefined,
-);
+const describedBy = computed(() => {
+	const ids = [
+		props.ariaDescribedBy,
+		props.description ? descriptionId.value : undefined,
+		props.error || props.hint ? helperTextId.value : undefined,
+	];
+	return ids.filter(Boolean).join(' ') || undefined;
+});
+const listboxLabelledBy = computed(() => {
+	return props.ariaLabelledBy || (props.label ? labelId.value : undefined);
+});
+/**
+ * The label of the selected option. Options from the `options` prop are read directly, so
+ * that server rendering shows them; slot options are read from the registry.
+ */
+const selectedLabel = computed<string | undefined>(() => {
+	const fromProps = props.options?.find((option) => option.value === model.value);
+	if (fromProps) {
+		return fromProps.label;
+	}
+	for (const option of registered.values()) {
+		if (option.value.value === model.value) {
+			return option.value.label;
+		}
+	}
+	return undefined;
+});
 const baseClasses = computed(() =>
 	mergeTwClasses(
 		SELECT_MANIFEST.styles.base,
 		props.fullWidth ? SELECT_MANIFEST.styles.width.full : SELECT_MANIFEST.styles.width.default,
 	),
 );
-const triggerContentClasses = computed(() => SELECT_MANIFEST.styles.triggerContent);
 const triggerClasses = computed(() => [
 	SELECT_MANIFEST.styles.trigger,
-	SELECT_MANIFEST.styles.triggerSize[props.size || 'default'],
+	SELECT_MANIFEST.styles.triggerSize[props.size || SELECT_MANIFEST.defaults.size],
 ]);
 
 function optionId(index: number): string {
@@ -134,87 +192,155 @@ function isSelected(value: string | number): boolean {
 	return model.value === value;
 }
 
+/** The option elements in DOM order, so that slot and prop options navigate the same way. */
+function enabledOptions(): HTMLElement[] {
+	return Array.from(
+		menuRef.value?.querySelectorAll<HTMLElement>('[role="option"]:not([aria-disabled="true"])') ??
+			[],
+	);
+}
+
+function highlight(id: string | undefined): void {
+	highlightedId.value = id;
+	if (id) {
+		const options = menuRef.value?.querySelectorAll<HTMLElement>('[role="option"]') ?? [];
+		const element = Array.from(options).find((option) => option.id === id);
+		element?.scrollIntoView?.({ block: 'nearest' });
+	}
+}
+
 function selectOption(value: string | number, disabled = false): void {
 	if (props.disabled || disabled) {
 		return;
 	}
 	model.value = value;
 	open.value = false;
+	triggerRef.value?.focus();
+}
+
+function setOpen(value: boolean): void {
+	if (props.disabled && value) {
+		return;
+	}
+	open.value = value;
 }
 
 function toggle(): void {
-	if (props.disabled) {
-		return;
-	}
-	open.value = !open.value;
-	if (open.value) {
-		highlightedIndex.value = Math.max(
-			0,
-			options.value.findIndex((option) => option.value === model.value),
-		);
-	}
+	setOpen(!open.value);
 }
 
 function moveHighlight(direction: 1 | -1): void {
-	const enabled = options.value
-		.map((option, index) => (option.disabled ? -1 : index))
-		.filter((index) => index >= 0);
-	if (!enabled.length) {
+	const items = enabledOptions();
+	if (!items.length) {
 		return;
 	}
-	const current = enabled.indexOf(highlightedIndex.value);
-	const next = current < 0 ? (direction === 1 ? 0 : enabled.length - 1) : current + direction;
-	highlightedIndex.value = enabled[(next + enabled.length) % enabled.length] ?? enabled[0]!;
+	const current = items.findIndex((item) => item.id === highlightedId.value);
+	const next =
+		current < 0
+			? direction === 1
+				? 0
+				: items.length - 1
+			: (current + direction + items.length) % items.length;
+	highlight(items[next]?.id);
+}
+
+function highlightEdge(edge: 'first' | 'last'): void {
+	const items = enabledOptions();
+	highlight((edge === 'first' ? items[0] : items.at(-1))?.id);
 }
 
 function onKeydown(event: KeyboardEvent): void {
-	if (event.key === 'Escape') {
-		open.value = false;
-		return;
-	}
-	if (!open.value && ['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(event.key)) {
-		event.preventDefault();
-		toggle();
+	if (props.disabled) {
 		return;
 	}
 	if (!open.value) {
+		if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(event.key)) {
+			event.preventDefault();
+			setOpen(true);
+		}
 		return;
 	}
-	if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
-		event.preventDefault();
-		moveHighlight(1);
-	} else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
-		event.preventDefault();
-		moveHighlight(-1);
-	} else if (event.key === 'Enter' || event.key === ' ') {
-		event.preventDefault();
-		const option = options.value[highlightedIndex.value];
-		if (option) {
-			selectOption(option.value, option.disabled);
+	switch (event.key) {
+		case 'Escape':
+			// Keep a surrounding dialog open; only the list closes.
+			event.preventDefault();
+			event.stopPropagation();
+			setOpen(false);
+			break;
+		case 'Tab':
+			setOpen(false);
+			break;
+		case 'ArrowDown':
+			event.preventDefault();
+			moveHighlight(1);
+			break;
+		case 'ArrowUp':
+			event.preventDefault();
+			moveHighlight(-1);
+			break;
+		case 'Home':
+			event.preventDefault();
+			highlightEdge('first');
+			break;
+		case 'End':
+			event.preventDefault();
+			highlightEdge('last');
+			break;
+		case 'Enter':
+		case ' ': {
+			event.preventDefault();
+			const element = enabledOptions().find((item) => item.id === highlightedId.value);
+			element?.click();
+			break;
 		}
 	}
 }
 
-function optionClasses(value: string | number): string {
-	return mergeTwClasses(
-		SELECT_MANIFEST.styles.option,
-		isSelected(value) ? SELECT_MANIFEST.styles.optionSelected : '',
-	);
+function onFocusout(event: FocusEvent): void {
+	const next = event.relatedTarget as Node | null;
+	if (open.value && next && !rootRef.value?.contains(next)) {
+		setOpen(false);
+	}
 }
 
 function onDocumentPointerdown(event: PointerEvent): void {
 	if (open.value && !rootRef.value?.contains(event.target as Node)) {
-		open.value = false;
+		setOpen(false);
 	}
 }
+
+// Point at the selected option, or at the first one, whenever the list opens.
+watch(
+	open,
+	async (isOpen) => {
+		if (!isOpen) {
+			highlightedId.value = undefined;
+			return;
+		}
+		await nextTick();
+		const items = enabledOptions();
+		const selected = items.find((item) => item.getAttribute('aria-selected') === 'true');
+		highlight((selected ?? items[0])?.id);
+	},
+	{ immediate: true },
+);
 
 provide(selectContextKey, {
 	select: selectOption,
 	isSelected,
 	isDisabled: computed(() => !!props.disabled),
-	close: () => {
-		open.value = false;
+	highlightedId,
+	highlight,
+	register: (option) => {
+		const key = option.value.id;
+		registered.set(key, option);
+		return () => {
+			if (registered.get(key) === option) {
+				registered.delete(key);
+			}
+		};
 	},
+	close: () => setOpen(false),
 });
 
 onMounted(() => document.addEventListener('pointerdown', onDocumentPointerdown));
@@ -224,5 +350,4 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocumentPoin
 <style>
 @reference '../../lib.css';
 @import '@workspace/bamboo-core/manifests/select.manifest.css';
-@import '@workspace/bamboo-core/manifests/shared.css';
 </style>

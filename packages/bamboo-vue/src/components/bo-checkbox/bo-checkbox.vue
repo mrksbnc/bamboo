@@ -1,6 +1,6 @@
 <template>
 	<div :class="CHECKBOX_MANIFEST.styles.base">
-		<label :for="id" :class="CHECKBOX_MANIFEST.styles.container" :aria-label="ariaLabel">
+		<label :for="id" :class="CHECKBOX_MANIFEST.styles.container">
 			<input
 				ref="inputRef"
 				:id="id"
@@ -14,23 +14,27 @@
 				:role="role"
 				:class="CHECKBOX_MANIFEST.styles.input"
 				:aria-label="ariaLabel"
-				:aria-describedby="helperTextId"
+				:aria-describedby="describedBy"
 				:aria-invalid="error ? 'true' : undefined"
 				:data-state="state"
 				@change="onChange"
 			/>
-			<span :class="boxClasses" aria-hidden="true">
+			<span :class="boxClasses" :data-state="state" aria-hidden="true">
 				<bo-icon
-					v-if="model || indeterminate"
-					:icon="indeterminate ? 'minus' : 'check'"
-					:size="iconSize"
+					v-if="state !== 'unchecked'"
+					:icon="state === 'indeterminate' ? 'minus' : 'check'"
 					:class="iconClasses"
 					aria-hidden="true"
 				/>
 			</span>
 			<span v-if="label || $slots['default']" :class="CHECKBOX_MANIFEST.styles.labelGroup">
-				<span v-if="label" :class="CHECKBOX_MANIFEST.styles.label">{{ label }}</span>
-				<slot />
+				<span v-if="label" :class="CHECKBOX_MANIFEST.styles.label"
+					>{{ label
+					}}<span v-if="required" :class="CHECKBOX_MANIFEST.styles.required" aria-hidden="true"
+						>*</span
+					></span
+				>
+				<span v-if="$slots['default']"><slot /></span>
 			</span>
 		</label>
 
@@ -51,53 +55,62 @@ import {
 	generateComponentId,
 	generateDataTestId,
 	type BoCheckboxProps,
-	type BoIconSize,
 } from '@workspace/bamboo-core';
-import { computed, onMounted, useTemplateRef, watch } from 'vue';
+import { computed, nextTick, onMounted, useTemplateRef, watch } from 'vue';
 import { BoIcon } from '../bo-icon';
 
-const props = withDefaults(defineProps<BoCheckboxProps>(), {
+const props = withDefaults(defineProps<Omit<BoCheckboxProps, 'modelValue' | 'indeterminate'>>(), {
 	id: () => generateComponentId('checkbox'),
 	dataTestId: () => generateDataTestId('checkbox'),
 	size: () => CHECKBOX_MANIFEST.defaults.size,
 });
 
 const model = defineModel<boolean>({ default: false });
+/**
+ * The mixed state. A click clears it, like the native control does, and emits
+ * `update:indeterminate` so that `v-model:indeterminate` stays in sync.
+ */
+const indeterminate = defineModel<boolean>('indeterminate', { default: false });
 const inputRef = useTemplateRef<HTMLInputElement>('inputRef');
 
 const helperTextId = computed(() => {
 	return `${props.id}-helper`;
 });
+const describedBy = computed(() => {
+	const ids = [props.ariaDescribedBy, props.error || props.hint ? helperTextId.value : undefined];
+	return ids.filter(Boolean).join(' ') || undefined;
+});
 const state = computed(() => {
-	return props.indeterminate ? 'indeterminate' : model.value ? 'checked' : 'unchecked';
+	return indeterminate.value ? 'indeterminate' : model.value ? 'checked' : 'unchecked';
 });
 const boxClasses = computed(() => {
-	return CHECKBOX_MANIFEST.styles.box[props.size || 'default'];
+	return CHECKBOX_MANIFEST.styles.box[props.size || CHECKBOX_MANIFEST.defaults.size];
 });
 const iconClasses = computed(() => {
-	return CHECKBOX_MANIFEST.styles.icon[props.size || 'default'];
-});
-const iconSize = computed<BoIconSize>(() => {
-	return props.size === 'lg' ? 'default' : 'sm';
+	return CHECKBOX_MANIFEST.styles.icon[props.size || CHECKBOX_MANIFEST.defaults.size];
 });
 
-function setIndeterminate(value: boolean): void {
+/** Keeps the DOM properties in step with the props, because a click changes them natively. */
+function syncInput(): void {
 	if (inputRef.value) {
-		inputRef.value.indeterminate = value;
+		inputRef.value.indeterminate = indeterminate.value;
+		inputRef.value.checked = model.value;
 	}
 }
 
 function onChange(event: Event): void {
-	model.value = (event.target as HTMLInputElement).checked;
+	const checked = (event.target as HTMLInputElement).checked;
+	if (indeterminate.value) {
+		indeterminate.value = false;
+	}
+	model.value = checked;
+	// A controlled parent may keep the previous values, so restore them after the update.
+	void nextTick(syncInput);
 }
 
-watch(
-	() => props.indeterminate,
-	(value) => setIndeterminate(!!value),
-	{ immediate: true },
-);
+watch([model, indeterminate], syncInput, { flush: 'post' });
 
-onMounted(() => setIndeterminate(!!props.indeterminate));
+onMounted(syncInput);
 </script>
 
 <style>

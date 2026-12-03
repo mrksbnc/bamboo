@@ -43,12 +43,29 @@
 			<bo-select v-model="fruit" :options="fruits" label="Full width" full-width />
 		</div>
 	</fixture-row>
-	<fixture-row title="long selected label, slot options (bo-select-option)">
+	<fixture-row title="long selected label, slot options (selected label shows while closed)">
 		<div class="w-64"><bo-select v-model="long" :options="longOptions" label="Time zone" /></div>
 		<bo-select v-model="slotValue" label="Slot options" placeholder="Choose a plan">
 			<bo-select-option value="free" label="Free" />
 			<bo-select-option value="pro" label="Pro" description="Unlimited projects" />
 		</bo-select>
+	</fixture-row>
+	<fixture-row title="open (v-model:open): selected, highlighted, disabled and described options">
+		<div class="h-72">
+			<bo-select v-model="fruit" v-model:open="open" :options="fruits" label="Open list" />
+		</div>
+		<div class="h-72">
+			<bo-select
+				v-model="slotValue"
+				:open="true"
+				label="Open slot options"
+				placeholder="Choose a plan"
+			>
+				<bo-select-option value="free" label="Free" />
+				<bo-select-option value="pro" label="Pro" description="Unlimited projects" />
+				<bo-select-option value="team" label="Team" description="Shared workspaces" disabled />
+			</bo-select>
+		</div>
 	</fixture-row>
 </template>
 
@@ -74,4 +91,5 @@ const empty = ref<string | number | undefined>(undefined);
 const fruit = ref<string | number | undefined>('banana');
 const long = ref<string | number | undefined>('cet');
 const slotValue = ref<string | number | undefined>('pro');
+const open = ref(true);
 </script>

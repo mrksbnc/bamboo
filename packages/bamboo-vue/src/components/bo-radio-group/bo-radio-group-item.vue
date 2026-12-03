@@ -1,5 +1,5 @@
 <template>
-	<label :for="id" :class="RADIO_GROUP_ITEM_MANIFEST.styles.base" :aria-label="ariaLabel">
+	<label :for="id" :class="RADIO_GROUP_ITEM_MANIFEST.styles.base">
 		<input
 			:id="id"
 			:data-testid="dataTestId"
@@ -10,7 +10,7 @@
 			:disabled="isDisabled"
 			:role="role"
 			:aria-label="ariaLabel"
-			:aria-describedby="ariaDescribedBy"
+			:aria-describedby="describedBy"
 			:class="RADIO_GROUP_ITEM_MANIFEST.styles.input"
 			@change="onChange"
 		/>
@@ -22,10 +22,14 @@
 			:class="RADIO_GROUP_ITEM_MANIFEST.styles.labelGroup"
 		>
 			<span v-if="label" :class="RADIO_GROUP_ITEM_MANIFEST.styles.label">{{ label }}</span>
-			<span v-if="description" :class="RADIO_GROUP_ITEM_MANIFEST.styles.description">
+			<span
+				v-if="description"
+				:id="descriptionId"
+				:class="RADIO_GROUP_ITEM_MANIFEST.styles.description"
+			>
 				{{ description }}
 			</span>
-			<slot />
+			<span v-if="$slots['default']"><slot /></span>
 		</span>
 	</label>
 </template>
@@ -65,6 +69,13 @@ const groupName = inject(
 	}),
 );
 
+const descriptionId = computed(() => {
+	return `${props.id}-description`;
+});
+const describedBy = computed(() => {
+	const ids = [props.ariaDescribedBy, props.description ? descriptionId.value : undefined];
+	return ids.filter(Boolean).join(' ') || undefined;
+});
 const isSelected = computed(() => {
 	return groupValue?.value === props.value;
 });

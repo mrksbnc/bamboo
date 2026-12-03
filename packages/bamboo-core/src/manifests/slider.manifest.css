@@ -1,53 +1,97 @@
 @layer components {
+	/*
+	 * The slider draws its own track and filled range. The native range input sits on top
+	 * with a transparent track, so that it keeps the keyboard, pointer and form behaviour,
+	 * and only its thumb is visible. `--bo-slider-fraction` is the value as 0 to 1.
+	 */
 	.bo-slider {
-		@apply relative flex w-full items-center;
+		@apply relative flex h-4 w-full touch-none items-center select-none;
 	}
+
+	.bo-slider[data-disabled] {
+		@apply opacity-50;
+	}
+
+	.bo-slider__track {
+		@apply absolute inset-x-0 top-1/2 h-1.5 -translate-y-1/2 overflow-hidden rounded-full bg-bo-muted;
+	}
+
+	/* The range ends at the centre of the thumb, which travels 0.5rem in from each end. */
+	.bo-slider__range {
+		@apply absolute inset-y-0 left-0 bg-bo-primary;
+		width: calc(var(--bo-slider-fraction, 0) * (100% - 1rem) + 0.5rem);
+	}
+
 	.bo-slider__input {
-		@apply h-5 w-full cursor-pointer appearance-none bg-transparent outline-none;
+		@apply relative m-0 h-4 w-full cursor-pointer appearance-none bg-transparent outline-none;
 	}
-	.bo-slider__input:focus-visible::-webkit-slider-thumb {
-		@apply ring-3 ring-blue-500/50;
-	}
-	.bo-slider__input:focus-visible::-moz-range-thumb {
-		@apply ring-3 ring-blue-500/50;
-	}
-	.dark .bo-slider__input:focus-visible::-webkit-slider-thumb {
-		@apply ring-blue-400/50;
-	}
-	.dark .bo-slider__input:focus-visible::-moz-range-thumb {
-		@apply ring-blue-400/50;
-	}
-	.bo-slider__input::-webkit-slider-runnable-track {
-		@apply h-1.5 rounded-full bg-neutral-200;
-	}
-	.bo-slider__input::-webkit-slider-thumb {
-		@apply mt-[-5px] size-4 appearance-none rounded-full border-2 border-white bg-blue-600 shadow ring-1 ring-blue-600;
-	}
-	.bo-slider__input::-moz-range-track {
-		@apply h-1.5 rounded-full bg-neutral-200;
-	}
-	.bo-slider__input::-moz-range-thumb {
-		@apply size-4 rounded-full border-2 border-white bg-blue-600 shadow ring-1 ring-blue-600;
-	}
-	.dark .bo-slider__input::-webkit-slider-runnable-track {
-		@apply bg-neutral-700;
-	}
-	.dark .bo-slider__input::-moz-range-track {
-		@apply bg-neutral-700;
-	}
-	.dark .bo-slider__input::-webkit-slider-thumb,
-	.dark .bo-slider__input::-moz-range-thumb {
-		@apply border-neutral-900;
-	}
+
 	.bo-slider__input:disabled {
-		@apply cursor-not-allowed opacity-50;
+		@apply cursor-not-allowed;
 	}
+
+	.bo-slider__input::-webkit-slider-runnable-track {
+		@apply h-4 border-0 bg-transparent;
+	}
+
+	.bo-slider__input::-moz-range-track {
+		@apply h-4 border-0 bg-transparent;
+	}
+
+	.bo-slider__input::-moz-range-progress {
+		@apply bg-transparent;
+	}
+
+	/* Chrome drops a whole rule with a selector it doesn't know, so each engine gets its own. */
+	.bo-slider__input::-webkit-slider-thumb {
+		@apply block size-4 shrink-0 appearance-none rounded-full border border-solid border-bo-primary bg-bo-background shadow-sm ring-bo-ring/50 transition-[color,box-shadow];
+	}
+
+	.bo-slider__input::-moz-range-thumb {
+		@apply block size-4 shrink-0 appearance-none rounded-full border border-solid border-bo-primary bg-bo-background shadow-sm ring-bo-ring/50 transition-[color,box-shadow];
+	}
+
+	.bo-slider__input:not(:disabled)::-webkit-slider-thumb:hover {
+		@apply ring-4;
+	}
+
+	.bo-slider__input:not(:disabled)::-moz-range-thumb:hover {
+		@apply ring-4;
+	}
+
+	.bo-slider__input:focus-visible::-webkit-slider-thumb {
+		@apply ring-4;
+	}
+
+	.bo-slider__input:focus-visible::-moz-range-thumb {
+		@apply ring-4;
+	}
+
 	.bo-slider[data-orientation='vertical'] {
-		@apply h-40 w-5;
+		@apply h-full min-h-44 w-4 flex-col justify-center;
 	}
+
+	.bo-slider[data-orientation='vertical'] .bo-slider__track {
+		@apply inset-x-auto inset-y-0 top-0 left-1/2 h-full w-1.5 translate-x-[-50%] translate-y-0;
+	}
+
+	.bo-slider[data-orientation='vertical'] .bo-slider__range {
+		@apply inset-x-0 top-auto bottom-0 left-0 w-full;
+		height: calc(var(--bo-slider-fraction, 0) * (100% - 1rem) + 0.5rem);
+	}
+
+	/* Out of the flow, so that the intrinsic size of the native input can't stretch the root. */
 	.bo-slider[data-orientation='vertical'] .bo-slider__input {
-		@apply h-full w-5;
+		@apply absolute inset-0 h-full w-4;
 		writing-mode: vertical-lr;
 		direction: rtl;
+	}
+
+	.bo-slider[data-orientation='vertical'] .bo-slider__input::-webkit-slider-runnable-track {
+		@apply h-full w-4;
+	}
+
+	.bo-slider[data-orientation='vertical'] .bo-slider__input::-moz-range-track {
+		@apply h-full w-4;
 	}
 }

@@ -53,6 +53,7 @@ The following component families are currently exported by `@mrksbnc/bamboo-vue`
 | [`bo-radio-group`](./radio-group)         | Single-choice radio group.                                     |
 | [`bo-resizable`](./resizable)             | Resizable panel layout.                                        |
 | [`bo-scroll-area`](./scroll-area)         | Scrollable content region.                                     |
+| [`bo-select`](./select)                   | Single-value picker with a list of options.                    |
 | [`bo-separator`](./separator)             | Visual or semantic content separator.                          |
 | [`bo-skeleton`](./skeleton)               | Loading placeholder surface.                                   |
 | [`bo-slider`](./slider)                   | Keyboard-accessible range slider.                              |

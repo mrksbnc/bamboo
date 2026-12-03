@@ -21,7 +21,13 @@
 			<bo-slider v-model="volume" aria-labelledby="slider-volume-label" />
 		</div>
 	</fixture-row>
-	<fixture-row title="vertical">
+	<fixture-row title="vertical in a 240px tall container (fills the height)">
+		<div class="flex h-60 gap-6">
+			<bo-slider v-model="verticalLow" orientation="vertical" aria-label="Vertical fill low" />
+			<bo-slider v-model="verticalHigh" orientation="vertical" aria-label="Vertical fill high" />
+		</div>
+	</fixture-row>
+	<fixture-row title="vertical (default minimum height)">
 		<bo-slider v-model="verticalLow" orientation="vertical" aria-label="Vertical low" />
 		<bo-slider v-model="verticalHigh" orientation="vertical" aria-label="Vertical high" />
 		<bo-slider

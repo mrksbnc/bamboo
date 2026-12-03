@@ -11,6 +11,7 @@ export const SELECT_MANIFEST = {
 			required: 'bo-select__required',
 			description: 'bo-select__description',
 		},
+		control: 'bo-select__control',
 		trigger: 'bo-select__trigger',
 		triggerSize: {
 			sm: 'bo-select__trigger--sm',
@@ -22,9 +23,10 @@ export const SELECT_MANIFEST = {
 		icon: 'bo-select__icon',
 		menu: 'bo-select__menu',
 		option: 'bo-select__option',
-		optionSelected: 'bo-select__option--selected',
+		optionText: 'bo-select__option-text',
 		optionLabel: 'bo-select__option-label',
 		optionDescription: 'bo-select__option-description',
+		optionIndicator: 'bo-select__option-indicator',
 		empty: 'bo-select__empty',
 		helpers: {
 			container: 'bo-select__helpers',
@@ -32,5 +34,5 @@ export const SELECT_MANIFEST = {
 			hint: 'bo-select__hint',
 		},
 	},
-	defaults: { size: 'default', role: 'combobox' },
+	defaults: { size: 'default', role: 'combobox', placeholder: 'Select an option' },
 } as const satisfies SelectManifest;
