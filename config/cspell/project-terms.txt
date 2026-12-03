@@ -341,3 +341,4 @@ shadcn
 budapest
 debrecen
 vienna
+multiselectable

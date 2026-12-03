@@ -128,3 +128,5 @@ export { KBD_MANIFEST } from './kbd.manifest';
 export { ITEM_MANIFEST } from './item.manifest';
 export { FIELD_MANIFEST } from './field.manifest';
 export { INPUT_GROUP_MANIFEST } from './input-group.manifest';
+export { COMMAND_MANIFEST } from './command.manifest';
+export { COMBOBOX_MANIFEST } from './combobox.manifest';

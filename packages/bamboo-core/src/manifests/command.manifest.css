@@ -1,0 +1,83 @@
+@layer components {
+	.bo-command {
+		@apply flex h-full w-full flex-col overflow-hidden rounded-bo-md bg-bo-popover text-bo-popover-foreground;
+	}
+
+	.bo-command__input-wrapper {
+		@apply flex h-9 shrink-0 items-center gap-2 border-b border-bo-border px-3;
+	}
+
+	.bo-icon.bo-command__input-icon {
+		@apply size-4 shrink-0 opacity-50;
+	}
+
+	.bo-command__input {
+		@apply h-10 w-full min-w-0 bg-transparent py-3 text-sm text-bo-foreground outline-hidden placeholder:text-bo-muted-foreground disabled:cursor-not-allowed disabled:opacity-50;
+	}
+
+	.bo-command__list {
+		@apply max-h-75 scroll-py-1 overflow-x-hidden overflow-y-auto overscroll-contain;
+	}
+
+	.bo-command__empty {
+		@apply py-6 text-center text-sm;
+	}
+
+	.bo-command__group {
+		@apply overflow-hidden p-1 text-bo-foreground;
+	}
+
+	.bo-command__group-heading {
+		@apply px-2 py-1.5 text-xs font-medium text-bo-muted-foreground;
+	}
+
+	.bo-command__separator {
+		@apply -mx-1 h-px bg-bo-border;
+	}
+
+	.bo-command__item {
+		@apply relative flex cursor-default items-center gap-2 rounded-bo-sm px-2 py-1.5 text-sm outline-hidden select-none;
+	}
+
+	.bo-command__item[data-highlighted] {
+		@apply bg-bo-accent text-bo-accent-foreground;
+	}
+
+	.bo-command__item[aria-disabled='true'] {
+		@apply pointer-events-none opacity-50;
+	}
+
+	.bo-command__item .bo-icon {
+		@apply pointer-events-none size-4 shrink-0 text-bo-muted-foreground;
+	}
+
+	.bo-command__shortcut {
+		@apply ms-auto text-xs tracking-widest text-bo-muted-foreground;
+	}
+
+	.bo-dialog-panel.bo-command-dialog {
+		@apply overflow-hidden p-0;
+	}
+
+	.bo-command-dialog .bo-command__input-wrapper,
+	.bo-command-dialog .bo-command__input {
+		@apply h-12;
+	}
+
+	.bo-command-dialog .bo-command__input-wrapper .bo-icon,
+	.bo-command-dialog .bo-command__item .bo-icon {
+		@apply size-5;
+	}
+
+	.bo-command-dialog .bo-command__group {
+		@apply px-2;
+	}
+
+	.bo-command-dialog .bo-command__group:has(~ .bo-command__group) {
+		@apply pb-0;
+	}
+
+	.bo-command-dialog .bo-command__item {
+		@apply py-3;
+	}
+}

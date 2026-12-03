@@ -25,6 +25,7 @@ export const BO_BUILT_IN_ICONS = {
 	more_horizontal: icons.iconMoreHorizontal,
 	none: icons.iconNone,
 	plus: icons.iconPlus,
+	search: icons.iconSearch,
 	trash_2: icons.iconTrash2,
 	upload: icons.iconUpload,
 	upload_cloud: icons.iconUploadCloud,

@@ -29,6 +29,8 @@ The following component families are currently exported by `@mrksbnc/bamboo-vue`
 | [`bo-chart`](./chart)                     | Responsive SVG charts for common data visualizations.          |
 | [`bo-checkbox`](./checkbox)               | Boolean input with label and helper states.                    |
 | [`bo-collapsible`](./collapsible)         | Disclosure control for showing and hiding content.             |
+| [`bo-combobox`](./combobox)               | Select with a search field, for one or several values.         |
+| [`bo-command`](./command)                 | Searchable list of commands, inline or in a dialog.            |
 | [`bo-context-menu`](./context-menu)       | Pointer and keyboard context menu.                             |
 | [`bo-date-picker`](./date-picker)         | Single date, range calendar, and range picker primitives.      |
 | [`bo-dialog`](./dialog)                   | Modal dialog surface.                                          |

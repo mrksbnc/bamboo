@@ -49,6 +49,26 @@ const renderCases: RenderCase[] = [
 		'avatar group',
 		() => h(Bamboo.BoAvatarGroup, null, () => h(Bamboo.BoAvatarGroupCount, null, () => '+3')),
 	],
+	[
+		'command',
+		() =>
+			h(Bamboo.BoCommand, () => [
+				h(Bamboo.BoCommandInput),
+				h(Bamboo.BoCommandList, () => [
+					h(Bamboo.BoCommandEmpty, () => 'Empty'),
+					h(Bamboo.BoCommandGroup, { heading: 'Group' }, () => [
+						h(Bamboo.BoCommandItem, { value: 'Item' }),
+					]),
+					h(Bamboo.BoCommandSeparator),
+				]),
+			]),
+	],
+	['open command dialog', () => h(Bamboo.BoCommandDialog, { open: true })],
+	[
+		'combobox',
+		() =>
+			h(Bamboo.BoCombobox, { options: [{ value: 1, label: 'One' }], modelValue: 1, open: true }),
+	],
 	['icon', () => h(Bamboo.BoIcon, { icon: 'home' })],
 	['input', () => h(Bamboo.BoInput)],
 	['item', () => h(Bamboo.BoItemGroup, () => [h(Bamboo.BoItem, { title: 'Item', href: '#' })])],
