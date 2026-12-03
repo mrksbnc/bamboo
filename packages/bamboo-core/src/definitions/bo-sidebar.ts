@@ -4,20 +4,51 @@ import { Icon } from './bo-icon.js';
 
 export type BoSidebarSide = 'left' | 'right' | 'top';
 
+/** What stays of a collapsed sidebar: nothing, or a strip with the icons of the menu. */
+export type BoSidebarCollapseMode = 'hidden' | 'icon';
+
 export interface BoSidebarProps {
 	id?: HTMLElement['id'];
 	dataTestId?: string;
 	side?: BoSidebarSide;
 	width?: string;
 	collapsible?: boolean;
+	/**
+	 * What stays of the sidebar when it's collapsed. `icon` applies to a `left` or `right` sidebar.
+	 * @default 'hidden'
+	 */
+	collapseMode?: BoSidebarCollapseMode;
+	/**
+	 * Width of the sidebar when it's collapsed to its icons.
+	 * @default '3rem'
+	 */
+	iconWidth?: string;
+	/**
+	 * Width of the sheet that replaces the sidebar on a small screen.
+	 * @default '18rem'
+	 */
+	mobileWidth?: string;
 	ariaLabel?: HTMLAttributes['aria-label'];
 }
 
-type BoSidebarManifestDefaults = Readonly<Pick<BoSidebarProps, 'side' | 'collapsible'>>;
+type BoSidebarManifestDefaults = Readonly<
+	Pick<BoSidebarProps, 'side' | 'collapsible' | 'collapseMode' | 'iconWidth' | 'mobileWidth'>
+>;
 
 export interface BoSidebarProviderProps {
 	id?: HTMLElement['id'];
 	dataTestId?: string;
+	/**
+	 * Viewport width in pixels below which a collapsible sidebar opens as a sheet over the page. Set
+	 * it to `0` to keep the sidebar next to the page on every screen.
+	 * @default 768
+	 */
+	mobileBreakpoint?: number;
+	/**
+	 * Key that toggles the sidebar together with Control or Command, for example `b`. Without it,
+	 * the provider listens to no key.
+	 */
+	shortcut?: string;
 }
 
 export interface BoSidebarGroupProps {
@@ -41,6 +72,13 @@ export interface BoSidebarStyleManifest {
 	readonly base: 'bo-sidebar';
 	readonly side: Readonly<Record<BoSidebarSide, `bo-sidebar--${string}`>>;
 	readonly collapsed: 'bo-sidebar--collapsed';
+	readonly icon: 'bo-sidebar--icon';
+	readonly collapseModeIcon: 'bo-sidebar--collapse-icon';
+	readonly sheet: {
+		readonly wrapper: 'bo-sidebar__sheet-wrapper';
+		readonly backdrop: 'bo-sidebar__sheet-backdrop';
+		readonly panel: 'bo-sidebar__sheet';
+	};
 	readonly header: 'bo-sidebar__header';
 	readonly content: 'bo-sidebar__content';
 	readonly footer: 'bo-sidebar__footer';
@@ -86,6 +124,8 @@ export interface BoSidebarMenuButtonProps {
 	dataTestId?: string;
 	label?: string;
 	icon?: Icon;
+	/** Text of the tooltip in a sidebar that is collapsed to its icons. Defaults to `label`. */
+	tooltip?: string;
 	active?: boolean;
 	disabled?: boolean;
 }
@@ -96,6 +136,8 @@ export interface BoSidebarMenuItemProps {
 	href?: string;
 	label?: string;
 	icon?: Icon;
+	/** Text of the tooltip in a sidebar that is collapsed to its icons. Defaults to `label`. */
+	tooltip?: string;
 	active?: boolean;
 	disabled?: boolean;
 }

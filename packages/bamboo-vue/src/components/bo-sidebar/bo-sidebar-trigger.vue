@@ -3,8 +3,8 @@
 		:id="id"
 		:data-testid="dataTestId"
 		type="button"
-		:aria-expanded="collapsed ? 'false' : 'true'"
-		:aria-controls="sidebarId"
+		:aria-expanded="expanded ? 'true' : 'false'"
+		:aria-controls="isMobile && !expanded ? undefined : sidebarId"
 		:aria-label="label"
 		:class="SIDEBAR_MANIFEST.styles.trigger"
 		@click="toggle"
@@ -25,5 +25,5 @@ withDefaults(defineProps<BoSidebarTriggerProps>(), {
 	dataTestId: () => generateDataTestId('sidebar-trigger'),
 	label: 'Toggle sidebar',
 });
-const { collapsed, sidebarId, toggle } = useSidebar();
+const { expanded, isMobile, sidebarId, toggle } = useSidebar();
 </script>
