@@ -1,78 +1,135 @@
 @layer components {
+	/*
+	 * The table is one CSS grid. The root sets the column tracks, and every row group and row
+	 * spans all columns with a subgrid, so headers and cells share the same tracks.
+	 */
 	.bo-table {
-		@apply w-full min-w-0 overflow-hidden rounded-lg border border-neutral-200 bg-white text-sm text-neutral-900;
-	}
-	.dark .bo-table {
-		@apply border-neutral-800 bg-neutral-950 text-neutral-100;
-	}
-	.bo-table__wrapper {
-		@apply w-full overflow-x-auto;
-	}
-	.bo-table__caption {
-		@apply sr-only;
-	}
-	.dark .bo-table__caption {
-		@apply border-neutral-800 text-neutral-100;
-	}
-	.bo-table__head {
-		@apply bg-neutral-50;
-	}
-	.dark .bo-table__head {
-		@apply bg-neutral-900;
-	}
-	.bo-table__header {
-		@apply flex min-h-12 items-center border-b border-neutral-200 px-4 py-3 text-start font-medium text-neutral-500;
-	}
-	.dark .bo-table__header {
-		@apply border-neutral-800 text-neutral-400;
-	}
-	.bo-table__row {
-		@apply grid min-w-full border-b border-neutral-200 last:border-b-0;
-	}
-	.dark .bo-table__row {
-		@apply border-neutral-800;
-	}
-	.bo-table__body .bo-table__row:hover {
-		@apply bg-neutral-50;
-	}
-	.dark .bo-table__body .bo-table__row:hover {
-		@apply bg-neutral-900;
-	}
-	.bo-table__cell {
-		@apply flex min-w-0 flex-1 items-center p-4;
-	}
-	.bo-table__empty {
-		@apply flex min-h-24 w-full items-center justify-center text-sm text-neutral-500;
-	}
-	.dark .bo-table__empty {
-		@apply text-neutral-400;
-	}
-	.bo-table__actions {
-		@apply flex items-center justify-end gap-2;
-	}
-	.bo-table__actions .bo-dropdown {
-		@apply inline-flex;
-	}
-	.bo-table__actions .bo-dropdown__trigger {
-		@apply size-8 border-0 p-0;
-	}
-	.bo-table[data-striped='true'] .bo-table__body .bo-table__row:nth-child(even) {
-		@apply bg-neutral-50;
-	}
-	.dark .bo-table[data-striped='true'] .bo-table__body .bo-table__row:nth-child(even) {
-		@apply bg-neutral-900;
-	}
-	.bo-table[data-bordered='true'] .bo-table__header,
-	.bo-table[data-bordered='true'] .bo-table__cell {
-		@apply border-e border-neutral-200 last:border-e-0;
-	}
-	.dark .bo-table[data-bordered='true'] .bo-table__header,
-	.dark .bo-table[data-bordered='true'] .bo-table__cell {
-		@apply border-neutral-800;
+		@apply relative grid w-full overflow-x-auto text-sm;
 	}
 
-	.bo-table__header,
+	.bo-table--outlined {
+		@apply rounded-bo-md border border-bo-border;
+	}
+
+	.bo-table__caption {
+		@apply order-last col-span-full mt-4 text-center text-sm text-bo-muted-foreground;
+		/* The caption takes the table width and never widens a column. */
+		contain: inline-size;
+	}
+
+	.bo-table--outlined .bo-table__caption {
+		@apply mb-4;
+	}
+
+	.bo-table__head,
+	.bo-table__body,
+	.bo-table__foot,
+	.bo-table__row {
+		@apply col-span-full grid grid-cols-subgrid;
+	}
+
+	.bo-table__foot {
+		@apply border-t border-bo-border bg-bo-muted/50 font-medium;
+	}
+
+	.bo-table__row {
+		@apply border-b border-bo-border transition-colors;
+	}
+
+	.bo-table--striped :where(.bo-table__body > .bo-table__row:nth-child(even)) {
+		@apply bg-bo-muted/50;
+	}
+
+	.bo-table__row:hover {
+		@apply bg-bo-muted/50;
+	}
+
+	.bo-table--striped .bo-table__body > .bo-table__row:nth-child(even):hover,
+	.bo-table__row[data-state='selected'] {
+		@apply bg-bo-muted;
+	}
+
+	.bo-table__body > .bo-table__row:last-child,
+	.bo-table__foot > .bo-table__row:last-child {
+		@apply border-b-0;
+	}
+
+	.bo-table__header {
+		@apply flex h-10 items-center px-2 text-start font-medium whitespace-nowrap text-bo-foreground;
+	}
+
 	.bo-table__cell {
-		@apply min-w-0 basis-0;
+		@apply flex items-center p-2 whitespace-nowrap;
+	}
+
+	.bo-table__cell--start {
+		@apply justify-start text-start;
+	}
+
+	.bo-table__cell--center {
+		@apply justify-center text-center;
+	}
+
+	.bo-table__cell--end,
+	.bo-table__cell--action {
+		@apply justify-end text-end;
+	}
+
+	.bo-table__cell--truncate {
+		@apply min-w-0;
+	}
+
+	.bo-table__cell--truncate > .bo-table__value {
+		@apply min-w-0 truncate;
+	}
+
+	.bo-table__cell--select {
+		@apply pr-0;
+	}
+
+	.bo-table--bordered .bo-table__header,
+	.bo-table--bordered .bo-table__cell {
+		@apply border-e border-bo-border;
+	}
+
+	.bo-table--bordered .bo-table__header:last-child,
+	.bo-table--bordered .bo-table__cell:last-child {
+		@apply border-e-0;
+	}
+
+	.bo-table__sort {
+		@apply -ms-2 inline-flex h-8 items-center gap-1.5 rounded-bo-md px-2 font-medium whitespace-nowrap text-bo-foreground outline-none transition-[color,box-shadow];
+		@apply hover:bg-bo-accent hover:text-bo-accent-foreground dark:hover:bg-bo-accent/50;
+		@apply focus-visible:ring-[3px] focus-visible:ring-bo-ring/50;
+	}
+
+	.bo-table__cell--center > .bo-table__sort {
+		@apply ms-0;
+	}
+
+	.bo-table__cell--end > .bo-table__sort {
+		@apply -me-2 ms-0;
+	}
+
+	.bo-table__sort-icon {
+		@apply pointer-events-none size-4 shrink-0;
+	}
+
+	.bo-table__empty {
+		@apply col-span-full h-24 justify-center text-center;
+		/* The message takes the table width and never widens a column. */
+		contain: inline-size;
+	}
+
+	.bo-table__loading {
+		@apply inline-flex items-center gap-2 text-bo-muted-foreground;
+	}
+
+	.bo-table__spinner {
+		@apply size-4 shrink-0 animate-spin;
+	}
+
+	.bo-table__actions {
+		@apply flex items-center justify-end gap-1;
 	}
 }

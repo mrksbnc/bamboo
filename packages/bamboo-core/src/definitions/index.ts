@@ -268,9 +268,13 @@ export {
 	type SliderManifest,
 } from './bo-slider.js';
 export {
+	type BoTableAlign,
 	type BoTableColumn,
 	type BoTableAction,
 	type BoTableProps,
+	type BoTableRowKey,
+	type BoTableSort,
+	type BoTableSortDirection,
 	type BoTableStyleManifest,
 	type TableManifest,
 } from './bo-table.js';
