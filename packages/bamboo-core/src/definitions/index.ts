@@ -311,6 +311,8 @@ export * from './bo-sheet.js';
 export * from './bo-sidebar.js';
 export * from './bo-kbd.js';
 export * from './bo-item.js';
+export * from './bo-field.js';
+export * from './bo-input-group.js';
 
 // # component-types
 export {

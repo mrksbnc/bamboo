@@ -109,6 +109,7 @@ Set `orientation="vertical"` to put the label below the control. If you set `dis
 | `ariaLabel`        | `string`                         | -              | The accessible name of the switch. Use it when there's no visible label. |
 | `ariaLabelledBy`   | `string`                         | -              | The ids of the elements that label the switch.                           |
 | `ariaDescribedBy`  | `string`                         | -              | The ids of extra elements that describe the switch.                      |
+| `ariaInvalid`      | `boolean \| string`              | -              | Marks the switch invalid without an error message.                       |
 
 `BoSwitchCustomColors` has the optional fields `background`, `checkedBackground`, `border`, `thumb`, `checkedThumb` and `text`.
 

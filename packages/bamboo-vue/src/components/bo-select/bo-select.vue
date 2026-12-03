@@ -1,18 +1,13 @@
 <template>
 	<div
 		ref="rootRef"
-		:id="id"
 		:data-testid="dataTestId"
 		:class="baseClasses"
 		@keydown="onKeydown"
 		@focusout="onFocusout"
 	>
 		<div v-if="label || description" :class="SELECT_MANIFEST.styles.labels.container">
-			<label
-				v-if="label"
-				:id="labelId"
-				:for="triggerId"
-				:class="SELECT_MANIFEST.styles.labels.label"
+			<label v-if="label" :id="labelId" :for="id" :class="SELECT_MANIFEST.styles.labels.label"
 				>{{ label
 				}}<span v-if="required" :class="SELECT_MANIFEST.styles.labels.required" aria-hidden="true"
 					>*</span
@@ -29,7 +24,7 @@
 
 		<div :class="SELECT_MANIFEST.styles.control">
 			<button
-				:id="triggerId"
+				:id="id"
 				ref="triggerRef"
 				type="button"
 				:data-testid="`${dataTestId}-trigger`"
@@ -41,7 +36,7 @@
 				:aria-expanded="open ? 'true' : 'false'"
 				:aria-controls="menuId"
 				:aria-activedescendant="open ? highlightedId : undefined"
-				:aria-invalid="error ? 'true' : undefined"
+				:aria-invalid="isInvalid ? 'true' : undefined"
 				:aria-required="required ? 'true' : undefined"
 				aria-haspopup="listbox"
 				:data-state="open ? 'open' : 'closed'"
@@ -143,11 +138,14 @@ const { side } = useFlip({ open, trigger: triggerRef, content: menuRef });
 const highlightedId = ref<string>();
 const registered = shallowReactive(new Map<string, Readonly<Ref<SelectOptionRecord>>>());
 
-const triggerId = computed(() => `${props.id}-trigger`);
 const labelId = computed(() => `${props.id}-label`);
 const descriptionId = computed(() => `${props.id}-description`);
 const menuId = computed(() => `${props.id}-menu`);
 const helperTextId = computed(() => `${props.id}-helper`);
+const isInvalid = computed<boolean>(() => {
+	const ariaInvalid = props.ariaInvalid;
+	return Boolean(props.error) || (Boolean(ariaInvalid) && ariaInvalid !== 'false');
+});
 const describedBy = computed(() => {
 	const ids = [
 		props.ariaDescribedBy,

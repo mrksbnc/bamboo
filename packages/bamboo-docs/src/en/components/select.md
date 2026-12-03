@@ -113,7 +113,7 @@ The trigger is 2.25rem tall by default, like an input. Set `size` to `sm` for 2r
 
 | Prop              | Type                        | Default              | Description                                                                     |
 | ----------------- | --------------------------- | -------------------- | ------------------------------------------------------------------------------- |
-| `id`              | `string`                    | Generated            | The id of the root element. The trigger uses `<id>-trigger`.                    |
+| `id`              | `string`                    | Generated            | The id of the trigger, so that a `label` can point at it.                       |
 | `dataTestId`      | `string`                    | Generated            | The test id of the root element.                                                |
 | `modelValue`      | `string \| number`          | -                    | The selected value. Bind it with `v-model`.                                     |
 | `open`            | `boolean`                   | `false`              | If `true`, the list is open. Bind it with `v-model:open`.                       |
@@ -132,6 +132,7 @@ The trigger is 2.25rem tall by default, like an input. Set `size` to `sm` for 2r
 | `ariaLabel`       | `string`                    | -                    | The accessible name of the select. Use it when there's no visible label.        |
 | `ariaLabelledBy`  | `string`                    | -                    | The ids of the elements that label the select.                                  |
 | `ariaDescribedBy` | `string`                    | -                    | The ids of extra elements that describe the select.                             |
+| `ariaInvalid`     | `boolean \| string`         | -                    | Marks the select invalid without an error message.                              |
 
 ### BoSelectOption props
 

@@ -24,6 +24,10 @@
 		@apply outline-2 outline-offset-2 outline-bo-ring;
 	}
 
+	.bo-switch__control[aria-invalid='true'] {
+		@apply border-bo-destructive outline-bo-destructive;
+	}
+
 	.bo-switch__control:disabled {
 		@apply cursor-not-allowed opacity-50;
 	}

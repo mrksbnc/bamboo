@@ -5,6 +5,8 @@
 		:role="role || 'radiogroup'"
 		:aria-label="ariaLabel"
 		:aria-labelledby="ariaLabelledBy"
+		:aria-describedby="ariaDescribedBy"
+		:aria-invalid="isInvalid ? 'true' : undefined"
 		:aria-required="required ? 'true' : undefined"
 		:aria-disabled="disabled ? 'true' : undefined"
 		:aria-orientation="orientation"
@@ -44,6 +46,10 @@ const orientation = computed(() => {
 });
 const groupName = computed(() => {
 	return props.name || props.id || generateComponentId('radio-group');
+});
+const isInvalid = computed<boolean>(() => {
+	const ariaInvalid = props.ariaInvalid;
+	return Boolean(ariaInvalid) && ariaInvalid !== 'false';
 });
 const groupClasses = computed(() => {
 	return mergeTwClasses(

@@ -1,0 +1,257 @@
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">vertical: label, description, error, error list, required, disabled</h2>
+  <div class="flex flex-wrap items-start gap-4">
+    <div class="w-[380px]">
+      <div id="field-group-v-0" data-testid="data-testid-field-group-v-1" data-slot="field-group" class="bo-field-group">
+        <div id="field-v-2" data-testid="data-testid-field-v-3" data-slot="field" data-orientation="vertical" class="bo-field bo-field--vertical bo-field--with-text">
+          <div class="bo-field__content"><label id="label-v-4" data-testid="data-testid-label-v-5" for="field-v-2-control" class="bo-label bo-label--default bo-field__label">Display name<span class="bo-label__required bo-label__required--after-content" aria-hidden="true">*</span></label>
+            <p id="field-v-2-description" class="bo-field__description">Other members see this name.</p>
+            <!--v-if-->
+          </div>
+          <div class="bo-field__control">
+            <div class="bo-input bo-input--full-width">
+              <!--v-if-->
+              <div class="bo-input__container">
+                <!--v-if--><input id="field-v-2-control" data-testid="data-testid-input-v-6" type="text" placeholder="Ada Lovelace" class="bo-input__field" aria-describedby="field-v-2-description">
+                <!--v-if-->
+              </div>
+              <!--v-if-->
+            </div>
+          </div>
+        </div>
+        <div id="field-v-7" data-testid="data-testid-field-v-8" data-slot="field" data-orientation="vertical" data-invalid="true" class="bo-field bo-field--vertical bo-field--with-text">
+          <div class="bo-field__content"><label id="label-v-9" data-testid="data-testid-label-v-10" for="field-v-7-control" class="bo-label bo-label--default bo-field__label bo-field__label--invalid">Email
+              <!--v-if-->
+            </label>
+            <!--v-if-->
+            <div id="field-v-7-error" role="alert" class="bo-field__error">Enter a valid email address.</div>
+          </div>
+          <div class="bo-field__control">
+            <div class="bo-input bo-input--full-width">
+              <!--v-if-->
+              <div class="bo-input__container bo-input__container--invalid">
+                <!--v-if--><input id="field-v-7-control" data-testid="data-testid-input-v-11" type="text" class="bo-input__field" aria-describedby="field-v-7-error" aria-invalid="true">
+                <!--v-if-->
+              </div>
+              <!--v-if-->
+            </div>
+          </div>
+        </div>
+        <div id="field-v-12" data-testid="data-testid-field-v-13" data-slot="field" data-orientation="vertical" data-invalid="true" class="bo-field bo-field--vertical bo-field--with-text">
+          <div class="bo-field__content"><label id="label-v-14" data-testid="data-testid-label-v-15" for="field-v-12-control" class="bo-label bo-label--default bo-field__label bo-field__label--invalid">Password
+              <!--v-if-->
+            </label>
+            <!--v-if-->
+            <div id="field-v-12-error" role="alert" class="bo-field__error">
+              <ul class="bo-field__error-list">
+                <li>Use at least 8 characters.</li>
+                <li>Use at least one number.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="bo-field__control">
+            <div class="bo-input bo-input--full-width">
+              <!--v-if-->
+              <div class="bo-input__container bo-input__container--invalid">
+                <!--v-if--><input id="field-v-12-control" data-testid="data-testid-input-v-16" autocomplete="current-password" type="password" class="bo-input__field" aria-describedby="field-v-12-error" aria-invalid="true">
+                <!--v-if-->
+              </div>
+              <!--v-if-->
+            </div>
+          </div>
+        </div>
+        <div id="field-v-17" data-testid="data-testid-field-v-18" data-slot="field" data-orientation="vertical" data-disabled="true" class="bo-field bo-field--vertical bo-field--with-text">
+          <div class="bo-field__content"><label id="label-v-19" data-testid="data-testid-label-v-20" for="field-v-17-control" class="bo-label bo-label--default bo-label--disabled bo-field__label">Workspace
+              <!--v-if-->
+            </label>
+            <p id="field-v-17-description" class="bo-field__description">Set by your admin.</p>
+            <!--v-if-->
+          </div>
+          <div class="bo-field__control">
+            <div class="bo-input bo-input--full-width">
+              <!--v-if-->
+              <div class="bo-input__container bo-input__container--disabled">
+                <!--v-if--><input id="field-v-17-control" data-testid="data-testid-input-v-21" type="text" disabled="" class="bo-input__field" aria-describedby="field-v-17-description">
+                <!--v-if-->
+              </div>
+              <!--v-if-->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">horizontal: control at the end, control at the start, with and without text</h2>
+  <div class="flex flex-wrap items-start gap-4">
+    <div class="w-[380px]">
+      <div id="field-group-v-22" data-testid="data-testid-field-group-v-23" data-slot="field-group" class="bo-field-group">
+        <div id="field-v-24" data-testid="data-testid-field-v-25" data-slot="field" data-orientation="horizontal" class="bo-field bo-field--horizontal bo-field--with-text">
+          <div class="bo-field__content"><label id="label-v-26" data-testid="data-testid-label-v-27" for="field-v-24-control" class="bo-label bo-label--default bo-field__label">Weekly digest
+              <!--v-if-->
+            </label>
+            <p id="field-v-24-description" class="bo-field__description">One email each Monday.</p>
+            <!--v-if-->
+          </div>
+          <div class="bo-field__control">
+            <div data-testid="data-testid-switch-v-28" data-orientation="horizontal" data-size="default" class="bo-switch"><button id="field-v-24-control" type="button" aria-checked="false" aria-describedby="field-v-24-description" required="false" role="switch" data-state="unchecked" class="bo-switch__control"><span data-state="unchecked" class="bo-switch__thumb"></span></button>
+              <!--v-if-->
+            </div>
+          </div>
+        </div>
+        <div id="field-v-29" data-testid="data-testid-field-v-30" data-slot="field" data-orientation="horizontal" class="bo-field bo-field--horizontal">
+          <div class="bo-field__content"><label id="label-v-31" data-testid="data-testid-label-v-32" for="field-v-29-control" class="bo-label bo-label--default bo-field__label">Product news
+              <!--v-if-->
+            </label>
+            <!--v-if-->
+            <!--v-if-->
+          </div>
+          <div class="bo-field__control">
+            <div data-testid="data-testid-switch-v-33" data-orientation="horizontal" data-size="default" class="bo-switch"><button id="field-v-29-control" type="button" aria-checked="true" required="false" role="switch" data-state="checked" class="bo-switch__control"><span data-state="checked" class="bo-switch__thumb"></span></button>
+              <!--v-if-->
+            </div>
+          </div>
+        </div>
+        <div id="field-v-34" data-testid="data-testid-field-v-35" data-slot="field" data-orientation="horizontal" data-invalid="true" class="bo-field bo-field--horizontal bo-field--control-start bo-field--with-text">
+          <div class="bo-field__content"><label id="label-v-36" data-testid="data-testid-label-v-37" for="field-v-34-control" class="bo-label bo-label--default bo-field__label bo-field__label--invalid">Accept the terms
+              <!--v-if-->
+            </label>
+            <!--v-if-->
+            <div id="field-v-34-error" role="alert" class="bo-field__error">Accept the terms to continue.</div>
+          </div>
+          <div class="bo-field__control">
+            <div class="bo-checkbox"><label for="field-v-34-control" class="bo-checkbox__container"><input id="field-v-34-control" data-testid="data-testid-checkbox-v-38" type="checkbox" class="bo-checkbox__input" aria-describedby="field-v-34-error" aria-invalid="true" data-state="unchecked"><span class="bo-checkbox__box--default" data-state="unchecked" aria-hidden="true"><!--v-if--></span>
+                <!--v-if-->
+              </label>
+              <!--v-if-->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">responsive: narrow and wide group</h2>
+  <div class="flex flex-wrap items-start gap-4">
+    <div class="w-[300px]">
+      <div id="field-group-v-39" data-testid="data-testid-field-group-v-40" data-slot="field-group" class="bo-field-group">
+        <div id="field-v-41" data-testid="data-testid-field-v-42" data-slot="field" data-orientation="responsive" class="bo-field bo-field--responsive bo-field--with-text">
+          <div class="bo-field__content"><label id="label-v-43" data-testid="data-testid-label-v-44" for="field-v-41-control" class="bo-label bo-label--default bo-field__label">Name
+              <!--v-if-->
+            </label>
+            <p id="field-v-41-description" class="bo-field__description">Full name.</p>
+            <!--v-if-->
+          </div>
+          <div class="bo-field__control">
+            <div class="bo-input bo-input--full-width">
+              <!--v-if-->
+              <div class="bo-input__container">
+                <!--v-if--><input id="field-v-41-control" data-testid="data-testid-input-v-45" type="text" class="bo-input__field" aria-describedby="field-v-41-description">
+                <!--v-if-->
+              </div>
+              <!--v-if-->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="w-[560px]">
+      <div id="field-group-v-46" data-testid="data-testid-field-group-v-47" data-slot="field-group" class="bo-field-group">
+        <div id="field-v-48" data-testid="data-testid-field-v-49" data-slot="field" data-orientation="responsive" class="bo-field bo-field--responsive bo-field--with-text">
+          <div class="bo-field__content"><label id="label-v-50" data-testid="data-testid-label-v-51" for="field-v-48-control" class="bo-label bo-label--default bo-field__label">Name
+              <!--v-if-->
+            </label>
+            <p id="field-v-48-description" class="bo-field__description">Full name.</p>
+            <!--v-if-->
+          </div>
+          <div class="bo-field__control">
+            <div class="bo-input">
+              <!--v-if-->
+              <div class="bo-input__container">
+                <!--v-if--><input id="field-v-48-control" data-testid="data-testid-input-v-52" type="text" class="bo-input__field" aria-describedby="field-v-48-description">
+                <!--v-if-->
+              </div>
+              <!--v-if-->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">field set, legend variants, separator, disabled</h2>
+  <div class="flex flex-wrap items-start gap-4">
+    <div class="w-[380px]">
+      <fieldset id="field-set-v-53" data-testid="data-testid-field-set-v-54" data-slot="field-set" aria-describedby="field-set-v-53-description" class="bo-field-set">
+        <legend class="bo-field-set__legend bo-field-set__legend--legend">Delivery address</legend>
+        <p id="field-set-v-53-description" class="bo-field-set__description">Where the order goes.</p>
+        <div id="field-group-v-55" data-testid="data-testid-field-group-v-56" data-slot="field-group" class="bo-field-group">
+          <div id="field-v-57" data-testid="data-testid-field-v-58" data-slot="field" data-orientation="vertical" class="bo-field bo-field--vertical">
+            <div class="bo-field__content"><label id="label-v-59" data-testid="data-testid-label-v-60" for="field-v-57-control" class="bo-label bo-label--default bo-field__label">Street
+                <!--v-if-->
+              </label>
+              <!--v-if-->
+              <!--v-if-->
+            </div>
+            <div class="bo-field__control">
+              <div class="bo-input bo-input--full-width">
+                <!--v-if-->
+                <div class="bo-input__container">
+                  <!--v-if--><input id="field-v-57-control" data-testid="data-testid-input-v-61" type="text" class="bo-input__field">
+                  <!--v-if-->
+                </div>
+                <!--v-if-->
+              </div>
+            </div>
+          </div>
+          <div id="field-separator-v-62" data-testid="data-testid-field-separator-v-63" data-slot="field-separator" class="bo-field-separator"><span class="bo-field-separator__label">Or pick up</span></div>
+          <div id="field-v-64" data-testid="data-testid-field-v-65" data-slot="field" data-orientation="vertical" class="bo-field bo-field--vertical">
+            <div class="bo-field__content"><label id="label-v-66" data-testid="data-testid-label-v-67" for="field-v-64-control" class="bo-label bo-label--default bo-field__label">Store
+                <!--v-if-->
+              </label>
+              <!--v-if-->
+              <!--v-if-->
+            </div>
+            <div class="bo-field__control">
+              <div class="bo-input bo-input--full-width">
+                <!--v-if-->
+                <div class="bo-input__container">
+                  <!--v-if--><input id="field-v-64-control" data-testid="data-testid-input-v-68" type="text" class="bo-input__field">
+                  <!--v-if-->
+                </div>
+                <!--v-if-->
+              </div>
+            </div>
+          </div>
+          <div id="field-separator-v-69" data-testid="data-testid-field-separator-v-70" data-slot="field-separator" role="separator" class="bo-field-separator">
+            <!--v-if-->
+          </div>
+        </div>
+      </fieldset>
+    </div>
+    <div class="w-[300px]">
+      <fieldset id="field-set-v-71" data-testid="data-testid-field-set-v-72" data-slot="field-set" disabled="" class="bo-field-set">
+        <legend class="bo-field-set__legend bo-field-set__legend--label">Columns</legend>
+        <!--v-if-->
+        <div id="field-v-73" data-testid="data-testid-field-v-74" data-slot="field" data-orientation="horizontal" data-disabled="true" class="bo-field bo-field--horizontal bo-field--control-start">
+          <div class="bo-field__content"><label id="label-v-75" data-testid="data-testid-label-v-76" for="field-v-73-control" class="bo-label bo-label--default bo-label--disabled bo-field__label">Status
+              <!--v-if-->
+            </label>
+            <!--v-if-->
+            <!--v-if-->
+          </div>
+          <div class="bo-field__control">
+            <div class="bo-checkbox"><label for="field-v-73-control" class="bo-checkbox__container"><input id="field-v-73-control" data-testid="data-testid-checkbox-v-77" type="checkbox" disabled="" class="bo-checkbox__input" data-state="unchecked"><span class="bo-checkbox__box--default" data-state="unchecked" aria-hidden="true"><!--v-if--></span>
+                <!--v-if-->
+              </label>
+              <!--v-if-->
+            </div>
+          </div>
+        </div>
+      </fieldset>
+    </div>
+  </div>
+</section>

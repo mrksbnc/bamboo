@@ -30,6 +30,21 @@ const renderCases: RenderCase[] = [
 	['dialog', () => h(Bamboo.BoDialog)],
 	['open dialog', () => h(Bamboo.BoDialog, { open: true, title: 'SSR dialog' })],
 	['empty', () => h(Bamboo.BoEmpty)],
+	[
+		'field',
+		() =>
+			h(Bamboo.BoFieldSet, { legend: 'Set' }, () => [
+				h(Bamboo.BoFieldGroup, () => [
+					h(Bamboo.BoField, { label: 'Field' }, () => 'control'),
+					h(Bamboo.BoFieldSeparator),
+				]),
+			]),
+	],
+	[
+		'input-group',
+		() =>
+			h(Bamboo.BoInputGroup, () => [h(Bamboo.BoInputGroupAddon, () => 'addon'), h(Bamboo.BoInput)]),
+	],
 	['icon', () => h(Bamboo.BoIcon, { icon: 'home' })],
 	['input', () => h(Bamboo.BoInput)],
 	['item', () => h(Bamboo.BoItemGroup, () => [h(Bamboo.BoItem, { title: 'Item', href: '#' })])],

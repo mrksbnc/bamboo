@@ -14,7 +14,7 @@ describe('BoSelect', () => {
 		const wrapper = mount(BoSelect, { props: { options, label: 'Choice' } });
 		const trigger = wrapper.find('button[role="combobox"]');
 
-		expect(trigger.attributes('id')).toMatch(/^select-.*-trigger$/);
+		expect(trigger.attributes('id')).toMatch(/^select-/);
 		expect(trigger.attributes('aria-haspopup')).toBe('listbox');
 		expect(trigger.attributes('aria-expanded')).toBe('false');
 		expect(wrapper.find('label').attributes('for')).toBe(trigger.attributes('id'));

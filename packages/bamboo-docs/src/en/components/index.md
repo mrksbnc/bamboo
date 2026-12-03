@@ -36,11 +36,13 @@ The following component families are currently exported by `@mrksbnc/bamboo-vue`
 | [`bo-dropdown`](./dropdown)               | Action menu with groups, separators, and destructive items.    |
 | [`bo-dropzone`](./dropzone)               | Drag-and-drop file selection.                                  |
 | [`bo-empty`](./empty)                     | Empty-state layout with media and actions.                     |
+| [`bo-field`](./field)                     | Label, description, and errors of a control.                   |
 | [`bo-file-input`](./file-input)           | Native file selection with validation and file rows.           |
 | [`bo-form`](./form)                       | Form and form-field primitives.                                |
 | [`bo-hover-card`](./hover-card)           | Preview on hover or focus.                                     |
 | [`bo-icon`](./icon)                       | SVG icon with size and color support.                          |
 | [`bo-input`](./input)                     | Text, password, email, and other native input types.           |
+| [`bo-input-group`](./input-group)         | Icons, text, and buttons in an input.                          |
 | [`bo-input-otp`](./input-otp)             | Segmented one-time-password input.                             |
 | [`bo-item`](./item)                       | Row with a title, a description, media, and actions.           |
 | [`bo-kbd`](./kbd)                         | A key or a keyboard shortcut.                                  |

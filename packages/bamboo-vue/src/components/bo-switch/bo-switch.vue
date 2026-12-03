@@ -12,6 +12,7 @@
 			:aria-label="ariaLabel"
 			:aria-labelledby="ariaLabel ? undefined : ariaLabelledBy || (label ? labelId : undefined)"
 			:aria-describedby="describedBy"
+			:aria-invalid="isInvalid ? 'true' : undefined"
 			:disabled="disabled"
 			:aria-disabled="disabled ? 'true' : undefined"
 			:aria-required="required ? 'true' : undefined"
@@ -93,6 +94,10 @@ const descriptionId = computed(() => {
 const describedBy = computed(() => {
 	const ids = [props.ariaDescribedBy, props.description ? descriptionId.value : undefined];
 	return ids.filter(Boolean).join(' ') || undefined;
+});
+const isInvalid = computed<boolean>(() => {
+	const ariaInvalid = props.ariaInvalid;
+	return Boolean(ariaInvalid) && ariaInvalid !== 'false';
 });
 const controlStyleValues = computed<StyleValue>(() => {
 	const customColor = props.customColor;

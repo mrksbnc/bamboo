@@ -65,3 +65,5 @@ export * from './bo-toggle/index.js';
 export * from './bo-dropdown/index.js';
 export * from './bo-kbd/index.js';
 export * from './bo-item/index.js';
+export * from './bo-field/index.js';
+export * from './bo-input-group/index.js';

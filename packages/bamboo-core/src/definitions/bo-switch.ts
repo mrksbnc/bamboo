@@ -79,6 +79,11 @@ export interface BoSwitchProps {
 	ariaLabelledBy?: HTMLAttributes['aria-labelledby'];
 	/** The ids of extra elements that describe the switch. */
 	ariaDescribedBy?: HTMLAttributes['aria-describedby'];
+	/**
+	 * Marks the switch invalid without an error message, for example when a
+	 * `bo-field` shows the message.
+	 */
+	ariaInvalid?: HTMLAttributes['aria-invalid'];
 }
 
 type BoSwitchManifestDefaults = Pick<BoSwitchProps, 'orientation' | 'size' | 'role'>;

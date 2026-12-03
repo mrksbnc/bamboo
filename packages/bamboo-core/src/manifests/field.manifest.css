@@ -1,0 +1,136 @@
+@layer components {
+	.bo-field-group {
+		@apply @container/bo-field-group flex w-full flex-col gap-7;
+	}
+
+	.bo-field {
+		@apply flex w-full min-w-0 gap-3;
+	}
+
+	.bo-field__control {
+		@apply min-w-0;
+	}
+
+	/* Two classes, so they win over the label's own styles whatever order the styles load in. */
+	.bo-label.bo-field__label {
+		@apply w-fit leading-snug;
+	}
+
+	.bo-label.bo-field__label--invalid {
+		@apply text-bo-destructive;
+	}
+
+	.bo-field__description {
+		@apply m-0 text-sm leading-normal font-normal text-bo-muted-foreground;
+	}
+
+	.bo-field__error {
+		@apply text-sm font-normal text-bo-destructive;
+	}
+
+	.bo-field__error-list {
+		@apply m-0 ms-4 flex list-disc flex-col gap-1 p-0;
+	}
+
+	/* The text is above the control in the document. `contents` lets `order` put the control between. */
+	.bo-field--vertical,
+	.bo-field--responsive {
+		@apply flex-col;
+	}
+
+	.bo-field--vertical > .bo-field__content,
+	.bo-field--responsive > .bo-field__content {
+		@apply contents;
+	}
+
+	.bo-field--vertical > .bo-field__control,
+	.bo-field--responsive > .bo-field__control {
+		@apply order-1 w-full;
+	}
+
+	.bo-field--vertical > .bo-field__content > .bo-field__description,
+	.bo-field--responsive > .bo-field__content > .bo-field__description {
+		@apply order-2;
+	}
+
+	.bo-field--vertical > .bo-field__content > .bo-field__error,
+	.bo-field--responsive > .bo-field__content > .bo-field__error {
+		@apply order-3;
+	}
+
+	.bo-field--horizontal {
+		@apply flex-row items-center;
+	}
+
+	.bo-field--horizontal.bo-field--with-text {
+		@apply items-start;
+	}
+
+	.bo-field--horizontal > .bo-field__content {
+		@apply flex min-w-0 flex-1 flex-col gap-1.5 leading-snug;
+	}
+
+	.bo-field--horizontal.bo-field--control-start > .bo-field__control {
+		@apply -order-1;
+	}
+
+	@container bo-field-group (min-width: 28rem) {
+		.bo-field--responsive {
+			@apply flex-row items-center;
+		}
+
+		.bo-field--responsive.bo-field--with-text {
+			@apply items-start;
+		}
+
+		.bo-field--responsive > .bo-field__content {
+			@apply flex min-w-0 flex-1 flex-col gap-1.5 leading-snug;
+		}
+
+		.bo-field--responsive > .bo-field__control {
+			@apply order-none w-auto;
+		}
+
+		.bo-field--responsive.bo-field--control-start > .bo-field__control {
+			@apply -order-1;
+		}
+	}
+
+	.bo-field-set {
+		@apply m-0 flex w-full min-w-0 flex-col gap-6 border-0 p-0 text-bo-foreground;
+	}
+
+	.bo-field-set:disabled .bo-field-set__legend,
+	.bo-field-set:disabled .bo-field-set__description {
+		@apply opacity-50;
+	}
+
+	.bo-field-set__legend {
+		@apply mb-3 p-0 font-medium;
+	}
+
+	.bo-field-set__legend--legend {
+		@apply text-base;
+	}
+
+	.bo-field-set__legend--label {
+		@apply text-sm;
+	}
+
+	.bo-field-set__description {
+		@apply m-0 -mt-1.5 text-sm leading-normal font-normal text-bo-muted-foreground;
+	}
+
+	.bo-field-separator {
+		@apply relative -my-2 h-5 w-full text-sm;
+	}
+
+	.bo-field-separator::before {
+		@apply absolute inset-x-0 top-1/2 h-px bg-bo-border;
+		content: '';
+	}
+
+	.bo-field-separator__label {
+		@apply relative mx-auto block w-fit bg-bo-background px-2 text-bo-muted-foreground;
+	}
+}
