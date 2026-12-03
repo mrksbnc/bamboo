@@ -29,6 +29,25 @@
 	--color-bo-input: var(--bo-input);
 	--color-bo-ring: var(--bo-ring);
 	--color-bo-overlay: var(--bo-overlay);
+	--color-bo-chart-1: var(--bo-chart-1);
+	--color-bo-chart-2: var(--bo-chart-2);
+	--color-bo-chart-3: var(--bo-chart-3);
+	--color-bo-chart-4: var(--bo-chart-4);
+	--color-bo-chart-5: var(--bo-chart-5);
+	--color-bo-sidebar: var(--bo-sidebar);
+	--color-bo-sidebar-foreground: var(--bo-sidebar-foreground, var(--bo-foreground));
+	--color-bo-sidebar-primary: var(--bo-sidebar-primary, var(--bo-primary));
+	--color-bo-sidebar-primary-foreground: var(
+		--bo-sidebar-primary-foreground,
+		var(--bo-primary-foreground)
+	);
+	--color-bo-sidebar-accent: var(--bo-sidebar-accent, var(--bo-accent));
+	--color-bo-sidebar-accent-foreground: var(
+		--bo-sidebar-accent-foreground,
+		var(--bo-accent-foreground)
+	);
+	--color-bo-sidebar-border: var(--bo-sidebar-border, var(--bo-border));
+	--color-bo-sidebar-ring: var(--bo-sidebar-ring, var(--bo-ring));
 	--radius-bo-sm: calc(var(--bo-radius) - 4px);
 	--radius-bo-md: calc(var(--bo-radius) - 2px);
 	--radius-bo-lg: var(--bo-radius);

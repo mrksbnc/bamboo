@@ -45,6 +45,10 @@ Without Tailwind, use the variables directly, for example `background: var(--bo-
 | `--bo-input`                                      | `bo-input`                                    | The borders of form controls.                        |
 | `--bo-ring`                                       | `bo-ring`                                     | Focus outlines.                                      |
 | `--bo-overlay`                                    | `bo-overlay`                                  | The backdrop behind dialogs, sheets, and drawers.    |
+| `--bo-chart-1` to `--bo-chart-5`                  | `bo-chart-1` to `bo-chart-5`                  | The colors of the series in a chart, in order.       |
+| `--bo-sidebar`                                    | `bo-sidebar`                                  | The surface of a sidebar.                            |
+
+The sidebar also reads `--bo-sidebar-foreground`, `--bo-sidebar-primary`, `--bo-sidebar-primary-foreground`, `--bo-sidebar-accent`, `--bo-sidebar-accent-foreground`, `--bo-sidebar-border`, and `--bo-sidebar-ring`. Bamboo doesn't set them: each one falls back to the token without `sidebar` in its name. Set one only if the sidebar must differ from the rest of the page.
 
 ## Radius
 
