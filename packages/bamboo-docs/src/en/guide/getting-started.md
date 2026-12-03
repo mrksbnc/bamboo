@@ -1,31 +1,36 @@
 ---
-title: Getting Started
+title: Getting started
 order: 1
-description: Install Bamboo, configure Vue, and build a first accessible screen.
+description: Install Bamboo, add its styles, and render your first components.
 ---
 
-# Getting Started
+# Getting started
 
-## What is Bamboo?
-
-`bamboo` is a collection of precise, type-safe components for modern Vue applications. It is designed to be easy to use while providing a consistent foundation for responsive product interfaces.
-
-The package has two layers:
-
-- `@mrksbnc/bamboo-vue` contains Vue 3 components, composables, and the bundled CSS entry point.
-- `@workspace/bamboo-core` contains the public definitions, manifests, utility types, and styling metadata used to build the Vue package.
-
-Application code normally depends only on `@mrksbnc/bamboo-vue`.
+Bamboo is a library of typed, accessible Vue 3 components. This page shows you how to install the package, add its styles, and render your first components.
 
 ## Requirements
 
-- Vue 3.5 or newer.
-- Node.js 18 or newer.
+- Vue 3.5 or later.
+- Node.js 18 or later.
 - A bundler that supports Vue single-file components and CSS imports, such as Vite.
 
-Use the package manager already used by your application. Do not install `@workspace/bamboo-core` in an application unless you are extending Bamboo itself.
+## Configure the registry
 
-## Installation
+Bamboo is published to GitHub Packages, not to the public npm registry. Before you install it, tell your package manager where to find the `@mrksbnc` scope and how to authenticate:
+
+1. Create a GitHub personal access token (classic) with the `read:packages` scope.
+2. Add an `.npmrc` file to the root of your project:
+
+   ```ini [.npmrc]
+   @mrksbnc:registry=https://npm.pkg.github.com
+   //npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
+   ```
+
+3. Set the `GITHUB_TOKEN` environment variable to your token. In GitHub Actions, the built-in `GITHUB_TOKEN` works if the workflow has the `packages: read` permission.
+
+Don't commit the token itself. The `${GITHUB_TOKEN}` placeholder is read from the environment when you install.
+
+## Install the package
 
 ::: code-group
 
@@ -33,80 +38,85 @@ Use the package manager already used by your application. Do not install `@works
 npm install @mrksbnc/bamboo-vue
 ```
 
-```bash [yarn]
-yarn add @mrksbnc/bamboo-vue
-```
-
 ```bash [pnpm]
 pnpm add @mrksbnc/bamboo-vue
 ```
 
+```bash [yarn]
+yarn add @mrksbnc/bamboo-vue
+```
+
 :::
 
-## Usage
+Install only `@mrksbnc/bamboo-vue`. It includes everything the components need.
 
-Once the package is installed, you need to import the component styles in your application entry point.
+## Add the styles
 
-### Import components directly (recommended)
+Import the stylesheet once, in your application entry point:
 
 ```ts [main.ts]
-import App from './App.vue';
 import { createApp } from 'vue';
+import App from './App.vue';
 
 import '@mrksbnc/bamboo-vue/lib.css';
 
-const app = createApp(App);
-
-app.mount('#app');
+createApp(App).mount('#app');
 ```
 
-After that, you can start using the components in your application.
+`lib.css` contains the component styles and the design tokens for light and dark mode. If you don't import it, the components render without styles.
+
+### Use Bamboo with Tailwind CSS
+
+If your app uses Tailwind CSS v4, also import `theme.css` after Tailwind. It lets you use the Bamboo tokens as utilities, such as `bg-bo-card` and `rounded-bo-lg`, in your own markup:
+
+```css [app.css]
+@import 'tailwindcss';
+@import '@mrksbnc/bamboo-vue/theme.css';
+```
+
+For the list of tokens, see [Color and theming](./color-and-theming).
+
+## Use the components
+
+Import each component where you use it. Direct imports keep dependencies visible and let your bundler remove components that you don't use.
 
 ```vue [App.vue]
 <template>
-	<bo-text>Hello, World!</bo-text>
+	<bo-button @click="count++">Clicked {{ count }} times</bo-button>
 </template>
 
 <script setup lang="ts">
-import { BoText } from '@mrksbnc/bamboo-vue';
+import { ref } from 'vue';
+import { BoButton } from '@mrksbnc/bamboo-vue';
+
+const count = ref(0);
 </script>
 ```
 
-Direct imports keep the component dependency visible and work well with tree-shaking. The CSS import is still global because component manifests share the same Tailwind theme and design tokens.
+### Register all components globally
 
-### Register globally
+To use every component without importing it, install the `BambooVue` plugin:
 
 ```ts [main.ts]
-import App from './App.vue';
-import { BambooVue } from '@mrksbnc/bamboo-vue';
 import { createApp } from 'vue';
+import { BambooVue } from '@mrksbnc/bamboo-vue';
+import App from './App.vue';
 
 import '@mrksbnc/bamboo-vue/lib.css';
 
-const app = createApp(App);
-
-app.use(BambooVue);
-
-app.mount('#app');
+createApp(App).use(BambooVue).mount('#app');
 ```
 
-The plugin registers exported `Bo*` components and provides shared toast, drawer, and modal state. It does not add a router, reset application styles, or replace native form behavior.
+The plugin registers every `Bo*` component and provides the shared state that `useToast`, `useDrawer`, and `useModal` use. It doesn't add a router or change your application styles.
 
-## A first form
+## Build a first form
 
-Use real labels, a form element, and an explicit submit action. Bamboo wires field descriptions and errors to the native control when you use the field props.
+Use labels, a `form` element, and an explicit submit button. When you set `label` and `error`, Bamboo connects them to the native control for assistive technologies.
 
 ```vue [ProfileForm.vue]
 <template>
 	<form class="grid w-full max-w-md gap-4" @submit.prevent="save">
-		<bo-input
-			v-model="name"
-			name="name"
-			label="Name"
-			placeholder="Ada Lovelace"
-			autocomplete="name"
-			required
-		/>
+		<bo-input v-model="name" name="name" label="Name" autocomplete="name" required />
 		<bo-input
 			v-model="email"
 			name="email"
@@ -131,7 +141,9 @@ const saving = ref(false);
 
 async function save(): Promise<void> {
 	emailError.value = email.value.includes('@') ? '' : 'Enter a valid email address.';
-	if (emailError.value) return;
+	if (emailError.value) {
+		return;
+	}
 	saving.value = true;
 	try {
 		await Promise.resolve();
@@ -142,9 +154,9 @@ async function save(): Promise<void> {
 </script>
 ```
 
-## Shared notifications
+## Show notifications
 
-Use `useToast` for notifications created outside the component that displays them. Mount one `bo-toast-viewport` for every position your application uses, usually in the application shell.
+Use `useToast` to show a notification from anywhere in your app. Mount one `bo-toast-viewport` for each position that you use, usually in the application shell:
 
 ```vue [AppShell.vue]
 <template>
@@ -169,62 +181,34 @@ show({
 });
 ```
 
-## Dark mode
+## Turn on dark mode
 
-Bamboo uses the `.dark` class and Tailwind's custom dark variant. Put the class on `html` or an application root that contains the components.
+Bamboo switches to its dark tokens when an ancestor element has the `dark` class. Usually you put the class on the `html` element:
 
 ```ts
 document.documentElement.classList.toggle('dark', prefersDarkMode);
 ```
 
-Keep the preference in application state and update it before the first paint when possible to avoid a flash between themes. See [Color and Theming](./color-and-theming) for token overrides.
-
-## Deployment base paths
-
-If the site is deployed below the domain root, configure the bundler's base path and make generated links base-aware. The Bamboo documentation site uses `VP_BASE=/bamboo/` in its GitHub Pages build; application deployments should use their own Vite `base` value.
+To avoid a flash of the wrong theme, set the class before the first paint, for example in an inline script in `index.html`. For more information, see [Color and theming](./color-and-theming).
 
 ## Troubleshooting
 
-### Components render without styling
+### The install fails with a 401 or 404 error
 
-Confirm that `@mrksbnc/bamboo-vue/lib.css` is imported once before mounting the app. Importing a component without the CSS entry point gives you markup and behavior but not the manifest styles.
+Your package manager can't read the GitHub Packages registry. Check that `.npmrc` contains the `@mrksbnc:registry` line, that `GITHUB_TOKEN` is set in the shell that runs the install, and that the token has the `read:packages` scope.
 
-### A component is not registered
+### Components render without styles
 
-Use a direct import, or install `BambooVue` before mounting the app. The plugin only registers exported components whose names begin with `Bo`.
+Check that you import `@mrksbnc/bamboo-vue/lib.css` once, before you mount the app.
 
-### IDs differ between server and client
+### A component isn't registered
 
-Do not generate IDs during module evaluation. Pass an explicit `id` when content must be referenced across separately rendered trees, and use the component defaults for normal instances. Bamboo's generated IDs use Vue's `useId` when a component instance is active.
+Import the component directly, or install the `BambooVue` plugin before you mount the app.
+
+### IDs differ between the server and the client
+
+Bamboo generates IDs with Vue's `useId`. If content in separately rendered trees must reference the same element, pass an explicit `id`.
 
 ### A notification appears twice
 
-Mount only one toast viewport for a given `position`. A shared queue intentionally renders a toast in every matching viewport.
-
-After that, you can start using the components in your application.
-
-```vue [App.vue]
-<template>
-	<bo-text>Hello, World!</bo-text>
-</template>
-```
-
-## Repository structure
-
-The repository is organized into the following packages:
-
-- [`bamboo-core`](https://github.com/mrksbnc/bamboo/tree/main/packages/bamboo-core/README.md): Core components, types, and utilities
-- [`bamboo-docs`](https://github.com/mrksbnc/bamboo/tree/main/packages/bamboo-docs/README.md): Documentation website
-- [`bamboo-vue`](https://github.com/mrksbnc/bamboo/tree/main/packages/bamboo-vue/README.md): Vue components and utilities
-
-## Security
-
-To report a security vulnerability, please create a new issue using the [Security](https://github.com/mrksbnc/bamboo/blob/main/SECURITY.md) file as a template.
-
-## Contributing
-
-Contributions are welcome! Please read the [contributing guidelines](https://github.com/mrksbnc/bamboo/blob/main/CONTRIBUTING.md) for more information.
-
-## License
-
-Bamboo is licensed under the MIT License. See the [LICENSE](https://github.com/mrksbnc/bamboo/blob/main/LICENSE) file for more information.
+Mount only one toast viewport for each `position`. Every viewport with a matching position renders the toast.

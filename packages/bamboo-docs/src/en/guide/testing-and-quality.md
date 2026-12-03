@@ -1,10 +1,10 @@
 ---
-title: Testing and Quality
+title: Testing and quality
 description: Run the checks that protect behavior, accessibility, documentation, and release quality.
 order: 6
 ---
 
-# Testing and Quality
+# Testing and quality
 
 Use the same checks locally and in CI. A successful unit test run is necessary but not sufficient: library changes also need type-checking, production builds, documentation rendering, lint, spelling, formatting, and accessibility review.
 
@@ -21,6 +21,12 @@ pnpm build
 pnpm size
 ```
 
+To check how components actually render, run the screenshot tests. They need Docker:
+
+```bash
+pnpm --filter @mrksbnc/bamboo-vue test:visual
+```
+
 Run the focused package checks while iterating:
 
 ```bash
@@ -31,15 +37,16 @@ pnpm --filter @workspace/bamboo-docs build
 
 ## What each check protects
 
-| Check        | Protects                                                   |
-| ------------ | ---------------------------------------------------------- |
-| `fmt:check`  | Stable formatting and reviewable diffs                     |
-| `type-check` | Public prop, event, composable, and template contracts     |
-| `test`       | Component behavior, SSR, hydration, and composable state   |
-| `lint:spell` | Documentation and API naming quality                       |
-| `docs:build` | Route resolution, examples, frontmatter, and SSR rendering |
-| `build`      | Package bundling, CSS generation, and declaration output   |
-| `size`       | Bundle and CSS budgets                                     |
+| Check         | Protects                                                   |
+| ------------- | ---------------------------------------------------------- |
+| `fmt:check`   | Stable formatting and reviewable diffs                     |
+| `type-check`  | Public prop, event, composable, and template contracts     |
+| `test`        | Component behavior, SSR, hydration, and composable state   |
+| `lint:spell`  | Documentation and API naming quality                       |
+| `docs:build`  | Route resolution, examples, frontmatter, and SSR rendering |
+| `build`       | Package bundling, CSS generation, and declaration output   |
+| `size`        | Bundle and CSS budgets                                     |
+| `test:visual` | Rendering of every component in light and dark mode        |
 
 ## Component test matrix
 

@@ -1,10 +1,10 @@
 ---
-title: Layout and Spacing
+title: Layout and spacing
 description: Build predictable responsive layouts with padding, gaps, widths, and overflow rules.
 order: 2
 ---
 
-# Layout and Spacing
+# Layout and spacing
 
 Bamboo components provide their internal spacing, but application layout belongs outside the component. Use a small number of page-level primitives consistently: a centered container, a readable content width, a spacing rhythm, and explicit responsive breakpoints.
 

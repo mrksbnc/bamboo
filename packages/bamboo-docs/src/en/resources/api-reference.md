@@ -1,10 +1,10 @@
 ---
-title: API Reference
+title: API reference
 description: Understand Bamboo's exports, shared composables, and type conventions.
 order: 1
 ---
 
-# API Reference
+# API reference
 
 Bamboo's public Vue entry point exports components, application plugins, and composables. Individual component pages remain the source of truth for props, events, slots, and examples; this page explains how the pieces fit together.
 
@@ -84,7 +84,9 @@ The rendered attributes use their native kebab-case names. See [Accessibility](.
 import '@mrksbnc/bamboo-vue/lib.css';
 ```
 
-The entry point includes Tailwind, Bamboo's dark-mode variant, shared motion behavior, and component manifests. Import it once at the application boundary.
+The stylesheet contains the component styles, the `--bo-*` design tokens for light and dark mode, and the reduced-motion rules. Import it once, in your application entry point.
+
+If your app uses Tailwind CSS v4, also import `@mrksbnc/bamboo-vue/theme.css` after Tailwind to use the tokens as utilities, such as `bg-bo-primary`. For more information, see [Color and theming](../guide/color-and-theming).
 
 ## Core package
 
@@ -92,4 +94,4 @@ The entry point includes Tailwind, Bamboo's dark-mode variant, shared motion beh
 
 ## Versioning expectations
 
-Treat prop and event changes as API changes. Add a documentation example for a new supported behavior, a regression test for behavior that can be asserted, and a release note when the change is user-visible. See [Testing and Quality](../guide/testing-and-quality) for the local verification sequence.
+Treat prop and event changes as API changes. Add a documentation example for a new supported behavior, a regression test for behavior that can be asserted, and a release note when the change is user-visible. See [Testing and quality](../guide/testing-and-quality) for the local verification sequence.

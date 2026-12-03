@@ -14,7 +14,7 @@ export const en: LocaleSpecificConfig<DefaultTheme.Config> = {
 			},
 		},
 		editLink: {
-			pattern: 'https://github.com/mrksbnc/bamboo/edit/main/packages/bamboo-docs/src/en/:path',
+			pattern: 'https://github.com/mrksbnc/bamboo/edit/main/packages/bamboo-docs/src/:path',
 			text: 'Edit this page on GitHub',
 		},
 		footer: {
