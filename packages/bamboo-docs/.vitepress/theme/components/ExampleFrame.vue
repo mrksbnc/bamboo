@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, useId } from 'vue';
+import { computed, onBeforeUnmount, ref, useId } from 'vue';
 
 const props = withDefaults(
 	defineProps<{
@@ -16,6 +16,7 @@ const props = withDefaults(
 const isCodeVisible = ref(false);
 const isCopied = ref(false);
 const codeId = `example-code-${useId()}`;
+let copiedTimer: ReturnType<typeof setTimeout> | undefined;
 
 function escapeHtml(value: string): string {
 	return value
@@ -87,13 +88,18 @@ async function copyCode(): Promise<void> {
 	try {
 		await navigator.clipboard.writeText(props.code.trim());
 		isCopied.value = true;
-		window.setTimeout(() => {
+		clearTimeout(copiedTimer);
+		copiedTimer = setTimeout(() => {
 			isCopied.value = false;
 		}, 1500);
 	} catch {
 		isCopied.value = false;
 	}
 }
+
+onBeforeUnmount(() => {
+	clearTimeout(copiedTimer);
+});
 </script>
 
 <template>
@@ -106,24 +112,36 @@ async function copyCode(): Promise<void> {
 				:id="codeId"
 				:data-lang="lang"
 				class="example-frame-code-highlight"
-				tabindex="0"
+				role="region"
+				aria-label="Example code"
+				:tabindex="isCodeVisible ? 0 : -1"
 				v-html="highlightedCode"
 			></div>
-			<button
-				v-if="isCodeVisible"
-				type="button"
-				class="example-frame-copy-button"
-				:aria-label="isCopied ? 'Code copied' : 'Copy code'"
-				@click="copyCode"
-			>
-				{{ isCopied ? 'Copied' : 'Copy' }}
-			</button>
-			<div v-if="!isCodeVisible" class="example-frame-code-fade">
+			<div v-if="isCodeVisible" class="example-frame-toolbar">
+				<button
+					type="button"
+					class="example-frame-copy-button"
+					:aria-label="isCopied ? 'Code copied' : 'Copy code'"
+					@click="copyCode"
+				>
+					{{ isCopied ? 'Copied' : 'Copy' }}
+				</button>
+				<button
+					type="button"
+					class="example-frame-copy-button"
+					:aria-controls="codeId"
+					aria-expanded="true"
+					@click="isCodeVisible = false"
+				>
+					Hide code
+				</button>
+			</div>
+			<div v-else class="example-frame-code-fade">
 				<button
 					type="button"
 					class="example-frame-code-button"
 					:aria-controls="codeId"
-					:aria-expanded="isCodeVisible"
+					aria-expanded="false"
 					@click="isCodeVisible = true"
 				>
 					View code

@@ -21,7 +21,7 @@ const sizesExample = `<div class="flex items-center gap-3">
 
 Use `bo-loading-pulse` for a lightweight pending indicator.
 
-## Usage
+## Basic usage
 
 <ExampleFrame :code="basicExample">
   <bo-loading-pulse />
@@ -41,7 +41,12 @@ Use `bo-loading-pulse` for a lightweight pending indicator.
   </div>
 </ExampleFrame>
 
-## API
+## Accessibility
+
+- The loader is a `status` region. Set `aria-label` when there is no visible text.
+- Set `aria-busy="true"` on the area that is loading, not only on the loader.
+
+## API reference
 
 | Prop                                           | Type                                                                            | Default                             | Description                    |
 | ---------------------------------------------- | ------------------------------------------------------------------------------- | ----------------------------------- | ------------------------------ |

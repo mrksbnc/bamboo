@@ -13,7 +13,7 @@ outline: deep
 import { BoSkeleton } from '@mrksbnc/bamboo-vue';
 
 const basicExample = `<div class="grid gap-3"><bo-skeleton variant="text" width="12rem" height="1rem" /><bo-skeleton variant="rect" width="100%" height="5rem" /></div>`;
-const shapesExample = `<div class="flex items-center gap-4"><bo-skeleton variant="circle" width="3rem" height="3rem" /><bo-skeleton variant="rect" width="8rem" height="3rem" animated="false" /></div>`;
+const shapesExample = `<div class="flex items-center gap-4"><bo-skeleton variant="circle" width="3rem" height="3rem" /><bo-skeleton variant="rect" width="8rem" height="3rem" :animated="false" /></div>`;
 </script>
 
 # Skeleton
@@ -28,13 +28,18 @@ const shapesExample = `<div class="flex items-center gap-4"><bo-skeleton variant
 
 ## Shapes and Animation
 
-Set `animated="false"` when a static placeholder is preferred. `width` and `height` accept any CSS size string.
+Set `:animated="false"` when a static placeholder is preferred. `width` and `height` accept any CSS size string.
 
 <ExampleFrame :code="shapesExample">
-  <div class="flex items-center gap-4"><bo-skeleton variant="circle" width="3rem" height="3rem" /><bo-skeleton variant="rect" width="8rem" height="3rem" animated="false" /></div>
+  <div class="flex items-center gap-4"><bo-skeleton variant="circle" width="3rem" height="3rem" /><bo-skeleton variant="rect" width="8rem" height="3rem" :animated="false" /></div>
 </ExampleFrame>
 
-## API Reference
+## Accessibility
+
+- Each skeleton is a `status` region that announces its label. When you show several at once, set `role="presentation"` and an empty `aria-label` on all except one.
+- Announce the loaded content in your own live region if people need to know that it arrived.
+
+## API reference
 
 | Prop                | Type                           | Default       | Description                  |
 | ------------------- | ------------------------------ | ------------- | ---------------------------- |

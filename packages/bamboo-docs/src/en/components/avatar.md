@@ -66,7 +66,7 @@ A graphical representation of a user or entity, rendered from an image, initials
 When neither `src` nor `label` is provided, a default fallback image is rendered.
 :::
 
-## Basic Usage
+## Basic usage
 
 <ExampleFrame :code="basicExample">
   <div class="flex gap-4 items-center">
@@ -165,7 +165,12 @@ Use `customColor` and `customTextColor` for arbitrary colors. Accepts hex, RGB/R
   </div>
 </ExampleFrame>
 
-## API Reference
+## Accessibility
+
+- The avatar has `role="img"`. Set `aria-label` to the name of the person.
+- An indicator has no text. Name the status in the label, for example `aria-label="Ada Lovelace, online"`.
+
+## API reference
 
 ### Props
 

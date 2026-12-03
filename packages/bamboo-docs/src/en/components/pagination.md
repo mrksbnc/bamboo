@@ -18,7 +18,7 @@ const largeExample = `<bo-pagination v-model:page="page" :total="240" :page-size
 
 Use `bo-pagination` when a collection is split into discrete pages. It calculates the page count from `total` and `page-size`.
 
-## Usage
+## Basic usage
 
 <ExampleFrame :code="example">
   <div class="grid gap-2">
@@ -42,7 +42,14 @@ Increase `sibling-count` for more visible pages around the current page.
 
 Use the `previous` and `next` slots to replace the icon and the text of the two buttons, for example to translate them.
 
-## API
+## Accessibility
+
+- The component renders a `nav` landmark named "Pagination". Set `aria-label` when a page has more than one.
+- The current page has `aria-current="page"`.
+- The previous and next buttons have the English names "Previous page" and "Next page".
+- The buttons don't set `type="button"`. Inside a `form`, a click on a page submits the form, so keep the pagination outside of it.
+
+## API reference
 
 | Prop / event         | Type                       | Default                     | Description                               |
 | -------------------- | -------------------------- | --------------------------- | ----------------------------------------- |

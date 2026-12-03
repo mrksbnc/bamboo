@@ -25,7 +25,7 @@ const customExample = `<bo-empty>
 
 Use `bo-empty` for a collection, search, or view with no current content.
 
-## Usage
+## Basic usage
 
 <ExampleFrame :code="basicExample">
   <bo-empty title="No projects yet" description="Create a project to get started.">
@@ -48,7 +48,13 @@ The default slot replaces the generated title and description.
   </bo-empty>
 </ExampleFrame>
 
-## API
+## Accessibility
+
+- The title renders as text, not as a heading. Use the default slot when the page outline needs a heading.
+- Set `role="status"` when the empty state replaces results after a search, so that assistive technology announces it.
+- Hide a decorative icon in the `media` slot with `aria-hidden="true"`.
+
+## API reference
 
 | Prop / slot             | Type     | Default       | Description                          |
 | ----------------------- | -------- | ------------- | ------------------------------------ |

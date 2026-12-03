@@ -41,7 +41,13 @@ const verticalExample = `<bo-resizable direction="vertical" class="min-h-64 w-fu
   <bo-resizable direction="vertical" class="min-h-64 w-full"><bo-resizable-panel :default-size="60"><div class="p-4">Preview</div></bo-resizable-panel><bo-resizable-handle /><bo-resizable-panel :default-size="40"><div class="p-4">Details</div></bo-resizable-panel></bo-resizable>
 </ExampleFrame>
 
-## API Reference
+## Accessibility
+
+- The handle has `role="separator"`, and it's focusable. Give it a name with `aria-label`.
+- The arrow keys resize by a fixed step, and <kbd>Home</kbd> and <kbd>End</kbd> move to the limits.
+- Use two panels for each group. Handles in a group of three or more panels resize the wrong panels. Nest a group in a panel instead.
+
+## API reference
 
 | Component / prop    | Type                         | Default      | Description                               |
 | ------------------- | ---------------------------- | ------------ | ----------------------------------------- |

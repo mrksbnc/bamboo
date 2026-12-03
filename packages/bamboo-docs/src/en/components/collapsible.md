@@ -23,7 +23,7 @@ const customExample = `<bo-collapsible v-model:open="open">
 
 Use `bo-collapsible` for one independent disclosure. Use [`Accordion`](./accordion) for a collection of items.
 
-## Usage
+## Basic usage
 
 <ExampleFrame :code="basicExample">
   <bo-collapsible v-model:open="open" label="Account details">
@@ -42,7 +42,13 @@ Replace the default label with the `trigger` slot. Use `disabled` to prevent tog
   </bo-collapsible>
 </ExampleFrame>
 
-## API
+## Accessibility
+
+- The trigger is a button with `aria-expanded` and `aria-controls`. <kbd>Enter</kbd> and <kbd>Space</kbd> toggle it.
+- Closed content is hidden with `display: none`, so it can't receive focus.
+- The content has `role="region"` without a name. Set `role="group"` on short content, so that it doesn't become a landmark.
+
+## API reference
 
 | Prop / event / slot  | Type      | Default       | Description                        |
 | -------------------- | --------- | ------------- | ---------------------------------- |

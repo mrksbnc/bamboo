@@ -83,7 +83,7 @@ Pie and donut charts use the first series and map each value to the correspondin
 
 The chart has an image role, an accessible label, and a visually hidden summary. Keep `aria-label` specific when the chart title does not fully describe the data. Legends are visual support; include the important values in nearby text when exact values matter.
 
-## API Reference
+## API reference
 
 ### Props
 

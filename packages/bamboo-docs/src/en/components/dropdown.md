@@ -96,7 +96,7 @@ const controlledExample = `<bo-button @click="controlledOpen = !controlledOpen">
 
 Use `bo-dropdown` for a compact set of related commands that does not need persistent space in the page. The root owns the trigger and menu surface; use the `trigger` slot for the trigger content and the default slot for menu children.
 
-## Basic Usage
+## Basic usage
 
 `bo-dropdown-item` emits `select` when it is activated and closes the menu afterward.
 
@@ -195,7 +195,7 @@ Use `v-model:open` when another control needs to control menu visibility. The ro
   </div>
 </ExampleFrame>
 
-## Keyboard Interaction
+## Keyboard interaction
 
 The trigger and menu support keyboard navigation:
 
@@ -217,14 +217,20 @@ The trigger and menu support keyboard navigation:
   </div>
 </ExampleFrame>
 
-## Usage Guidance
+## Usage guidance
 
 - Use a visible trigger label that describes the available commands.
 - Use `destructive` only for actions that need strong visual emphasis.
 - Keep disabled items in the menu only when showing their unavailable context is useful.
 - Use a menu for commands, not for long-form content or a persistent navigation list.
 
-## API Reference
+## Accessibility
+
+- The content is a menu. Use it for actions, not for navigation or form fields.
+- <kbd>Tab</kbd> doesn't close the menu. Use <kbd>Escape</kbd>.
+- Give an icon-only trigger an `aria-label`.
+
+## API reference
 
 ### `BoDropdown` Props
 

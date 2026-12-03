@@ -110,7 +110,7 @@ const keyboardExample = `<bo-menubar aria-label="Keyboard menu">
 
 `bo-menubar` is the application-level menu implementation. It renders as a floating, centered top bar by default, with menus opening below each top-level trigger. Use it for editor, workspace, or product navigation commands rather than ordinary page links.
 
-## Basic Usage
+## Basic usage
 
 Put top-level menus inside `bo-menubar-trigger`. Each trigger owns its menu items, and opening one trigger closes another.
 
@@ -228,7 +228,7 @@ The floating bar is constrained to the viewport. Its `main` region scrolls horiz
   </div>
 </ExampleFrame>
 
-## Keyboard Interaction
+## Keyboard interaction
 
 - On a top-level trigger, `Enter`, `Space`, or `ArrowDown` opens the menu and focuses its first enabled item; `ArrowUp` opens it at the last item.
 - `ArrowLeft` and `ArrowRight` move focus across enabled top-level triggers. `Home` and `End` move to the first and last trigger.
@@ -252,14 +252,14 @@ The floating bar is constrained to the viewport. Its `main` region scrolls horiz
   </div>
 </ExampleFrame>
 
-## Usage Guidance
+## Usage guidance
 
 - Give the menubar a meaningful `aria-label` when the page has other navigation landmarks.
 - Use menu items for commands and submenus for related command groups.
 - Keep labels short so the floating bar remains usable at narrow widths.
 - Do not use a menubar as a replacement for a responsive page navigation shell.
 
-## API Reference
+## API reference
 
 ### `BoMenubar` Props
 

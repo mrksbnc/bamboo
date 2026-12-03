@@ -31,7 +31,7 @@ const verticalExample = `<bo-tabs v-model="active" orientation="vertical" activa
 
 `bo-tabs` coordinates a list of triggers and content panels. If no value is supplied, the first enabled trigger becomes active when it registers.
 
-## Basic Usage
+## Basic usage
 
 <ExampleFrame :code="basicExample">
   <bo-tabs v-model="active"><bo-tabs-list aria-label="Project sections"><bo-tabs-trigger value="overview">Overview</bo-tabs-trigger><bo-tabs-trigger value="activity">Activity</bo-tabs-trigger></bo-tabs-list><bo-tabs-content value="overview">Project overview.</bo-tabs-content><bo-tabs-content value="activity">Recent project activity.</bo-tabs-content></bo-tabs>
@@ -45,7 +45,13 @@ const verticalExample = `<bo-tabs v-model="active" orientation="vertical" activa
   <bo-tabs v-model="active" orientation="vertical" activation-mode="manual"><bo-tabs-list aria-label="Settings sections"><bo-tabs-trigger value="profile">Profile</bo-tabs-trigger><bo-tabs-trigger value="security">Security</bo-tabs-trigger></bo-tabs-list><bo-tabs-content value="profile">Profile settings.</bo-tabs-content><bo-tabs-content value="security">Security settings.</bo-tabs-content></bo-tabs>
 </ExampleFrame>
 
-## API Reference
+## Accessibility
+
+- Give `bo-tabs-list` an `aria-label`.
+- Only the active trigger is in the tab order. The arrow keys, <kbd>Home</kbd>, and <kbd>End</kbd> move between triggers.
+- Ids come from the `value` of a tab. Use values that are unique on the page, because two tab sets with the same values get the same ids.
+
+## API reference
 
 | Component / prop | Type                         | Default      | Description                                                               |
 | ---------------- | ---------------------------- | ------------ | ------------------------------------------------------------------------- |

@@ -23,7 +23,7 @@ const triggerExample = `<bo-tooltip content="Click for details" trigger="click">
 
 Use `bo-tooltip` for brief, non-interactive context attached to a control.
 
-## Usage
+## Basic usage
 
 <ExampleFrame :code="basicExample">
   <bo-tooltip content="More information">
@@ -56,7 +56,13 @@ The default trigger is `hover`. Use `focus`, `click`, or `manual` with `visible`
   </div>
 </ExampleFrame>
 
-## API
+## Accessibility
+
+- A tooltip with the default trigger opens on hover only. Set the trigger to focus for controls that people reach with the keyboard, and don't put essential information in it.
+- <kbd>Escape</kbd> doesn't close the tooltip.
+- The tooltip sets `aria-describedby` on its trigger and replaces a value that you set yourself.
+
+## API reference
 
 | Prop / event / slot       | Type                                | Default       | Description                           |
 | ------------------------- | ----------------------------------- | ------------- | ------------------------------------- |

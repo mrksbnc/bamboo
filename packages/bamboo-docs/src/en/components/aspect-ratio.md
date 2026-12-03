@@ -26,7 +26,7 @@ const squareExample = `<bo-aspect-ratio :ratio="1">
 
 `bo-aspect-ratio` reserves space for its default slot by applying the corresponding aspect ratio before the content is rendered.
 
-## Basic Usage
+## Basic usage
 
 Pass a numeric `ratio`, such as `16 / 9` or `1`, and place content in the default slot. The default ratio is approximately `16:9`.
 
@@ -52,7 +52,7 @@ Pass a numeric `ratio`, such as `16 / 9` or `1`, and place content in the defaul
 
 The wrapper does not add an accessible name by itself. Use `role` when the ratio container represents a meaningful region, and label that region through the surrounding content or the appropriate ARIA attributes on the contained content.
 
-## API Reference
+## API reference
 
 ### Props
 

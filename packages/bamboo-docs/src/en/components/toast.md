@@ -91,7 +91,7 @@ const stackingExample = `<bo-button @click="addManagedToast">Add queued toast</b
 
 Use `bo-toast` for brief feedback that does not interrupt the current task. Use `useToast` with one or more `bo-toast-viewport` components when notifications originate from different parts of the application or need a shared queue.
 
-## Basic Usage
+## Basic usage
 
 `bo-toast` is a single notification. Use `v-model:open` when rendering it directly; use `useToast` with a viewport for application notifications. The default duration is ten seconds, while `duration="0"` keeps a demonstration toast open until it is closed.
 
@@ -174,14 +174,20 @@ Each call to `show` appends a toast to the shared queue and returns its id. View
 
 `useToast` is a shared composable. Call it in any component and mount the corresponding viewport once in the application shell.
 
-## Usage Guidance
+## Usage guidance
 
 - Keep a toast short and useful; do not put required decisions in it.
 - Use `success` for completed work, `warning` for attention, and `destructive` for failed or dangerous outcomes.
 - Use a stable position per application region and avoid mounting duplicate viewports for the same position.
 - Give long-lived or persistent notifications an explicit close path.
 
-## API Reference
+## Accessibility
+
+- A toast has `role="status"`. The viewport is a polite live region.
+- Don't put the only way to do something in a toast, because it disappears.
+- Set `closeAriaLabel` when the page isn't in English.
+
+## API reference
 
 ### `BoToast` Props
 

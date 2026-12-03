@@ -79,7 +79,7 @@ const slotsExample = `<bo-accordion default-value="one">
 
 The `bo-accordion` component renders vertically stacked collapsible sections. It supports one or multiple open items, controlled or uncontrolled state, collapsible sections, and disabled items.
 
-## Basic Usage
+## Basic usage
 
 Use `bo-accordion` with one or more `bo-accordion-item` components. Set `default-value` to open an item initially without using `v-model`:
 
@@ -176,7 +176,12 @@ The `value` prop identifies an item and accepts a string or number. Use the `tri
 </bo-accordion-item>
 ```
 
-## API Reference
+## Accessibility
+
+- Each trigger is a button in an `h3` with `aria-expanded` and `aria-controls`. <kbd>Enter</kbd> and <kbd>Space</kbd> toggle it.
+- The content has `role="region"` and is named by its trigger. Set another `role` on accordions with many items, so that each item doesn't become a landmark.
+
+## API reference
 
 ### Props (bo-accordion)
 

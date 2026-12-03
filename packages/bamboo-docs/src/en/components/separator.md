@@ -18,7 +18,7 @@ const labeledExample = `<div class="flex items-center gap-4"><span>Navigation</s
 
 # Separator
 
-`bo-separator` marks a boundary between content. It is decorative by default, so it is hidden from assistive technology unless you set `decorative="false"`.
+`bo-separator` marks a boundary between content. It is decorative by default, so it is hidden from assistive technology unless you set `:decorative="false"`.
 
 ## Horizontal Separator
 
@@ -34,7 +34,12 @@ const labeledExample = `<div class="flex items-center gap-4"><span>Navigation</s
   <div class="flex items-center gap-4"><span>Navigation</span><bo-separator orientation="vertical" label="or" /><span>Settings</span></div>
 </ExampleFrame>
 
-## API Reference
+## Accessibility
+
+- A decorative separator has `role="none"`. Set `:decorative="false"` when the boundary has meaning, which sets `role="separator"` and `aria-orientation`.
+- A labeled separator is always drawn horizontally, even with `orientation="vertical"`.
+
+## API reference
 
 | Prop          | Type                         | Default       | Description                                    |
 | ------------- | ---------------------------- | ------------- | ---------------------------------------------- |

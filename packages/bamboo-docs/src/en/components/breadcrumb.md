@@ -43,7 +43,7 @@ function selectBreadcrumb(event: MouseEvent): void {
 
 Use `bo-breadcrumb` for a short navigation trail that shows the current location inside a hierarchy. Items before the last item become links when they have an `href`; the last item is always rendered as the current page.
 
-## Basic Usage
+## Basic usage
 
 Pass an ordered `items` array. `label` is required for every item, while `href` is optional.
 
@@ -70,13 +70,18 @@ Use `separator` to replace the default chevron between items with your own text.
   <bo-breadcrumb :items="items" separator="›" />
 </ExampleFrame>
 
-## Usage Guidance
+## Usage guidance
 
 - Keep the trail short and use the final item for the current page.
 - Supply links for navigable ancestors, but do not rely on an `href` on the final item because it is rendered as the current location.
 - Use a meaningful `aria-label` when a page has more than one navigation landmark.
 
-## API Reference
+## Accessibility
+
+- The component renders a `nav` landmark named "Breadcrumb" with an ordered list.
+- The last item is text, not a link. Make it the current page.
+
+## API reference
 
 ### Props
 

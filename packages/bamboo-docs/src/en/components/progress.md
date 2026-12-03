@@ -35,7 +35,7 @@ const maxExample = `<bo-progress :value="75" :max="150" label="Processing record
 
 `bo-progress` displays a determinate value as a percentage of `max`. It is not an indeterminate loading spinner: provide a value that represents measurable progress.
 
-## Basic Usage
+## Basic usage
 
 The default `max` is `100`. Add `label` for visible context and `showValue` when the percentage is useful to the user.
 
@@ -85,14 +85,14 @@ The percentage is calculated as `value / max * 100` and rounded to the nearest i
 
 The track uses `role="progressbar"`, `aria-valuenow`, `aria-valuemin="0"`, and `aria-valuemax`. The visible `label` is used as the accessible label unless `ariaLabel` overrides it. If neither is provided, supply `ariaLabel` in production.
 
-## Usage Guidance
+## Usage guidance
 
 - Update `value` as work progresses and keep `max` stable for the operation.
 - Use `showValue` when users benefit from an exact percentage, not just a visual indication.
 - Use `variant="destructive"` for failed or dangerous progress states only when the surrounding UI explains the meaning.
 - Use a loading spinner for work with no meaningful percentage.
 
-## API Reference
+## API reference
 
 ### Props
 
