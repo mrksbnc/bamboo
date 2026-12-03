@@ -57,7 +57,6 @@ Import the stylesheet once, in your application entry point:
 ```ts [main.ts]
 import { createApp } from 'vue';
 import App from './App.vue';
-
 import '@mrksbnc/bamboo-vue/lib.css';
 
 createApp(App).mount('#app');
@@ -98,8 +97,8 @@ Import each component where you use it. Direct imports keep dependencies visible
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
 import { BoButton } from '@mrksbnc/bamboo-vue';
+import { ref } from 'vue';
 
 const count = ref(0);
 </script>
@@ -110,10 +109,9 @@ const count = ref(0);
 To use every component without importing it, install the `BambooVue` plugin:
 
 ```ts [main.ts]
-import { createApp } from 'vue';
 import { BambooVue } from '@mrksbnc/bamboo-vue';
+import { createApp } from 'vue';
 import App from './App.vue';
-
 import '@mrksbnc/bamboo-vue/lib.css';
 
 createApp(App).use(BambooVue).mount('#app');
@@ -126,8 +124,8 @@ The plugin registers every `Bo*` component and provides the shared state that `u
 The main entry contains every icon, so that any icon name works without setup. The icons are most of its size. If you use only some of them, import the components from the `slim` entry instead, and register the icons that you need:
 
 ```ts [main.ts]
-import { registerIcons } from '@mrksbnc/bamboo-vue/slim';
 import { iconDownload, iconSettings } from '@mrksbnc/bamboo-vue/icons';
+import { registerIcons } from '@mrksbnc/bamboo-vue/slim';
 
 registerIcons({ download: iconDownload, settings: iconSettings });
 ```
@@ -158,8 +156,8 @@ Use labels, a `form` element, and an explicit submit button. When you set `label
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
 import { BoButton, BoInput } from '@mrksbnc/bamboo-vue';
+import { ref } from 'vue';
 
 const name = ref('');
 const email = ref('');

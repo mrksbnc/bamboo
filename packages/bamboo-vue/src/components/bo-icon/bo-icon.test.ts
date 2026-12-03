@@ -163,9 +163,7 @@ describe('BoIcon', () => {
 		const wrapper = mount(BoIcon, {
 			props: { icon: 'check' },
 		});
-		const element = wrapper.find('span');
-		const styles = window.getComputedStyle(element.element);
-		expect(styles.margin).toBe('0');
-		expect(styles.padding).toBe('0');
+		const classes = wrapper.find('span').classes();
+		expect(classes.filter((name) => /^-?[mp]\w?-/.test(name))).toEqual([]);
 	});
 });

@@ -13,9 +13,7 @@
 			actions-label=""
 			aria-label="Payments"
 		>
-			<template #cell-status="{ value }"
-				><span class="capitalize">{{ value }}</span></template
-			>
+			<template #cell-status="{ value }"><span class="capitalize">{{ value }}</span></template>
 		</bo-data-table>
 	</fixture-row>
 	<fixture-row title="second page, hidden column, toolbar slot" class="flex-col">

@@ -44,8 +44,8 @@ describe('BoCarousel', () => {
 			slots: { 'item-0': 'One', 'item-1': 'Two' },
 		});
 		const slides = wrapper.findAll('.bo-carousel__item');
-		expect(slides[0]!.attributes('style')).toContain('* -1');
-		expect(slides[1]!.attributes('style')).toContain('* 0');
+		expect(slides[0]!.attributes('style')).toContain('translateY(calc(-100% - 1rem))');
+		expect(slides[1]!.attributes('style')).toContain('translateY(calc(0% + 0rem))');
 	});
 
 	it('pauses autoplay while the focus is inside', async () => {

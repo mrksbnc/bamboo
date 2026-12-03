@@ -11,8 +11,7 @@
 			:class="buttonClasses"
 		>
 			<bo-icon v-if="icon" :icon="icon" size="sm" aria-hidden="true" />
-			<span class="truncate">{{ label }}</span
-			><slot />
+			<span class="truncate">{{ label }}</span><slot />
 		</button>
 		<slot name="action" />
 		<sidebar-tooltip :target="rowRef" :text="tooltip ?? label" />
