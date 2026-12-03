@@ -63,18 +63,20 @@ Set `orientation="horizontal"` to put the items in a row. If you set `disabled` 
 
 ### BoRadioGroup props
 
-| Prop             | Type                         | Default      | Description                                              |
-| ---------------- | ---------------------------- | ------------ | -------------------------------------------------------- |
-| `id`             | `string`                     | Generated    | The id of the group.                                     |
-| `dataTestId`     | `string`                     | Generated    | The test id of the group.                                |
-| `modelValue`     | `string \| number`           | -            | The selected value. Bind it with `v-model`.              |
-| `orientation`    | `'horizontal' \| 'vertical'` | `'vertical'` | The direction of the items.                              |
-| `disabled`       | `boolean`                    | `false`      | If `true`, every item is disabled.                       |
-| `required`       | `boolean`                    | `false`      | If `true`, the group is marked as requiring a selection. |
-| `name`           | `string`                     | The group id | The name that the radio inputs share.                    |
-| `role`           | `string`                     | `radiogroup` | The ARIA role of the group.                              |
-| `ariaLabel`      | `string`                     | -            | The accessible name of the group.                        |
-| `ariaLabelledBy` | `string`                     | -            | The ids of the elements that label the group.            |
+| Prop              | Type                         | Default      | Description                                              |
+| ----------------- | ---------------------------- | ------------ | -------------------------------------------------------- |
+| `id`              | `string`                     | Generated    | The id of the group.                                     |
+| `dataTestId`      | `string`                     | Generated    | The test id of the group.                                |
+| `modelValue`      | `string \| number`           | -            | The selected value. Bind it with `v-model`.              |
+| `orientation`     | `'horizontal' \| 'vertical'` | `'vertical'` | The direction of the items.                              |
+| `disabled`        | `boolean`                    | `false`      | If `true`, every item is disabled.                       |
+| `required`        | `boolean`                    | `false`      | If `true`, the group is marked as requiring a selection. |
+| `name`            | `string`                     | The group id | The name that the radio inputs share.                    |
+| `role`            | `string`                     | `radiogroup` | The ARIA role of the group.                              |
+| `ariaLabel`       | `string`                     | -            | The accessible name of the group.                        |
+| `ariaLabelledBy`  | `string`                     | -            | The ids of the elements that label the group.            |
+| `ariaDescribedBy` | `string`                     | -            | The ids of the elements that describe the group.         |
+| `ariaInvalid`     | `boolean \| string`          | -            | Marks the group invalid.                                 |
 
 ### BoRadioGroupItem props
 

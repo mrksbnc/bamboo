@@ -16,7 +16,7 @@ export interface BoSelectOptionItem {
 }
 
 export interface BoSelectProps {
-	/** The id of the root element. If you don't set it, Bamboo generates one. */
+	/** The id of the trigger, so that a `label` can point at it. If you don't set it, Bamboo generates one. */
 	id?: HTMLElement['id'];
 	/** The test id of the root element. If you don't set it, Bamboo generates one. */
 	dataTestId?: string;
@@ -70,6 +70,11 @@ export interface BoSelectProps {
 	ariaLabelledBy?: HTMLAttributes['aria-labelledby'];
 	/** The ids of extra elements that describe the select. */
 	ariaDescribedBy?: HTMLAttributes['aria-describedby'];
+	/**
+	 * Marks the select invalid without an error message, for example when a
+	 * `bo-field` shows the message.
+	 */
+	ariaInvalid?: HTMLAttributes['aria-invalid'];
 }
 
 type BoSelectManifestDefaults = Pick<BoSelectProps, 'size' | 'role' | 'placeholder'>;

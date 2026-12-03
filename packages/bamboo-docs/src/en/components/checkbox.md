@@ -128,6 +128,7 @@ If `label` isn't enough, put your own label content in the default slot.
 | `role`            | `string`                    | -           | The ARIA role of the native input.                                                   |
 | `ariaLabel`       | `string`                    | -           | The accessible name of the checkbox. Use it when there's no visible label.           |
 | `ariaDescribedBy` | `string`                    | -           | The ids of extra elements that describe the checkbox.                                |
+| `ariaInvalid`     | `boolean \| string`         | -           | Marks the checkbox invalid without an error message.                                 |
 
 ### Events
 

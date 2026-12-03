@@ -15,7 +15,7 @@
 				:class="CHECKBOX_MANIFEST.styles.input"
 				:aria-label="ariaLabel"
 				:aria-describedby="describedBy"
-				:aria-invalid="error ? 'true' : undefined"
+				:aria-invalid="isInvalid ? 'true' : undefined"
 				:data-state="state"
 				@change="onChange"
 			/>
@@ -79,6 +79,10 @@ const helperTextId = computed(() => {
 const describedBy = computed(() => {
 	const ids = [props.ariaDescribedBy, props.error || props.hint ? helperTextId.value : undefined];
 	return ids.filter(Boolean).join(' ') || undefined;
+});
+const isInvalid = computed<boolean>(() => {
+	const ariaInvalid = props.ariaInvalid;
+	return Boolean(props.error) || (Boolean(ariaInvalid) && ariaInvalid !== 'false');
 });
 const state = computed(() => {
 	return indeterminate.value ? 'indeterminate' : model.value ? 'checked' : 'unchecked';

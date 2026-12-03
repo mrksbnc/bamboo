@@ -23,6 +23,10 @@
 		@apply outline-2 outline-offset-2 outline-bo-ring;
 	}
 
+	.bo-radio-group[aria-invalid='true'] .bo-radio-group-item__indicator {
+		@apply border-bo-destructive outline-bo-destructive;
+	}
+
 	.bo-radio-group-item__dot {
 		@apply hidden size-2 rounded-full bg-bo-primary;
 	}

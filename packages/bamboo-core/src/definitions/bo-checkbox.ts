@@ -44,6 +44,11 @@ export interface BoCheckboxProps {
 	ariaLabel?: HTMLAttributes['aria-label'];
 	/** The ids of extra elements that describe the checkbox. */
 	ariaDescribedBy?: HTMLAttributes['aria-describedby'];
+	/**
+	 * Marks the checkbox invalid without an error message, for example when a
+	 * `bo-field` shows the message.
+	 */
+	ariaInvalid?: HTMLAttributes['aria-invalid'];
 }
 
 type BoCheckboxManifestDefaults = Pick<BoCheckboxProps, 'size'>;

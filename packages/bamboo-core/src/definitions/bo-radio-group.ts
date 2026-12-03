@@ -30,6 +30,13 @@ export interface BoRadioGroupProps {
 	ariaLabel?: HTMLAttributes['aria-label'];
 	/** The ids of the elements that label the group. */
 	ariaLabelledBy?: HTMLAttributes['aria-labelledby'];
+	/** The ids of the elements that describe the group. */
+	ariaDescribedBy?: HTMLAttributes['aria-describedby'];
+	/**
+	 * Marks the group invalid without an error message, for example when a
+	 * `bo-field` shows the message.
+	 */
+	ariaInvalid?: HTMLAttributes['aria-invalid'];
 }
 
 export interface BoRadioGroupItemProps {
