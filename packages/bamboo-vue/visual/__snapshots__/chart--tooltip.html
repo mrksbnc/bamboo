@@ -14,11 +14,11 @@
               <line x1="36" x2="616" y1="148" y2="148" class="bo-chart__grid"></line>
               <line x1="36" x2="616" y1="84" y2="84" class="bo-chart__grid"></line>
               <line x1="36" x2="616" y1="20" y2="20" class="bo-chart__grid"></line><text x="26" y="280" text-anchor="end" class="bo-chart__axis">0</text><text x="26" y="216" text-anchor="end" class="bo-chart__axis">100</text><text x="26" y="152" text-anchor="end" class="bo-chart__axis">200</text><text x="26" y="88" text-anchor="end" class="bo-chart__axis">300</text><text x="26" y="24" text-anchor="end" class="bo-chart__axis">400</text><text x="36" y="300" text-anchor="middle" class="bo-chart__axis">Jan</text><text x="152" y="300" text-anchor="middle" class="bo-chart__axis">Feb</text><text x="268" y="300" text-anchor="middle" class="bo-chart__axis">Mar</text><text x="384" y="300" text-anchor="middle" class="bo-chart__axis">Apr</text><text x="500" y="300" text-anchor="middle" class="bo-chart__axis">May</text><text x="616" y="300" text-anchor="middle" class="bo-chart__axis">Jun</text>
-              <!--v-if-->
+              <line x1="152" x2="152" y1="20" y2="276" class="bo-chart__cursor"></line>
               <!--v-if-->
               <path d="M 36 156.96 L 152 80.8 L 268 124.32 L 384 229.28 L 500 142.24 L 616 139.04" stroke="var(--bo-chart-1)" class="bo-chart__line"></path>
               <circle cx="36" cy="156.96" r="4" fill="var(--bo-chart-1)" class="bo-chart__point"></circle>
-              <circle cx="152" cy="80.8" r="4" fill="var(--bo-chart-1)" class="bo-chart__point"></circle>
+              <circle cx="152" cy="80.8" r="6" fill="var(--bo-chart-1)" class="bo-chart__point"></circle>
               <circle cx="268" cy="124.32" r="4" fill="var(--bo-chart-1)" class="bo-chart__point"></circle>
               <circle cx="384" cy="229.28" r="4" fill="var(--bo-chart-1)" class="bo-chart__point"></circle>
               <circle cx="500" cy="142.24" r="4" fill="var(--bo-chart-1)" class="bo-chart__point"></circle>
@@ -26,14 +26,18 @@
               <!--v-if-->
               <path d="M 36 224.8 L 152 148 L 268 199.2 L 384 154.4 L 500 192.8 L 616 186.4" stroke="var(--bo-chart-2)" class="bo-chart__line"></path>
               <circle cx="36" cy="224.8" r="4" fill="var(--bo-chart-2)" class="bo-chart__point"></circle>
-              <circle cx="152" cy="148" r="4" fill="var(--bo-chart-2)" class="bo-chart__point"></circle>
+              <circle cx="152" cy="148" r="6" fill="var(--bo-chart-2)" class="bo-chart__point"></circle>
               <circle cx="268" cy="199.2" r="4" fill="var(--bo-chart-2)" class="bo-chart__point"></circle>
               <circle cx="384" cy="154.4" r="4" fill="var(--bo-chart-2)" class="bo-chart__point"></circle>
               <circle cx="500" cy="192.8" r="4" fill="var(--bo-chart-2)" class="bo-chart__point"></circle>
               <circle cx="616" cy="186.4" r="4" fill="var(--bo-chart-2)" class="bo-chart__point"></circle>
             </g>
           </svg>
-          <!--v-if-->
+          <div class="bo-chart__tooltip" style="left: 164px; top: 148px; max-width: 476px; transform: translate(0px, -50%);" data-type="line" aria-hidden="true">
+            <div class="bo-chart__tooltip-label">Feb</div>
+            <div class="bo-chart__tooltip-item"><span class="bo-chart__tooltip-swatch" style="background-color: var(--bo-chart-1);"></span><span class="bo-chart__tooltip-name">Desktop</span><span class="bo-chart__tooltip-value">305</span></div>
+            <div class="bo-chart__tooltip-item"><span class="bo-chart__tooltip-swatch" style="background-color: var(--bo-chart-2);"></span><span class="bo-chart__tooltip-name">Mobile</span><span class="bo-chart__tooltip-value">200</span></div>
+          </div>
         </div>
         <ul class="bo-chart__legend" aria-hidden="true">
           <li class="bo-chart__legend-item"><span class="bo-chart__legend-swatch" style="background-color: var(--bo-chart-1);"></span> Desktop</li>
@@ -83,7 +87,7 @@
             </tbody>
           </table>
         </div>
-        <p class="sr-only" role="status"></p>
+        <p class="sr-only" role="status">Feb: Desktop 305, Mobile 200</p>
       </section>
     </div>
     <div class="w-[440px]">
@@ -99,14 +103,14 @@
               <line x1="36" x2="616" y1="148" y2="148" class="bo-chart__grid"></line>
               <line x1="36" x2="616" y1="84" y2="84" class="bo-chart__grid"></line>
               <line x1="36" x2="616" y1="20" y2="20" class="bo-chart__grid"></line><text x="26" y="280" text-anchor="end" class="bo-chart__axis">0</text><text x="26" y="216" text-anchor="end" class="bo-chart__axis">100</text><text x="26" y="152" text-anchor="end" class="bo-chart__axis">200</text><text x="26" y="88" text-anchor="end" class="bo-chart__axis">300</text><text x="26" y="24" text-anchor="end" class="bo-chart__axis">400</text><text x="36" y="300" text-anchor="middle" class="bo-chart__axis">Jan</text><text x="152" y="300" text-anchor="middle" class="bo-chart__axis">Feb</text><text x="268" y="300" text-anchor="middle" class="bo-chart__axis">Mar</text><text x="384" y="300" text-anchor="middle" class="bo-chart__axis">Apr</text><text x="500" y="300" text-anchor="middle" class="bo-chart__axis">May</text><text x="616" y="300" text-anchor="middle" class="bo-chart__axis">Jun</text>
-              <!--v-if-->
+              <line x1="500" x2="500" y1="20" y2="276" class="bo-chart__cursor"></line>
               <path d="M 36 156.96 L 152 80.8 L 268 124.32 L 384 229.28 L 500 142.24 L 616 139.04 L 616 276 L 36 276 Z" fill="var(--bo-chart-1)" class="bo-chart__area"></path>
               <path d="M 36 156.96 L 152 80.8 L 268 124.32 L 384 229.28 L 500 142.24 L 616 139.04" stroke="var(--bo-chart-1)" class="bo-chart__line"></path>
               <circle cx="36" cy="156.96" r="4" fill="var(--bo-chart-1)" class="bo-chart__point"></circle>
               <circle cx="152" cy="80.8" r="4" fill="var(--bo-chart-1)" class="bo-chart__point"></circle>
               <circle cx="268" cy="124.32" r="4" fill="var(--bo-chart-1)" class="bo-chart__point"></circle>
               <circle cx="384" cy="229.28" r="4" fill="var(--bo-chart-1)" class="bo-chart__point"></circle>
-              <circle cx="500" cy="142.24" r="4" fill="var(--bo-chart-1)" class="bo-chart__point"></circle>
+              <circle cx="500" cy="142.24" r="6" fill="var(--bo-chart-1)" class="bo-chart__point"></circle>
               <circle cx="616" cy="139.04" r="4" fill="var(--bo-chart-1)" class="bo-chart__point"></circle>
               <path d="M 36 224.8 L 152 148 L 268 199.2 L 384 154.4 L 500 192.8 L 616 186.4 L 616 276 L 36 276 Z" fill="var(--bo-chart-2)" class="bo-chart__area"></path>
               <path d="M 36 224.8 L 152 148 L 268 199.2 L 384 154.4 L 500 192.8 L 616 186.4" stroke="var(--bo-chart-2)" class="bo-chart__line"></path>
@@ -114,11 +118,15 @@
               <circle cx="152" cy="148" r="4" fill="var(--bo-chart-2)" class="bo-chart__point"></circle>
               <circle cx="268" cy="199.2" r="4" fill="var(--bo-chart-2)" class="bo-chart__point"></circle>
               <circle cx="384" cy="154.4" r="4" fill="var(--bo-chart-2)" class="bo-chart__point"></circle>
-              <circle cx="500" cy="192.8" r="4" fill="var(--bo-chart-2)" class="bo-chart__point"></circle>
+              <circle cx="500" cy="192.8" r="6" fill="var(--bo-chart-2)" class="bo-chart__point"></circle>
               <circle cx="616" cy="186.4" r="4" fill="var(--bo-chart-2)" class="bo-chart__point"></circle>
             </g>
           </svg>
-          <!--v-if-->
+          <div class="bo-chart__tooltip" style="left: 488px; top: 148px; max-width: 488px; transform: translate(-100%, -50%);" data-type="area" aria-hidden="true">
+            <div class="bo-chart__tooltip-label">May</div>
+            <div class="bo-chart__tooltip-item"><span class="bo-chart__tooltip-swatch" style="background-color: var(--bo-chart-1);"></span><span class="bo-chart__tooltip-name">Desktop</span><span class="bo-chart__tooltip-value">209</span></div>
+            <div class="bo-chart__tooltip-item"><span class="bo-chart__tooltip-swatch" style="background-color: var(--bo-chart-2);"></span><span class="bo-chart__tooltip-name">Mobile</span><span class="bo-chart__tooltip-value">130</span></div>
+          </div>
         </div>
         <ul class="bo-chart__legend" aria-hidden="true">
           <li class="bo-chart__legend-item"><span class="bo-chart__legend-swatch" style="background-color: var(--bo-chart-1);"></span> Desktop</li>
@@ -168,7 +176,7 @@
             </tbody>
           </table>
         </div>
-        <p class="sr-only" role="status"></p>
+        <p class="sr-only" role="status">May: Desktop 209, Mobile 130</p>
       </section>
     </div>
   </div>
@@ -183,7 +191,7 @@
         </header>
         <div class="bo-chart__plot" role="application" aria-label="Revenue" tabindex="0"><svg class="bo-chart__svg" viewBox="0 0 640 320" style="height: 320px;" aria-hidden="true">
             <g>
-              <!--v-if-->
+              <rect x="232.667" y="20" width="95.833" height="256" class="bo-chart__cursor"></rect>
               <line x1="41" x2="616" y1="276" y2="276" class="bo-chart__grid"></line>
               <line x1="41" x2="616" y1="212" y2="212" class="bo-chart__grid"></line>
               <line x1="41" x2="616" y1="148" y2="148" class="bo-chart__grid"></line>
@@ -203,7 +211,11 @@
               <path d="M 568.083 190.4 Q 568.083 186.4 572.083 186.4 H 598.5 Q 602.5 186.4 602.5 190.4 V 276 Q 602.5 276 602.5 276 H 568.083 Q 568.083 276 568.083 276 Z" fill="var(--bo-chart-2)" class="bo-chart__bar"></path>
             </g>
           </svg>
-          <!--v-if-->
+          <div class="bo-chart__tooltip" style="left: 334.5px; top: 148px; max-width: 305.5px; transform: translate(0px, -50%);" data-type="bar" aria-hidden="true">
+            <div class="bo-chart__tooltip-label">Mar</div>
+            <div class="bo-chart__tooltip-item"><span class="bo-chart__tooltip-swatch" style="background-color: var(--bo-chart-1);"></span><span class="bo-chart__tooltip-name">Desktop</span><span class="bo-chart__tooltip-value">$237</span></div>
+            <div class="bo-chart__tooltip-item"><span class="bo-chart__tooltip-swatch" style="background-color: var(--bo-chart-2);"></span><span class="bo-chart__tooltip-name">Mobile</span><span class="bo-chart__tooltip-value">$120</span></div>
+          </div>
         </div>
         <ul class="bo-chart__legend" aria-hidden="true">
           <li class="bo-chart__legend-item"><span class="bo-chart__legend-swatch" style="background-color: var(--bo-chart-1);"></span> Desktop</li>
@@ -253,7 +265,7 @@
             </tbody>
           </table>
         </div>
-        <p class="sr-only" role="status"></p>
+        <p class="sr-only" role="status">Mar: Desktop $237, Mobile $120</p>
       </section>
     </div>
     <div class="w-[440px]">
@@ -263,7 +275,7 @@
         </header>
         <div class="bo-chart__plot" role="application" aria-label="Revenue (stacked)" tabindex="0"><svg class="bo-chart__svg" viewBox="0 0 640 320" style="height: 320px;" aria-hidden="true">
             <g>
-              <!--v-if-->
+              <rect x="519.333" y="20" width="96.667" height="256" class="bo-chart__cursor"></rect>
               <line x1="36" x2="616" y1="276" y2="276" class="bo-chart__grid"></line>
               <line x1="36" x2="616" y1="190.667" y2="190.667" class="bo-chart__grid"></line>
               <line x1="36" x2="616" y1="105.333" y2="105.333" class="bo-chart__grid"></line>
@@ -282,7 +294,11 @@
               <path d="M 530.933 128.96 Q 530.933 124.96 534.933 124.96 H 598.4 Q 602.4 124.96 602.4 128.96 V 184.693 Q 602.4 184.693 602.4 184.693 H 530.933 Q 530.933 184.693 530.933 184.693 Z" fill="var(--bo-chart-2)" class="bo-chart__bar"></path>
             </g>
           </svg>
-          <!--v-if-->
+          <div class="bo-chart__tooltip" style="left: 513.333px; top: 148px; max-width: 513.333px; transform: translate(-100%, -50%);" data-type="bar" aria-hidden="true">
+            <div class="bo-chart__tooltip-label">Jun</div>
+            <div class="bo-chart__tooltip-item"><span class="bo-chart__tooltip-swatch" style="background-color: var(--bo-chart-1);"></span><span class="bo-chart__tooltip-name">Desktop</span><span class="bo-chart__tooltip-value">214</span></div>
+            <div class="bo-chart__tooltip-item"><span class="bo-chart__tooltip-swatch" style="background-color: var(--bo-chart-2);"></span><span class="bo-chart__tooltip-name">Mobile</span><span class="bo-chart__tooltip-value">140</span></div>
+          </div>
         </div>
         <ul class="bo-chart__legend" aria-hidden="true">
           <li class="bo-chart__legend-item"><span class="bo-chart__legend-swatch" style="background-color: var(--bo-chart-1);"></span> Desktop</li>
@@ -332,7 +348,7 @@
             </tbody>
           </table>
         </div>
-        <p class="sr-only" role="status"></p>
+        <p class="sr-only" role="status">Jun: Desktop 214, Mobile 140</p>
       </section>
     </div>
   </div>
@@ -346,11 +362,14 @@
           <h2 class="bo-chart__title">Traffic sources</h2>
         </header>
         <div class="bo-chart__plot" role="application" aria-label="Traffic sources" tabindex="0"><svg class="bo-chart__svg" viewBox="0 0 640 320" style="height: 320px;" aria-hidden="true">
-            <path d="M 320 20 A 140 140 0 0 1 390.957 280.686 L 359.026 226.377 A 77 77 0 0 0 320 83 Z" fill="var(--bo-chart-1)" class="bo-chart__pie"></path>
+            <path d="M 320 20 A 140 140 0 0 1 390.957 280.686 L 359.026 226.377 A 77 77 0 0 0 320 83 Z" fill="var(--bo-chart-1)" class="bo-chart__pie" data-active="true"></path>
             <path d="M 390.957 280.686 A 140 140 0 0 1 182.905 188.371 L 244.598 175.604 A 77 77 0 0 0 359.026 226.377 Z" fill="var(--bo-chart-2)" class="bo-chart__pie"></path>
             <path d="M 182.905 188.371 A 140 140 0 0 1 320 20 L 320 83 A 77 77 0 0 0 244.598 175.604 Z" fill="var(--bo-chart-3)" class="bo-chart__pie"></path>
           </svg>
-          <!--v-if-->
+          <div class="bo-chart__tooltip" style="left: 412.691px; top: 131.504px; max-width: 412.691px; transform: translate(-100%, -50%);" data-type="donut" aria-hidden="true">
+            <div class="bo-chart__tooltip-label">Direct</div>
+            <div class="bo-chart__tooltip-item"><span class="bo-chart__tooltip-swatch" style="background-color: var(--bo-chart-1);"></span><span class="bo-chart__tooltip-name">Visits</span><span class="bo-chart__tooltip-value">275</span></div>
+          </div>
         </div>
         <ul class="bo-chart__legend" aria-hidden="true">
           <li class="bo-chart__legend-item"><span class="bo-chart__legend-swatch" style="background-color: var(--bo-chart-1);"></span> Direct</li>
@@ -382,7 +401,7 @@
             </tbody>
           </table>
         </div>
-        <p class="sr-only" role="status"></p>
+        <p class="sr-only" role="status">Direct: Visits 275</p>
       </section>
     </div>
     <div class="w-[440px]">
@@ -398,13 +417,13 @@
               <line x1="36" x2="616" y1="148" y2="148" class="bo-chart__grid"></line>
               <line x1="36" x2="616" y1="84" y2="84" class="bo-chart__grid"></line>
               <line x1="36" x2="616" y1="20" y2="20" class="bo-chart__grid"></line><text x="26" y="280" text-anchor="end" class="bo-chart__axis">0</text><text x="26" y="216" text-anchor="end" class="bo-chart__axis">100</text><text x="26" y="152" text-anchor="end" class="bo-chart__axis">200</text><text x="26" y="88" text-anchor="end" class="bo-chart__axis">300</text><text x="26" y="24" text-anchor="end" class="bo-chart__axis">400</text><text x="36" y="300" text-anchor="middle" class="bo-chart__axis">Jan</text><text x="152" y="300" text-anchor="middle" class="bo-chart__axis">Feb</text><text x="268" y="300" text-anchor="middle" class="bo-chart__axis">Mar</text><text x="384" y="300" text-anchor="middle" class="bo-chart__axis">Apr</text><text x="500" y="300" text-anchor="middle" class="bo-chart__axis">May</text><text x="616" y="300" text-anchor="middle" class="bo-chart__axis">Jun</text>
-              <!--v-if-->
+              <line x1="384" x2="384" y1="20" y2="276" class="bo-chart__cursor"></line>
               <!--v-if-->
               <path d="M 36 156.96 L 152 80.8 L 268 124.32 L 384 229.28 L 500 142.24 L 616 139.04" stroke="var(--bo-chart-1)" class="bo-chart__line"></path>
               <circle cx="36" cy="156.96" r="4" fill="var(--bo-chart-1)" class="bo-chart__point"></circle>
               <circle cx="152" cy="80.8" r="4" fill="var(--bo-chart-1)" class="bo-chart__point"></circle>
               <circle cx="268" cy="124.32" r="4" fill="var(--bo-chart-1)" class="bo-chart__point"></circle>
-              <circle cx="384" cy="229.28" r="4" fill="var(--bo-chart-1)" class="bo-chart__point"></circle>
+              <circle cx="384" cy="229.28" r="6" fill="var(--bo-chart-1)" class="bo-chart__point"></circle>
               <circle cx="500" cy="142.24" r="4" fill="var(--bo-chart-1)" class="bo-chart__point"></circle>
               <circle cx="616" cy="139.04" r="4" fill="var(--bo-chart-1)" class="bo-chart__point"></circle>
               <!--v-if-->
@@ -412,12 +431,12 @@
               <circle cx="36" cy="224.8" r="4" fill="var(--bo-chart-2)" class="bo-chart__point"></circle>
               <circle cx="152" cy="148" r="4" fill="var(--bo-chart-2)" class="bo-chart__point"></circle>
               <circle cx="268" cy="199.2" r="4" fill="var(--bo-chart-2)" class="bo-chart__point"></circle>
-              <circle cx="384" cy="154.4" r="4" fill="var(--bo-chart-2)" class="bo-chart__point"></circle>
+              <circle cx="384" cy="154.4" r="6" fill="var(--bo-chart-2)" class="bo-chart__point"></circle>
               <circle cx="500" cy="192.8" r="4" fill="var(--bo-chart-2)" class="bo-chart__point"></circle>
               <circle cx="616" cy="186.4" r="4" fill="var(--bo-chart-2)" class="bo-chart__point"></circle>
             </g>
           </svg>
-          <!--v-if-->
+          <div class="bo-chart__tooltip" style="left: 372px; top: 148px; max-width: 372px; transform: translate(-100%, -50%);" data-type="line" aria-hidden="true"><strong>Apr</strong><span>2 series</span></div>
         </div>
         <ul class="bo-chart__legend" aria-hidden="true">
           <li class="bo-chart__legend-item"><span class="bo-chart__legend-swatch" style="background-color: var(--bo-chart-1);"></span> Desktop</li>
@@ -467,7 +486,7 @@
             </tbody>
           </table>
         </div>
-        <p class="sr-only" role="status"></p>
+        <p class="sr-only" role="status">Apr: Desktop 73, Mobile 190</p>
       </section>
     </div>
   </div>
