@@ -97,6 +97,11 @@ describe('BoText', () => {
 		});
 	});
 
+	it('uses the font of its parent by default', () => {
+		const wrapper = mount(BoText, { slots: { default: 'Test' } });
+		expect(wrapper.classes()).toContain('bo-text--font-inherit');
+	});
+
 	it('applies font family classes correctly', () => {
 		const families = ['inherit', 'sans', 'mono', 'serif'] as const;
 		families.forEach((family) => {

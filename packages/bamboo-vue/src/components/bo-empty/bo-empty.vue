@@ -22,6 +22,7 @@
 					:class="EMPTY_MANIFEST.styles.title"
 					font-size="lg"
 					font-weight="medium"
+					text-align="center"
 					variant="default"
 				>
 					{{ title }}
@@ -30,6 +31,7 @@
 					v-if="description"
 					:class="EMPTY_MANIFEST.styles.description"
 					font-size="sm"
+					text-align="center"
 					variant="secondary"
 				>
 					{{ description }}
