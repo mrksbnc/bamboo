@@ -148,6 +148,13 @@ const renderCases: RenderCase[] = [
 					h(Bamboo.BoDropdownLabel, null, () => 'Actions'),
 					h(Bamboo.BoDropdownSeparator),
 					h(Bamboo.BoDropdownItem, null, () => 'Open'),
+					h(Bamboo.BoDropdownCheckboxItem, { checked: true }, () => 'Grid'),
+					h(Bamboo.BoDropdownRadioGroup, { value: 'a' }, () =>
+						h(Bamboo.BoDropdownRadioItem, { value: 'a' }, () => 'A'),
+					),
+					h(Bamboo.BoDropdownSub, { label: 'Share', open: true }, () =>
+						h(Bamboo.BoDropdownItem, null, () => 'Mail'),
+					),
 				]),
 			]),
 	],

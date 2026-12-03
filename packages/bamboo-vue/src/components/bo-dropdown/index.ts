@@ -4,3 +4,7 @@ export { default as BoDropdownContent } from './bo-dropdown-content.vue';
 export { default as BoDropdownItem } from './bo-dropdown-item.vue';
 export { default as BoDropdownLabel } from './bo-dropdown-label.vue';
 export { default as BoDropdownSeparator } from './bo-dropdown-separator.vue';
+export { default as BoDropdownCheckboxItem } from './bo-dropdown-checkbox-item.vue';
+export { default as BoDropdownRadioGroup } from './bo-dropdown-radio-group.vue';
+export { default as BoDropdownRadioItem } from './bo-dropdown-radio-item.vue';
+export { default as BoDropdownSub } from './bo-dropdown-sub.vue';

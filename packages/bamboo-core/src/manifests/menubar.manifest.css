@@ -60,6 +60,10 @@
 		@apply start-full top-0 ms-1 min-w-32 shadow-lg;
 	}
 
+	.bo-menubar__sub-content[data-side='start'] {
+		@apply start-auto end-full ms-0 me-1;
+	}
+
 	/* The focused item is the highlighted one, so the background is the focus indicator. */
 	.bo-menubar__item {
 		@apply relative flex w-full cursor-default items-center gap-2 rounded-bo-sm px-2 py-1.5 text-start text-sm outline-hidden select-none;

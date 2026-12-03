@@ -7,10 +7,12 @@
 		:class="[
 			DROPDOWN_MANIFEST.styles.item,
 			destructive && DROPDOWN_MANIFEST.styles.itemDestructive,
+			inset && DROPDOWN_MANIFEST.styles.itemInset,
 		]"
 		@click="select"
 	>
 		<slot />
+		<span v-if="shortcut" :class="DROPDOWN_MANIFEST.styles.itemShortcut">{{ shortcut }}</span>
 	</button>
 </template>
 <script setup lang="ts">

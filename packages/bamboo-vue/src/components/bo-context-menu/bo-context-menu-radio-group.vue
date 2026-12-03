@@ -1,5 +1,5 @@
 <template>
-	<div role="group"><slot /></div>
+	<div role="group" :aria-label="ariaLabel"><slot /></div>
 </template>
 
 <script setup lang="ts">

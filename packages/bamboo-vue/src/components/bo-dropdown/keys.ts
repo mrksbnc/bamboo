@@ -15,3 +15,5 @@ export interface DropdownContext {
 }
 
 export const dropdownContextKey: InjectionKey<DropdownContext> = Symbol('bo-dropdown');
+export const dropdownRadioValueKey: InjectionKey<Ref<string | number | undefined>> =
+	Symbol('bo-dropdown-radio-value');

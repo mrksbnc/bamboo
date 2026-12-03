@@ -8,6 +8,7 @@ import BoContextMenuLabel from './bo-context-menu-label.vue';
 import BoContextMenuRadioGroup from './bo-context-menu-radio-group.vue';
 import BoContextMenuRadioItem from './bo-context-menu-radio-item.vue';
 import BoContextMenuSeparator from './bo-context-menu-separator.vue';
+import BoContextMenuSub from './bo-context-menu-sub.vue';
 import BoContextMenuTrigger from './bo-context-menu-trigger.vue';
 import BoContextMenu from './bo-context-menu.vue';
 
@@ -187,5 +188,38 @@ describe('BoContextMenu', () => {
 		before.remove();
 		width.mockRestore();
 		height.mockRestore();
+	});
+
+	it('shows shortcuts and closes the menu from a submenu', async () => {
+		const wrapper = mount(BoContextMenu, {
+			attachTo: document.body,
+			props: { open: true },
+			global: { components: { BoContextMenuContent, BoContextMenuItem, BoContextMenuSub } },
+			slots: {
+				default:
+					'<bo-context-menu-content><bo-context-menu-item shortcut="⌘C">Copy</bo-context-menu-item><bo-context-menu-sub label="Share"><bo-context-menu-item>Mail</bo-context-menu-item></bo-context-menu-sub></bo-context-menu-content>',
+			},
+		});
+		await nextTick();
+		const menu = document.body.querySelector('[role="menu"]')!;
+		expect(menu.querySelector('.bo-context-menu-item__shortcut')?.textContent).toBe('⌘C');
+		const trigger = menu.querySelector<HTMLElement>('[aria-haspopup="menu"]')!;
+		trigger.focus();
+		trigger.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+		await nextTick();
+		await nextTick();
+		expect(document.activeElement?.textContent).toBe('Mail');
+		document.activeElement!.dispatchEvent(
+			new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
+		);
+		await nextTick();
+		expect(document.activeElement).toBe(trigger);
+		expect(wrapper.emitted('update:open')).toBeUndefined();
+		trigger.click();
+		await nextTick();
+		await nextTick();
+		(document.activeElement as HTMLElement).click();
+		expect(wrapper.emitted('update:open')?.at(-1)).toEqual([false]);
+		wrapper.unmount();
 	});
 });

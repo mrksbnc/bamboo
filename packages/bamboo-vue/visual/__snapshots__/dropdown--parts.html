@@ -1,0 +1,33 @@
+<section class="flex flex-col gap-3">
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">open: shortcuts, submenu, checkbox and radio items</h2>
+  <div class="flex flex-wrap items-start gap-4">
+    <div class="flex h-96 w-full items-start justify-start ps-40">
+      <div id="dropdown-v-0" data-testid="data-testid-dropdown-v-1" class="bo-dropdown"><button id="v-2-trigger" type="button" class="bo-dropdown__trigger" aria-haspopup="menu" aria-expanded="true" aria-controls="v-2-content">View</button>
+        <div id="v-2-content" class="bo-dropdown__content" role="menu" tabindex="-1" data-side="bottom" data-align="end" aria-labelledby="v-2-trigger"><button type="button" role="menuitem" tabindex="-1" class="bo-dropdown__item">Back<span class="bo-dropdown__item-shortcut">⌘[</span></button><button type="button" role="menuitem" tabindex="-1" disabled="" class="bo-dropdown__item">Forward<span class="bo-dropdown__item-shortcut">⌘]</span></button>
+          <div class="bo-dropdown__sub" role="none"><button id="dropdown-sub-v-3" data-testid="data-testid-dropdown-sub-v-4" type="button" role="menuitem" tabindex="-1" aria-haspopup="menu" aria-expanded="true" aria-controls="dropdown-sub-v-3-content" data-state="open" class="bo-dropdown__item bo-dropdown__sub-trigger">More tools<span id="icon-v-5" data-testid="data-testid-icon-v-6" class="bo-icon bo-icon--current bo-icon--sm bo-dropdown__sub-trigger-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-chevron-right"><polyline points="9 18 15 12 9 6"></polyline></svg></span></button>
+            <div id="dropdown-sub-v-3-content" class="bo-dropdown__sub-content" role="menu" aria-labelledby="dropdown-sub-v-3" data-side="end"><button type="button" role="menuitem" tabindex="-1" class="bo-dropdown__item">Save page<span class="bo-dropdown__item-shortcut">⌘S</span></button><button type="button" role="menuitem" tabindex="-1" class="bo-dropdown__item">Create shortcut
+                <!--v-if-->
+              </button>
+              <div role="separator" class="bo-dropdown__separator"></div><button type="button" role="menuitem" tabindex="-1" class="bo-dropdown__item">Developer tools
+                <!--v-if-->
+              </button>
+            </div>
+          </div>
+          <div class="bo-dropdown__sub" role="none"><button id="dropdown-sub-v-7" data-testid="data-testid-dropdown-sub-v-8" type="button" role="menuitem" tabindex="-1" aria-haspopup="menu" aria-expanded="false" data-state="closed" class="bo-dropdown__item bo-dropdown__sub-trigger bo-dropdown__item--inset">Inset submenu<span id="icon-v-9" data-testid="data-testid-icon-v-10" class="bo-icon bo-icon--current bo-icon--sm bo-dropdown__sub-trigger-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-chevron-right"><polyline points="9 18 15 12 9 6"></polyline></svg></span></button>
+            <!--v-if-->
+          </div>
+          <div role="separator" class="bo-dropdown__separator"></div><button type="button" role="menuitemcheckbox" tabindex="-1" aria-checked="true" class="bo-dropdown__item"><span class="bo-dropdown__item-indicator" aria-hidden="true"><span id="icon-v-11" data-testid="data-testid-icon-v-12" class="bo-icon bo-icon--current bo-icon--sm" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bamboo bamboo-check"><polyline points="20 6 9 17 4 12"></polyline></svg></span></span>Bookmarks<span class="bo-dropdown__item-shortcut">⌘B</span></button><button type="button" role="menuitemcheckbox" tabindex="-1" aria-checked="false" class="bo-dropdown__item"><span class="bo-dropdown__item-indicator" aria-hidden="true"><!--v-if--></span>Full URLs
+            <!--v-if-->
+          </button>
+          <div role="separator" class="bo-dropdown__separator"></div>
+          <div class="bo-dropdown__label bo-dropdown__label--inset">People</div>
+          <div role="group" aria-label="People"><button type="button" role="menuitemradio" tabindex="-1" aria-checked="true" class="bo-dropdown__item"><span class="bo-dropdown__item-indicator" aria-hidden="true"><span class="bo-dropdown__item-radio"></span></span>Pedro Duarte
+              <!--v-if-->
+            </button><button type="button" role="menuitemradio" tabindex="-1" aria-checked="false" class="bo-dropdown__item"><span class="bo-dropdown__item-indicator" aria-hidden="true"><!--v-if--></span>Colm Tuite
+              <!--v-if-->
+            </button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
