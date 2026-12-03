@@ -1,0 +1,16 @@
+/*
+ * Tailwind utilities for the demo markup in the Markdown pages and theme components.
+ * The reset and the token values come from `lib.css`, so they aren't repeated here.
+ */
+@layer theme, base, components, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+
+/* Adds the `bo-*` utilities, such as `bg-bo-primary`. */
+@import '../../../bamboo-vue/src/theme.css';
+
+@source '../../src/**/*.md';
+@source './**/*.vue';
+
+@custom-variant dark (&:where(.dark, .dark *));
