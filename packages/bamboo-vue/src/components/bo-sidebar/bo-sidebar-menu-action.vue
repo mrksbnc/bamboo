@@ -4,8 +4,11 @@
 		:data-testid="dataTestId"
 		type="button"
 		:disabled="disabled"
-		:aria-label="label ?? 'Menu action'"
-		:class="SIDEBAR_MANIFEST.styles.menuAction"
+		:aria-label="label"
+		:class="[
+			SIDEBAR_MANIFEST.styles.menuAction.base,
+			showOnHover ? SIDEBAR_MANIFEST.styles.menuAction.hover : '',
+		]"
 	>
 		<bo-icon v-if="icon" :icon="icon" size="xs" aria-hidden="true" /><slot />
 	</button>
@@ -21,5 +24,7 @@ withDefaults(defineProps<BoSidebarMenuActionProps>(), {
 	id: () => generateComponentId('sidebar-menu-action'),
 	dataTestId: () => generateDataTestId('sidebar-menu-action'),
 	disabled: false,
+	label: 'Menu action',
+	showOnHover: false,
 });
 </script>

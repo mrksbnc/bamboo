@@ -2,8 +2,8 @@
 	<fixture-row
 		title="app shell: header, groups, icons, active item, sub menu, badges, actions, footer, inset"
 	>
-		<div :class="shell" class="h-[640px]">
-			<bo-sidebar v-model:collapsed="expanded" collapsible aria-label="Workspace">
+		<bo-sidebar-provider v-model:collapsed="expanded" :class="shell" class="h-[640px]">
+			<bo-sidebar collapsible aria-label="Workspace">
 				<bo-sidebar-header>
 					<bo-sidebar-menu>
 						<bo-sidebar-menu-button icon="command" label="Acme Inc.">
@@ -35,14 +35,16 @@
 					</bo-sidebar-group>
 					<bo-sidebar-group label="Favourites">
 						<template #action>
-							<bo-sidebar-group-action />
+							<bo-sidebar-group-action icon="plus" label="Add favourite" />
 						</template>
 						<bo-sidebar-menu>
 							<bo-sidebar-menu-button
 								icon="star"
 								label="Quarterly planning for the platform and infrastructure teams"
 							>
-								<bo-sidebar-menu-action icon="more_horizontal" label="More" />
+								<template #action>
+									<bo-sidebar-menu-action icon="more_horizontal" label="More" />
+								</template>
 							</bo-sidebar-menu-button>
 							<bo-sidebar-menu-button icon="star" label="Hiring pipeline" />
 						</bo-sidebar-menu>
@@ -74,11 +76,11 @@
 					<div :class="placeholder" class="col-span-3 h-56" />
 				</div>
 			</bo-sidebar-inset>
-		</div>
+		</bo-sidebar-provider>
 	</fixture-row>
 	<fixture-row title="collapsed (v-model:collapsed = true)">
-		<div :class="shell" class="h-60">
-			<bo-sidebar v-model:collapsed="collapsed" collapsible aria-label="Collapsed">
+		<bo-sidebar-provider v-model:collapsed="collapsed" :class="shell" class="h-60">
+			<bo-sidebar collapsible aria-label="Collapsed">
 				<bo-sidebar-content>
 					<bo-sidebar-menu>
 						<bo-sidebar-menu-item href="#" icon="home" label="Dashboard" active />
@@ -95,7 +97,7 @@
 				</header>
 				<div :class="placeholder" class="mt-6 h-28" />
 			</bo-sidebar-inset>
-		</div>
+		</bo-sidebar-provider>
 	</fixture-row>
 	<fixture-row title="side right, custom width 12rem">
 		<div :class="shell" class="h-60">
@@ -152,6 +154,7 @@ import {
 	BoSidebarMenuSub,
 	BoSidebarMenuSubButton,
 	BoSidebarMenuSubItem,
+	BoSidebarProvider,
 	BoSidebarRail,
 	BoSidebarTrigger,
 } from '../../src/index.js';

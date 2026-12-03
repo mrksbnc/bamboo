@@ -3,6 +3,7 @@ import type { SidebarManifest } from '../definitions/bo-sidebar.js';
 export const SIDEBAR_MANIFEST = {
 	meta: { name: 'Sidebar', version: '1.0.0' },
 	styles: {
+		provider: 'bo-sidebar__provider',
 		base: 'bo-sidebar',
 		side: {
 			left: 'bo-sidebar--left',
@@ -17,9 +18,9 @@ export const SIDEBAR_MANIFEST = {
 		groupLabel: 'bo-sidebar__group-label',
 		groupLabelContainer: 'bo-sidebar__group-label-container',
 		groupAction: 'bo-sidebar__group-action',
+		groupToggleIcon: 'bo-sidebar__group-toggle-icon',
 		groupContent: 'bo-sidebar__group-content',
 		groupContentInner: 'bo-sidebar__group-content-inner',
-		visuallyHidden: 'bo-sidebar__visually-hidden',
 		menu: 'bo-sidebar__menu',
 		menuButton: { base: 'bo-sidebar__menu-button', active: 'bo-sidebar__menu-button--active' },
 		menuItem: {
@@ -27,7 +28,11 @@ export const SIDEBAR_MANIFEST = {
 			active: 'bo-sidebar__menu-item--active',
 			label: 'bo-sidebar__menu-item-label',
 		},
-		menuAction: 'bo-sidebar__menu-action',
+		menuRow: 'bo-sidebar__menu-row',
+		menuAction: {
+			base: 'bo-sidebar__menu-action',
+			hover: 'bo-sidebar__menu-action--hover',
+		},
 		menuBadge: 'bo-sidebar__menu-badge',
 		menuSub: 'bo-sidebar__menu-sub',
 		menuSubButton: 'bo-sidebar__menu-sub-button',

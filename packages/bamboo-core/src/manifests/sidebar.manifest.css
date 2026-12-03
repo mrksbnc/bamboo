@@ -1,6 +1,10 @@
 @layer components {
+	.bo-sidebar__provider {
+		@apply flex min-h-0 w-full;
+	}
+
 	.bo-sidebar {
-		@apply flex h-full shrink-0 flex-col gap-4 border-e border-bo-border bg-[color-mix(in_oklab,var(--color-bo-muted)_50%,var(--color-bo-background))] text-bo-foreground dark:bg-bo-card;
+		@apply relative flex h-full shrink-0 flex-col gap-4 border-bo-border bg-[color-mix(in_oklab,var(--color-bo-muted)_50%,var(--color-bo-background))] text-bo-foreground dark:bg-bo-card;
 	}
 
 	.bo-sidebar--left {
@@ -16,7 +20,13 @@
 	}
 
 	.bo-sidebar--collapsed {
-		@apply hidden;
+		@apply w-0 border-0;
+	}
+
+	/* The rail stays, so that it can open the sidebar again. */
+	.bo-sidebar--collapsed > :not(.bo-sidebar__rail),
+	.bo-sidebar--collapsed:not(:has(> .bo-sidebar__rail)) {
+		@apply hidden!;
 	}
 
 	.bo-sidebar__header,
@@ -45,6 +55,14 @@
 		@apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bo-ring;
 	}
 
+	.bo-sidebar__group-toggle-icon {
+		@apply transition-transform duration-200;
+	}
+
+	.bo-sidebar__group-action[aria-expanded='false'] .bo-sidebar__group-toggle-icon {
+		@apply -rotate-90 rtl:rotate-90;
+	}
+
 	.bo-sidebar__group-content {
 		@apply grid overflow-hidden text-sm transition-[grid-template-rows] duration-200;
 	}
@@ -61,23 +79,19 @@
 		@apply min-h-0 overflow-hidden;
 	}
 
-	.bo-sidebar__visually-hidden {
-		@apply sr-only;
-	}
-
 	.bo-sidebar__menu {
 		@apply m-0 flex w-full min-w-0 list-none flex-col gap-1 p-0;
 	}
 
 	.bo-sidebar__menu-button,
 	.bo-sidebar__menu-item {
-		@apply flex h-8 w-full items-center gap-2 overflow-hidden rounded-bo-md p-2 text-start text-sm no-underline transition-[color,background-color,border-color] hover:bg-bo-accent hover:text-bo-accent-foreground disabled:pointer-events-none disabled:opacity-50;
+		@apply flex h-8 w-full items-center gap-2 overflow-hidden rounded-bo-md p-2 text-start text-sm no-underline transition-[color,background-color,border-color] hover:bg-bo-accent hover:text-bo-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50;
 		color: inherit;
 	}
 
 	.bo-sidebar__menu-sub-button,
 	.bo-sidebar__menu-sub-item {
-		@apply flex h-7 w-full items-center gap-2 overflow-hidden rounded-bo-md px-2 text-start text-sm no-underline transition-[color,background-color,border-color] hover:bg-bo-accent hover:text-bo-accent-foreground disabled:pointer-events-none disabled:opacity-50;
+		@apply flex h-7 w-full items-center gap-2 overflow-hidden rounded-bo-md px-2 text-start text-sm no-underline transition-[color,background-color,border-color] hover:bg-bo-accent hover:text-bo-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50;
 		color: inherit;
 	}
 
@@ -101,8 +115,30 @@
 		@apply truncate;
 	}
 
+	.bo-sidebar__menu-row {
+		@apply relative w-full min-w-0;
+	}
+
+	.bo-sidebar__menu-row:has(> .bo-sidebar__menu-action) > :first-child {
+		@apply pe-8;
+	}
+
 	.bo-sidebar__menu-action {
-		@apply ms-auto inline-flex size-5 shrink-0 items-center justify-center rounded-bo-md opacity-0 transition-opacity group-hover:opacity-100 hover:bg-bo-accent hover:text-bo-accent-foreground focus-visible:opacity-100;
+		@apply ms-auto inline-flex size-5 shrink-0 items-center justify-center rounded-bo-md transition-[color,background-color,opacity] hover:bg-bo-accent hover:text-bo-accent-foreground disabled:pointer-events-none disabled:opacity-50;
+	}
+
+	.bo-sidebar__menu-row > .bo-sidebar__menu-action {
+		@apply absolute end-1 top-1.5;
+	}
+
+	.bo-sidebar__menu-action--hover {
+		@apply pointer-fine:opacity-0;
+	}
+
+	.bo-sidebar__menu-row:hover > .bo-sidebar__menu-action--hover,
+	.bo-sidebar__menu-row:focus-within > .bo-sidebar__menu-action--hover,
+	.bo-sidebar__menu-action--hover[aria-expanded='true'] {
+		@apply opacity-100;
 	}
 
 	.bo-sidebar__menu-badge {
@@ -114,8 +150,17 @@
 	}
 
 	.bo-sidebar__rail {
-		@apply absolute inset-y-0 z-20 hidden w-4 -translate-x-1/2 border-s border-bo-border sm:flex;
+		@apply absolute inset-y-0 -end-2 z-20 hidden w-4 cursor-pointer justify-center sm:flex;
+		@apply after:h-full after:w-0.5 after:transition-colors hover:after:bg-bo-border;
 		@apply focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-bo-ring;
+	}
+
+	.bo-sidebar--right > .bo-sidebar__rail {
+		@apply -start-2 end-auto;
+	}
+
+	.bo-sidebar--top > .bo-sidebar__rail {
+		@apply hidden;
 	}
 
 	.bo-sidebar__trigger {
@@ -124,5 +169,12 @@
 
 	.bo-sidebar__inset {
 		@apply px-6;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bo-sidebar__group-content,
+	.bo-sidebar__group-toggle-icon {
+		@apply transition-none;
 	}
 }

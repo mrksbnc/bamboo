@@ -15,7 +15,29 @@ export interface BoSidebarProps {
 
 type BoSidebarManifestDefaults = Readonly<Pick<BoSidebarProps, 'side' | 'collapsible'>>;
 
+export interface BoSidebarProviderProps {
+	id?: HTMLElement['id'];
+	dataTestId?: string;
+}
+
+export interface BoSidebarGroupProps {
+	id?: HTMLElement['id'];
+	dataTestId?: string;
+	label?: string;
+	collapsible?: boolean;
+	/** Accessible name of the collapse button. Defaults to `label`, then to "Toggle group". */
+	toggleLabel?: string;
+}
+
+export interface BoSidebarTriggerProps {
+	id?: HTMLElement['id'];
+	dataTestId?: string;
+	/** Accessible name of the button. */
+	label?: string;
+}
+
 export interface BoSidebarStyleManifest {
+	readonly provider: 'bo-sidebar__provider';
 	readonly base: 'bo-sidebar';
 	readonly side: Readonly<Record<BoSidebarSide, `bo-sidebar--${string}`>>;
 	readonly collapsed: 'bo-sidebar--collapsed';
@@ -26,9 +48,9 @@ export interface BoSidebarStyleManifest {
 	readonly groupLabel: 'bo-sidebar__group-label';
 	readonly groupLabelContainer: 'bo-sidebar__group-label-container';
 	readonly groupAction: 'bo-sidebar__group-action';
+	readonly groupToggleIcon: 'bo-sidebar__group-toggle-icon';
 	readonly groupContent: 'bo-sidebar__group-content';
 	readonly groupContentInner: 'bo-sidebar__group-content-inner';
-	readonly visuallyHidden: 'bo-sidebar__visually-hidden';
 	readonly menu: 'bo-sidebar__menu';
 	readonly menuButton: {
 		readonly base: 'bo-sidebar__menu-button';
@@ -39,7 +61,11 @@ export interface BoSidebarStyleManifest {
 		readonly active: 'bo-sidebar__menu-item--active';
 		readonly label: 'bo-sidebar__menu-item-label';
 	};
-	readonly menuAction: 'bo-sidebar__menu-action';
+	readonly menuRow: 'bo-sidebar__menu-row';
+	readonly menuAction: {
+		readonly base: 'bo-sidebar__menu-action';
+		readonly hover: 'bo-sidebar__menu-action--hover';
+	};
 	readonly menuBadge: 'bo-sidebar__menu-badge';
 	readonly menuSub: 'bo-sidebar__menu-sub';
 	readonly menuSubButton: 'bo-sidebar__menu-sub-button';
@@ -78,6 +104,9 @@ export interface BoSidebarGroupActionProps {
 	id?: HTMLElement['id'];
 	dataTestId?: string;
 	disabled?: boolean;
+	/** Accessible name of the button. */
+	label?: string;
+	icon?: Icon;
 }
 export interface BoSidebarGroupContentProps {
 	id?: HTMLElement['id'];
@@ -90,6 +119,7 @@ export interface BoSidebarMenuActionProps {
 	disabled?: boolean;
 	label?: string;
 	icon?: Icon;
+	/** Hides the action until its row is hovered or focused. Touch screens always show it. */
 	showOnHover?: boolean;
 }
 export interface BoSidebarMenuBadgeProps {
@@ -123,4 +153,6 @@ export interface BoSidebarInsetProps {
 export interface BoSidebarRailProps {
 	id?: HTMLElement['id'];
 	dataTestId?: string;
+	/** Accessible name of the button. */
+	label?: string;
 }

@@ -4,7 +4,8 @@
 		:data-testid="dataTestId"
 		type="button"
 		:aria-expanded="collapsed ? 'false' : 'true'"
-		aria-label="Toggle sidebar"
+		:aria-controls="sidebarId"
+		:aria-label="label"
 		:class="SIDEBAR_MANIFEST.styles.trigger"
 		@click="toggle"
 	>
@@ -13,14 +14,16 @@
 </template>
 
 <script setup lang="ts">
+import type { BoSidebarTriggerProps } from '@workspace/bamboo-core';
 import { SIDEBAR_MANIFEST } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId } from '@workspace/bamboo-core';
 import { BoIcon } from '../bo-icon';
 import { useSidebar } from './keys.js';
 
-withDefaults(defineProps<{ id?: string; dataTestId?: string }>(), {
+withDefaults(defineProps<BoSidebarTriggerProps>(), {
 	id: () => generateComponentId('sidebar-trigger'),
 	dataTestId: () => generateDataTestId('sidebar-trigger'),
+	label: 'Toggle sidebar',
 });
-const { collapsed, toggle } = useSidebar();
+const { collapsed, sidebarId, toggle } = useSidebar();
 </script>
