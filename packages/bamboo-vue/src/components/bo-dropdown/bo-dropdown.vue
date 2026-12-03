@@ -14,19 +14,9 @@
 <script setup lang="ts">
 import { DROPDOWN_MANIFEST, generateComponentId, generateDataTestId } from '@workspace/bamboo-core';
 import type { BoDropdownProps } from '@workspace/bamboo-core';
-import {
-	computed,
-	Fragment,
-	nextTick,
-	onBeforeUnmount,
-	onMounted,
-	provide,
-	ref,
-	useId,
-	useTemplateRef,
-	type VNode,
-} from 'vue';
+import { computed, Fragment, nextTick, provide, ref, useId, useTemplateRef, type VNode } from 'vue';
 import { getMenuItems } from '../../composables/internal/menu';
+import { useDismiss } from '../../composables/internal/use-dismiss';
 import BoDropdownContent from './bo-dropdown-content.vue';
 import BoDropdownTrigger from './bo-dropdown-trigger.vue';
 import { dropdownContextKey } from './keys';
@@ -93,12 +83,6 @@ function close(): void {
 	triggerRef.value?.focus();
 }
 
-function onPointerdown(event: PointerEvent): void {
-	if (open.value && !rootRef.value?.contains(event.target as Node)) {
-		open.value = false;
-	}
-}
-
 provide(dropdownContextKey, {
 	open,
 	disabled: computed(() => props.disabled),
@@ -110,8 +94,14 @@ provide(dropdownContextKey, {
 	toggle,
 	close,
 });
-onMounted(() => document.addEventListener('pointerdown', onPointerdown));
-onBeforeUnmount(() => document.removeEventListener('pointerdown', onPointerdown));
+useDismiss({
+	open,
+	inside: () => [rootRef.value],
+	closeOnEscape: false,
+	onDismiss: () => {
+		open.value = false;
+	},
+});
 </script>
 <style>
 @reference '../../lib.css';

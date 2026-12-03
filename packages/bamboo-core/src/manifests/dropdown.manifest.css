@@ -16,6 +16,15 @@
 		@apply absolute end-0 top-full z-50 mt-1 w-max max-w-[calc(100vw-1rem)] min-w-32 rounded-bo-md border border-bo-border bg-bo-popover p-1 text-bo-popover-foreground shadow-md;
 	}
 
+	/* The content flips if it doesn't fit in the viewport. */
+	.bo-dropdown__content[data-side='top'] {
+		@apply top-auto bottom-full mt-0 mb-1;
+	}
+
+	.bo-dropdown__content[data-align='start'] {
+		@apply start-0 end-auto;
+	}
+
 	/* The focused item is the highlighted one, so the background is the focus indicator. */
 	.bo-dropdown__item {
 		@apply relative flex w-full cursor-default items-center gap-2 rounded-bo-sm px-2 py-1.5 text-start text-sm outline-hidden select-none;

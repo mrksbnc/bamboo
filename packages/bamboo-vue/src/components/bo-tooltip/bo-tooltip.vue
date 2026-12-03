@@ -38,7 +38,8 @@ import {
 	type BoTooltipProps,
 } from '@workspace/bamboo-core';
 import { computed, nextTick, onMounted, onUnmounted, ref, useId, useTemplateRef, watch } from 'vue';
-import { getFloatingPosition } from '../../composables/internal/floating';
+import { useDismiss } from '../../composables/internal/use-dismiss';
+import { useFloating } from '../../composables/internal/use-floating';
 
 const props = withDefaults(defineProps<BoTooltipProps>(), {
 	...TOOLTIP_MANIFEST.defaults,
@@ -53,7 +54,6 @@ const triggerRef = useTemplateRef<HTMLElement>('triggerRef');
 const tooltipRef = useTemplateRef<HTMLElement>('tooltipRef');
 
 const isVisible = ref(false);
-const tooltipStyle = ref<Record<string, string>>({});
 const uid = useId();
 const id = computed(() => props.id ?? `tooltip-${uid}`);
 const dataTestId = computed(() => props.dataTestId ?? generateDataTestId('BoTooltip'));
@@ -103,18 +103,13 @@ function removeDescription(): void {
 	described = undefined;
 }
 
-function updatePosition(): void {
-	if (!triggerRef.value || !tooltipRef.value) {
-		return;
-	}
-	const point = getFloatingPosition(
-		triggerRef.value.getBoundingClientRect(),
-		tooltipRef.value,
-		props.placement!,
-		props.offset!,
-	);
-	tooltipStyle.value = { top: `${point.top}px`, left: `${point.left}px` };
-}
+const { floatingStyle: tooltipStyle, updatePosition } = useFloating({
+	open: isVisible,
+	trigger: triggerRef,
+	content: tooltipRef,
+	placement: () => props.placement!,
+	offset: () => props.offset!,
+});
 
 function show(): void {
 	if (props.disabled) {
@@ -187,26 +182,11 @@ function onClick(): void {
 	}
 }
 
-function onDocumentKeydown(event: KeyboardEvent): void {
-	if (event.key === 'Escape' && props.trigger !== 'manual') {
-		hideNow();
-	}
-}
-
-function removeListeners(): void {
-	document.removeEventListener('keydown', onDocumentKeydown);
-	window.removeEventListener('resize', updatePosition);
-	window.removeEventListener('scroll', updatePosition, true);
-}
-
-watch(isVisible, (visible) => {
-	if (visible) {
-		document.addEventListener('keydown', onDocumentKeydown);
-		window.addEventListener('resize', updatePosition);
-		window.addEventListener('scroll', updatePosition, true);
-	} else {
-		removeListeners();
-	}
+useDismiss({
+	open: isVisible,
+	closeOnEscape: () => props.trigger !== 'manual',
+	consumeEscape: false,
+	onDismiss: hideNow,
 });
 watch(
 	() => props.visible,
@@ -238,7 +218,6 @@ onMounted(() => {
 onUnmounted(() => {
 	clearTimers();
 	removeDescription();
-	removeListeners();
 });
 </script>
 

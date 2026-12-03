@@ -18,7 +18,8 @@
 import type { BoNavigationMenuProps } from '@workspace/bamboo-core';
 import { NAVIGATION_MENU_MANIFEST } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId } from '@workspace/bamboo-core';
-import { onMounted, onUnmounted, provide, ref, useTemplateRef } from 'vue';
+import { provide, ref, useTemplateRef } from 'vue';
+import { useDismiss } from '../../composables/internal/use-dismiss';
 import { navigationMenuContextKey } from './keys.js';
 
 withDefaults(defineProps<BoNavigationMenuProps>(), {
@@ -73,14 +74,12 @@ function onFocusout(event: FocusEvent): void {
 	}
 }
 
-function onPointerdown(event: PointerEvent): void {
-	if (activeId.value && !rootRef.value?.contains(event.target as Node)) {
-		close();
-	}
-}
-
-onMounted(() => document.addEventListener('pointerdown', onPointerdown));
-onUnmounted(() => document.removeEventListener('pointerdown', onPointerdown));
+useDismiss({
+	open: () => !!activeId.value,
+	inside: () => [rootRef.value],
+	closeOnEscape: false,
+	onDismiss: close,
+});
 provide(navigationMenuContextKey, { activeId, open, close, toggle });
 </script>
 

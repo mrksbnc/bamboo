@@ -30,6 +30,7 @@ import {
 import { inject, nextTick, ref, useTemplateRef, watch } from 'vue';
 import { clampToViewport, getLayoutSize } from '../../composables/internal/floating';
 import { moveMenuFocus } from '../../composables/internal/menu';
+import { useFloatingFocus } from '../../composables/internal/use-floating-focus';
 import { contextMenuContextKey } from './keys';
 
 defineOptions({ inheritAttrs: false });
@@ -69,19 +70,7 @@ function markClosed(element: Element): void {
 	(element as HTMLElement).dataset['state'] = 'closed';
 }
 
-let previousFocus: HTMLElement | null = null;
-
-watch(
-	() => menuContext.open.value,
-	(isOpen) => {
-		if (isOpen) {
-			previousFocus = document.activeElement as HTMLElement | null;
-			void nextTick(() => contentRef.value?.focus({ preventScroll: true }));
-		} else if (contentRef.value?.contains(document.activeElement)) {
-			previousFocus?.focus({ preventScroll: true });
-		}
-	},
-);
+useFloatingFocus({ open: menuContext.open, content: contentRef });
 watch(
 	[() => menuContext.open.value, () => menuContext.position.value],
 	([isOpen]) => {

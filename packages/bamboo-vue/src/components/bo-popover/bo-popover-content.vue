@@ -28,18 +28,9 @@
 import type { BoPopoverProps } from '@workspace/bamboo-core';
 import { POPOVER_MANIFEST } from '@workspace/bamboo-core';
 import { generateDataTestId, mergeTwClasses } from '@workspace/bamboo-core';
-import {
-	computed,
-	inject,
-	nextTick,
-	onMounted,
-	onUnmounted,
-	ref,
-	useAttrs,
-	watch,
-	type StyleValue,
-} from 'vue';
-import { getFloatingPosition } from '../../composables/internal/floating';
+import { computed, inject, ref, useAttrs, watch, type StyleValue } from 'vue';
+import { useFloating } from '../../composables/internal/use-floating';
+import { useFloatingFocus } from '../../composables/internal/use-floating-focus';
 import { getTabbableElements } from '../../composables/internal/use-overlay';
 import { popoverContextKey } from './keys';
 
@@ -56,7 +47,6 @@ if (!context) {
 const popoverContext = context;
 
 const contentRef = ref<HTMLElement | null>(null);
-const contentStyle = ref<Record<string, string>>({});
 const placement = computed(() => {
 	return props.placement ?? popoverContext.placement.value;
 });
@@ -87,36 +77,20 @@ const labelledBy = computed(() => {
 		: popoverContext.triggerId.value;
 });
 
-function updatePosition(): void {
-	const trigger = popoverContext.triggerRef.value;
-	const content = contentRef.value;
-	if (!trigger || !content) {
-		return;
-	}
-	const point = getFloatingPosition(
-		trigger.getBoundingClientRect(),
-		content,
-		placement.value,
-		props.offset ?? popoverContext.offset.value,
-	);
-	const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
-	const scrollLeft = window.scrollX || document.documentElement.scrollLeft || 0;
-	contentStyle.value = {
-		top: `${point.top + scrollTop}px`,
-		left: `${point.left + scrollLeft}px`,
-	};
-}
-
-function updateAfterOpen(isOpen: boolean): void {
-	if (isOpen) {
-		void nextTick(() => {
-			updatePosition();
-			if (typeof requestAnimationFrame === 'function') {
-				requestAnimationFrame(updatePosition);
-			}
-		});
-	}
-}
+const { floatingStyle: contentStyle } = useFloating({
+	open: popoverContext.open,
+	trigger: popoverContext.triggerRef,
+	content: contentRef,
+	placement,
+	offset: () => props.offset ?? popoverContext.offset.value,
+	strategy: 'absolute',
+});
+useFloatingFocus({
+	open: popoverContext.open,
+	content: contentRef,
+	initialFocus: (content) => getTabbableElements(content)[0],
+	returnFocus: () => popoverContext.triggerRef.value,
+});
 
 function onEscape(event: KeyboardEvent): void {
 	if (popoverContext.closeOnEscape.value) {
@@ -130,29 +104,6 @@ function markClosed(element: Element): void {
 	(element as HTMLElement).dataset['state'] = 'closed';
 }
 
-watch(() => popoverContext.open.value, updateAfterOpen, { immediate: true });
-watch(
-	() => popoverContext.open.value,
-	(isOpen) => {
-		if (isOpen) {
-			void nextTick(() => {
-				const content = contentRef.value;
-				const target = content && (getTabbableElements(content)[0] ?? content);
-				target?.focus({ preventScroll: true });
-			});
-		} else if (contentRef.value?.contains(document.activeElement)) {
-			popoverContext.triggerRef.value?.focus({ preventScroll: true });
-		}
-	},
-);
-onMounted(() => {
-	window.addEventListener('resize', updatePosition);
-	window.addEventListener('scroll', updatePosition, true);
-});
-onUnmounted(() => {
-	window.removeEventListener('resize', updatePosition);
-	window.removeEventListener('scroll', updatePosition, true);
-});
 watch(
 	contentRef,
 	(element) => {

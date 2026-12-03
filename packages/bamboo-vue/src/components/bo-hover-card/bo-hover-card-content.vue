@@ -28,8 +28,8 @@ import {
 	mergeTwClasses,
 	type BoHoverCardProps,
 } from '@workspace/bamboo-core';
-import { computed, inject, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
-import { getFloatingPosition } from '../../composables/internal/floating';
+import { computed, inject, ref, watch } from 'vue';
+import { useFloating } from '../../composables/internal/use-floating';
 import { hoverCardContextKey } from './keys';
 
 defineOptions({ inheritAttrs: false });
@@ -45,7 +45,6 @@ if (!context) {
 const hoverContext = context;
 
 const contentRef = ref<HTMLElement>();
-const contentStyle = ref<Record<string, string>>({});
 const placement = computed(() => props.placement ?? hoverContext.placement.value);
 const contentClasses = computed(() =>
 	mergeTwClasses(
@@ -54,34 +53,18 @@ const contentClasses = computed(() =>
 	),
 );
 
-function updatePosition(): void {
-	const trigger = hoverContext.triggerRef.value;
-	const content = contentRef.value;
-	if (!trigger || !content) {
-		return;
-	}
-	const point = getFloatingPosition(
-		trigger.getBoundingClientRect(),
-		content,
-		placement.value,
-		props.offset ?? hoverContext.offset.value,
-	);
-	contentStyle.value = { top: `${point.top}px`, left: `${point.left}px` };
-}
+const { floatingStyle: contentStyle } = useFloating({
+	open: hoverContext.open,
+	trigger: hoverContext.triggerRef,
+	content: contentRef,
+	placement,
+	offset: () => props.offset ?? hoverContext.offset.value,
+});
 
 function markClosed(element: Element): void {
 	(element as HTMLElement).dataset['state'] = 'closed';
 }
 
-watch(
-	() => hoverContext.open.value,
-	(isOpen) => {
-		if (isOpen) {
-			void nextTick(updatePosition);
-		}
-	},
-	{ immediate: true },
-);
 watch(
 	contentRef,
 	(element) => {
@@ -89,12 +72,4 @@ watch(
 	},
 	{ immediate: true },
 );
-onMounted(() => {
-	window.addEventListener('resize', updatePosition);
-	window.addEventListener('scroll', updatePosition, true);
-});
-onUnmounted(() => {
-	window.removeEventListener('resize', updatePosition);
-	window.removeEventListener('scroll', updatePosition, true);
-});
 </script>

@@ -93,6 +93,10 @@
 		@apply absolute top-full left-0 z-50 mt-1 max-h-60 w-max max-w-[min(24rem,calc(100vw-2rem))] min-w-[max(8rem,100%)] overflow-x-hidden overflow-y-auto rounded-bo-md border border-bo-border bg-bo-popover p-1 text-bo-popover-foreground shadow-md;
 	}
 
+	.bo-select__menu[data-side='top'] {
+		@apply top-auto bottom-full mt-0 mb-1;
+	}
+
 	.bo-select__option {
 		@apply relative flex w-full cursor-default items-center gap-2 rounded-bo-sm py-1.5 pr-8 pl-2 text-start text-sm outline-hidden select-none;
 	}

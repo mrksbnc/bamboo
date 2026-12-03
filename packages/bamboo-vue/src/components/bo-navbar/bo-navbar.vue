@@ -52,7 +52,8 @@
 <script setup lang="ts">
 import type { BoNavbarProps } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId, NAVBAR_MANIFEST } from '@workspace/bamboo-core';
-import { computed, nextTick, onMounted, onUnmounted, useTemplateRef } from 'vue';
+import { computed, nextTick, useTemplateRef } from 'vue';
+import { useDismiss } from '../../composables/internal/use-dismiss';
 import { BoIcon } from '../bo-icon';
 
 const props = withDefaults(defineProps<BoNavbarProps>(), {
@@ -73,15 +74,14 @@ function toggle(): void {
 	open.value = !open.value;
 }
 
-function onKeydown(event: KeyboardEvent): void {
-	if (event.key === 'Escape' && open.value) {
+useDismiss({
+	open,
+	consumeEscape: false,
+	onDismiss: () => {
 		open.value = false;
 		void nextTick(() => toggleRef.value?.focus());
-	}
-}
-
-onMounted(() => document.addEventListener('keydown', onKeydown));
-onUnmounted(() => document.removeEventListener('keydown', onKeydown));
+	},
+});
 </script>
 
 <style>
