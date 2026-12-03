@@ -15,7 +15,7 @@
 		"lint:spell": "cspell --config ./cspell.yaml \"**/*.{ts,md,json,vue}\" --verbose",
 		"prepare": "husky",
 		"purge": "turbo run purge && rm -rf node_modules .turbo",
-		"size": "size-limit",
+		"size": "pnpm --filter @mrksbnc/bamboo-vue size",
 		"test": "turbo run test",
 		"type-check": "turbo run type-check",
 		"update:pnpm": "corepack use pnpm@latest",
@@ -29,7 +29,6 @@
 		"@semantic-release/github": "^12.0.11",
 		"@semantic-release/npm": "^13.2.0",
 		"@semantic-release/release-notes-generator": "^14.1.1",
-		"@size-limit/file": "^14.3.0",
 		"@tailwindcss/vite": "^4.3.5",
 		"@types/jsdom": "^30.0.0",
 		"@types/node": "^26.6.11",
@@ -41,7 +40,6 @@
 		"oxfmt": "^0.81.0",
 		"oxlint": "~1.96.0",
 		"semantic-release": "^26.0.1",
-		"size-limit": "^14.3.0",
 		"tailwindcss": "^4.3.5",
 		"turbo": "^2.11.13",
 		"typescript": "^6.0.3",
@@ -49,27 +47,5 @@
 		"vite-plugin-dts": "^5.1.2",
 		"vitest": "^5.1.2"
 	},
-	"size-limit": [
-		{
-			"name": "ES module",
-			"path": "packages/bamboo-vue/dist/index.es.js",
-			"limit": "800 kB"
-		},
-		{
-			"name": "ES module without the icons",
-			"path": "packages/bamboo-vue/dist/slim.es.js",
-			"limit": "75 kB"
-		},
-		{
-			"name": "CSS",
-			"path": "packages/bamboo-vue/dist/lib.css",
-			"limit": "30 kB"
-		},
-		{
-			"name": "CSS without global styles",
-			"path": "packages/bamboo-vue/dist/components.css",
-			"limit": "30 kB"
-		}
-	],
 	"packageManager": "pnpm@12.26.0+sha512.5b4e5e08e703dcbc8bfe091e747d1cf70b3449d96da39137b050cb4904f3eaa4ce3cf9e45fb09a3290a64f03d8e8b370f95b90ef9a937fd00fb39f83348345a9"
 }

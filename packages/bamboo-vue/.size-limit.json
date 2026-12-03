@@ -1,0 +1,68 @@
+[
+	{
+		"name": "ES module",
+		"path": "dist/index.es.js",
+		"limit": "640 kB",
+		"disablePlugins": ["@size-limit/esbuild"]
+	},
+	{
+		"name": "UMD",
+		"path": "dist/index.umd.cjs",
+		"limit": "640 kB",
+		"disablePlugins": ["@size-limit/esbuild"]
+	},
+	{
+		"name": "Slim ES module",
+		"path": "dist/slim.es.js",
+		"limit": "71 kB",
+		"disablePlugins": ["@size-limit/esbuild"]
+	},
+	{
+		"name": "Icons",
+		"path": "dist/icons.es.js",
+		"limit": "570 kB",
+		"disablePlugins": ["@size-limit/esbuild"]
+	},
+	{
+		"name": "lib.css",
+		"path": "dist/lib.css",
+		"limit": "27.5 kB",
+		"disablePlugins": ["@size-limit/esbuild"]
+	},
+	{
+		"name": "components.css",
+		"path": "dist/components.css",
+		"limit": "26 kB",
+		"disablePlugins": ["@size-limit/esbuild"]
+	},
+	{
+		"name": "theme.css",
+		"path": "dist/theme.css",
+		"limit": "600 B",
+		"disablePlugins": ["@size-limit/esbuild"]
+	},
+	{
+		"name": "import { BoButton } from slim",
+		"path": "dist/slim.es.js",
+		"import": "{ BoButton }",
+		"limit": "18 kB"
+	},
+	{
+		"name": "import { BoInput, BoSelect, BoCheckbox, BoSwitch } from slim",
+		"path": "dist/slim.es.js",
+		"import": "{ BoInput, BoSelect, BoCheckbox, BoSwitch }",
+		"limit": "20 kB"
+	},
+	{
+		"name": "import * from slim",
+		"path": "dist/slim.es.js",
+		"import": "*",
+		"limit": "68 kB"
+	},
+	{
+		"name": "import { iconHome } from icons",
+		"path": "dist/icons.es.js",
+		"import": "{ iconHome }",
+		"limit": "1 kB"
+	}
+]
