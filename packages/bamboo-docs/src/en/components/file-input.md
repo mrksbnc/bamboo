@@ -16,6 +16,10 @@ import { BoFileInput } from '@mrksbnc/bamboo-vue';
 const selectedFile = ref<File | File[] | null>(null);
 const multipleFiles = ref<File | File[] | null>(null);
 const imageFile = ref<File | File[] | null>(null);
+const presetFiles = ref<File | File[] | null>([
+  new File(['report'], 'quarterly-report.pdf', { type: 'application/pdf' }),
+  new File(['logo'], 'logo.png', { type: 'image/png' }),
+]);
 
 const emptyExample = `<bo-file-input label="Attachments" description="Choose a file to attach." />`;
 
@@ -23,6 +27,12 @@ const selectedExample = `<bo-file-input
   v-model="selectedFile"
   label="Selected file"
   accept=".pdf,.png"
+/>`;
+
+const presetExample = `<bo-file-input
+  v-model="presetFiles"
+  label="Attachments"
+  multiple
 />`;
 
 const multipleExample = `<bo-file-input
@@ -43,19 +53,18 @@ const acceptedExample = `<bo-file-input
 const stateExample = `<bo-file-input label="Disabled input" disabled />
 <bo-file-input
   label="Required upload"
-  full-width
   required
   error="A project document is required."
 />`;
 </script>
 
-# File Input
+# File input
 
-Use `bo-file-input` for compact native file selection. It renders a native `<input type="file">`, displays selected file rows, validates accepted types and limits, and lets users remove selected files.
+Use `bo-file-input` for compact file selection. It renders a native `<input type="file">` behind a dashed drop target, lists the selected files, checks accepted types and limits, and lets users remove files. For a larger drag-and-drop area, use [`Dropzone`](./dropzone).
 
-## Basic Usage
+## Usage
 
-The input starts empty. `v-model` is `File | null` for a single file and `File[]` for a multiple input. The browser controls how files are selected; the live examples become selected after you choose a file.
+The input starts empty. If `multiple` is off, `v-model` is `File | null`. If `multiple` is on, it's `File[]`.
 
 <ExampleFrame :code="emptyExample">
   <div class="w-full max-w-xl">
@@ -63,29 +72,40 @@ The input starts empty. `v-model` is `File | null` for a single file and `File[]
   </div>
 </ExampleFrame>
 
-## Selected File
+## Selected file
 
-Bind `v-model` to observe the selected file. After a selection, the component renders the file name and a `Remove` action.
+Bind `v-model` to read the selected file. After a selection, the component lists the file name with a remove button.
 
 <ExampleFrame :code="selectedExample">
-  <div class="grid w-full max-w-xl gap-2">
+  <div class="w-full max-w-xl">
     <bo-file-input
       v-model="selectedFile"
       label="Selected file"
       accept=".pdf,.png"
     />
-    <span class="text-sm text-neutral-500">
-      {{ selectedFile ? 'A file is selected. Remove it from the row to clear it.' : 'Choose a PDF or PNG file.' }}
-    </span>
   </div>
 </ExampleFrame>
 
-## Multiple Files
+## Preset files
 
-Set `multiple` to allow more than one file. `maxFiles` limits the number accepted by the selection composable and is measured in files.
+Files that you put in the model are listed right away, for example files that were uploaded before. If the model changes later, the list follows it.
+
+<ExampleFrame :code="presetExample">
+  <div class="w-full max-w-xl">
+    <bo-file-input
+      v-model="presetFiles"
+      label="Attachments"
+      multiple
+    />
+  </div>
+</ExampleFrame>
+
+## Multiple files
+
+Set `multiple` to allow more than one file. `maxFiles` sets the maximum number of files.
 
 <ExampleFrame :code="multipleExample">
-  <div class="grid w-full max-w-xl gap-2">
+  <div class="w-full max-w-xl">
     <bo-file-input
       v-model="multipleFiles"
       label="Attachments"
@@ -94,13 +114,12 @@ Set `multiple` to allow more than one file. `maxFiles` limits the number accepte
       multiple
       :max-files="4"
     />
-    <span class="text-sm text-neutral-500">{{ multipleFiles ? 'Selection updated.' : 'No files selected.' }}</span>
   </div>
 </ExampleFrame>
 
-## Accepted Types
+## Accepted types
 
-Pass the native `accept` value to limit the file picker. MIME types, extensions, and comma-separated combinations are supported by the browser.
+Set `accept` to limit the file picker. It takes MIME types, wildcards such as `image/*`, and file extensions, separated by commas.
 
 <ExampleFrame :code="acceptedExample">
   <div class="w-full max-w-xl">
@@ -112,67 +131,66 @@ Pass the native `accept` value to limit the file picker. MIME types, extensions,
   </div>
 </ExampleFrame>
 
-## Disabled, Full Width, and Error
+## Disabled and error
 
-Use `disabled` to prevent selection, `fullWidth` when the control should participate in a full-width form layout, and `error` to show a validation message. `required` adds the native required state and visual marker.
+If you set `disabled`, no file can be selected. If you set `error`, the message replaces the hint and the input is marked as invalid. `required` sets the native required state and adds an asterisk to the label.
 
 <ExampleFrame :code="stateExample">
   <div class="grid w-full max-w-xl gap-4">
     <bo-file-input label="Disabled input" disabled />
     <bo-file-input
       label="Required upload"
-      full-width
       required
       error="A project document is required."
     />
   </div>
 </ExampleFrame>
 
-## Limits and Validation
+## Limits and validation
 
-`maxSize` is measured in bytes. When a selection violates `accept`, `maxFiles`, or `maxSize`, the component displays the validation error and emits `error`. The `error` prop is useful for server-side or external validation.
+`maxSize` is measured in bytes. If a selection breaks `accept`, `maxFiles`, or `maxSize`, the component keeps the previous files, shows the validation message, and emits `error`. Use the `error` prop for server-side validation.
 
-## Usage Guidance
+## Usage guidance
 
-- Always give a file input a visible `label` or an `ariaLabel`.
-- Tell users which formats and size limits are accepted before they open the picker.
+- Give every file input a visible `label` or an `ariaLabel`.
+- Tell users which formats and sizes are accepted before they open the picker.
 - Use `multiple` only when the receiving workflow can handle an array of files.
-- Validate file content and permissions on the server as well as in the browser.
+- Check file content and permissions on the server as well as in the browser.
 
-## API Reference
+## API reference
 
 ### Props
 
-| Prop          | Type                           | Default       | Description                                       |
-| ------------- | ------------------------------ | ------------- | ------------------------------------------------- |
-| `id`          | `string`                       | Autogenerated | Native input id.                                  |
-| `dataTestId`  | `string`                       | Autogenerated | The test id attribute.                            |
-| `name`        | `string`                       | -             | Native form field name.                           |
-| `accept`      | `string`                       | -             | Accepted MIME types or file extensions.           |
-| `multiple`    | `boolean`                      | `false`       | Allows multiple files and returns an array.       |
-| `maxFiles`    | `number`                       | -             | Maximum number of files accepted.                 |
-| `maxSize`     | `number`                       | -             | Maximum file size in bytes.                       |
-| `label`       | `string`                       | -             | Visible input label.                              |
-| `description` | `string`                       | -             | Supporting text below the label.                  |
-| `error`       | `string`                       | -             | External validation message.                      |
-| `hint`        | `string`                       | -             | Supporting hint when there is no error.           |
-| `required`    | `boolean`                      | `false`       | Native required state.                            |
-| `disabled`    | `boolean`                      | `false`       | Prevents file selection.                          |
-| `fullWidth`   | `boolean`                      | `false`       | Full-width form layout option.                    |
-| `ariaLabel`   | `HTMLAttributes['aria-label']` | -             | Accessible name when a visible label is not used. |
-| `modelValue`  | `File \| File[] \| null`       | `null`        | Selected file value used by `v-model`.            |
+| Prop          | Type                           | Default       | Description                                                                |
+| ------------- | ------------------------------ | ------------- | -------------------------------------------------------------------------- |
+| `id`          | `string`                       | Autogenerated | The id of the native file input.                                           |
+| `dataTestId`  | `string`                       | Autogenerated | The data test id of the native file input.                                 |
+| `modelValue`  | `File \| File[] \| null`       | `null`        | The selected files. Bind it with `v-model`.                                |
+| `name`        | `string`                       | -             | The name of the native input, used when the form is submitted.             |
+| `accept`      | `string`                       | -             | The accepted MIME types or file extensions.                                |
+| `multiple`    | `boolean`                      | `false`       | If `true`, more than one file can be selected and the model is an array.   |
+| `maxFiles`    | `number`                       | -             | The maximum number of files.                                               |
+| `maxSize`     | `number`                       | -             | The maximum size of each file, in bytes.                                   |
+| `label`       | `string`                       | -             | The visible label.                                                         |
+| `description` | `string`                       | -             | The supporting text below the label.                                       |
+| `error`       | `string`                       | -             | The validation message. If set, the input is marked as invalid.            |
+| `hint`        | `string`                       | -             | The supporting text below the control when there's no error.               |
+| `required`    | `boolean`                      | `false`       | If `true`, the input is required and the label shows an asterisk.          |
+| `disabled`    | `boolean`                      | `false`       | If `true`, no file can be selected.                                        |
+| `fullWidth`   | `boolean`                      | `false`       | The control always fills its container, so this prop has no visual effect. |
+| `ariaLabel`   | `HTMLAttributes['aria-label']` | -             | The accessible name, if there's no visible label.                          |
 
 ### Events
 
-| Event               | Payload                  | Description                                    |
-| ------------------- | ------------------------ | ---------------------------------------------- |
-| `update:modelValue` | `File \| File[] \| null` | Emitted when the selection or removal changes. |
-| `change`            | `File[]`                 | Emitted after selection or removal.            |
-| `error`             | `string`                 | Emitted when selection validation fails.       |
+| Event               | Payload                  | Description                                           |
+| ------------------- | ------------------------ | ----------------------------------------------------- |
+| `update:modelValue` | `File \| File[] \| null` | The event emitted when files are selected or removed. |
+| `change`            | `File[]`                 | The event emitted after a selection or removal.       |
+| `error`             | `string`                 | The event emitted when a selection fails validation.  |
 
-### Exposed Methods
+### Exposed methods
 
-| Method  | Signature    | Description                          |
-| ------- | ------------ | ------------------------------------ |
-| `focus` | `() => void` | Opens the native file picker.        |
-| `reset` | `() => void` | Clears selected files and the input. |
+| Method  | Signature    | Description                                   |
+| ------- | ------------ | --------------------------------------------- |
+| `focus` | `() => void` | The method that opens the native file picker. |
+| `reset` | `() => void` | The method that clears the selected files.    |

@@ -28,6 +28,15 @@
 			/>
 		</div>
 	</fixture-row>
+	<fixture-row title="error replaces the hint">
+		<div class="w-96">
+			<bo-dropzone
+				label="Images"
+				hint="PNG or JPG, up to 5 MB"
+				error="Upload at least one image."
+			/>
+		</div>
+	</fixture-row>
 	<fixture-row title="disabled">
 		<div class="w-96">
 			<bo-dropzone label="Uploads are paused" description="Try again later." disabled />

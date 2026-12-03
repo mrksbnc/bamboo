@@ -20,6 +20,7 @@ export const FILE_INPUT_MANIFEST = {
 		input: 'bo-file-input__input',
 		fileList: 'bo-file-input__file-list',
 		file: 'bo-file-input__file',
+		fileName: 'bo-file-input__file-name',
 		remove: 'bo-file-input__remove',
 		helpers: {
 			container: 'bo-file-input__helpers',

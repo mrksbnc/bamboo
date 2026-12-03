@@ -11,11 +11,12 @@ outline: deep
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { BoDatePicker, BoDateRangePicker, BoRangeCalendar } from '@mrksbnc/bamboo-vue';
+import { BoButton, BoDatePicker, BoDateRangePicker, BoRangeCalendar } from '@mrksbnc/bamboo-vue';
 
 const date = ref<Date | undefined>();
-const placementDate = ref<Date | undefined>();
-const localeDate = ref<Date | undefined>();
+const controlledDate = ref<Date | undefined>();
+const pickerOpen = ref(false);
+const localeDate = ref<Date | undefined>(new Date(2026, 2, 12));
 const range = ref<{ start?: Date; end?: Date }>({});
 const limitedRange = ref<{ start?: Date; end?: Date }>({});
 
@@ -23,23 +24,19 @@ const today = new Date();
 const minDate = new Date(today);
 minDate.setDate(today.getDate() - 2);
 const maxDate = new Date(today);
-maxDate.setDate(today.getDate() + 14);
+maxDate.setDate(today.getDate() + 30);
 
-const basicExample = `<bo-date-picker v-model="date" placeholder="Select date" />`;
+const basicExample = `<bo-date-picker v-model="date" placeholder="Pick a date" />`;
 
-const placementExample = `<bo-date-picker
-  v-model="placementDate"
-  placeholder="Opens bottom-start"
-/>`;
+const openExample = `<bo-button kind="outline" @click="pickerOpen = !pickerOpen">
+  {{ pickerOpen ? 'Close' : 'Open' }} the calendar
+</bo-button>
+<bo-date-picker v-model="controlledDate" v-model:open="pickerOpen" />`;
 
 const stateExample = `<bo-date-picker disabled placeholder="Unavailable" />
-<bo-date-picker
-  v-model="localeDate"
-  locale="de-DE"
-  placeholder="Select a date"
-/>`;
+<bo-date-picker v-model="localeDate" locale="de-DE" />`;
 
-const rangeExample = `<bo-date-range-picker v-model="range" placeholder="Select range" />`;
+const rangeExample = `<bo-date-range-picker v-model="range" placeholder="Pick a date range" />`;
 
 const rangeCalendarExample = `<bo-range-calendar
   v-model="limitedRange"
@@ -48,140 +45,126 @@ const rangeCalendarExample = `<bo-range-calendar
 />`;
 </script>
 
-# Date Picker
+# Date picker
 
-Use `bo-date-picker` for one date, `bo-date-range-picker` for a compact interval, or `bo-range-calendar` when both calendars should stay visible. Each component uses a `Date` value, not a formatted date string.
+Use `bo-date-picker` for one date and `bo-date-range-picker` for a date range in a compact field. Use `bo-range-calendar` when the range calendar should stay visible. Each component works with `Date` values, not formatted strings.
 
-## Basic Usage
+## Usage
 
-`v-model` is `Date | undefined`. The trigger displays the selected date using the configured locale.
+`v-model` is `Date | undefined`. The trigger looks like a select trigger: it shows a calendar icon and the selected date in the configured locale, or the placeholder in a muted color. Selecting a date closes the popover. The calendar opens on the month of the selected date.
 
 <ExampleFrame :code="basicExample">
-  <div class="grid max-w-xs gap-2">
-    <bo-date-picker v-model="date" placeholder="Select date" />
-    <span class="text-sm text-neutral-500">{{ date ? date.toLocaleDateString() : 'No date selected' }}</span>
+  <bo-date-picker v-model="date" placeholder="Pick a date" />
+</ExampleFrame>
+
+## Open state
+
+Bind `v-model:open` to open or close the calendar from your own code, or to react when the user opens it.
+
+<ExampleFrame :code="openExample">
+  <div class="flex flex-wrap items-center gap-3">
+    <bo-button kind="outline" @click="pickerOpen = !pickerOpen">
+      {{ pickerOpen ? 'Close' : 'Open' }} the calendar
+    </bo-button>
+    <bo-date-picker v-model="controlledDate" v-model:open="pickerOpen" />
   </div>
 </ExampleFrame>
 
-## Placement
+## Disabled and locale
 
-The date and range picker wrappers use an internal `bottom-start` popover. They do not expose a `placement` prop. The example below documents the supported behavior without passing an unsupported prop. Use [`Popover`](./popover) directly when arbitrary placement control is required.
-
-<ExampleFrame :code="placementExample">
-  <div class="grid max-w-xs gap-2">
-    <bo-date-picker v-model="placementDate" placeholder="Opens bottom-start" />
-    <span class="text-sm text-neutral-500">The calendar opens below the trigger, aligned to its start.</span>
-  </div>
-</ExampleFrame>
-
-## Disabled and Locale
-
-Set `disabled` to prevent opening the picker. `locale` controls weekday labels, month labels, and the formatted trigger value.
+If you set `disabled`, the picker can't be opened. `locale` sets the weekday names, the month captions and the format of the trigger value.
 
 <ExampleFrame :code="stateExample">
-  <div class="grid max-w-xs gap-3">
+  <div class="flex flex-wrap items-center gap-3">
     <bo-date-picker disabled placeholder="Unavailable" />
-    <bo-date-picker
-      v-model="localeDate"
-      locale="de-DE"
-      placeholder="Select a date"
-    />
+    <bo-date-picker v-model="localeDate" locale="de-DE" />
   </div>
 </ExampleFrame>
 
-## Single Date
+## Date range
 
-Use `bo-date-picker` when only one boundary is needed. It forwards the locale to its calendar, and selecting a date closes the popover.
-
-<ExampleFrame :code="basicExample">
-  <bo-date-picker v-model="date" placeholder="Select a date" />
-</ExampleFrame>
-
-## Date Range
-
-`bo-date-range-picker` models a range as `{ start?: Date; end?: Date }`. The value can be partial while the user is choosing the second boundary.
+`bo-date-range-picker` models a range as `{ start?: Date; end?: Date }`. The popover shows two months. The first click sets the start and the second click sets the end. If the second date is earlier than the start, it starts a new range. The days between the start and the end are highlighted.
 
 <ExampleFrame :code="rangeExample">
-  <div class="grid max-w-xs gap-2">
-    <bo-date-range-picker v-model="range" placeholder="Select range" />
-    <span class="text-sm text-neutral-500">{{ range.start && range.end ? 'Range selected' : 'Select two dates' }}</span>
-  </div>
+  <bo-date-range-picker v-model="range" placeholder="Pick a date range" />
 </ExampleFrame>
 
-## Range Calendar and Limits
+## Range calendar
 
-`bo-range-calendar` keeps two `bo-calendar` instances visible. It is the date-picker component that supports `minDate` and `maxDate`; those limits apply to both calendars, and the second calendar cannot select a date before the selected start.
+`bo-range-calendar` shows the range calendar inline. It supports `minDate` and `maxDate`, and `numberOfMonths` sets how many months it shows side by side.
 
 <ExampleFrame :code="rangeCalendarExample">
-  <div class="max-w-2xl overflow-x-auto">
-    <bo-range-calendar
-      v-model="limitedRange"
-      :min-date="minDate"
-      :max-date="maxDate"
-    />
-  </div>
+  <bo-range-calendar
+    v-model="limitedRange"
+    :min-date="minDate"
+    :max-date="maxDate"
+  />
 </ExampleFrame>
 
 :::warning
-`minDate` and `maxDate` are supported by `bo-range-calendar`, not by `bo-date-picker` or `bo-date-range-picker`. Those compact wrappers currently expose only `placeholder`, `disabled`, and `locale` in addition to their model.
+`bo-date-picker` and `bo-date-range-picker` don't support `minDate` or `maxDate`. If you need limits, use `bo-range-calendar` or [`Calendar`](./calendar) inside a [`Popover`](./popover).
 :::
 
-## Usage Guidance
+## Usage guidance
 
-- Keep the model as `Date` values and format it only when displaying or submitting it.
-- Use an explicit locale when the application locale is not `en-US`.
-- Use `bo-range-calendar` for workflows where comparing both months at once is important.
-- Use the separate [`Calendar`](./calendar) component when the calendar should remain visible without a popover.
+- Keep the model as `Date` values and format it only when you display or submit it.
+- Set `locale` when the application locale isn't `en-US`.
+- Use [`Calendar`](./calendar) when one date should be picked from a calendar that stays visible.
 
-## API Reference
+## API reference
 
-### `BoDatePicker` Props
+### `BoDatePicker` props
 
-| Prop          | Type                | Default       | Description                                |
-| ------------- | ------------------- | ------------- | ------------------------------------------ |
-| `id`          | `string`            | Autogenerated | The picker root id.                        |
-| `dataTestId`  | `string`            | Autogenerated | The test id attribute.                     |
-| `placeholder` | `string`            | `Select date` | Text shown when no date is selected.       |
-| `disabled`    | `boolean`           | `false`       | Prevents opening and selection.            |
-| `locale`      | `string`            | `en-US`       | Locale for calendar labels and formatting. |
-| `modelValue`  | `Date \| undefined` | `undefined`   | Selected date used by `v-model`.           |
+| Prop          | Type      | Default       | Description                                                           |
+| ------------- | --------- | ------------- | --------------------------------------------------------------------- |
+| `id`          | `string`  | Autogenerated | The id of the root element.                                           |
+| `dataTestId`  | `string`  | Autogenerated | The data test id of the root element.                                 |
+| `modelValue`  | `Date`    | `undefined`   | The selected date. Bind it with `v-model`.                            |
+| `open`        | `boolean` | `false`       | If `true`, the calendar popover is open. Bind it with `v-model:open`. |
+| `placeholder` | `string`  | `Select date` | The text shown in the trigger when no date is selected.               |
+| `disabled`    | `boolean` | `false`       | If `true`, the picker can't be opened.                                |
+| `locale`      | `string`  | `en-US`       | The locale used for the trigger value and the calendar labels.        |
 
-### `BoDatePicker` Events
+### `BoDatePicker` events
 
-| Event               | Payload             | Description                             |
-| ------------------- | ------------------- | --------------------------------------- |
-| `update:modelValue` | `Date \| undefined` | Emitted when the selected date changes. |
+| Event               | Payload             | Description                                         |
+| ------------------- | ------------------- | --------------------------------------------------- |
+| `update:modelValue` | `Date \| undefined` | The event emitted when the selected date changes.   |
+| `update:open`       | `boolean`           | The event emitted when the popover opens or closes. |
 
-### `BoDateRangePicker` Props
+### `BoDateRangePicker` props
 
-| Prop          | Type                           | Default             | Description                                    |
-| ------------- | ------------------------------ | ------------------- | ---------------------------------------------- |
-| `id`          | `string`                       | Autogenerated       | The picker root id.                            |
-| `dataTestId`  | `string`                       | Autogenerated       | The test id attribute.                         |
-| `placeholder` | `string`                       | `Select date range` | Text shown when no complete range is selected. |
-| `disabled`    | `boolean`                      | `false`             | Prevents opening and selection.                |
-| `locale`      | `string`                       | `en-US`             | Locale for calendar labels and formatting.     |
-| `modelValue`  | `{ start?: Date; end?: Date }` | `{}`                | Range used by `v-model`.                       |
+| Prop          | Type                           | Default             | Description                                                           |
+| ------------- | ------------------------------ | ------------------- | --------------------------------------------------------------------- |
+| `id`          | `string`                       | Autogenerated       | The id of the root element.                                           |
+| `dataTestId`  | `string`                       | Autogenerated       | The data test id of the root element.                                 |
+| `modelValue`  | `{ start?: Date; end?: Date }` | `{}`                | The selected range. Bind it with `v-model`.                           |
+| `open`        | `boolean`                      | `false`             | If `true`, the calendar popover is open. Bind it with `v-model:open`. |
+| `placeholder` | `string`                       | `Select date range` | The text shown in the trigger when no complete range is selected.     |
+| `disabled`    | `boolean`                      | `false`             | If `true`, the picker can't be opened.                                |
+| `locale`      | `string`                       | `en-US`             | The locale used for the trigger value and the calendar labels.        |
 
-### `BoDateRangePicker` Events
+### `BoDateRangePicker` events
 
-| Event               | Payload                        | Description                           |
-| ------------------- | ------------------------------ | ------------------------------------- |
-| `update:modelValue` | `{ start?: Date; end?: Date }` | Emitted when either boundary changes. |
+| Event               | Payload                        | Description                                         |
+| ------------------- | ------------------------------ | --------------------------------------------------- |
+| `update:modelValue` | `{ start?: Date; end?: Date }` | The event emitted when either boundary changes.     |
+| `update:open`       | `boolean`                      | The event emitted when the popover opens or closes. |
 
-### `BoRangeCalendar` Props
+### `BoRangeCalendar` props
 
-| Prop         | Type                           | Default       | Description                      |
-| ------------ | ------------------------------ | ------------- | -------------------------------- |
-| `id`         | `string`                       | Autogenerated | The range calendar id.           |
-| `dataTestId` | `string`                       | Autogenerated | The test id attribute.           |
-| `locale`     | `string`                       | `en-US`       | Locale for both calendar labels. |
-| `minDate`    | `Date`                         | -             | Earliest selectable date.        |
-| `maxDate`    | `Date`                         | -             | Latest selectable date.          |
-| `modelValue` | `{ start?: Date; end?: Date }` | `{}`          | Range used by `v-model`.         |
+| Prop             | Type                           | Default       | Description                                                           |
+| ---------------- | ------------------------------ | ------------- | --------------------------------------------------------------------- |
+| `id`             | `string`                       | Autogenerated | The id of the root element. Day buttons use it as an id prefix.       |
+| `dataTestId`     | `string`                       | Autogenerated | The data test id of the root element.                                 |
+| `modelValue`     | `{ start?: Date; end?: Date }` | `{}`          | The selected range. Bind it with `v-model`.                           |
+| `numberOfMonths` | `number`                       | `2`           | The number of months shown side by side.                              |
+| `minDate`        | `Date`                         | -             | The earliest date that can be selected.                               |
+| `maxDate`        | `Date`                         | -             | The latest date that can be selected.                                 |
+| `locale`         | `string`                       | `en-US`       | The locale used for the month captions, weekday names and day labels. |
 
-### `BoRangeCalendar` Events
+### `BoRangeCalendar` events
 
-| Event               | Payload                        | Description                           |
-| ------------------- | ------------------------------ | ------------------------------------- |
-| `update:modelValue` | `{ start?: Date; end?: Date }` | Emitted when either boundary changes. |
+| Event               | Payload                        | Description                                     |
+| ------------------- | ------------------------------ | ----------------------------------------------- |
+| `update:modelValue` | `{ start?: Date; end?: Date }` | The event emitted when either boundary changes. |

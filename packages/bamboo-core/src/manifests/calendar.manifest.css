@@ -1,69 +1,100 @@
 @layer components {
 	.bo-calendar {
-		@apply w-full max-w-sm rounded-lg border border-neutral-200 bg-white p-2 text-neutral-900;
+		@apply w-fit rounded-bo-md border border-bo-border bg-bo-background p-3 text-bo-foreground shadow-sm;
 	}
 
-	.dark .bo-calendar {
-		@apply border-neutral-700 bg-neutral-900 text-neutral-100;
+	.bo-calendar__months {
+		@apply relative flex flex-col gap-4 md:flex-row;
 	}
 
-	.bo-calendar__header {
-		@apply mb-2 flex items-center justify-between gap-1;
+	.bo-calendar__nav {
+		@apply pointer-events-none absolute inset-x-0 top-0 flex w-full items-center justify-between gap-1;
 	}
 
-	.bo-calendar__header > button {
-		@apply inline-flex size-7 items-center justify-center rounded-md text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400;
+	.bo-calendar__nav-button {
+		@apply pointer-events-auto inline-flex size-8 shrink-0 items-center justify-center rounded-bo-md p-0 text-bo-foreground transition-[color,box-shadow] outline-none select-none hover:bg-bo-accent hover:text-bo-accent-foreground focus-visible:ring-[3px] focus-visible:ring-bo-ring/50 disabled:pointer-events-none disabled:opacity-50 dark:hover:bg-bo-accent/50;
 	}
 
-	.bo-calendar__title {
-		@apply text-sm font-semibold;
+	.bo-calendar__nav-button .bo-icon {
+		@apply size-4;
+	}
+
+	.bo-calendar__month {
+		@apply flex w-full flex-col gap-4;
+	}
+
+	.bo-calendar__caption {
+		@apply flex h-8 w-full items-center justify-center px-8;
+	}
+
+	.bo-calendar__caption-label {
+		@apply text-sm font-medium select-none;
 	}
 
 	.bo-calendar__grid {
-		@apply grid grid-cols-7 gap-0.5;
+		@apply w-full;
+	}
+
+	.bo-calendar__weekdays {
+		@apply flex;
 	}
 
 	.bo-calendar__weekday {
-		@apply p-1 text-center text-[11px] font-medium text-neutral-500;
+		@apply min-w-8 flex-1 rounded-bo-md text-center text-[0.8rem] font-normal text-bo-muted-foreground select-none;
+	}
+
+	.bo-calendar__week {
+		@apply mt-2 flex w-full;
+	}
+
+	.bo-calendar__cell {
+		@apply relative aspect-square min-w-8 flex-1 p-0 text-center select-none;
+	}
+
+	/* Range ends sit on an accent strip that joins them to the days in between. */
+	.bo-calendar__cell[data-range-start='true'] {
+		@apply rounded-l-bo-md bg-bo-accent;
+	}
+
+	.bo-calendar__cell[data-range-end='true'] {
+		@apply rounded-r-bo-md bg-bo-accent;
 	}
 
 	.bo-calendar__day {
-		@apply inline-flex size-7 items-center justify-center rounded-md text-xs transition-colors hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500;
-	}
-
-	.bo-calendar__day--selected {
-		@apply bg-neutral-900 text-white hover:bg-neutral-800;
+		@apply inline-flex aspect-square size-full min-w-8 items-center justify-center rounded-bo-md text-sm leading-none font-normal text-bo-foreground transition-[color,box-shadow] outline-none select-none hover:bg-bo-accent hover:text-bo-accent-foreground focus-visible:relative focus-visible:z-10 focus-visible:ring-[3px] focus-visible:ring-bo-ring/50 dark:hover:bg-bo-accent/50;
 	}
 
 	.bo-calendar__day--today {
-		@apply font-bold ring-1 ring-neutral-500;
+		@apply bg-bo-accent text-bo-accent-foreground;
 	}
 
 	.bo-calendar__day--outside {
-		@apply text-neutral-400;
+		@apply text-bo-muted-foreground;
 	}
 
 	.bo-calendar__day--disabled {
-		@apply pointer-events-none opacity-40;
+		@apply pointer-events-none text-bo-muted-foreground opacity-50;
 	}
 
-	.dark .bo-calendar__day:hover {
-		@apply bg-neutral-800;
+	.bo-calendar__day--range-middle {
+		@apply rounded-none bg-bo-accent text-bo-accent-foreground hover:bg-bo-accent hover:text-bo-accent-foreground;
 	}
 
-	.dark .bo-calendar__header > button {
-		@apply text-neutral-400 hover:bg-neutral-800 hover:text-neutral-100;
+	.bo-calendar__day--range-middle.bo-calendar__day--outside {
+		@apply text-bo-muted-foreground;
 	}
 
-	.dark .bo-calendar__weekday {
-		@apply text-neutral-400;
+	.bo-calendar__cell:first-child .bo-calendar__day--range-middle {
+		@apply rounded-l-bo-md;
 	}
 
-	.dark .bo-calendar__day--outside {
-		@apply text-neutral-500;
+	.bo-calendar__cell:last-child .bo-calendar__day--range-middle {
+		@apply rounded-r-bo-md;
 	}
 
-	.dark .bo-calendar__day--selected {
-		@apply bg-neutral-800 text-neutral-100 hover:bg-neutral-700;
+	.bo-calendar__day--selected,
+	.bo-calendar__day--range-start,
+	.bo-calendar__day--range-end {
+		@apply bg-bo-primary text-bo-primary-foreground hover:bg-bo-primary hover:text-bo-primary-foreground;
 	}
 }

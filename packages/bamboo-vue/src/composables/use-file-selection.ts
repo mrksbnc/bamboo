@@ -49,6 +49,23 @@ export function useFileSelection(options: Ref<FileSelectionOptions> | FileSelect
 		return next;
 	}
 
+	/**
+	 * Replaces the selection without validation, for example with files from a bound model.
+	 * It does nothing if the files are already selected, so the last validation error stays.
+	 */
+	function setFiles(value: File | File[] | null | undefined): void {
+		const all = value == null ? [] : Array.isArray(value) ? value : [value];
+		const next = config.value.multiple ? [...all] : all.slice(0, 1);
+		const unchanged =
+			next.length === files.value.length &&
+			next.every((file, index) => file === files.value[index]);
+		if (unchanged) {
+			return;
+		}
+		files.value = next;
+		error.value = undefined;
+	}
+
 	function removeFile(index: number): void {
 		files.value.splice(index, 1);
 	}
@@ -72,6 +89,7 @@ export function useFileSelection(options: Ref<FileSelectionOptions> | FileSelect
 			return files.value.length > 0;
 		}),
 		selectFiles,
+		setFiles,
 		removeFile,
 		reset,
 		onInputChange,

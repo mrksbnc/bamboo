@@ -40,6 +40,11 @@
 			<bo-file-input v-model="presetFiles" label="Selected files" multiple />
 		</div>
 	</fixture-row>
+	<fixture-row title="v-model preset with one file (single input)">
+		<div class="w-96">
+			<bo-file-input v-model="presetFile" label="Contract" accept=".pdf" />
+		</div>
+	</fixture-row>
 	<fixture-row title="long label, description and accept list">
 		<div class="w-96">
 			<bo-file-input
@@ -62,4 +67,7 @@ const presetFiles = ref<File | File[] | null>([
 	new File(['report'], 'quarterly-report.pdf', { type: 'application/pdf', lastModified }),
 	new File(['logo'], 'logo.png', { type: 'image/png', lastModified }),
 ]);
+const presetFile = ref<File | File[] | null>(
+	new File(['contract'], 'signed-contract.pdf', { type: 'application/pdf', lastModified }),
+);
 </script>
