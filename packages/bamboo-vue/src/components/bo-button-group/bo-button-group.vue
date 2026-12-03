@@ -23,8 +23,15 @@ import {
 import { computed, provide, ref, watch } from 'vue';
 import { buttonGroupContextKey } from './keys.js';
 
+// `variant` has no prop default: items fall back to the manifest default themselves, and
+// `BoButton` children keep their own variant unless the group sets one.
 const props = withDefaults(defineProps<BoButtonGroupProps>(), {
-	...BUTTON_GROUP_MANIFEST.defaults,
+	orientation: () => BUTTON_GROUP_MANIFEST.defaults.orientation,
+	fullWidth: () => BUTTON_GROUP_MANIFEST.defaults.fullWidth,
+	attached: () => BUTTON_GROUP_MANIFEST.defaults.attached,
+	role: () => BUTTON_GROUP_MANIFEST.defaults.role,
+	multiple: () => BUTTON_GROUP_MANIFEST.defaults.multiple,
+	required: () => BUTTON_GROUP_MANIFEST.defaults.required,
 });
 
 const model = defineModel<string | number | (string | number)[]>();
@@ -35,10 +42,8 @@ const dataTestId = computed(() => props.dataTestId ?? generateDataTestId('button
 const orientation = computed<BoButtonGroupOrientation>(
 	() => props.orientation ?? BUTTON_GROUP_MANIFEST.defaults.orientation,
 );
-const size = computed<BoButtonSize>(() => props.size ?? 'default');
-const variant = computed<BoButtonVariant>(
-	() => props.variant ?? BUTTON_GROUP_MANIFEST.defaults.variant,
-);
+const size = computed<BoButtonSize | undefined>(() => props.size);
+const variant = computed<BoButtonVariant | undefined>(() => props.variant);
 const groupClasses = computed(() => {
 	const classes = [
 		BUTTON_GROUP_MANIFEST.styles.base,

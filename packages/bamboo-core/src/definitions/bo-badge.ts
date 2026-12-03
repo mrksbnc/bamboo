@@ -74,6 +74,10 @@ type BoBadgeVariantStyleMap = Record<BoBadgeVariant, string>;
 
 export interface BoBadgeStyleManifest {
 	base: string;
+	/** The class of the label text. */
+	label: string;
+	/** The class of the prefix and suffix icons. */
+	icon: string;
 	shape: BoBadgeShapeStyleMap;
 	size: {
 		default: BoBadgeSizeStyleMap;

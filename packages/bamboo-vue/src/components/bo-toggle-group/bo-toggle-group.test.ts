@@ -77,4 +77,17 @@ describe('BoToggleGroup', () => {
 
 		expect(wrapper.emitted('update:modelValue')).toBeUndefined();
 	});
+
+	it('honors a one-way model-value binding written in kebab case', () => {
+		const wrapper = mountGroup({ 'model-value': 'two' });
+		const buttons = wrapper.findAll('[role="button"]');
+
+		expect(buttons[1]?.attributes('aria-pressed')).toBe('true');
+		expect(buttons[0]?.attributes('aria-pressed')).toBe('false');
+	});
+
+	it('sets data-variant on the group for outline styling', () => {
+		const wrapper = mountGroup({ variant: 'outline' });
+		expect(wrapper.attributes('data-variant')).toBe('outline');
+	});
 });

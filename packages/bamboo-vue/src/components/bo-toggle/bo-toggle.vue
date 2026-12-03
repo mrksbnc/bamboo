@@ -14,8 +14,7 @@
 		@click="toggle"
 		@keydown="onKeydown"
 	>
-		<bo-text v-if="label">{{ label }}</bo-text>
-		<slot v-else />
+		<slot>{{ label }}</slot>
 	</button>
 </template>
 
@@ -24,7 +23,6 @@ import { generateComponentId, generateDataTestId } from '@workspace/bamboo-core'
 import type { BoToggleProps } from '@workspace/bamboo-core';
 import { TOGGLE_MANIFEST } from '@workspace/bamboo-core';
 import { computed, getCurrentInstance, ref } from 'vue';
-import { BoText } from '../bo-text';
 
 const props = withDefaults(defineProps<BoToggleProps>(), {
 	id: () => generateComponentId('toggle'),
@@ -37,12 +35,16 @@ const props = withDefaults(defineProps<BoToggleProps>(), {
 const model = defineModel<boolean>();
 const instance = getCurrentInstance();
 const uncontrolledValue = ref(props.defaultValue ?? false);
-const isControlled = computed(() => {
-	const componentProps = instance?.vnode.props;
-	return componentProps !== null && componentProps !== undefined && 'modelValue' in componentProps;
-});
+/**
+ * Returns `true` if the parent passes `modelValue`, through `v-model` or a one-way binding.
+ * Templates keep the prop name as written, so the key is `modelValue` or `model-value`.
+ */
+function isControlled(): boolean {
+	const vnodeProps = instance?.vnode.props;
+	return !!vnodeProps && ('modelValue' in vnodeProps || 'model-value' in vnodeProps);
+}
 const isPressed = computed(() => {
-	return isControlled.value ? (props.modelValue ?? false) : uncontrolledValue.value;
+	return isControlled() ? (props.modelValue ?? false) : uncontrolledValue.value;
 });
 
 const toggleClasses = computed(() => {
@@ -60,7 +62,7 @@ function toggle(): void {
 	}
 
 	const nextValue = !isPressed.value;
-	if (!isControlled.value) {
+	if (!isControlled()) {
 		uncontrolledValue.value = nextValue;
 	}
 	model.value = nextValue;

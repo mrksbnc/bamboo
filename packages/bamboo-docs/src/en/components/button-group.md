@@ -12,30 +12,38 @@ outline: deep
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { BoButtonGroup, BoButtonGroupItem, BoIcon } from '@mrksbnc/bamboo-vue';
+import { BoButton, BoButtonGroup, BoButtonGroupItem, BoIcon } from '@mrksbnc/bamboo-vue';
 
 const alignment = ref<string | number>('left');
-const filters = ref<string[]>(['open']);
+const filters = ref<(string | number)[]>(['open']);
 const view = ref<string | number>('list');
+const status = ref<string | number>('published');
 
 const basicExample = `<bo-button-group>
-  <bo-button-group-item value="back">Back</bo-button-group-item>
-  <bo-button-group-item value="next">Next</bo-button-group-item>
+  <bo-button kind="outline" variant="secondary">Archive</bo-button>
+  <bo-button kind="outline" variant="secondary">Report</bo-button>
+  <bo-button kind="outline" variant="secondary" prefix-icon="chevron_down" aria-label="More actions" />
 </bo-button-group>`;
 
-const singleExample = `<bo-button-group v-model="alignment">
-  <bo-button-group-item value="left">Left</bo-button-group-item>
-  <bo-button-group-item value="center">Center</bo-button-group-item>
-  <bo-button-group-item value="right">Right</bo-button-group-item>
-</bo-button-group>`;
+const singleExample = `<div class="grid gap-2">
+  <bo-button-group v-model="alignment">
+    <bo-button-group-item value="left">Left</bo-button-group-item>
+    <bo-button-group-item value="center">Center</bo-button-group-item>
+    <bo-button-group-item value="right">Right</bo-button-group-item>
+  </bo-button-group>
+  <span class="text-sm text-neutral-500">Selected: {{ alignment }}</span>
+</div>`;
 
-const multipleExample = `<bo-button-group v-model="filters" multiple variant="secondary">
-  <bo-button-group-item value="open">Open</bo-button-group-item>
-  <bo-button-group-item value="assigned">Assigned</bo-button-group-item>
-  <bo-button-group-item value="review">Review</bo-button-group-item>
-</bo-button-group>`;
+const multipleExample = `<div class="grid gap-2">
+  <bo-button-group v-model="filters" multiple>
+    <bo-button-group-item value="open">Open</bo-button-group-item>
+    <bo-button-group-item value="assigned">Assigned</bo-button-group-item>
+    <bo-button-group-item value="review">Review</bo-button-group-item>
+  </bo-button-group>
+  <span class="text-sm text-neutral-500">{{ filters.length ? filters.join(', ') : 'Nothing selected' }}</span>
+</div>`;
 
-const layoutExample = `<div class="grid gap-4">
+const layoutExample = `<div class="grid w-full max-w-sm gap-4">
   <bo-button-group :attached="false">
     <bo-button-group-item value="list">List</bo-button-group-item>
     <bo-button-group-item value="board">Board</bo-button-group-item>
@@ -47,53 +55,62 @@ const layoutExample = `<div class="grid gap-4">
 </div>`;
 
 const variantsExample = `<div class="flex flex-wrap gap-3">
-  <bo-button-group variant="primary">
-    <bo-button-group-item value="new">New</bo-button-group-item>
-    <bo-button-group-item value="import">Import</bo-button-group-item>
+  <bo-button-group v-model="status" variant="primary">
+    <bo-button-group-item value="draft">Draft</bo-button-group-item>
+    <bo-button-group-item value="published">Published</bo-button-group-item>
   </bo-button-group>
-  <bo-button-group variant="secondary">
+  <bo-button-group v-model="status" variant="secondary">
     <bo-button-group-item value="draft">Draft</bo-button-group-item>
     <bo-button-group-item value="published">Published</bo-button-group-item>
   </bo-button-group>
 </div>`;
 
 const sizesExample = `<div class="grid gap-3">
-  <bo-button-group size="sm"><bo-button-group-item value="sm">Small</bo-button-group-item><bo-button-group-item value="sm-2">Small</bo-button-group-item></bo-button-group>
-  <bo-button-group size="default"><bo-button-group-item value="default">Default</bo-button-group-item><bo-button-group-item value="default-2">Default</bo-button-group-item></bo-button-group>
-  <bo-button-group size="lg"><bo-button-group-item value="lg">Large</bo-button-group-item><bo-button-group-item value="lg-2">Large</bo-button-group-item></bo-button-group>
+  <bo-button-group size="sm">
+    <bo-button-group-item value="sm">Small</bo-button-group-item>
+    <bo-button-group-item value="sm-2">Small</bo-button-group-item>
+  </bo-button-group>
+  <bo-button-group size="default">
+    <bo-button-group-item value="default">Default</bo-button-group-item>
+    <bo-button-group-item value="default-2">Default</bo-button-group-item>
+  </bo-button-group>
+  <bo-button-group size="lg">
+    <bo-button-group-item value="lg">Large</bo-button-group-item>
+    <bo-button-group-item value="lg-2">Large</bo-button-group-item>
+  </bo-button-group>
 </div>`;
 
-const itemExample = `<bo-button-group v-model="view">
-  <bo-button-group-item value="list" size="sm" aria-label="List view">
-    <bo-icon icon="list" aria-hidden="true" />
-  </bo-button-group-item>
-  <bo-button-group-item value="board" size="lg" aria-label="Board view">
-    <bo-icon icon="grid" aria-hidden="true" />
-  </bo-button-group-item>
-  <bo-button-group-item value="disabled" disabled>Unavailable</bo-button-group-item>
-</bo-button-group>`;
+const itemExample = `<div class="flex flex-wrap items-center gap-3">
+  <bo-button-group v-model="view">
+    <bo-button-group-item value="list" aria-label="List view">
+      <bo-icon icon="list" aria-hidden="true" />
+    </bo-button-group-item>
+    <bo-button-group-item value="board" aria-label="Board view">
+      <bo-icon icon="grid" aria-hidden="true" />
+    </bo-button-group-item>
+    <bo-button-group-item value="disabled" disabled>Unavailable</bo-button-group-item>
+  </bo-button-group>
+  <span class="text-sm text-neutral-500">{{ view }}</span>
+</div>`;
 </script>
 
-const selectedValue = ref('option1');
-const selectedValues = ref(['bold', 'italic']);
-const requiredValue = ref('center');
+Use `bo-button-group` to join related buttons into one control, like a toolbar or a split button, or to build a compact selection control from `bo-button-group-item` children.
 
-Use `bo-button-group` for adjacent actions or a compact selection control. Use `bo-button-group-item` for every child; items receive their size, variant, selection, and disabled state from the group unless overridden.
+## Basic usage
 
-## Basic Usage
-
-The default group is horizontal, attached, and uses the neutral secondary treatment.
+Put `bo-button` children in a group to join them: they share borders and only the outer corners are rounded. The buttons use the group's `size` and `variant` unless you set their own.
 
 <ExampleFrame :code="basicExample">
   <bo-button-group>
-    <bo-button-group-item value="back">Back</bo-button-group-item>
-    <bo-button-group-item value="next">Next</bo-button-group-item>
+    <bo-button kind="outline" variant="secondary">Archive</bo-button>
+    <bo-button kind="outline" variant="secondary">Report</bo-button>
+    <bo-button kind="outline" variant="secondary" prefix-icon="chevron_down" aria-label="More actions" />
   </bo-button-group>
 </ExampleFrame>
 
-## Single Selection
+## Single selection
 
-With the default `multiple="false"`, `v-model` contains one selected string or number. Selecting the current item clears it unless `required` is set.
+Use `bo-button-group-item` children and `v-model` for a selection control. By default, `v-model` holds one selected string or number. If you select the current item again, the selection is cleared, unless you set `required`.
 
 <ExampleFrame :code="singleExample">
   <div class="grid gap-2">
@@ -106,13 +123,13 @@ With the default `multiple="false"`, `v-model` contains one selected string or n
   </div>
 </ExampleFrame>
 
-## Multiple Selection
+## Multiple selection
 
-Set `multiple` to make `v-model` an array. Set `required` when at least one item must remain selected.
+If you set `multiple`, `v-model` holds an array. Set `required` when at least one item must stay selected.
 
 <ExampleFrame :code="multipleExample">
   <div class="grid gap-2">
-    <bo-button-group v-model="filters" multiple variant="secondary">
+    <bo-button-group v-model="filters" multiple>
       <bo-button-group-item value="open">Open</bo-button-group-item>
       <bo-button-group-item value="assigned">Assigned</bo-button-group-item>
       <bo-button-group-item value="review">Review</bo-button-group-item>
@@ -121,9 +138,9 @@ Set `multiple` to make `v-model` an array. Set `required` when at least one item
   </div>
 </ExampleFrame>
 
-## Layout and Attachment
+## Layout and attachment
 
-Attached groups use shared edges and retain a rounded outer silhouette. Set `attached="false"` for separated rounded buttons. Use `orientation="vertical"` and `fullWidth` for stacked controls.
+Attached groups share borders and keep only the outer corners rounded. Set `:attached="false"` for separate buttons with a gap. Use `orientation="vertical"` and `fullWidth` for stacked controls.
 
 <ExampleFrame :code="layoutExample">
   <div class="grid w-full max-w-sm gap-4">
@@ -140,15 +157,15 @@ Attached groups use shared edges and retain a rounded outer silhouette. Set `att
 
 ## Variants
 
-The group variant is inherited by its items. Use item-level `variant` when a specific action needs a different treatment.
+Items look like neutral outline buttons. The `variant` sets the color of the selected item. The default is `secondary`, a neutral fill. An item can set its own `variant`.
 
 <ExampleFrame :code="variantsExample">
   <div class="flex flex-wrap gap-3">
-    <bo-button-group variant="primary">
-      <bo-button-group-item value="new">New</bo-button-group-item>
-      <bo-button-group-item value="import">Import</bo-button-group-item>
+    <bo-button-group v-model="status" variant="primary">
+      <bo-button-group-item value="draft">Draft</bo-button-group-item>
+      <bo-button-group-item value="published">Published</bo-button-group-item>
     </bo-button-group>
-    <bo-button-group variant="secondary">
+    <bo-button-group v-model="status" variant="secondary">
       <bo-button-group-item value="draft">Draft</bo-button-group-item>
       <bo-button-group-item value="published">Published</bo-button-group-item>
     </bo-button-group>
@@ -157,27 +174,36 @@ The group variant is inherited by its items. Use item-level `variant` when a spe
 
 ## Sizes
 
-Group size is inherited by every item unless the item supplies its own `size`.
+Every item uses the group size unless it sets its own `size`. The sizes match the [Button](./button) sizes.
 
 <ExampleFrame :code="sizesExample">
   <div class="grid gap-3">
-    <bo-button-group size="sm"><bo-button-group-item value="sm">Small</bo-button-group-item><bo-button-group-item value="sm-2">Small</bo-button-group-item></bo-button-group>
-    <bo-button-group size="default"><bo-button-group-item value="default">Default</bo-button-group-item><bo-button-group-item value="default-2">Default</bo-button-group-item></bo-button-group>
-    <bo-button-group size="lg"><bo-button-group-item value="lg">Large</bo-button-group-item><bo-button-group-item value="lg-2">Large</bo-button-group-item></bo-button-group>
+    <bo-button-group size="sm">
+      <bo-button-group-item value="sm">Small</bo-button-group-item>
+      <bo-button-group-item value="sm-2">Small</bo-button-group-item>
+    </bo-button-group>
+    <bo-button-group size="default">
+      <bo-button-group-item value="default">Default</bo-button-group-item>
+      <bo-button-group-item value="default-2">Default</bo-button-group-item>
+    </bo-button-group>
+    <bo-button-group size="lg">
+      <bo-button-group-item value="lg">Large</bo-button-group-item>
+      <bo-button-group-item value="lg-2">Large</bo-button-group-item>
+    </bo-button-group>
   </div>
 </ExampleFrame>
 
-## Item Overrides, Icons, and Disabled Items
+## Icons and disabled items
 
-An item can override the inherited size or variant. Icon-only items should include `ariaLabel`; disabled items are skipped and cannot change the model.
+An item that holds only an icon is square. Give it an accessible name with `ariaLabel`. Disabled items can't be focused and can't change the model.
 
 <ExampleFrame :code="itemExample">
   <div class="flex flex-wrap items-center gap-3">
     <bo-button-group v-model="view">
-      <bo-button-group-item value="list" size="sm" aria-label="List view">
+      <bo-button-group-item value="list" aria-label="List view">
         <bo-icon icon="list" aria-hidden="true" />
       </bo-button-group-item>
-      <bo-button-group-item value="board" size="lg" aria-label="Board view">
+      <bo-button-group-item value="board" aria-label="Board view">
         <bo-icon icon="grid" aria-hidden="true" />
       </bo-button-group-item>
       <bo-button-group-item value="disabled" disabled>Unavailable</bo-button-group-item>
@@ -186,35 +212,37 @@ An item can override the inherited size or variant. Icon-only items should inclu
   </div>
 </ExampleFrame>
 
-## API Reference
+## API reference
 
-### `BoButtonGroup` Props
+### `BoButtonGroup` props
 
-| Prop                    | Type                                       | Default       | Description                                               |
-| ----------------------- | ------------------------------------------ | ------------- | --------------------------------------------------------- |
-| `id` / `dataTestId`     | `string`                                   | autogenerated | Root attributes.                                          |
-| `modelValue`            | `string \| number \| (string \| number)[]` | -             | Selected value or values.                                 |
-| `orientation`           | `horizontal \| vertical`                   | `horizontal`  | Item direction.                                           |
-| `size`                  | `BoButtonSize`                             | `default`     | Size inherited by items.                                  |
-| `variant`               | `BoButtonVariant`                          | `secondary`   | Variant inherited by items.                               |
-| `fullWidth`             | `boolean`                                  | `false`       | Expands the group and its items.                          |
-| `attached`              | `boolean`                                  | `true`        | Joins item edges and preserves outer rounding.            |
-| `multiple` / `required` | `boolean`                                  | `false`       | Selection mode and whether one item must remain selected. |
-| `role`                  | `HTMLAttributes['role']`                   | `group`       | Group semantics.                                          |
+| Prop                | Type                                       | Default       | Description                                                                              |
+| ------------------- | ------------------------------------------ | ------------- | ---------------------------------------------------------------------------------------- |
+| `id` / `dataTestId` | `string`                                   | Autogenerated | The id and test id of the group.                                                         |
+| `modelValue`        | `string \| number \| (string \| number)[]` | -             | The selected value, or the selected values if `multiple` is `true`.                      |
+| `orientation`       | `'horizontal' \| 'vertical'`               | `horizontal`  | The direction of the items.                                                              |
+| `size`              | `BoButtonSize`                             | `default`     | The size of the items and `bo-button` children that don't set their own.                 |
+| `variant`           | `BoButtonVariant`                          | `secondary`   | The color of selected items, and the variant of `bo-button` children that don't set one. |
+| `fullWidth`         | `boolean`                                  | `false`       | If `true`, the group and its items take the full width.                                  |
+| `attached`          | `boolean`                                  | `true`        | If `true`, the items share borders and only the outer corners are rounded.               |
+| `multiple`          | `boolean`                                  | `false`       | If `true`, several items can be selected.                                                |
+| `required`          | `boolean`                                  | `false`       | If `true`, the last selected item can't be cleared.                                      |
+| `role`              | `string`                                   | `group`       | The ARIA role of the group.                                                              |
 
-### `BoButtonGroupItem` Props
+### `BoButtonGroupItem` props
 
-| Prop                | Type                               | Default       | Description                          |
-| ------------------- | ---------------------------------- | ------------- | ------------------------------------ |
-| `id` / `dataTestId` | `string`                           | autogenerated | Item attributes.                     |
-| `value`             | `string \| number`                 | required      | Value represented by the item.       |
-| `disabled`          | `boolean`                          | `false`       | Prevents selection and focus.        |
-| `variant` / `size`  | `BoButtonVariant` / `BoButtonSize` | inherited     | Item-level overrides.                |
-| `ariaLabel`         | `string`                           | -             | Accessible name for icon-only items. |
+| Prop                | Type               | Default       | Description                                                  |
+| ------------------- | ------------------ | ------------- | ------------------------------------------------------------ |
+| `id` / `dataTestId` | `string`           | Autogenerated | The id and test id of the item.                              |
+| `value`             | `string \| number` | Required      | The value that the item represents.                          |
+| `disabled`          | `boolean`          | `false`       | If `true`, the item can't be focused or selected.            |
+| `variant`           | `BoButtonVariant`  | Inherited     | The color of the item when it's selected.                    |
+| `size`              | `BoButtonSize`     | Inherited     | The size of the item.                                        |
+| `ariaLabel`         | `string`           | -             | The accessible name. Set it on items that only hold an icon. |
 
-### Events and Slots
+### Events and slots
 
-| Name                | Description                     |
-| ------------------- | ------------------------------- |
-| `update:modelValue` | Emitted when selection changes. |
-| `default`           | Group or item content.          |
+| Name                | Description                                                   |
+| ------------------- | ------------------------------------------------------------- |
+| `update:modelValue` | Emitted when the selection changes.                           |
+| `default`           | The items or buttons of the group, or the content of an item. |

@@ -216,4 +216,13 @@ describe('BoBadge', () => {
 		const element = wrapper.find('span[data-testid]');
 		expect(element.classes()).toContain('bo-badge');
 	});
+
+	it('renders the suffix icon of a badge that only has a suffix icon', () => {
+		const wrapper = mount(BoBadge, { props: { suffixIcon: 'zap', ariaLabel: 'Fast' } });
+		const icons = wrapper.findAllComponents(BoIcon);
+
+		expect(icons).toHaveLength(1);
+		expect(icons[0]!.props('icon')).toBe('zap');
+		expect(icons[0]!.classes()).toContain('bo-badge__icon');
+	});
 });

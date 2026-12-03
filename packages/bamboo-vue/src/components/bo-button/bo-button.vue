@@ -12,13 +12,14 @@
 		:accesskey="accessKey"
 		:aria-live="ariaLive"
 		:aria-label="ariaLabel"
-		:aria-pressed="pressed"
-		:aria-disabled="isDisabled"
+		:aria-pressed="pressed === undefined ? undefined : pressed ? 'true' : 'false'"
+		:aria-disabled="isDisabled || isAriaDisabled ? 'true' : undefined"
 		:aria-expanded="ariaExpanded"
 		:aria-haspopup="ariaHasPopup"
 		:aria-labelledby="ariaLabelledBy"
 		:aria-describedby="ariaDescribedBy"
 		:aria-busy="isLoading ? 'true' : undefined"
+		@click.capture="onClickCapture"
 	>
 		<bo-loading-spinner
 			v-if="isLoading && loaderType !== 'pulse'"
@@ -26,9 +27,19 @@
 			custom-color="currentColor"
 		/>
 		<bo-loading-pulse v-else-if="isLoading" :size="loaderSizeValue" custom-color="currentColor" />
-		<bo-icon v-if="prefixIcon && !isLoading" :icon="prefixIcon" :size="iconSizeValue" />
+		<bo-icon
+			v-if="prefixIcon && !isLoading"
+			:class="BUTTON_MANIFEST.styles.icon"
+			:icon="prefixIcon"
+			:size="iconSizeValue"
+		/>
 		<slot></slot>
-		<bo-icon v-if="suffixIcon" :icon="suffixIcon" :size="iconSizeValue" />
+		<bo-icon
+			v-if="suffixIcon"
+			:class="BUTTON_MANIFEST.styles.icon"
+			:icon="suffixIcon"
+			:size="iconSizeValue"
+		/>
 	</button>
 </template>
 
@@ -43,6 +54,7 @@ import {
 	type BoLoaderSize,
 } from '@workspace/bamboo-core';
 import { computed, inject, useSlots, watch, type StyleValue } from 'vue';
+import { buttonGroupContextKey } from '../bo-button-group/keys.js';
 import { BoIcon } from '../bo-icon';
 import { BoLoadingPulse } from '../bo-loading-pulse';
 import { BoLoadingSpinner } from '../bo-loading-spinner';
@@ -52,14 +64,22 @@ const props = withDefaults(defineProps<BoButtonProps>(), {
 	dataTestId: () => generateDataTestId('button'),
 	kind: () => BUTTON_MANIFEST.defaults.kind,
 	shape: () => BUTTON_MANIFEST.defaults.shape,
+	type: () => BUTTON_MANIFEST.defaults.type,
+	// `undefined` defaults stop Vue from casting these boolean props to `false`, so their ARIA
+	// attributes are rendered only when the caller sets them.
+	pressed: undefined,
+	ariaDisabled: undefined,
+	ariaExpanded: undefined,
+	ariaHasPopup: undefined,
 });
 
-const groupSize = inject<BoButtonProps['size']>('buttonGroupSize', undefined);
-const groupVariant = inject<BoButtonProps['variant']>('buttonGroupVariant', undefined);
+// `size` and `variant` have no prop defaults so that a button inside a `BoButtonGroup` can
+// fall back to the group's values before the manifest defaults.
+const group = inject(buttonGroupContextKey, undefined);
 const slots = useSlots();
-const sizeValue = computed(() => groupSize ?? props.size ?? BUTTON_MANIFEST.defaults.size);
+const sizeValue = computed(() => props.size ?? group?.size.value ?? BUTTON_MANIFEST.defaults.size);
 const variantValue = computed(
-	() => groupVariant ?? props.variant ?? BUTTON_MANIFEST.defaults.variant,
+	() => props.variant ?? group?.variant.value ?? BUTTON_MANIFEST.defaults.variant,
 );
 
 const isIconOnly = computed(() => {
@@ -79,12 +99,27 @@ const isDisabled = computed<boolean>(() => {
 	return props.disabled || props.isLoading;
 });
 
+const isAriaDisabled = computed<boolean>(() => {
+	return props.ariaDisabled === true || props.ariaDisabled === 'true';
+});
+
+/**
+ * A button with `ariaDisabled` stays focusable, so it still receives clicks. Stop them in the
+ * capture phase, before any `@click` listener of the parent runs, and prevent form submission.
+ */
+function onClickCapture(event: MouseEvent): void {
+	if (isAriaDisabled.value) {
+		event.preventDefault();
+		event.stopImmediatePropagation();
+	}
+}
+
 const cursorClassValues = computed<string>(() => {
 	if (props.isLoading) {
 		return BUTTON_MANIFEST.styles.cursor.loading;
 	}
 
-	if (props.disabled) {
+	if (props.disabled || isAriaDisabled.value) {
 		return BUTTON_MANIFEST.styles.cursor.disabled;
 	}
 

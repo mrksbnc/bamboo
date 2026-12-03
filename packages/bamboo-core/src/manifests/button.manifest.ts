@@ -7,6 +7,7 @@ export const BUTTON_MANIFEST: ButtonManifest = {
 	},
 	styles: {
 		base: 'bo-button',
+		icon: 'bo-button__icon',
 		pressed: 'bo-button--pressed',
 		linkVariantWithShadow: 'bo-button--link-shadow',
 		shape: {
@@ -175,7 +176,6 @@ export const BUTTON_MANIFEST: ButtonManifest = {
 	},
 	defaults: {
 		type: 'button',
-		role: 'button',
 		kind: 'default',
 		size: 'default',
 		shape: 'default',

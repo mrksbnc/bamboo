@@ -109,12 +109,27 @@
 			>
 		</bo-button-group>
 	</fixture-row>
+	<fixture-row title="buttons joined in a group (inherits size sm)" class="items-center">
+		<bo-button-group size="sm">
+			<bo-button kind="outline" variant="secondary">Archive</bo-button>
+			<bo-button kind="outline" variant="secondary">Report</bo-button>
+			<bo-button kind="outline" variant="secondary" prefix-icon="chevron_down" aria-label="More" />
+		</bo-button-group>
+		<bo-button-group>
+			<bo-button>Save</bo-button>
+			<bo-button prefix-icon="chevron_down" aria-label="More save options" />
+		</bo-button-group>
+		<bo-button-group orientation="vertical">
+			<bo-button kind="outline" variant="secondary" prefix-icon="plus" aria-label="Zoom in" />
+			<bo-button kind="outline" variant="secondary" prefix-icon="minus" aria-label="Zoom out" />
+		</bo-button-group>
+	</fixture-row>
 </template>
 
 <script setup lang="ts">
 import type { BoButtonSize, BoButtonVariant } from '@workspace/bamboo-core';
 import { ref } from 'vue';
-import { BoButtonGroup, BoButtonGroupItem, BoIcon } from '../../src/index.js';
+import { BoButton, BoButtonGroup, BoButtonGroupItem, BoIcon } from '../../src/index.js';
 import FixtureRow from '../fixture-row.vue';
 
 const alignment = ref<string | number>('center');

@@ -1,166 +1,93 @@
 @layer components {
 	.bo-button-group {
-		@apply isolate flex w-fit items-stretch gap-2 [&>*]:focus-visible:relative [&>*]:focus-visible:z-10;
+		@apply isolate flex w-fit max-w-full items-stretch gap-2 [&>*]:focus-visible:relative [&>*]:focus-visible:z-10;
 	}
 
+	/* An item looks like a neutral outline button until it's selected. */
 	.bo-button-group__item {
-		@apply inline-flex shrink-0 items-center justify-center rounded-md whitespace-nowrap border border-neutral-300 bg-white font-medium text-neutral-700 shadow-xs transition-colors outline-none disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50;
-	}
-
-	.bo-button-group__item:focus-visible {
-		@apply border-neutral-500;
-		@apply ring-3 ring-neutral-500/35;
+		@apply inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-bo-md border border-bo-border bg-bo-background font-medium whitespace-nowrap text-bo-foreground shadow-xs transition-[color,background-color,border-color,box-shadow] outline-none;
+		@apply hover:bg-bo-accent hover:text-bo-accent-foreground;
+		@apply dark:border-bo-input dark:bg-bo-input/30 dark:hover:bg-bo-input/50;
+		@apply focus-visible:border-bo-ring focus-visible:ring-[3px] focus-visible:ring-bo-ring/50;
+		@apply disabled:pointer-events-none disabled:opacity-50;
+		@apply [&_svg]:pointer-events-none [&_svg]:shrink-0;
 	}
 
 	.bo-button-group__item--xs {
-		@apply h-7 gap-1 px-2 text-xs;
+		@apply h-7 gap-1 px-2.5 text-xs has-[>.bo-icon]:px-2;
 	}
 
 	.bo-button-group__item--sm {
-		@apply h-8 gap-1.5 px-3 text-sm;
+		@apply h-8 gap-1.5 px-3 text-sm has-[>.bo-icon]:px-2.5;
 	}
 
 	.bo-button-group__item--default {
-		@apply h-9 gap-2 px-4 text-sm;
+		@apply h-9 px-4 text-sm has-[>.bo-icon]:px-3;
 	}
 
 	.bo-button-group__item--lg {
-		@apply h-10 gap-2 px-6 text-sm;
+		@apply h-10 px-6 text-sm has-[>.bo-icon]:px-4;
 	}
 
 	.bo-button-group__item--xl {
-		@apply h-11 gap-2.5 px-8 text-base;
+		@apply h-11 gap-2.5 px-8 text-base has-[>.bo-icon]:px-6;
 	}
 
-	.bo-button-group__item--primary {
-		@apply border-blue-600 bg-blue-600 text-white;
+	/* An item that only holds an icon is square. */
+
+	.bo-button-group__item.bo-button-group__item--icon-only {
+		@apply px-0;
 	}
 
-	.bo-button-group__item--primary:hover:not(:disabled) {
-		@apply bg-blue-700;
+	.bo-button-group__item--icon-only.bo-button-group__item--xs {
+		@apply w-7;
 	}
 
-	.bo-button-group__item--secondary {
-		@apply border-neutral-300 bg-neutral-50 text-neutral-900;
+	.bo-button-group__item--icon-only.bo-button-group__item--sm {
+		@apply w-8;
 	}
 
-	.bo-button-group__item--secondary:hover:not(:disabled) {
-		@apply border-neutral-400 bg-neutral-100;
+	.bo-button-group__item--icon-only.bo-button-group__item--default {
+		@apply w-9;
 	}
 
-	.bo-button-group__item--destructive {
-		@apply border-red-600 bg-red-600 text-white;
+	.bo-button-group__item--icon-only.bo-button-group__item--lg {
+		@apply w-10;
 	}
 
-	.bo-button-group__item--destructive:hover:not(:disabled) {
-		@apply bg-red-700;
+	.bo-button-group__item--icon-only.bo-button-group__item--xl {
+		@apply w-11;
 	}
 
-	.bo-button-group__item--warning {
-		@apply border-yellow-500 bg-yellow-500 text-neutral-950;
+	/* The variant colors the selected item. */
+
+	.bo-button-group__item--primary.bo-button-group__item--selected {
+		@apply border-bo-primary bg-bo-primary text-bo-primary-foreground hover:bg-bo-primary/90;
 	}
 
-	.bo-button-group__item--warning:hover:not(:disabled) {
-		@apply bg-yellow-600;
+	.bo-button-group__item--secondary.bo-button-group__item--selected {
+		@apply bg-bo-secondary text-bo-secondary-foreground hover:bg-bo-secondary/80 dark:bg-bo-secondary dark:hover:bg-bo-secondary/80;
 	}
 
-	.bo-button-group__item--success {
-		@apply border-green-700 bg-green-700 text-white;
+	.bo-button-group__item--destructive.bo-button-group__item--selected {
+		@apply border-bo-destructive bg-bo-destructive text-white hover:bg-bo-destructive/90 dark:border-transparent dark:bg-bo-destructive/60 dark:hover:bg-bo-destructive/50;
 	}
 
-	.bo-button-group__item--success:hover:not(:disabled) {
-		@apply bg-green-800;
+	.bo-button-group__item--success.bo-button-group__item--selected {
+		@apply border-bo-success bg-bo-success text-bo-success-foreground hover:bg-bo-success/90;
 	}
 
-	.bo-button-group__item--light {
-		@apply border-neutral-200 bg-white text-neutral-900;
+	.bo-button-group__item--warning.bo-button-group__item--selected {
+		@apply border-bo-warning bg-bo-warning text-bo-warning-foreground hover:bg-bo-warning/90;
 	}
 
-	.bo-button-group__item--light:hover:not(:disabled) {
-		@apply bg-neutral-50;
+	/* A white fill would match unselected items in the light theme, so light uses neutral-100. */
+	.bo-button-group__item--light.bo-button-group__item--selected {
+		@apply bg-neutral-100 text-neutral-950 hover:bg-neutral-200;
 	}
 
-	.bo-button-group__item--dark {
-		@apply border-neutral-800 bg-neutral-800 text-white;
-	}
-
-	.bo-button-group__item--dark:hover:not(:disabled) {
-		@apply bg-neutral-900;
-	}
-
-	.dark .bo-button-group__item {
-		@apply border-neutral-700 bg-neutral-900 text-neutral-100;
-	}
-
-	.dark .bo-button-group__item--secondary {
-		@apply border-neutral-700 bg-neutral-800 text-neutral-100;
-	}
-
-	.dark .bo-button-group__item--secondary:hover:not(:disabled) {
-		@apply border-neutral-600 bg-neutral-700;
-	}
-
-	.dark .bo-button-group__item--primary {
-		@apply border-blue-700 bg-blue-700;
-	}
-
-	.dark .bo-button-group__item--primary:hover:not(:disabled) {
-		@apply bg-blue-800;
-	}
-
-	.dark .bo-button-group__item--destructive {
-		@apply border-red-700 bg-red-700;
-	}
-
-	.dark .bo-button-group__item--destructive:hover:not(:disabled) {
-		@apply bg-red-800;
-	}
-
-	.dark .bo-button-group__item--warning {
-		@apply border-yellow-500 bg-yellow-500 text-neutral-950;
-	}
-
-	.dark .bo-button-group__item--warning:hover:not(:disabled) {
-		@apply bg-yellow-600;
-	}
-
-	.dark .bo-button-group__item--success {
-		@apply border-green-700 bg-green-700;
-	}
-
-	.dark .bo-button-group__item--success:hover:not(:disabled) {
-		@apply bg-green-800;
-	}
-
-	.dark .bo-button-group__item--light {
-		@apply border-neutral-200 bg-neutral-100 text-neutral-900;
-	}
-
-	.dark .bo-button-group__item--light:hover:not(:disabled) {
-		@apply bg-neutral-200;
-	}
-
-	.dark .bo-button-group__item--dark {
-		@apply border-neutral-800 bg-neutral-800 text-white;
-	}
-
-	.dark .bo-button-group__item--dark:hover:not(:disabled) {
-		@apply bg-neutral-900;
-	}
-
-	.bo-button-group__item--selected,
-	.bo-button-group__item--selected:hover:not(:disabled) {
-		@apply border-neutral-900 bg-neutral-900 text-white;
-	}
-
-	.dark .bo-button-group__item--selected,
-	.dark .bo-button-group__item--selected:hover:not(:disabled) {
-		@apply border-neutral-600 bg-neutral-700 text-neutral-100;
-	}
-
-	.dark .bo-button-group__item:focus-visible {
-		@apply border-blue-400;
-		@apply ring-3 ring-blue-400/50;
+	.bo-button-group__item--dark.bo-button-group__item--selected {
+		@apply border-neutral-900 bg-neutral-900 text-white hover:bg-neutral-900/90 dark:border-neutral-700;
 	}
 
 	.bo-button-group--horizontal {
@@ -183,11 +110,17 @@
 		@apply [&>*]:w-full;
 	}
 
+	/* Attached groups join their children like the shadcn/ui ButtonGroup: shared borders and no inner radius. */
+	.bo-button-group--attached-horizontal,
+	.bo-button-group--attached-vertical {
+		@apply gap-0;
+	}
+
 	.bo-button-group--attached-horizontal {
-		@apply gap-0 [&>*]:shadow-none [&>*:first-child]:rounded-s-md [&>*:last-child]:rounded-e-md [&>*:only-child]:rounded-md [&>*:not(:first-child)]:rounded-s-none [&>*:not(:first-child)]:border-s-0 [&>*:not(:last-child)]:rounded-e-none;
+		@apply [&>*:not(:first-child)]:rounded-s-none [&>*:not(:first-child)]:border-s-0 [&>*:not(:last-child)]:rounded-e-none;
 	}
 
 	.bo-button-group--attached-vertical {
-		@apply gap-0 [&>*]:shadow-none [&>*:first-child]:rounded-t-md [&>*:last-child]:rounded-b-md [&>*:only-child]:rounded-md [&>*:not(:first-child)]:rounded-t-none [&>*:not(:first-child)]:border-t-0 [&>*:not(:last-child)]:rounded-b-none;
+		@apply [&>*:not(:first-child)]:rounded-t-none [&>*:not(:first-child)]:border-t-0 [&>*:not(:last-child)]:rounded-b-none;
 	}
 }

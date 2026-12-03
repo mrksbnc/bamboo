@@ -11,39 +11,57 @@ outline: deep
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { BoToggle } from '@mrksbnc/bamboo-vue';
+import { BoIcon, BoToggle } from '@mrksbnc/bamboo-vue';
 
 const pressed = ref(false);
 const keyboardPressed = ref(false);
 
-const basicExample = `<bo-toggle v-model="pressed">Notifications</bo-toggle>`;
+const basicExample = `<div class="grid justify-items-start gap-2">
+  <bo-toggle v-model="pressed">Notifications</bo-toggle>
+  <span class="text-sm text-neutral-500">{{ pressed ? 'Pressed' : 'Not pressed' }}</span>
+</div>`;
 
-const variantsExample = `<bo-toggle variant="default">Default</bo-toggle>
-<bo-toggle variant="outline">Outline</bo-toggle>`;
+const variantsExample = `<div class="flex flex-wrap gap-2">
+  <bo-toggle variant="default">Default</bo-toggle>
+  <bo-toggle variant="outline">Outline</bo-toggle>
+</div>`;
 
-const sizesExample = `<bo-toggle size="sm">Small</bo-toggle>
-<bo-toggle size="default">Default</bo-toggle>
-<bo-toggle size="lg">Large</bo-toggle>`;
+const sizesExample = `<div class="flex flex-wrap items-center gap-2">
+  <bo-toggle size="sm" variant="outline" aria-label="Bold (small)">
+    <bo-icon icon="bold" aria-hidden="true" />
+  </bo-toggle>
+  <bo-toggle size="default" variant="outline" aria-label="Bold">
+    <bo-icon icon="bold" aria-hidden="true" />
+  </bo-toggle>
+  <bo-toggle size="lg" variant="outline" aria-label="Bold (large)">
+    <bo-icon icon="bold" aria-hidden="true" />
+  </bo-toggle>
+</div>`;
 
-const statesExample = `<bo-toggle disabled>Disabled</bo-toggle>
-<bo-toggle default-value>Initially pressed</bo-toggle>
-<bo-toggle v-model="pressed" :disabled="pressed">Disable when pressed</bo-toggle>`;
+const statesExample = `<div class="flex flex-wrap items-center gap-2">
+  <bo-toggle disabled>Disabled</bo-toggle>
+  <bo-toggle default-value>Initially pressed</bo-toggle>
+  <bo-toggle :model-value="true">Pressed by the parent</bo-toggle>
+</div>`;
 
-const labelExample = `<bo-toggle label="Label prop" />
-<bo-toggle>Default slot content</bo-toggle>`;
+const labelExample = `<div class="flex flex-wrap gap-2">
+  <bo-toggle label="Label prop" />
+  <bo-toggle>Default slot content</bo-toggle>
+</div>`;
 
-const keyboardExample = `<bo-toggle v-model="keyboardPressed" aria-label="Keyboard toggle">
-  Keyboard toggle
-</bo-toggle>`;
+const keyboardExample = `<div class="grid justify-items-start gap-2">
+  <bo-toggle v-model="keyboardPressed">Keyboard toggle</bo-toggle>
+  <span class="text-sm text-neutral-500">{{ keyboardPressed ? 'On' : 'Off' }}</span>
+</div>`;
 </script>
 
 # Toggle
 
-Use `bo-toggle` for one reversible action with a meaningful on/off or pressed/unpressed state, such as notifications, formatting, or a display mode. Use [`Toggle Group`](./toggle-group) when several toggles share a selection model.
+Use `bo-toggle` for one reversible action with an on and off state, such as a formatting option or a display mode. Use [Toggle Group](./toggle-group) when several toggles share one selection.
 
-## Basic Usage
+## Basic usage
 
-Use `v-model` for a controlled pressed state. The component emits `update:modelValue` after a user activation.
+Use `v-model` to bind the pressed state. The toggle emits `update:modelValue` when the user activates it.
 
 <ExampleFrame :code="basicExample">
   <div class="grid justify-items-start gap-2">
@@ -54,7 +72,7 @@ Use `v-model` for a controlled pressed state. The component emits `update:modelV
 
 ## Variants
 
-The `default` variant has no border until interaction, while `outline` keeps a visible border.
+The `default` variant has no border. The `outline` variant has a border and a small shadow. Both use the accent background when pressed.
 
 <ExampleFrame :code="variantsExample">
   <div class="flex flex-wrap gap-2">
@@ -65,31 +83,37 @@ The `default` variant has no border until interaction, while `outline` keeps a v
 
 ## Sizes
 
-Toggle supports `sm`, `default`, and `lg`.
+The sizes are `sm` (32px), `default` (36px), and `lg` (40px). A toggle that only holds an icon is square.
 
 <ExampleFrame :code="sizesExample">
   <div class="flex flex-wrap items-center gap-2">
-    <bo-toggle size="sm">Small</bo-toggle>
-    <bo-toggle size="default">Default</bo-toggle>
-    <bo-toggle size="lg">Large</bo-toggle>
+    <bo-toggle size="sm" variant="outline" aria-label="Bold (small)">
+      <bo-icon icon="bold" aria-hidden="true" />
+    </bo-toggle>
+    <bo-toggle size="default" variant="outline" aria-label="Bold">
+      <bo-icon icon="bold" aria-hidden="true" />
+    </bo-toggle>
+    <bo-toggle size="lg" variant="outline" aria-label="Bold (large)">
+      <bo-icon icon="bold" aria-hidden="true" />
+    </bo-toggle>
   </div>
 </ExampleFrame>
 
 ## States
 
-Use `disabled` to prevent activation. `defaultValue` initializes an uncontrolled toggle as pressed; use `v-model` when the parent owns the state. There is no separate `pressed` prop on `bo-toggle`.
+Use `disabled` to prevent activation. Use `defaultValue` to start an uncontrolled toggle as pressed. If you pass `modelValue`, with `v-model` or a one-way `:model-value` binding, the parent owns the state and the toggle only emits `update:modelValue`.
 
 <ExampleFrame :code="statesExample">
   <div class="flex flex-wrap items-center gap-2">
     <bo-toggle disabled>Disabled</bo-toggle>
     <bo-toggle default-value>Initially pressed</bo-toggle>
-    <bo-toggle v-model="pressed" :disabled="pressed">Disable when pressed</bo-toggle>
+    <bo-toggle :model-value="true">Pressed by the parent</bo-toggle>
   </div>
 </ExampleFrame>
 
-## Label and Default Slot
+## Label and default slot
 
-Use `label` when the content is plain text. The default slot is used when `label` is omitted and supports custom markup.
+Use `label` for plain text. If you leave out the default slot, the toggle shows `label`.
 
 <ExampleFrame :code="labelExample">
   <div class="flex flex-wrap gap-2">
@@ -98,58 +122,56 @@ Use `label` when the content is plain text. The default slot is used when `label
   </div>
 </ExampleFrame>
 
-## Pressed and Keyboard Behavior
+## Keyboard behavior
 
-The component exposes its state as `aria-pressed="true"` or `aria-pressed="false"` and `data-state="on"` or `data-state="off"`. Mouse clicks, `Enter`, and `Space` toggle the state. Disabled toggles ignore all three activation paths.
+The toggle renders `aria-pressed="true"` or `aria-pressed="false"` and `data-state="on"` or `data-state="off"`. A click, <kbd>Enter</kbd>, and <kbd>Space</kbd> switch the state. A disabled toggle ignores all three.
 
 <ExampleFrame :code="keyboardExample">
   <div class="grid justify-items-start gap-2">
-    <bo-toggle v-model="keyboardPressed" aria-label="Keyboard toggle">
-      Keyboard toggle
-    </bo-toggle>
-    <span class="text-sm text-neutral-500">{{ keyboardPressed ? 'On' : 'Off' }}; focus it and press Enter or Space.</span>
+    <bo-toggle v-model="keyboardPressed">Keyboard toggle</bo-toggle>
+    <span class="text-sm text-neutral-500">{{ keyboardPressed ? 'On' : 'Off' }}</span>
   </div>
 </ExampleFrame>
 
 ## Accessibility
 
-The default role is `button`. The label is used as the accessible name when `ariaLabel` is not provided. For custom slot content, provide `ariaLabel` or `ariaLabelledBy` when the visible content is not an adequate accessible name.
+The default role is `button`. If you don't set `ariaLabel`, the toggle uses `label` as its accessible name. If the toggle only holds an icon, set `ariaLabel` or `ariaLabelledBy`.
 
-## Usage Guidance
+## Usage guidance
 
-- Use a toggle only when the action has a persistent binary state.
-- Make the label describe the setting or state rather than the implementation.
-- Prefer controlled `v-model` when the state affects other parts of the interface.
-- Do not use a toggle for mutually exclusive choices; use a button group or toggle group.
+- Use a toggle only when the action has a lasting on and off state.
+- Make the label name the setting, not the implementation.
+- Use `v-model` when the state affects other parts of the interface.
+- Don't use a toggle for mutually exclusive choices. Use a toggle group or a button group.
 
-## API Reference
+## API reference
 
 ### Props
 
-| Prop             | Type                                | Default       | Description                                    |
-| ---------------- | ----------------------------------- | ------------- | ---------------------------------------------- |
-| `id`             | `string`                            | Autogenerated | The toggle id.                                 |
-| `dataTestId`     | `string`                            | Autogenerated | The test id attribute.                         |
-| `modelValue`     | `boolean`                           | `false`       | Controlled pressed state used by `v-model`.    |
-| `defaultValue`   | `boolean`                           | `false`       | Initial pressed state for uncontrolled use.    |
-| `disabled`       | `boolean`                           | `false`       | Prevents mouse and keyboard activation.        |
-| `variant`        | `BoToggleVariant`                   | `default`     | Surface variant: `default` or `outline`.       |
-| `size`           | `BoToggleSize`                      | `default`     | Size: `sm`, `default`, or `lg`.                |
-| `label`          | `string`                            | -             | Text rendered when the default slot is absent. |
-| `ariaLabel`      | `HTMLAttributes['aria-label']`      | -             | Accessible name override.                      |
-| `ariaLabelledBy` | `HTMLAttributes['aria-labelledby']` | -             | Id of an element that labels the toggle.       |
-| `role`           | `HTMLAttributes['role']`            | `button`      | Accessibility role.                            |
+| Prop             | Type                                | Default       | Description                                                   |
+| ---------------- | ----------------------------------- | ------------- | ------------------------------------------------------------- |
+| `id`             | `string`                            | Autogenerated | The id of the toggle.                                         |
+| `dataTestId`     | `string`                            | Autogenerated | The test id of the toggle.                                    |
+| `modelValue`     | `boolean`                           | -             | The pressed state. If you pass it, the parent owns the state. |
+| `defaultValue`   | `boolean`                           | `false`       | The initial pressed state when you don't pass `modelValue`.   |
+| `disabled`       | `boolean`                           | `false`       | If `true`, the toggle ignores clicks and keys.                |
+| `variant`        | `BoToggleVariant`                   | `default`     | The surface: `default` or `outline`.                          |
+| `size`           | `BoToggleSize`                      | `default`     | The size: `sm`, `default`, or `lg`.                           |
+| `label`          | `string`                            | -             | The text shown when you leave out the default slot.           |
+| `ariaLabel`      | `HTMLAttributes['aria-label']`      | -             | The accessible name. It overrides `label`.                    |
+| `ariaLabelledBy` | `HTMLAttributes['aria-labelledby']` | -             | The id of the element that labels the toggle.                 |
+| `role`           | `HTMLAttributes['role']`            | `button`      | The ARIA role.                                                |
 
 ### Events
 
-| Event               | Payload   | Description                         |
-| ------------------- | --------- | ----------------------------------- |
-| `update:modelValue` | `boolean` | Emitted when pressed state changes. |
+| Event               | Payload   | Description                             |
+| ------------------- | --------- | --------------------------------------- |
+| `update:modelValue` | `boolean` | Emitted when the pressed state changes. |
 
-Native button events such as `click`, `focus`, `blur`, `keydown`, and `keyup` can also be listened to directly.
+You can also listen to native button events such as `click`, `focus`, `blur`, and `keydown`.
 
 ### Slots
 
-| Name      | Description                                    |
-| --------- | ---------------------------------------------- |
-| `default` | Custom toggle content when `label` is omitted. |
+| Name      | Description                                     |
+| --------- | ----------------------------------------------- |
+| `default` | The content of the toggle. It replaces `label`. |
