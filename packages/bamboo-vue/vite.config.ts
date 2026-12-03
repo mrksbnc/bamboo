@@ -114,12 +114,11 @@ export default defineConfig({
 			formats: ['es', 'umd'],
 		},
 		rollupOptions: {
-			external: ['vue', '@vueuse/core'],
+			external: ['vue'],
 			output: {
 				exports: 'named',
 				globals: {
 					vue: 'Vue',
-					'@vueuse/core': 'VueUse',
 				},
 				// Preserve modules for better tree-shaking
 				preserveModules: false,

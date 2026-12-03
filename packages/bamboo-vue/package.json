@@ -71,9 +71,6 @@
 		"visual:build": "vite build --config visual/vite.config.ts",
 		"test:visual": "pnpm visual:build && ./visual/run.sh"
 	},
-	"dependencies": {
-		"@vueuse/core": "^14.4.0"
-	},
 	"devDependencies": {
 		"@fontsource-variable/inter": "^5.3.0",
 		"@playwright/test": "1.64.1",

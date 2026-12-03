@@ -53,11 +53,11 @@
 </template>
 
 <script setup lang="ts">
-import { useResizeObserver } from '@vueuse/core';
 import type { BoScrollAreaProps } from '@workspace/bamboo-core';
 import { SCROLL_AREA_MANIFEST } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId } from '@workspace/bamboo-core';
 import { computed, ref, type StyleValue, useTemplateRef } from 'vue';
+import { useResizeObserver } from '../../composables/internal/use-resize-observer.js';
 
 const props = withDefaults(defineProps<BoScrollAreaProps>(), {
 	id: () => generateComponentId('scroll-area'),

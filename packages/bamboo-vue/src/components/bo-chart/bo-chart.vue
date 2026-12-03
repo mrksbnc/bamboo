@@ -174,7 +174,6 @@
 </template>
 
 <script setup lang="ts">
-import { useResizeObserver } from '@vueuse/core';
 import {
 	type BoChartProps,
 	type BoChartTooltipItem,
@@ -183,6 +182,7 @@ import {
 	generateDataTestId,
 } from '@workspace/bamboo-core';
 import { computed, type CSSProperties, onMounted, ref } from 'vue';
+import { useResizeObserver } from '../../composables/internal/use-resize-observer.js';
 import { barPath, linePath, type Point, roundScale, slicePath } from './geometry.js';
 
 /** The width until the element has been measured, such as on the server. */
