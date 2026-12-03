@@ -69,6 +69,15 @@ const renderCases: RenderCase[] = [
 		() =>
 			h(Bamboo.BoCombobox, { options: [{ value: 1, label: 'One' }], modelValue: 1, open: true }),
 	],
+	[
+		'data table',
+		() =>
+			h(Bamboo.BoDataTable, {
+				columns: [{ key: 'name', label: 'Name' }],
+				rows: [{ name: 'One' }],
+				selectable: true,
+			}),
+	],
 	['icon', () => h(Bamboo.BoIcon, { icon: 'home' })],
 	['input', () => h(Bamboo.BoInput)],
 	['item', () => h(Bamboo.BoItemGroup, () => [h(Bamboo.BoItem, { title: 'Item', href: '#' })])],

@@ -130,3 +130,4 @@ export { FIELD_MANIFEST } from './field.manifest';
 export { INPUT_GROUP_MANIFEST } from './input-group.manifest';
 export { COMMAND_MANIFEST } from './command.manifest';
 export { COMBOBOX_MANIFEST } from './combobox.manifest';
+export { DATA_TABLE_MANIFEST } from './data-table.manifest';

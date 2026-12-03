@@ -201,13 +201,7 @@ import {
 import { computed, useSlots } from 'vue';
 import { BoButton } from '../bo-button';
 import { BoCheckbox } from '../bo-checkbox';
-
-interface BoTableEntry {
-	row: Record<string, unknown>;
-	/** The row's index in `rows`. */
-	index: number;
-	key: BoTableRowKey;
-}
+import { sortEntries, toEntries, type BoTableEntry } from './rows';
 
 const props = withDefaults(defineProps<BoTableProps>(), {
 	id: () => generateComponentId('table'),
@@ -308,42 +302,11 @@ function cellTitle(
 
 // Sorting
 
-function compareValues(a: unknown, b: unknown): number {
-	const aEmpty = a === undefined || a === null || a === '';
-	const bEmpty = b === undefined || b === null || b === '';
-	if (aEmpty || bEmpty) {
-		return aEmpty === bEmpty ? 0 : aEmpty ? 1 : -1;
-	}
-	if (typeof a === 'number' && typeof b === 'number') {
-		return a - b;
-	}
-	if (a instanceof Date && b instanceof Date) {
-		return a.getTime() - b.getTime();
-	}
-	return String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: 'base' });
-}
+const entries = computed<BoTableEntry[]>(() => toEntries(props.rows, props.rowKey));
 
-const entries = computed<BoTableEntry[]>(() =>
-	props.rows.map((row, index) => ({
-		row,
-		index,
-		key: props.rowKey ? (row[props.rowKey] as BoTableRowKey) : index,
-	})),
+const displayRows = computed<BoTableEntry[]>(() =>
+	props.manualSort ? entries.value : sortEntries(entries.value, props.columns, sort.value),
 );
-
-const displayRows = computed<BoTableEntry[]>(() => {
-	const current = sort.value;
-	const column = current ? props.columns.find((item) => item.key === current.key) : undefined;
-	if (!current || !column || props.manualSort) {
-		return entries.value;
-	}
-	const direction = current.direction === 'desc' ? -1 : 1;
-	const compare =
-		column.compare ??
-		((a: Record<string, unknown>, b: Record<string, unknown>) =>
-			compareValues(a[column.key], b[column.key]));
-	return [...entries.value].sort((a, b) => direction * compare(a.row, b.row) || a.index - b.index);
-});
 
 function sortDirection(column: BoTableColumn): BoTableSortDirection | undefined {
 	return sort.value?.key === column.key ? sort.value.direction : undefined;
