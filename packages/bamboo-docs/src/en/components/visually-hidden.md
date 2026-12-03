@@ -10,7 +10,10 @@ outline: deep
 import { BoIcon, BoVisuallyHidden } from '@mrksbnc/bamboo-vue';
 
 const basicExample = `<bo-visually-hidden>Additional context for screen readers.</bo-visually-hidden>`;
-const labelExample = `<button type="button" class="rounded-md border border-bo-border p-2"><bo-visually-hidden>Close dialog</bo-visually-hidden><bo-icon icon="x" aria-hidden="true" /></button>`;
+const labelExample = `<button type="button" class="rounded-md border border-bo-border p-2">
+  <bo-visually-hidden>Close dialog</bo-visually-hidden>
+  <bo-icon icon="x" aria-hidden="true" />
+</button>`;
 </script>
 
 # Visually Hidden

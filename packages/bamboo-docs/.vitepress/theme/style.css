@@ -167,7 +167,6 @@
 	background: var(--bo-background);
 	color: var(--bo-foreground);
 	overflow: auto;
-	scrollbar-gutter: stable both-edges;
 }
 
 .VPDoc .demo-frame:has(+ div[class*='language-']) {
@@ -299,8 +298,6 @@
 	position: relative;
 	width: 100%;
 	min-width: 0;
-	min-height: 176px;
-	overflow: visible;
 	border-top: 1px solid var(--vp-c-divider);
 	background: var(--site-code-bg);
 }
@@ -343,6 +340,8 @@
 	width: 100%;
 	min-width: 100%;
 	overflow-x: auto;
+	scrollbar-width: thin;
+	scrollbar-color: var(--site-line-strong) transparent;
 	background: var(--site-code-bg);
 	color: var(--site-fg);
 }
@@ -368,8 +367,11 @@
 }
 
 .VPDoc .example-frame-code[data-expanded='false'] {
-	min-height: 130px;
-	max-height: 130px;
+	height: 130px;
+	overflow: hidden;
+}
+
+.VPDoc .example-frame-code[data-expanded='false'] .example-frame-code-highlight {
 	overflow: hidden;
 }
 
@@ -476,12 +478,11 @@
 }
 
 .VPDoc .example-frame-toolbar {
-	position: absolute;
-	top: 12px;
-	right: 16px;
-	z-index: 2;
 	display: flex;
+	justify-content: flex-end;
 	gap: 8px;
+	padding: 8px;
+	border-bottom: 1px solid var(--vp-c-divider);
 }
 
 @media (max-width: 639px) {
@@ -534,4 +535,15 @@
 	border-radius: var(--site-radius);
 	outline: 2px solid var(--site-focus);
 	outline-offset: -4px;
+}
+
+/* The sidebar shows its scrollbar only while someone uses the sidebar. */
+.VPSidebar {
+	scrollbar-width: thin;
+	scrollbar-color: transparent transparent;
+}
+
+.VPSidebar:hover,
+.VPSidebar:focus-within {
+	scrollbar-color: var(--site-line-strong) transparent;
 }
