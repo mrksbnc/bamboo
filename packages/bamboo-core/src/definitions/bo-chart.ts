@@ -9,6 +9,17 @@ export interface BoChartSeries {
 	color?: string;
 }
 
+/** The value of a series in the tooltip. */
+export interface BoChartTooltipItem {
+	key: string;
+	/** The name of the series. */
+	name: string;
+	value: number;
+	/** The formatted value. */
+	text: string;
+	color: string;
+}
+
 export interface BoChartProps {
 	id?: HTMLElement['id'];
 	dataTestId?: string;
@@ -19,13 +30,21 @@ export interface BoChartProps {
 	height?: number;
 	showLegend?: boolean;
 	showGrid?: boolean;
+	/**
+	 * Shows the values of the category under the pointer, or of the one that the arrow keys select.
+	 * @default true
+	 */
+	showTooltip?: boolean;
+	/** Stacks the bars of a category. */
 	stacked?: boolean;
+	/** Returns the text of a value on the axis and in the tooltip. */
+	formatValue?: (value: number) => string;
 	ariaLabel?: HTMLAttributes['aria-label'];
 }
 
 type BoChartManifestDefaults = ManifestDefaults<
 	BoChartProps,
-	'type' | 'height' | 'showLegend' | 'showGrid' | 'stacked'
+	'type' | 'height' | 'showLegend' | 'showGrid' | 'showTooltip' | 'stacked'
 >;
 
 export interface BoChartStyleManifest {
@@ -44,6 +63,13 @@ export interface BoChartStyleManifest {
 	readonly legend: 'bo-chart__legend';
 	readonly legendItem: 'bo-chart__legend-item';
 	readonly legendSwatch: 'bo-chart__legend-swatch';
+	readonly cursor: 'bo-chart__cursor';
+	readonly tooltip: 'bo-chart__tooltip';
+	readonly tooltipLabel: 'bo-chart__tooltip-label';
+	readonly tooltipItem: 'bo-chart__tooltip-item';
+	readonly tooltipSwatch: 'bo-chart__tooltip-swatch';
+	readonly tooltipName: 'bo-chart__tooltip-name';
+	readonly tooltipValue: 'bo-chart__tooltip-value';
 	readonly empty: 'bo-chart__empty';
 }
 
