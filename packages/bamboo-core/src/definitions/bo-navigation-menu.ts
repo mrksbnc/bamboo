@@ -16,9 +16,7 @@ export interface BoNavigationMenuStyleManifest {
 	readonly link: 'bo-navigation-menu__link';
 	readonly trigger: 'bo-navigation-menu__trigger';
 	readonly content: 'bo-navigation-menu__content';
-	readonly viewport: 'bo-navigation-menu__viewport';
-	readonly indicator: 'bo-navigation-menu__indicator';
-	readonly indicatorInner: 'bo-navigation-menu__indicator-inner';
+	readonly panel: 'bo-navigation-menu__panel';
 }
 
 export type NavigationMenuManifest = ComponentManifest<

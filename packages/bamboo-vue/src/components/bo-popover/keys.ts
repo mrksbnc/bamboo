@@ -5,6 +5,8 @@ export interface PopoverContext {
 	open: Ref<boolean>;
 	placement: ComputedRef<BoPopoverPlacement>;
 	offset: ComputedRef<number>;
+	closeOnEscape: ComputedRef<boolean>;
+	triggerId: Ref<string>;
 	contentId: Ref<string>;
 	triggerRef: Ref<HTMLElement | null>;
 	contentRef: Ref<HTMLElement | null>;

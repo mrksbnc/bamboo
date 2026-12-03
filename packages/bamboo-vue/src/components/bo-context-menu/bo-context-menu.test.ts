@@ -1,5 +1,5 @@
 import { mount } from '@vue/test-utils';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { h, nextTick, ref } from 'vue';
 import BoContextMenuCheckboxItem from './bo-context-menu-checkbox-item.vue';
 import BoContextMenuContent from './bo-context-menu-content.vue';
@@ -142,5 +142,50 @@ describe('BoContextMenu', () => {
 		document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
 		expect(document.body.textContent).toContain('Menu');
 		wrapper.unmount();
+	});
+
+	it('keeps the whole menu in the viewport and restores focus', async () => {
+		const width = vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(200);
+		const height = vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(100);
+		const before = document.createElement('button');
+		document.body.append(before);
+		before.focus();
+		const wrapper = mount(BoContextMenu, {
+			attachTo: document.body,
+			slots: {
+				default: {
+					components: {
+						BoContextMenuTrigger,
+						BoContextMenuContent,
+						BoContextMenuItem,
+						BoContextMenuCheckboxItem,
+					},
+					template:
+						'<BoContextMenuTrigger>Target</BoContextMenuTrigger><BoContextMenuContent data-extra="yes"><BoContextMenuItem>One</BoContextMenuItem><BoContextMenuCheckboxItem>Two</BoContextMenuCheckboxItem></BoContextMenuContent>',
+				},
+			},
+		});
+		await wrapper.find('.bo-context-menu-trigger').trigger('contextmenu', {
+			clientX: window.innerWidth - 1,
+			clientY: window.innerHeight - 1,
+		});
+		await nextTick();
+		await nextTick();
+		const menu = document.body.querySelector<HTMLElement>('[role="menu"]')!;
+		expect(menu.style.left).toBe(`${window.innerWidth - 208}px`);
+		expect(menu.style.top).toBe(`${window.innerHeight - 108}px`);
+		expect(menu.dataset.extra).toBe('yes');
+		const press = (key: string) =>
+			document.activeElement?.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+		press('ArrowDown');
+		press('ArrowDown');
+		expect(document.activeElement?.getAttribute('role')).toBe('menuitemcheckbox');
+		press('Escape');
+		await nextTick();
+		expect(document.activeElement).toBe(before);
+		wrapper.unmount();
+		before.remove();
+		width.mockRestore();
+		height.mockRestore();
 	});
 });

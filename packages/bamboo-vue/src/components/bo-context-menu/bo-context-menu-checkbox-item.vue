@@ -4,6 +4,7 @@
 		:data-testid="dataTestId"
 		type="button"
 		role="menuitemcheckbox"
+		tabindex="-1"
 		:disabled="disabled"
 		:aria-checked="checked ? 'true' : 'false'"
 		:data-inset="inset ? '' : undefined"

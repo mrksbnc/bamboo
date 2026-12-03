@@ -26,4 +26,23 @@ describe('BoHoverCard', () => {
 		wrapper.unmount();
 		vi.useRealTimers();
 	});
+
+	it('closes at once on Escape', async () => {
+		const wrapper = mount(BoHoverCard, {
+			props: { open: true, 'onUpdate:open': (open: boolean) => wrapper.setProps({ open }) },
+			slots: {
+				default: {
+					components: { BoHoverCardTrigger, BoHoverCardContent },
+					template:
+						'<BoHoverCardTrigger>Profile</BoHoverCardTrigger><BoHoverCardContent data-extra="yes">Bio</BoHoverCardContent>',
+				},
+			},
+		});
+		await nextTick();
+		expect(document.body.querySelector('[data-extra="yes"]')).not.toBeNull();
+		document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+		await nextTick();
+		expect(wrapper.emitted('update:open')?.at(-1)).toEqual([false]);
+		wrapper.unmount();
+	});
 });

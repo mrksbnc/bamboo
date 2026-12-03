@@ -1,19 +1,21 @@
 <template>
 	<Teleport to="body">
-		<Transition name="bo-popover">
+		<Transition name="bo-popover" @before-leave="markClosed">
 			<div
 				v-if="context.open.value"
+				v-bind="restAttrs"
 				:id="id || popoverContext.contentId.value"
 				:data-testid="dataTestId"
 				:role="role"
-				:data-state="'open'"
+				:aria-labelledby="labelledBy"
+				data-state="open"
 				:data-placement="placement"
 				:data-slot="'popover-content'"
 				:class="contentClasses"
-				:style="contentStyle"
+				:style="[attrs.style as StyleValue, contentStyle]"
 				ref="contentRef"
 				tabindex="-1"
-				@keydown.escape.stop.prevent="context.close"
+				@keydown.escape="onEscape"
 			>
 				<slot />
 				<div :class="POPOVER_MANIFEST.styles.arrow" aria-hidden="true" />
@@ -26,7 +28,19 @@
 import type { BoPopoverProps } from '@workspace/bamboo-core';
 import { POPOVER_MANIFEST } from '@workspace/bamboo-core';
 import { generateDataTestId, mergeTwClasses } from '@workspace/bamboo-core';
-import { computed, inject, nextTick, onMounted, onUnmounted, ref, watch, useAttrs } from 'vue';
+import {
+	computed,
+	inject,
+	nextTick,
+	onMounted,
+	onUnmounted,
+	ref,
+	useAttrs,
+	watch,
+	type StyleValue,
+} from 'vue';
+import { getFloatingPosition } from '../../composables/internal/floating';
+import { getTabbableElements } from '../../composables/internal/use-overlay';
 import { popoverContextKey } from './keys';
 
 const props = withDefaults(defineProps<BoPopoverProps>(), {
@@ -63,54 +77,33 @@ const contentClasses = computed(() => {
 	);
 });
 
+const restAttrs = computed(() => {
+	const { class: _class, style: _style, ...rest } = attrs;
+	return rest;
+});
+const labelledBy = computed(() => {
+	return attrs['aria-label'] || attrs['aria-labelledby']
+		? (attrs['aria-labelledby'] as string | undefined)
+		: popoverContext.triggerId.value;
+});
+
 function updatePosition(): void {
 	const trigger = popoverContext.triggerRef.value;
 	const content = contentRef.value;
 	if (!trigger || !content) {
 		return;
 	}
-	const triggerRect = trigger.getBoundingClientRect();
-	const contentRect = content.getBoundingClientRect();
-	const gap = props.offset ?? popoverContext.offset.value;
-	const [side, alignment] = placement.value.split('-') as [
-		'top' | 'bottom' | 'left' | 'right',
-		'start' | 'end' | undefined,
-	];
-	let top = triggerRect.top + (triggerRect.height - contentRect.height) / 2;
-	let left = triggerRect.left + (triggerRect.width - contentRect.width) / 2;
-
-	if (side === 'top') {
-		top = triggerRect.top - contentRect.height - gap;
-	}
-	if (side === 'bottom') {
-		top = triggerRect.bottom + gap;
-	}
-	if (side === 'left') {
-		left = triggerRect.left - contentRect.width - gap;
-	}
-	if (side === 'right') {
-		left = triggerRect.right + gap;
-	}
-
-	if (alignment === 'start') {
-		if (side === 'top' || side === 'bottom') {
-			left = triggerRect.left;
-		} else top = triggerRect.top;
-	}
-	if (alignment === 'end') {
-		if (side === 'top' || side === 'bottom') {
-			left = triggerRect.right - contentRect.width;
-		} else top = triggerRect.bottom - contentRect.height;
-	}
-
-	const padding = 8;
-	const maxTop = Math.max(padding, window.innerHeight - contentRect.height - padding);
-	const maxLeft = Math.max(padding, window.innerWidth - contentRect.width - padding);
+	const point = getFloatingPosition(
+		trigger.getBoundingClientRect(),
+		content,
+		placement.value,
+		props.offset ?? popoverContext.offset.value,
+	);
 	const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
 	const scrollLeft = window.scrollX || document.documentElement.scrollLeft || 0;
 	contentStyle.value = {
-		top: `${Math.min(Math.max(padding, top), maxTop) + scrollTop}px`,
-		left: `${Math.min(Math.max(padding, left), maxLeft) + scrollLeft}px`,
+		top: `${point.top + scrollTop}px`,
+		left: `${point.left + scrollLeft}px`,
 	};
 }
 
@@ -125,7 +118,33 @@ function updateAfterOpen(isOpen: boolean): void {
 	}
 }
 
+function onEscape(event: KeyboardEvent): void {
+	if (popoverContext.closeOnEscape.value) {
+		event.preventDefault();
+		event.stopPropagation();
+		popoverContext.close();
+	}
+}
+
+function markClosed(element: Element): void {
+	(element as HTMLElement).dataset['state'] = 'closed';
+}
+
 watch(() => popoverContext.open.value, updateAfterOpen, { immediate: true });
+watch(
+	() => popoverContext.open.value,
+	(isOpen) => {
+		if (isOpen) {
+			void nextTick(() => {
+				const content = contentRef.value;
+				const target = content && (getTabbableElements(content)[0] ?? content);
+				target?.focus({ preventScroll: true });
+			});
+		} else if (contentRef.value?.contains(document.activeElement)) {
+			popoverContext.triggerRef.value?.focus({ preventScroll: true });
+		}
+	},
+);
 onMounted(() => {
 	window.addEventListener('resize', updatePosition);
 	window.addEventListener('scroll', updatePosition, true);

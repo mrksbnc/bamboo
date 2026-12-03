@@ -2,6 +2,7 @@
 	<button
 		ref="triggerRef"
 		v-bind="$attrs"
+		:id="context.triggerId.value"
 		type="button"
 		:class="POPOVER_MANIFEST.styles.trigger"
 		:aria-haspopup="'dialog'"
@@ -15,7 +16,7 @@
 
 <script setup lang="ts">
 import { POPOVER_MANIFEST } from '@workspace/bamboo-core';
-import { inject, ref, watch } from 'vue';
+import { inject, ref, useAttrs, watch } from 'vue';
 import { popoverContextKey } from './keys';
 
 defineOptions({ inheritAttrs: false });
@@ -24,6 +25,16 @@ if (!context) {
 	throw new Error('BoPopoverTrigger must be used inside BoPopover');
 }
 
+const attrs = useAttrs();
+watch(
+	() => attrs['id'],
+	(id) => {
+		if (typeof id === 'string') {
+			context.triggerId.value = id;
+		}
+	},
+	{ immediate: true },
+);
 const triggerRef = ref<HTMLElement | null>(null);
 watch(
 	triggerRef,

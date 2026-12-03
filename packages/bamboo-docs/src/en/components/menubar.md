@@ -231,10 +231,11 @@ The floating bar is constrained to the viewport. Its `main` region scrolls horiz
 ## Keyboard interaction
 
 - On a top-level trigger, `Enter`, `Space`, or `ArrowDown` opens the menu and focuses its first enabled item; `ArrowUp` opens it at the last item.
-- `ArrowLeft` and `ArrowRight` move focus across enabled top-level triggers. `Home` and `End` move to the first and last trigger.
-- Inside a menu, `ArrowUp`, `ArrowDown`, `Home`, and `End` move between enabled items.
-- `ArrowRight` or `ArrowDown` opens a submenu; `ArrowLeft` or `Escape` closes it and returns focus to its trigger.
-- `Escape` closes the active top-level menu and returns focus to its trigger.
+- The bar is one tab stop. `ArrowLeft` and `ArrowRight` move focus across enabled top-level triggers, and open the next menu while one is open. `Home` and `End` move to the first and last trigger.
+- Inside a menu, `ArrowUp`, `ArrowDown`, `Home`, and `End` move between enabled items. `ArrowLeft` and `ArrowRight` open the menu before or after it.
+- `Enter`, `Space`, or `ArrowRight` opens a submenu; `ArrowLeft` or `Escape` closes it and returns focus to its trigger.
+- `Escape` closes the active top-level menu and returns focus to its trigger. `Tab` closes it and leaves the bar.
+- While a menu is open, pointing at another trigger switches to its menu.
 
 <ExampleFrame :code="keyboardExample">
   <div class="min-h-24 w-full">

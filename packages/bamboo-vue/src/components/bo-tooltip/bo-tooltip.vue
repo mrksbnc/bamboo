@@ -1,5 +1,13 @@
 <template>
-	<div :class="TOOLTIP_MANIFEST.styles.triggerWrapper" ref="triggerRef">
+	<div
+		ref="triggerRef"
+		:class="TOOLTIP_MANIFEST.styles.triggerWrapper"
+		@mouseenter="onPointerEnter"
+		@mouseleave="onPointerLeave"
+		@focusin="onFocusIn"
+		@focusout="onFocusOut"
+		@click="onClick"
+	>
 		<slot />
 		<Teleport to="body">
 			<div
@@ -10,6 +18,9 @@
 				:role="role"
 				:class="tooltipClasses"
 				:style="tooltipStyle"
+				@mouseenter="onPointerEnter"
+				@mouseleave="onPointerLeave"
+				@click.stop
 			>
 				{{ content }}
 				<slot name="content" />
@@ -22,12 +33,12 @@
 <script setup lang="ts">
 import {
 	TOOLTIP_MANIFEST,
-	generateComponentId,
 	generateDataTestId,
 	mergeTwClasses,
 	type BoTooltipProps,
 } from '@workspace/bamboo-core';
-import { computed, nextTick, onMounted, onUnmounted, ref, useTemplateRef, watch } from 'vue';
+import { computed, nextTick, onMounted, onUnmounted, ref, useId, useTemplateRef, watch } from 'vue';
+import { getFloatingPosition } from '../../composables/internal/floating';
 
 const props = withDefaults(defineProps<BoTooltipProps>(), {
 	...TOOLTIP_MANIFEST.defaults,
@@ -38,21 +49,14 @@ const emit = defineEmits<{
 	(event: 'hide'): void;
 }>();
 
-// Template refs
 const triggerRef = useTemplateRef<HTMLElement>('triggerRef');
 const tooltipRef = useTemplateRef<HTMLElement>('tooltipRef');
 
-// State
 const isVisible = ref(false);
-const tooltipStyle = ref<Record<string, string | number>>({});
-
-// Computed
-const id = computed(() => {
-	return props.id ?? generateComponentId('tooltip');
-});
-const dataTestId = computed(() => {
-	return props.dataTestId ?? generateDataTestId('BoTooltip');
-});
+const tooltipStyle = ref<Record<string, string>>({});
+const uid = useId();
+const id = computed(() => props.id ?? `tooltip-${uid}`);
+const dataTestId = computed(() => props.dataTestId ?? generateDataTestId('BoTooltip'));
 
 const tooltipClasses = computed(() => {
 	return mergeTwClasses(
@@ -68,253 +72,174 @@ const arrowClasses = computed(() => {
 	);
 });
 
-// Timers
-let showTimer: ReturnType<typeof setTimeout> | null = null;
-let hideTimer: ReturnType<typeof setTimeout> | null = null;
+let showTimer: ReturnType<typeof setTimeout> | undefined;
+let hideTimer: ReturnType<typeof setTimeout> | undefined;
+/** The element that the tooltip describes while it's visible. */
+let described: HTMLElement | undefined;
 
-// Methods
-const clearTimers = () => {
-	if (showTimer) {
-		clearTimeout(showTimer);
-		showTimer = null;
-	}
-	if (hideTimer) {
-		clearTimeout(hideTimer);
-		hideTimer = null;
-	}
-};
-
-function getTriggerElement(): HTMLElement | undefined {
-	const root = triggerRef.value;
-	if (!root) {
-		return undefined;
-	}
-
-	if (root.matches('button, a, input, select, textarea, [tabindex]')) {
-		return root;
-	}
-
-	return (
-		root.querySelector<HTMLElement>('button, a, input, select, textarea, [tabindex]') ?? undefined
-	);
+function clearTimers(): void {
+	clearTimeout(showTimer);
+	clearTimeout(hideTimer);
 }
 
-function setTriggerDescription(visible: boolean): void {
-	const trigger = getTriggerElement();
-	if (!trigger) {
+/** Adds the tooltip id to the description of the trigger, and keeps ids that are already there. */
+function addDescription(): void {
+	described =
+		triggerRef.value?.querySelector<HTMLElement>(
+			'button, a, input, select, textarea, [tabindex]',
+		) ?? undefined;
+	const ids = described?.getAttribute('aria-describedby')?.split(/\s+/).filter(Boolean) ?? [];
+	described?.setAttribute('aria-describedby', [...new Set([...ids, id.value])].join(' '));
+}
+
+function removeDescription(): void {
+	const ids = described?.getAttribute('aria-describedby')?.split(/\s+/) ?? [];
+	const rest = ids.filter((value) => value && value !== id.value);
+	if (rest.length) {
+		described?.setAttribute('aria-describedby', rest.join(' '));
+	} else {
+		described?.removeAttribute('aria-describedby');
+	}
+	described = undefined;
+}
+
+function updatePosition(): void {
+	if (!triggerRef.value || !tooltipRef.value) {
 		return;
 	}
-
-	if (visible) {
-		trigger.setAttribute('aria-describedby', id.value);
-	} else trigger.removeAttribute('aria-describedby');
+	const point = getFloatingPosition(
+		triggerRef.value.getBoundingClientRect(),
+		tooltipRef.value,
+		props.placement!,
+		props.offset!,
+	);
+	tooltipStyle.value = { top: `${point.top}px`, left: `${point.left}px` };
 }
 
-const show = () => {
+function show(): void {
 	if (props.disabled) {
 		return;
 	}
-
 	clearTimers();
+	if (isVisible.value) {
+		return;
+	}
 	showTimer = setTimeout(() => {
 		isVisible.value = true;
-		setTriggerDescription(true);
-		nextTick(() => {
+		addDescription();
+		void nextTick(() => {
 			updatePosition();
 			emit('show');
 		});
 	}, props.showDelay);
-};
+}
 
-const hide = () => {
+function hideNow(): void {
 	clearTimers();
-	hideTimer = setTimeout(() => {
-		isVisible.value = false;
-		setTriggerDescription(false);
-		emit('hide');
-	}, props.hideDelay);
-};
-
-const updatePosition = () => {
-	if (!triggerRef.value || !tooltipRef.value) {
+	if (!isVisible.value) {
 		return;
 	}
+	isVisible.value = false;
+	removeDescription();
+	emit('hide');
+}
 
-	const triggerRect = triggerRef.value.getBoundingClientRect();
-	const tooltipRect = tooltipRef.value.getBoundingClientRect();
-	const offset = props.offset!;
+function hide(): void {
+	clearTimers();
+	hideTimer = setTimeout(hideNow, props.hideDelay);
+}
 
-	let top = 0;
-	let left = 0;
-
-	switch (props.placement) {
-		case 'top':
-			top = triggerRect.top - tooltipRect.height - offset;
-			left = triggerRect.left + (triggerRect.width - tooltipRect.width) / 2;
-			break;
-		case 'top-start':
-			top = triggerRect.top - tooltipRect.height - offset;
-			left = triggerRect.left;
-			break;
-		case 'top-end':
-			top = triggerRect.top - tooltipRect.height - offset;
-			left = triggerRect.right - tooltipRect.width;
-			break;
-		case 'bottom':
-			top = triggerRect.bottom + offset;
-			left = triggerRect.left + (triggerRect.width - tooltipRect.width) / 2;
-			break;
-		case 'bottom-start':
-			top = triggerRect.bottom + offset;
-			left = triggerRect.left;
-			break;
-		case 'bottom-end':
-			top = triggerRect.bottom + offset;
-			left = triggerRect.right - tooltipRect.width;
-			break;
-		case 'left':
-			top = triggerRect.top + (triggerRect.height - tooltipRect.height) / 2;
-			left = triggerRect.left - tooltipRect.width - offset;
-			break;
-		case 'left-start':
-			top = triggerRect.top;
-			left = triggerRect.left - tooltipRect.width - offset;
-			break;
-		case 'left-end':
-			top = triggerRect.bottom - tooltipRect.height;
-			left = triggerRect.left - tooltipRect.width - offset;
-			break;
-		case 'right':
-			top = triggerRect.top + (triggerRect.height - tooltipRect.height) / 2;
-			left = triggerRect.right + offset;
-			break;
-		case 'right-start':
-			top = triggerRect.top;
-			left = triggerRect.right + offset;
-			break;
-		case 'right-end':
-			top = triggerRect.bottom - tooltipRect.height;
-			left = triggerRect.right + offset;
-			break;
-	}
-
-	// Keep tooltip within viewport
-	const viewportWidth = window.innerWidth;
-	const viewportHeight = window.innerHeight;
-
-	if (left < 0) {
-		left = 8;
-	}
-	if (left + tooltipRect.width > viewportWidth) {
-		left = viewportWidth - tooltipRect.width - 8;
-	}
-	if (top < 0) {
-		top = 8;
-	}
-	if (top + tooltipRect.height > viewportHeight) {
-		top = viewportHeight - tooltipRect.height - 8;
-	}
-
-	tooltipStyle.value = {
-		position: 'fixed',
-		top: `${top}px`,
-		left: `${left}px`,
-	};
-};
-
-// Event handlers
-const handleMouseEnter = () => {
+function onPointerEnter(): void {
 	if (props.trigger === 'hover') {
 		show();
 	}
-};
+}
 
-const handleMouseLeave = () => {
+function onPointerLeave(): void {
 	if (props.trigger === 'hover') {
 		hide();
 	}
-};
+}
 
-const handleFocusIn = () => {
-	if (props.trigger === 'focus') {
+function onFocusIn(): void {
+	if (props.trigger === 'hover' || props.trigger === 'focus') {
 		show();
 	}
-};
+}
 
-const handleFocusOut = (event: FocusEvent) => {
+function onFocusOut(event: FocusEvent): void {
 	if (triggerRef.value?.contains(event.relatedTarget as Node | null)) {
 		return;
 	}
-	if (props.trigger === 'focus') {
+	if (props.trigger === 'hover' || props.trigger === 'focus') {
 		hide();
 	}
-};
+}
 
-const handleClick = () => {
-	if (props.trigger === 'click') {
-		if (isVisible.value) {
-			hide();
-		} else show();
-	}
-};
-
-// Watch for manual visibility changes
-const handleVisibilityChange = () => {
-	if (typeof window === 'undefined') {
+function onClick(): void {
+	if (props.trigger !== 'click') {
 		return;
 	}
-	if (props.trigger === 'manual') {
-		if (props.visible) {
+	if (isVisible.value) {
+		hide();
+	} else {
+		show();
+	}
+}
+
+function onDocumentKeydown(event: KeyboardEvent): void {
+	if (event.key === 'Escape' && props.trigger !== 'manual') {
+		hideNow();
+	}
+}
+
+function removeListeners(): void {
+	document.removeEventListener('keydown', onDocumentKeydown);
+	window.removeEventListener('resize', updatePosition);
+	window.removeEventListener('scroll', updatePosition, true);
+}
+
+watch(isVisible, (visible) => {
+	if (visible) {
+		document.addEventListener('keydown', onDocumentKeydown);
+		window.addEventListener('resize', updatePosition);
+		window.addEventListener('scroll', updatePosition, true);
+	} else {
+		removeListeners();
+	}
+});
+watch(
+	() => props.visible,
+	(visible) => {
+		if (props.trigger !== 'manual') {
+			return;
+		}
+		if (visible) {
 			show();
-		} else hide();
-	}
-};
+		} else {
+			hide();
+		}
+	},
+);
+watch(
+	() => props.disabled,
+	(disabled) => {
+		if (disabled) {
+			hideNow();
+		}
+	},
+);
 
-// Lifecycle
 onMounted(() => {
-	if (!triggerRef.value) {
-		return;
-	}
-
-	const trigger = triggerRef.value;
-
-	if (props.trigger === 'hover') {
-		trigger.addEventListener('mouseenter', handleMouseEnter);
-		trigger.addEventListener('mouseleave', handleMouseLeave);
-	}
-
-	if (props.trigger === 'focus') {
-		trigger.addEventListener('focusin', handleFocusIn);
-		trigger.addEventListener('focusout', handleFocusOut);
-	}
-
-	if (props.trigger === 'click') {
-		trigger.addEventListener('click', handleClick);
-	}
-
-	// Handle manual visibility
 	if (props.trigger === 'manual' && props.visible) {
 		show();
 	}
 });
-
 onUnmounted(() => {
 	clearTimers();
-
-	if (!triggerRef.value) {
-		return;
-	}
-
-	const trigger = triggerRef.value;
-	trigger.removeEventListener('mouseenter', handleMouseEnter);
-	trigger.removeEventListener('mouseleave', handleMouseLeave);
-	trigger.removeEventListener('focusin', handleFocusIn);
-	trigger.removeEventListener('focusout', handleFocusOut);
-	trigger.removeEventListener('click', handleClick);
+	removeDescription();
+	removeListeners();
 });
-
-// Watch for prop changes
-watch(() => props.visible, handleVisibilityChange, { immediate: true });
 </script>
 
 <style>

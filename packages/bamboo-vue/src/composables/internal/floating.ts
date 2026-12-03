@@ -1,0 +1,78 @@
+import type { BoPopoverPlacement } from '@workspace/bamboo-core';
+
+/** The distance in pixels that floating content keeps from the edges of the viewport. */
+const VIEWPORT_PADDING = 8;
+
+/** A point in viewport coordinates. */
+export interface FloatingPoint {
+	top: number;
+	left: number;
+}
+
+/**
+ * Returns the layout size of an element. A running scale animation doesn't change it.
+ *
+ * @param element - The element to measure.
+ */
+export function getLayoutSize(element: HTMLElement): { width: number; height: number } {
+	const rect = element.getBoundingClientRect();
+	return {
+		width: element.offsetWidth || rect.width,
+		height: element.offsetHeight || rect.height,
+	};
+}
+
+/**
+ * Moves a point so that content of the given size stays inside the viewport.
+ *
+ * @param point - The preferred top-left corner of the content.
+ * @param size - The size of the content.
+ */
+export function clampToViewport(
+	point: FloatingPoint,
+	size: { width: number; height: number },
+): FloatingPoint {
+	const maxTop = Math.max(VIEWPORT_PADDING, window.innerHeight - size.height - VIEWPORT_PADDING);
+	const maxLeft = Math.max(VIEWPORT_PADDING, window.innerWidth - size.width - VIEWPORT_PADDING);
+	return {
+		top: Math.min(Math.max(VIEWPORT_PADDING, point.top), maxTop),
+		left: Math.min(Math.max(VIEWPORT_PADDING, point.left), maxLeft),
+	};
+}
+
+/**
+ * Returns where floating content goes next to its trigger, in viewport coordinates.
+ *
+ * @param trigger - The box of the trigger.
+ * @param element - The floating content.
+ * @param placement - The side and the alignment relative to the trigger.
+ * @param offset - The gap in pixels between the trigger and the content.
+ */
+export function getFloatingPosition(
+	trigger: DOMRect,
+	element: HTMLElement,
+	placement: BoPopoverPlacement,
+	offset: number,
+): FloatingPoint {
+	const content = getLayoutSize(element);
+	const [side, alignment] = placement.split('-') as [
+		'top' | 'bottom' | 'left' | 'right',
+		'start' | 'end' | undefined,
+	];
+	let top = trigger.top + (trigger.height - content.height) / 2;
+	let left = trigger.left + (trigger.width - content.width) / 2;
+
+	if (side === 'top' || side === 'bottom') {
+		top = side === 'top' ? trigger.top - content.height - offset : trigger.bottom + offset;
+		if (alignment) {
+			left = alignment === 'start' ? trigger.left : trigger.right - content.width;
+		}
+	} else {
+		left = side === 'left' ? trigger.left - content.width - offset : trigger.right + offset;
+		if (alignment) {
+			top = alignment === 'start' ? trigger.top : trigger.bottom - content.height;
+		}
+	}
+
+	return clampToViewport({ top, left }, content);
+}

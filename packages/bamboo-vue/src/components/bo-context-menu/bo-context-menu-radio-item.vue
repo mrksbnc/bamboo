@@ -4,6 +4,7 @@
 		:data-testid="dataTestId"
 		type="button"
 		role="menuitemradio"
+		tabindex="-1"
 		:disabled="disabled"
 		:aria-checked="isSelected ? 'true' : 'false'"
 		:class="itemClasses"

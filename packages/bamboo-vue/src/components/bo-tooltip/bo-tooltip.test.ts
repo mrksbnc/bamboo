@@ -67,4 +67,43 @@ describe('BoTooltip', () => {
 		wrapper.unmount();
 		vi.useRealTimers();
 	});
+
+	it('shows on focus, keeps other descriptions, and hides on Escape', async () => {
+		vi.useFakeTimers();
+		const w = mount(BoTooltip, {
+			attachTo: document.body,
+			props: { content: 'Helpful', showDelay: 0, hideDelay: 0 },
+			slots: { default: '<button aria-describedby="hint">Help</button>' },
+		});
+		const button = w.get('button');
+		await button.trigger('focusin');
+		vi.runAllTimers();
+		await w.vm.$nextTick();
+		const tip = document.body.querySelector('[role="tooltip"]')!;
+		expect(button.attributes('aria-describedby')).toBe(`hint ${tip.id}`);
+		document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+		await w.vm.$nextTick();
+		expect(document.body.querySelector('[role="tooltip"]')).toBeNull();
+		expect(button.attributes('aria-describedby')).toBe('hint');
+		vi.useRealTimers();
+		w.unmount();
+	});
+
+	it('stays open while the pointer is over the tooltip', async () => {
+		vi.useFakeTimers();
+		const w = mount(BoTooltip, {
+			props: { content: 'Helpful', showDelay: 0, hideDelay: 100 },
+			slots: { default: '<button>Help</button>' },
+		});
+		await w.find('div').trigger('mouseenter');
+		vi.runAllTimers();
+		await w.vm.$nextTick();
+		await w.find('div').trigger('mouseleave');
+		document.body.querySelector('[role="tooltip"]')!.dispatchEvent(new MouseEvent('mouseenter'));
+		vi.runAllTimers();
+		await w.vm.$nextTick();
+		expect(document.body.querySelector('[role="tooltip"]')).not.toBeNull();
+		vi.useRealTimers();
+		w.unmount();
+	});
 });

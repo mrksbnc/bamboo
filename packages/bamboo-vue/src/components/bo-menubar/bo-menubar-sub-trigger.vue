@@ -6,6 +6,7 @@
 			:data-testid="dataTestId"
 			type="button"
 			role="menuitem"
+			tabindex="-1"
 			:disabled="disabled"
 			:aria-haspopup="'menu'"
 			:aria-expanded="model ? 'true' : 'false'"
@@ -16,6 +17,12 @@
 			@keydown="onKeydown"
 		>
 			<slot name="trigger">{{ value }}</slot>
+			<bo-icon
+				icon="chevron_right"
+				size="sm"
+				aria-hidden="true"
+				:class="MENUBAR_MANIFEST.styles.subTriggerIcon"
+			/>
 		</button>
 		<Transition name="bo-menubar">
 			<div
@@ -24,6 +31,7 @@
 				:data-state="model ? 'open' : 'closed'"
 				:class="MENUBAR_MANIFEST.styles.subContent"
 				role="menu"
+				:aria-labelledby="id"
 				@keydown="onContentKeydown"
 			>
 				<slot />
@@ -37,6 +45,8 @@ import type { BoMenubarItemProps } from '@workspace/bamboo-core';
 import { MENUBAR_MANIFEST } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId } from '@workspace/bamboo-core';
 import { computed, nextTick, useTemplateRef } from 'vue';
+import { getMenuItems, moveMenuFocus } from '../../composables/internal/menu';
+import { BoIcon } from '../bo-icon';
 
 const props = withDefaults(defineProps<BoMenubarItemProps>(), {
 	id: () => generateComponentId('menubar-sub-trigger'),
@@ -51,15 +61,11 @@ function onKeydown(event: KeyboardEvent): void {
 	if (props.disabled) {
 		return;
 	}
-	if (event.key === 'Enter' || event.key === ' ') {
-		event.preventDefault();
-		event.stopPropagation();
-		toggle();
-	} else if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
+	if (event.key === 'Enter' || event.key === ' ' || event.key === 'ArrowRight') {
 		event.preventDefault();
 		event.stopPropagation();
 		openAndFocus();
-	} else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft' || event.key === 'Escape') {
+	} else if (model.value && (event.key === 'ArrowLeft' || event.key === 'Escape')) {
 		event.preventDefault();
 		event.stopPropagation();
 		closeAndFocus();
@@ -95,39 +101,12 @@ function onContentKeydown(event: KeyboardEvent): void {
 		closeAndFocus();
 		return;
 	}
-	if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
-		return;
+	if (moveMenuFocus(event, event.currentTarget as HTMLElement)) {
+		event.stopPropagation();
 	}
-	event.preventDefault();
-	event.stopPropagation();
-	const items = menuItems(event.currentTarget as HTMLElement);
-	if (!items.length) {
-		return;
-	}
-	const current = items.indexOf(
-		(event.target as HTMLElement).closest('[role="menuitem"]') as HTMLElement,
-	);
-	const next =
-		event.key === 'Home'
-			? 0
-			: event.key === 'End'
-				? items.length - 1
-				: (current + (event.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
-	items[next]?.focus();
-}
-
-function menuItems(container: HTMLElement): HTMLElement[] {
-	return Array.from(container.querySelectorAll<HTMLElement>('[role="menuitem"]')).filter(
-		(item) =>
-			item.closest('[role="menu"]') === container &&
-			!item.hasAttribute('disabled') &&
-			item.getAttribute('aria-disabled') !== 'true',
-	);
 }
 
 function focusMenuItem(index: number): void {
-	const content = document.getElementById(contentId.value);
-	const item = content ? menuItems(content)[index] : undefined;
-	item?.focus();
+	getMenuItems(document.getElementById(contentId.value))[index]?.focus();
 }
 </script>

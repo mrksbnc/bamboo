@@ -1,5 +1,6 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
+import { nextTick } from 'vue';
 import { BoIcon } from '../bo-icon';
 import BoMenubarItem from './bo-menubar-item.vue';
 import BoMenubarLabel from './bo-menubar-label.vue';
@@ -112,6 +113,69 @@ describe('BoMenubar', () => {
 		await submenu.trigger('keydown', { key: 'ArrowLeft' });
 		expect(trigger.attributes('aria-expanded')).toBe('false');
 		expect(document.activeElement).toBe(trigger.element);
+		wrapper.unmount();
+	});
+
+	function mountMenus() {
+		return mount(BoMenubar, {
+			attachTo: document.body,
+			global: { components: { BoMenubarTrigger, BoMenubarItem, BoMenubarSubTrigger } },
+			slots: {
+				default:
+					'<bo-menubar-trigger id="file" label="File"><bo-menubar-item value="New" /><bo-menubar-sub-trigger id="share" value="Share"><bo-menubar-item value="Mail" /></bo-menubar-sub-trigger><bo-menubar-item value="Quit" /></bo-menubar-trigger><bo-menubar-trigger id="off" label="Off" disabled /><bo-menubar-trigger id="edit" label="Edit"><bo-menubar-item value="Undo" /></bo-menubar-trigger>',
+			},
+		});
+	}
+
+	it('has one tab stop, which follows focus', async () => {
+		const wrapper = mountMenus();
+		await nextTick();
+		const tabindex = (id: string) => wrapper.get(`#${id}`).attributes('tabindex');
+		expect([tabindex('file'), tabindex('edit')]).toEqual(['0', '-1']);
+		await wrapper.get('#file').trigger('keydown', { key: 'ArrowRight' });
+		expect(document.activeElement?.id).toBe('edit');
+		expect([tabindex('file'), tabindex('edit')]).toEqual(['-1', '0']);
+		wrapper.unmount();
+	});
+
+	it('moves between menus and through a submenu with the arrow keys', async () => {
+		const wrapper = mountMenus();
+		await nextTick();
+		await wrapper.get('#file').trigger('keydown', { key: 'ArrowDown' });
+		await nextTick();
+		expect(document.activeElement?.textContent).toContain('New');
+		const press = async (key: string) => {
+			document.activeElement?.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+			// Vue ignores an event that fires in the millisecond in which its handler was attached.
+			await new Promise((resolve) => setTimeout(resolve, 5));
+		};
+		await press('ArrowDown');
+		expect(document.activeElement?.id).toBe('share');
+		await press('ArrowDown');
+		expect(document.activeElement?.textContent).toContain('Quit');
+		await press('ArrowUp');
+		await press('ArrowRight');
+		expect(document.activeElement?.textContent).toContain('Mail');
+		await press('ArrowLeft');
+		expect(document.activeElement?.id).toBe('share');
+		await press('ArrowDown');
+		await press('ArrowRight');
+		expect(wrapper.get('#edit').attributes('aria-expanded')).toBe('true');
+		expect(document.activeElement?.textContent).toContain('Undo');
+		wrapper.unmount();
+	});
+
+	it('switches the open menu on hover and closes it on Tab', async () => {
+		const wrapper = mountMenus();
+		await nextTick();
+		await wrapper.get('#edit').trigger('mouseenter');
+		expect(wrapper.get('#edit').attributes('aria-expanded')).toBe('false');
+		await wrapper.get('#file').trigger('click');
+		await wrapper.get('#edit').trigger('mouseenter');
+		expect(wrapper.get('#file').attributes('aria-expanded')).toBe('false');
+		expect(wrapper.get('#edit').attributes('aria-expanded')).toBe('true');
+		await wrapper.get('#edit').trigger('keydown', { key: 'Tab' });
+		expect(wrapper.get('#edit').attributes('aria-expanded')).toBe('false');
 		wrapper.unmount();
 	});
 });

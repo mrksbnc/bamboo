@@ -74,4 +74,49 @@ describe('BoPopover', () => {
 		wrapper.unmount();
 		Object.defineProperty(window, 'scrollY', { configurable: true, value: 0 });
 	});
+
+	function mountPopover(props = {}) {
+		return mount(BoPopover, {
+			attachTo: document.body,
+			props,
+			slots: {
+				default: {
+					components: { BoPopoverTrigger, BoPopoverContent },
+					template:
+						'<BoPopoverTrigger id="opener">Open</BoPopoverTrigger><BoPopoverContent data-extra="yes"><input id="first" /></BoPopoverContent>',
+				},
+			},
+		});
+	}
+
+	it('moves focus into the content, names it, and returns focus on Escape', async () => {
+		const wrapper = mountPopover();
+		await wrapper.get('button').trigger('click');
+		await nextTick();
+		await nextTick();
+		const content = document.body.querySelector<HTMLElement>('[data-slot="popover-content"]')!;
+		expect(document.activeElement?.id).toBe('first');
+		expect(content.getAttribute('aria-labelledby')).toBe('opener');
+		expect(content.dataset.extra).toBe('yes');
+		document.activeElement?.dispatchEvent(
+			new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
+		);
+		await nextTick();
+		expect(document.activeElement?.id).toBe('opener');
+		expect(wrapper.emitted('update:open')?.at(-1)).toEqual([false]);
+		wrapper.unmount();
+	});
+
+	it('stays open on Escape when closeOnEscape is false', async () => {
+		const wrapper = mountPopover({ closeOnEscape: false });
+		await wrapper.get('button').trigger('click');
+		await nextTick();
+		await nextTick();
+		document.activeElement?.dispatchEvent(
+			new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
+		);
+		await nextTick();
+		expect(wrapper.emitted('update:open')?.at(-1)).toEqual([true]);
+		wrapper.unmount();
+	});
 });

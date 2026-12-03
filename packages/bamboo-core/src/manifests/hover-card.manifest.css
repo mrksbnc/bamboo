@@ -8,24 +8,7 @@
 	.bo-hover-card-content[data-state='open'] {
 		@apply animate-in fade-in-0 zoom-in-95;
 	}
-	.bo-hover-card-content--top,
-	.bo-hover-card-content--top-start,
-	.bo-hover-card-content--top-end {
-		@apply mb-2;
-	}
-	.bo-hover-card-content--bottom,
-	.bo-hover-card-content--bottom-start,
-	.bo-hover-card-content--bottom-end {
-		@apply mt-2;
-	}
-	.bo-hover-card-content--left,
-	.bo-hover-card-content--left-start,
-	.bo-hover-card-content--left-end {
-		@apply me-2;
-	}
-	.bo-hover-card-content--right,
-	.bo-hover-card-content--right-start,
-	.bo-hover-card-content--right-end {
-		@apply ms-2;
+	.bo-hover-card-content[data-state='closed'] {
+		@apply animate-out fade-out-0 zoom-out-95;
 	}
 }

@@ -32,6 +32,7 @@ export interface BoMenubarStyleManifest {
 	readonly separator: 'bo-menubar__separator';
 	readonly label: 'bo-menubar__label';
 	readonly subTrigger: 'bo-menubar__sub-trigger';
+	readonly subTriggerIcon: 'bo-menubar__sub-trigger-icon';
 	readonly subContent: 'bo-menubar__sub-content';
 }
 

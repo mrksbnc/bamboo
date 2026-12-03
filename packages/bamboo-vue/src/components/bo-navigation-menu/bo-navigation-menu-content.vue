@@ -1,10 +1,5 @@
 <template>
-	<div
-		:id="id"
-		:data-testid="dataTestId"
-		:class="NAVIGATION_MENU_MANIFEST.styles.content"
-		role="menu"
-	>
+	<div :id="id" :data-testid="dataTestId" :class="NAVIGATION_MENU_MANIFEST.styles.content">
 		<slot />
 	</div>
 </template>

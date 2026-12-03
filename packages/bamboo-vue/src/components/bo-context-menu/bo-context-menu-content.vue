@@ -1,12 +1,13 @@
 <template>
 	<Teleport to="body">
-		<Transition name="bo-context-menu">
+		<Transition name="bo-context-menu" @before-leave="markClosed">
 			<div
 				v-if="context.open.value"
+				v-bind="$attrs"
 				:id="id"
 				:data-testid="dataTestId"
 				:role="role"
-				:data-state="'open'"
+				data-state="open"
 				:class="CONTEXT_MENU_MANIFEST.styles.content"
 				:style="contentStyle"
 				ref="contentRef"
@@ -26,10 +27,13 @@ import {
 	generateDataTestId,
 	type BoContextMenuProps,
 } from '@workspace/bamboo-core';
-import { computed, inject, nextTick, useTemplateRef, watch } from 'vue';
+import { inject, nextTick, ref, useTemplateRef, watch } from 'vue';
+import { clampToViewport, getLayoutSize } from '../../composables/internal/floating';
+import { moveMenuFocus } from '../../composables/internal/menu';
 import { contextMenuContextKey } from './keys';
 
-const props = withDefaults(defineProps<BoContextMenuProps>(), {
+defineOptions({ inheritAttrs: false });
+withDefaults(defineProps<BoContextMenuProps>(), {
 	id: () => generateComponentId('context-menu-content'),
 	dataTestId: () => generateDataTestId('context-menu-content'),
 	role: () => CONTEXT_MENU_MANIFEST.defaults.role,
@@ -41,46 +45,51 @@ if (!context) {
 const menuContext = context;
 
 const contentRef = useTemplateRef<HTMLElement>('contentRef');
-const contentStyle = computed(() => {
-	return {
-		left: `${menuContext.position.value.x}px`,
-		top: `${menuContext.position.value.y}px`,
-	};
-});
+const contentStyle = ref<Record<string, string>>({});
 
 function onKeydown(event: KeyboardEvent): void {
-	if (event.key === 'Escape') {
+	// Tab leaves neither the menu nor its items, as in a native context menu.
+	if (event.key === 'Tab') {
 		event.preventDefault();
-		menuContext.close();
 		return;
 	}
-	const items = [
-		...(contentRef.value?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? []),
-	].filter((item) => !item.hasAttribute('disabled'));
-	if (!items.length || !['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
-		return;
-	}
-	event.preventDefault();
-	const active = document.activeElement;
-	const current = items.indexOf(active as HTMLElement);
-	const next =
-		event.key === 'Home'
-			? 0
-			: event.key === 'End'
-				? items.length - 1
-				: event.key === 'ArrowDown'
-					? (current + 1) % items.length
-					: (current - 1 + items.length) % items.length;
-	items[next]?.focus();
+	moveMenuFocus(event, contentRef.value);
 }
+
+function updatePosition(): void {
+	const { x, y } = menuContext.position.value;
+	if (!contentRef.value) {
+		return;
+	}
+	const point = clampToViewport({ top: y, left: x }, getLayoutSize(contentRef.value));
+	contentStyle.value = { top: `${point.top}px`, left: `${point.left}px` };
+}
+
+function markClosed(element: Element): void {
+	(element as HTMLElement).dataset['state'] = 'closed';
+}
+
+let previousFocus: HTMLElement | null = null;
 
 watch(
 	() => menuContext.open.value,
 	(isOpen) => {
 		if (isOpen) {
-			nextTick(() => contentRef.value?.focus());
+			previousFocus = document.activeElement as HTMLElement | null;
+			void nextTick(() => contentRef.value?.focus({ preventScroll: true }));
+		} else if (contentRef.value?.contains(document.activeElement)) {
+			previousFocus?.focus({ preventScroll: true });
 		}
 	},
+);
+watch(
+	[() => menuContext.open.value, () => menuContext.position.value],
+	([isOpen]) => {
+		if (isOpen) {
+			void nextTick(updatePosition);
+		}
+	},
+	{ immediate: true },
 );
 watch(
 	contentRef,

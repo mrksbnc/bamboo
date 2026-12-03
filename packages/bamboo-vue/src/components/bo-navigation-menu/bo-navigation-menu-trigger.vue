@@ -6,18 +6,17 @@
 			type="button"
 			:data-slot="'navigation-menu-trigger'"
 			:disabled="disabled"
-			:aria-haspopup="'menu'"
 			:aria-expanded="isOpen ? 'true' : 'false'"
+			:aria-controls="isOpen ? panelId : undefined"
 			:data-state="isOpen ? 'open' : 'closed'"
 			:class="NAVIGATION_MENU_MANIFEST.styles.trigger"
 			@click="toggle"
 			@keydown.arrow-down.prevent="open"
-			@keydown.escape="close"
 		>
 			{{ label }}
 			<bo-icon icon="chevron_down" size="sm" aria-hidden="true" :class="iconClasses" />
 		</button>
-		<div v-if="isOpen" :class="NAVIGATION_MENU_MANIFEST.styles.content" role="menu">
+		<div v-if="isOpen" :id="panelId" :class="NAVIGATION_MENU_MANIFEST.styles.panel">
 			<slot />
 		</div>
 	</li>
@@ -41,6 +40,7 @@ const props = withDefaults(defineProps<BoNavigationMenuTriggerProps>(), {
 });
 const context = inject(navigationMenuContextKey, defaultNavigationMenuContext);
 const itemId = useId();
+const panelId = `${itemId}-panel`;
 const isOpen = computed(() => context.activeId.value === itemId);
 const iconClasses = computed(() => (isOpen.value ? 'rotate-180' : ''));
 provide(navigationMenuTriggerKey, { id: itemId });
@@ -48,9 +48,6 @@ function open(): void {
 	if (!props.disabled) {
 		context.open(itemId);
 	}
-}
-function close(): void {
-	context.close();
 }
 function toggle(): void {
 	if (!props.disabled) {

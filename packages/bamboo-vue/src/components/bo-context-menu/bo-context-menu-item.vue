@@ -4,6 +4,7 @@
 		:data-testid="dataTestId"
 		type="button"
 		role="menuitem"
+		tabindex="-1"
 		:disabled="disabled"
 		:data-disabled="disabled ? '' : undefined"
 		:data-inset="inset ? '' : undefined"

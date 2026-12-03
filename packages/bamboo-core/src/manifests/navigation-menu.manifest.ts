@@ -9,9 +9,7 @@ export const NAVIGATION_MENU_MANIFEST = {
 		link: 'bo-navigation-menu__link',
 		trigger: 'bo-navigation-menu__trigger',
 		content: 'bo-navigation-menu__content',
-		viewport: 'bo-navigation-menu__viewport',
-		indicator: 'bo-navigation-menu__indicator',
-		indicatorInner: 'bo-navigation-menu__indicator-inner',
+		panel: 'bo-navigation-menu__panel',
 	},
 	defaults: {},
 } as const satisfies NavigationMenuManifest;

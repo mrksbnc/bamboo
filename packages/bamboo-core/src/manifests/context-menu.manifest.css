@@ -11,6 +11,10 @@
 		@apply animate-in fade-in-0 zoom-in-95;
 	}
 
+	.bo-context-menu-content[data-state='closed'] {
+		@apply animate-out fade-out-0 zoom-out-95;
+	}
+
 	/* The focused item is the highlighted one, so the background is the focus indicator. */
 	.bo-context-menu-item {
 		@apply relative flex w-full cursor-default items-center gap-2 rounded-bo-sm px-2 py-1.5 text-start text-sm outline-hidden select-none;

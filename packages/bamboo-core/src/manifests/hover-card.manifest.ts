@@ -22,7 +22,7 @@ export const HOVER_CARD_MANIFEST = {
 	},
 	defaults: {
 		placement: 'bottom',
-		offset: 8,
+		offset: 4,
 		openDelay: 700,
 		closeDelay: 300,
 		role: 'dialog',

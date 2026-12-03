@@ -19,4 +19,31 @@ describe('BoNavigationMenu', () => {
 		await wrapper.find('[data-slot="navigation-menu-trigger"]').trigger('click');
 		expect(wrapper.text()).toContain('Flyout');
 	});
+
+	it('keeps the arrow keys of a panel, and closes on Escape and outside pointers', async () => {
+		const wrapper = mount(BoNavigationMenu, {
+			attachTo: document.body,
+			global: { components: { BoNavigationMenuItem, BoNavigationMenuTrigger, BoIcon } },
+			slots: {
+				default:
+					'<bo-navigation-menu-trigger label="Products"><input /></bo-navigation-menu-trigger><bo-navigation-menu-trigger label="Docs">Docs</bo-navigation-menu-trigger>',
+			},
+		});
+		const trigger = wrapper.get<HTMLElement>('[data-slot="navigation-menu-trigger"]');
+		await trigger.trigger('click');
+		const input = wrapper.get('input');
+		expect(wrapper.find('[role="menu"]').exists()).toBe(false);
+		expect(wrapper.find(`#${trigger.attributes('aria-controls')}`).exists()).toBe(true);
+		input.element.focus();
+		await input.trigger('keydown', { key: 'ArrowRight' });
+		expect(document.activeElement).toBe(input.element);
+		await input.trigger('keydown', { key: 'Escape' });
+		expect(wrapper.find('input').exists()).toBe(false);
+		expect(document.activeElement).toBe(trigger.element);
+		await trigger.trigger('click');
+		document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+		await wrapper.vm.$nextTick();
+		expect(wrapper.find('input').exists()).toBe(false);
+		wrapper.unmount();
+	});
 });

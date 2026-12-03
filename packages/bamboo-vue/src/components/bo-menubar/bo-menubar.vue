@@ -27,7 +27,17 @@
 import type { BoMenubarProps } from '@workspace/bamboo-core';
 import { MENUBAR_MANIFEST } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId } from '@workspace/bamboo-core';
-import { computed, onMounted, onUnmounted, provide, shallowRef, useTemplateRef } from 'vue';
+import {
+	computed,
+	nextTick,
+	onMounted,
+	onUnmounted,
+	provide,
+	ref,
+	shallowRef,
+	useTemplateRef,
+} from 'vue';
+import { getMenuItems } from '../../composables/internal/menu';
 import { menubarContextKey, type MenubarTriggerRegistration } from './keys';
 
 const props = withDefaults(defineProps<BoMenubarProps>(), {
@@ -69,7 +79,56 @@ function closeAll(): void {
 	for (const trigger of registrations.value.values()) trigger.open.value = false;
 }
 
-provide(menubarContextKey, { activeId, register, unregister, openTrigger, closeAll });
+function closeAndFocusTrigger(): void {
+	const trigger = registrations.value.get(activeId.value ?? '')?.element.value;
+	closeAll();
+	trigger?.focus();
+}
+
+/** The triggers that can open a menu, in document order. */
+function enabledTriggers(): HTMLElement[] {
+	return [...(rootRef.value?.querySelectorAll<HTMLElement>('[data-menubar-trigger]') ?? [])].filter(
+		(trigger) => !trigger.hasAttribute('disabled'),
+	);
+}
+
+const requestedTabStop = ref<string | null>(null);
+const tabStopId = computed<string | null>(() => {
+	const enabled = [...registrations.value.values()].filter((trigger) => !trigger.disabled());
+	const requested = enabled.find((trigger) => trigger.id === requestedTabStop.value);
+	return (requested ?? enabled[0])?.id ?? null;
+});
+
+function setTabStop(id: string): void {
+	requestedTabStop.value = id;
+}
+
+function openNext(step: 1 | -1): void {
+	const triggers = enabledTriggers();
+	const current = triggers.findIndex((trigger) => trigger.id === activeId.value);
+	const next = triggers[(current + step + triggers.length) % triggers.length];
+	if (!next) {
+		return;
+	}
+	openTrigger(next.id, true);
+	setTabStop(next.id);
+	void nextTick(() => {
+		const menu = document.getElementById(next.getAttribute('aria-controls') ?? '');
+		(getMenuItems(menu)[0] ?? next).focus();
+	});
+}
+
+provide(menubarContextKey, {
+	activeId,
+	register,
+	unregister,
+	openTrigger,
+	closeAll,
+	closeAndFocusTrigger,
+	tabStopId,
+	setTabStop,
+	openNext,
+});
 
 function onKeydown(event: KeyboardEvent): void {
 	const target = event.target as HTMLElement | null;
@@ -78,9 +137,7 @@ function onKeydown(event: KeyboardEvent): void {
 			return;
 		}
 		event.preventDefault();
-		const trigger = registrations.value.get(activeId.value)?.element.value;
-		closeAll();
-		trigger?.focus();
+		closeAndFocusTrigger();
 		return;
 	}
 
@@ -90,24 +147,24 @@ function onKeydown(event: KeyboardEvent): void {
 	if (!target?.matches('[data-menubar-trigger]')) {
 		return;
 	}
-	const triggers = Array.from(
-		(event.currentTarget as HTMLElement).querySelectorAll<HTMLElement>('[data-menubar-trigger]'),
-	);
-	const enabledTriggers = triggers.filter((trigger) => !trigger.hasAttribute('disabled'));
-	if (!enabledTriggers.length) {
+	const triggers = enabledTriggers();
+	if (!triggers.length) {
 		return;
 	}
 	event.preventDefault();
-	const current = enabledTriggers.indexOf(target);
+	const current = triggers.indexOf(target);
 	const next =
 		event.key === 'Home'
 			? 0
 			: event.key === 'End'
-				? enabledTriggers.length - 1
-				: (current + (event.key === 'ArrowRight' ? 1 : -1) + enabledTriggers.length) %
-					enabledTriggers.length;
+				? triggers.length - 1
+				: (current + (event.key === 'ArrowRight' ? 1 : -1) + triggers.length) % triggers.length;
+	const wasOpen = activeId.value !== null;
 	closeAll();
-	enabledTriggers[next]?.focus();
+	triggers[next]?.focus();
+	if (wasOpen && triggers[next]) {
+		openTrigger(triggers[next].id, true);
+	}
 }
 
 function onPointerdown(event: PointerEvent): void {
