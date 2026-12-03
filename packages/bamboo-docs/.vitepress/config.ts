@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vitepress';
 import { groupIconMdPlugin, groupIconVitePlugin } from 'vitepress-plugin-group-icons';
 /**
@@ -9,12 +9,6 @@ import { en } from './locales/en.js';
  * https://vitepress.dev/reference/site-config
  */
 const base = process.env['VP_BASE'] || '/';
-
-/** Lets demo markup use the `bo-*` token utilities with the in-browser Tailwind build. */
-const bambooTheme = readFileSync(
-	new URL('../../bamboo-vue/src/theme.css', import.meta.url),
-	'utf8',
-).replace(/\/\*[\s\S]*?\*\//, '');
 
 const assetPath = (path: string): string =>
 	`${base.replace(/\/?$/, '/')}${path.replace(/^\//, '')}`;
@@ -28,15 +22,7 @@ export default defineConfig({
 	lastUpdated: true,
 	outDir: '.vitepress/dist',
 	base,
-	head: [
-		['script', { src: 'https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4' }],
-		[
-			'style',
-			{ type: 'text/tailwindcss' },
-			`@custom-variant dark (&:where(.dark, .dark *));\n${bambooTheme}`,
-		],
-		['link', { rel: 'icon', type: 'image/png', href: assetPath('favicon.png') }],
-	],
+	head: [['link', { rel: 'icon', type: 'image/png', href: assetPath('favicon.png') }]],
 	sitemap: {
 		hostname: 'https://mrksbnc.github.io/bamboo/',
 	},
@@ -60,6 +46,6 @@ export default defineConfig({
 		},
 	},
 	vite: {
-		plugins: [groupIconVitePlugin()],
+		plugins: [tailwindcss(), groupIconVitePlugin()],
 	},
 });
