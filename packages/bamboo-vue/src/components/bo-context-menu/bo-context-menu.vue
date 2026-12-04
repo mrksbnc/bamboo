@@ -5,8 +5,8 @@
 <script setup lang="ts">
 import { CONTEXT_MENU_MANIFEST, type BoContextMenuProps } from '@workspace/bamboo-core';
 import { provide, ref } from 'vue';
-import { useDismiss } from '../../composables/internal/use-dismiss';
-import { contextMenuContextKey } from './keys';
+import { contextMenuContextKey } from '#/components/bo-context-menu/keys.js';
+import { useDismiss } from '#/composables/internal/use-dismiss.js';
 
 const props = withDefaults(defineProps<BoContextMenuProps>(), {
 	closeOnOutside: () => CONTEXT_MENU_MANIFEST.defaults.closeOnOutside,
@@ -38,7 +38,7 @@ useDismiss({
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/context-menu.manifest.css';
 @import '@workspace/bamboo-core/manifests/shared.css';
 </style>

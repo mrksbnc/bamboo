@@ -15,7 +15,7 @@
 import type { BoSidebarGroupActionProps } from '@workspace/bamboo-core';
 import { SIDEBAR_MANIFEST } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId } from '@workspace/bamboo-core';
-import { BoIcon } from '../bo-icon';
+import { BoIcon } from '#/components/bo-icon/index.js';
 
 withDefaults(defineProps<BoSidebarGroupActionProps>(), {
 	id: () => generateComponentId('sidebar-group-action'),

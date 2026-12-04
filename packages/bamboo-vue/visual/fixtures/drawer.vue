@@ -18,8 +18,8 @@
 <script setup lang="ts">
 import type { BoDrawerSide } from '@workspace/bamboo-core';
 import { ref } from 'vue';
-import { BoButton, BoDrawer } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoButton, BoDrawer } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const closed = ref(false);
 const sides: BoDrawerSide[] = ['top', 'bottom', 'left', 'right'];

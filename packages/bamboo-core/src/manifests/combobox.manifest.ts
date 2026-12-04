@@ -1,4 +1,4 @@
-import type { ComboboxManifest } from '../definitions/bo-combobox.js';
+import type { ComboboxManifest } from '#/definitions/bo-combobox.js';
 
 export const COMBOBOX_MANIFEST = {
 	meta: { name: 'Combobox', version: '1.0.0' },

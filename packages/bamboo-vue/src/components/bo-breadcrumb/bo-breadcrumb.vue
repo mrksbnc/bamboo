@@ -76,7 +76,7 @@ import {
 	type BoBreadcrumbProps,
 } from '@workspace/bamboo-core';
 import { computed, nextTick, ref, useTemplateRef, watch } from 'vue';
-import { BoIcon } from '../bo-icon';
+import { BoIcon } from '#/components/bo-icon/index.js';
 
 interface BreadcrumbEntry {
 	/** The position of the item, or the position of the first collapsed item. */
@@ -144,6 +144,6 @@ watch(
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/breadcrumb.manifest.css';
 </style>

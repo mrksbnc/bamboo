@@ -1,4 +1,4 @@
-import type { CommandManifest } from '../definitions/bo-command.js';
+import type { CommandManifest } from '#/definitions/bo-command.js';
 
 export const COMMAND_MANIFEST = {
 	meta: { name: 'Command', version: '1.0.0' },

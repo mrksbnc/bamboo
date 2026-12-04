@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils';
 import { describe, it, expect } from 'vitest';
-import BoText from './bo-text.vue';
+import BoText from '#/components/bo-text/bo-text.vue';
 
 describe('BoText', () => {
 	it('renders with default slot', () => {

@@ -1,4 +1,4 @@
-import { VisuallyHiddenManifest } from '../definitions/index.js';
+import { VisuallyHiddenManifest } from '#/definitions/index.js';
 
 export const VISUALLY_HIDDEN_MANIFEST = {
 	meta: { name: 'VisuallyHidden', version: '1.0.0' },

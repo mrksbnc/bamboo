@@ -1,133 +1,133 @@
 // # Accordion
-export { ACCORDION_MANIFEST } from './accordion.manifest';
+export { ACCORDION_MANIFEST } from '#/manifests/accordion.manifest.js';
 
 // # Avatar
-export { AVATAR_MANIFEST } from './avatar.manifest';
+export { AVATAR_MANIFEST } from '#/manifests/avatar.manifest.js';
 
 // # Badge
-export { BADGE_MANIFEST } from './badge.manifest';
+export { BADGE_MANIFEST } from '#/manifests/badge.manifest.js';
 
 // # Button
-export { BUTTON_MANIFEST } from './button.manifest';
+export { BUTTON_MANIFEST } from '#/manifests/button.manifest.js';
 
 // # Button Group
-export { BUTTON_GROUP_MANIFEST } from './button-group.manifest';
+export { BUTTON_GROUP_MANIFEST } from '#/manifests/button-group.manifest.js';
 
-export { ICON_MANIFEST } from './icon.manifest';
+export { ICON_MANIFEST } from '#/manifests/icon.manifest.js';
 
 // # Input
-export { INPUT_MANIFEST } from './input.manifest';
-export { FILE_INPUT_MANIFEST } from './file-input.manifest';
-export { DROPZONE_MANIFEST } from './dropzone.manifest';
+export { INPUT_MANIFEST } from '#/manifests/input.manifest.js';
+export { FILE_INPUT_MANIFEST } from '#/manifests/file-input.manifest.js';
+export { DROPZONE_MANIFEST } from '#/manifests/dropzone.manifest.js';
 
 // # Loading Pulse
-export { LOADING_PULSE_MANIFEST } from './loading-pulse.manifest';
+export { LOADING_PULSE_MANIFEST } from '#/manifests/loading-pulse.manifest.js';
 
 // # Loading Spinner
-export { LOADING_SPINNER_MANIFEST } from './loading-spinner.manifest';
+export { LOADING_SPINNER_MANIFEST } from '#/manifests/loading-spinner.manifest.js';
 
 // # Text
-export { TEXT_MANIFEST } from './text.manifest';
+export { TEXT_MANIFEST } from '#/manifests/text.manifest.js';
 
 // # Textarea
-export { TEXTAREA_MANIFEST } from './textarea.manifest';
+export { TEXTAREA_MANIFEST } from '#/manifests/textarea.manifest.js';
 
 // # Modal
-export { MODAL_MANIFEST } from './modal.manifest';
+export { MODAL_MANIFEST } from '#/manifests/modal.manifest.js';
 
 // # Tooltip
-export { TOOLTIP_MANIFEST } from './tooltip.manifest';
+export { TOOLTIP_MANIFEST } from '#/manifests/tooltip.manifest.js';
 
 // # Aspect Ratio
-export { ASPECT_RATIO_MANIFEST } from './aspect-ratio.manifest';
+export { ASPECT_RATIO_MANIFEST } from '#/manifests/aspect-ratio.manifest.js';
 
 // # Breadcrumb
-export { BREADCRUMB_MANIFEST } from './breadcrumb.manifest';
+export { BREADCRUMB_MANIFEST } from '#/manifests/breadcrumb.manifest.js';
 
 // # Card
-export { CARD_MANIFEST } from './card.manifest';
+export { CARD_MANIFEST } from '#/manifests/card.manifest.js';
 
 // # Empty
-export { EMPTY_MANIFEST } from './empty.manifest';
+export { EMPTY_MANIFEST } from '#/manifests/empty.manifest.js';
 
 // # Pagination
-export { PAGINATION_MANIFEST } from './pagination.manifest';
+export { PAGINATION_MANIFEST } from '#/manifests/pagination.manifest.js';
 
 // # Progress
-export { PROGRESS_MANIFEST } from './progress.manifest';
-export { CHART_MANIFEST } from './chart.manifest';
+export { PROGRESS_MANIFEST } from '#/manifests/progress.manifest.js';
+export { CHART_MANIFEST } from '#/manifests/chart.manifest.js';
 
 // # Separator
-export { SEPARATOR_MANIFEST } from './separator.manifest';
+export { SEPARATOR_MANIFEST } from '#/manifests/separator.manifest.js';
 
 // # Skeleton
-export { SKELETON_MANIFEST } from './skeleton.manifest';
+export { SKELETON_MANIFEST } from '#/manifests/skeleton.manifest.js';
 
 // # Visually Hidden
-export { VISUALLY_HIDDEN_MANIFEST } from './visually-hidden.manifest';
+export { VISUALLY_HIDDEN_MANIFEST } from '#/manifests/visually-hidden.manifest.js';
 
 // # Checkbox
-export { CHECKBOX_MANIFEST } from './checkbox.manifest';
+export { CHECKBOX_MANIFEST } from '#/manifests/checkbox.manifest.js';
 
 // # Radio Group
-export { RADIO_GROUP_MANIFEST } from './radio-group.manifest';
-export { RADIO_GROUP_ITEM_MANIFEST } from './radio-group-item.manifest';
+export { RADIO_GROUP_MANIFEST } from '#/manifests/radio-group.manifest.js';
+export { RADIO_GROUP_ITEM_MANIFEST } from '#/manifests/radio-group-item.manifest.js';
 
 // # Dialog
-export { DIALOG_MANIFEST } from './dialog.manifest';
+export { DIALOG_MANIFEST } from '#/manifests/dialog.manifest.js';
 
 // # Tabs
-export { TABS_MANIFEST } from './tabs.manifest';
+export { TABS_MANIFEST } from '#/manifests/tabs.manifest.js';
 
 // # Toast
-export { TOAST_MANIFEST } from './toast.manifest';
+export { TOAST_MANIFEST } from '#/manifests/toast.manifest.js';
 
-export { CAROUSEL_MANIFEST } from './carousel.manifest';
-export { SLIDER_MANIFEST } from './slider.manifest';
-export { TABLE_MANIFEST } from './table.manifest';
+export { CAROUSEL_MANIFEST } from '#/manifests/carousel.manifest.js';
+export { SLIDER_MANIFEST } from '#/manifests/slider.manifest.js';
+export { TABLE_MANIFEST } from '#/manifests/table.manifest.js';
 
 // # generated component manifests
-export { COLLAPSIBLE_MANIFEST } from './collapsible.manifest';
-export { CONTEXT_MENU_MANIFEST } from './context-menu.manifest';
-export { DRAWER_MANIFEST } from './drawer.manifest';
-export { INPUT_OTP_MANIFEST } from './input-otp.manifest';
-export { MENUBAR_MANIFEST } from './menubar.manifest';
-export { NAVBAR_MANIFEST } from './navbar.manifest';
-export { FORM_MANIFEST, FORM_FIELD_MANIFEST } from './form.manifest';
-export { CALENDAR_MANIFEST } from './calendar.manifest';
+export { COLLAPSIBLE_MANIFEST } from '#/manifests/collapsible.manifest.js';
+export { CONTEXT_MENU_MANIFEST } from '#/manifests/context-menu.manifest.js';
+export { DRAWER_MANIFEST } from '#/manifests/drawer.manifest.js';
+export { INPUT_OTP_MANIFEST } from '#/manifests/input-otp.manifest.js';
+export { MENUBAR_MANIFEST } from '#/manifests/menubar.manifest.js';
+export { NAVBAR_MANIFEST } from '#/manifests/navbar.manifest.js';
+export { FORM_MANIFEST, FORM_FIELD_MANIFEST } from '#/manifests/form.manifest.js';
+export { CALENDAR_MANIFEST } from '#/manifests/calendar.manifest.js';
 export {
 	DATE_PICKER_MANIFEST,
 	RANGE_CALENDAR_MANIFEST,
 	DATE_RANGE_PICKER_MANIFEST,
-} from './date-picker.manifest';
-export { NUMBER_FIELD_MANIFEST } from './number-field.manifest';
-export { POPOVER_MANIFEST } from './popover.manifest';
-export { RESIZABLE_MANIFEST } from './resizable.manifest';
-export { SCROLL_AREA_MANIFEST } from './scroll-area.manifest';
-export { SWITCH_MANIFEST } from './switch.manifest';
-export { TAGS_INPUT_MANIFEST } from './tags-input.manifest';
-export { TOGGLE_GROUP_MANIFEST } from './toggle-group.manifest';
-export { TOGGLE_MANIFEST } from './toggle.manifest';
+} from '#/manifests/date-picker.manifest.js';
+export { NUMBER_FIELD_MANIFEST } from '#/manifests/number-field.manifest.js';
+export { POPOVER_MANIFEST } from '#/manifests/popover.manifest.js';
+export { RESIZABLE_MANIFEST } from '#/manifests/resizable.manifest.js';
+export { SCROLL_AREA_MANIFEST } from '#/manifests/scroll-area.manifest.js';
+export { SWITCH_MANIFEST } from '#/manifests/switch.manifest.js';
+export { TAGS_INPUT_MANIFEST } from '#/manifests/tags-input.manifest.js';
+export { TOGGLE_GROUP_MANIFEST } from '#/manifests/toggle-group.manifest.js';
+export { TOGGLE_MANIFEST } from '#/manifests/toggle.manifest.js';
 
 // # Types
-export type { ComponentManifest } from './types';
+export type { ComponentManifest } from '#/manifests/types.js';
 
-export { DROPDOWN_MANIFEST } from './dropdown.manifest';
-export { ALERT_MANIFEST } from './alert.manifest';
-export { ALERT_DIALOG_MANIFEST } from './alert-dialog.manifest';
-export { HOVER_CARD_MANIFEST } from './hover-card.manifest';
-export { LABEL_MANIFEST } from './label.manifest';
-export { MARKER_MANIFEST } from './marker.manifest';
-export { NAVIGATION_MENU_MANIFEST } from './navigation-menu.manifest';
-export { NATIVE_SELECT_MANIFEST } from './native-select.manifest';
-export { PIN_INPUT_MANIFEST } from './pin-input.manifest';
-export { SELECT_MANIFEST } from './select.manifest';
-export { SHEET_MANIFEST } from './sheet.manifest';
-export { SIDEBAR_MANIFEST } from './sidebar.manifest';
-export { KBD_MANIFEST } from './kbd.manifest';
-export { ITEM_MANIFEST } from './item.manifest';
-export { FIELD_MANIFEST } from './field.manifest';
-export { INPUT_GROUP_MANIFEST } from './input-group.manifest';
-export { COMMAND_MANIFEST } from './command.manifest';
-export { COMBOBOX_MANIFEST } from './combobox.manifest';
-export { DATA_TABLE_MANIFEST } from './data-table.manifest';
+export { DROPDOWN_MANIFEST } from '#/manifests/dropdown.manifest.js';
+export { ALERT_MANIFEST } from '#/manifests/alert.manifest.js';
+export { ALERT_DIALOG_MANIFEST } from '#/manifests/alert-dialog.manifest.js';
+export { HOVER_CARD_MANIFEST } from '#/manifests/hover-card.manifest.js';
+export { LABEL_MANIFEST } from '#/manifests/label.manifest.js';
+export { MARKER_MANIFEST } from '#/manifests/marker.manifest.js';
+export { NAVIGATION_MENU_MANIFEST } from '#/manifests/navigation-menu.manifest.js';
+export { NATIVE_SELECT_MANIFEST } from '#/manifests/native-select.manifest.js';
+export { PIN_INPUT_MANIFEST } from '#/manifests/pin-input.manifest.js';
+export { SELECT_MANIFEST } from '#/manifests/select.manifest.js';
+export { SHEET_MANIFEST } from '#/manifests/sheet.manifest.js';
+export { SIDEBAR_MANIFEST } from '#/manifests/sidebar.manifest.js';
+export { KBD_MANIFEST } from '#/manifests/kbd.manifest.js';
+export { ITEM_MANIFEST } from '#/manifests/item.manifest.js';
+export { FIELD_MANIFEST } from '#/manifests/field.manifest.js';
+export { INPUT_GROUP_MANIFEST } from '#/manifests/input-group.manifest.js';
+export { COMMAND_MANIFEST } from '#/manifests/command.manifest.js';
+export { COMBOBOX_MANIFEST } from '#/manifests/combobox.manifest.js';
+export { DATA_TABLE_MANIFEST } from '#/manifests/data-table.manifest.js';

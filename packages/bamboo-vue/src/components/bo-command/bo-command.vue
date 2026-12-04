@@ -18,8 +18,8 @@ import {
 	type BoCommandProps,
 } from '@workspace/bamboo-core';
 import { computed, nextTick, onMounted, provide, ref, shallowReactive, watch, type Ref } from 'vue';
-import { matchesSearch } from './filter.js';
-import { commandContextKey, type CommandItemRecord } from './keys.js';
+import { matchesSearch } from '#/components/bo-command/filter.js';
+import { commandContextKey, type CommandItemRecord } from '#/components/bo-command/keys.js';
 
 const props = withDefaults(defineProps<Omit<BoCommandProps, 'search'>>(), {
 	id: () => generateComponentId('command'),
@@ -171,6 +171,6 @@ provide(commandContextKey, {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/command.manifest.css';
 </style>

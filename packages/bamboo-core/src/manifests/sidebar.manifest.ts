@@ -1,4 +1,4 @@
-import type { SidebarManifest } from '../definitions/bo-sidebar.js';
+import type { SidebarManifest } from '#/definitions/bo-sidebar.js';
 
 export const SIDEBAR_MANIFEST = {
 	meta: { name: 'Sidebar', version: '1.0.0' },

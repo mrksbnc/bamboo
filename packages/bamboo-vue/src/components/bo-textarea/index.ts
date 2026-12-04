@@ -1,1 +1,1 @@
-export { default as BoTextarea } from './bo-textarea.vue';
+export { default as BoTextarea } from '#/components/bo-textarea/bo-textarea.vue';

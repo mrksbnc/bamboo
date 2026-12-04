@@ -114,15 +114,15 @@ import {
 	type BoComboboxValue,
 } from '@workspace/bamboo-core';
 import { computed, useTemplateRef, watch } from 'vue';
-import { useDismiss } from '../../composables/internal/use-dismiss';
-import { useFlip } from '../../composables/internal/use-flip';
-import BoCommandEmpty from '../bo-command/bo-command-empty.vue';
-import BoCommandGroup from '../bo-command/bo-command-group.vue';
-import BoCommandInput from '../bo-command/bo-command-input.vue';
-import BoCommandItem from '../bo-command/bo-command-item.vue';
-import BoCommandList from '../bo-command/bo-command-list.vue';
-import BoCommand from '../bo-command/bo-command.vue';
-import { BoIcon } from '../bo-icon';
+import BoCommandEmpty from '#/components/bo-command/bo-command-empty.vue';
+import BoCommandGroup from '#/components/bo-command/bo-command-group.vue';
+import BoCommandInput from '#/components/bo-command/bo-command-input.vue';
+import BoCommandItem from '#/components/bo-command/bo-command-item.vue';
+import BoCommandList from '#/components/bo-command/bo-command-list.vue';
+import BoCommand from '#/components/bo-command/bo-command.vue';
+import { BoIcon } from '#/components/bo-icon/index.js';
+import { useDismiss } from '#/composables/internal/use-dismiss.js';
+import { useFlip } from '#/composables/internal/use-flip.js';
 
 const props = withDefaults(defineProps<Omit<BoComboboxProps, 'modelValue' | 'open' | 'search'>>(), {
 	id: () => generateComponentId('combobox'),
@@ -255,6 +255,6 @@ watch(open, (isOpen) => {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/combobox.manifest.css';
 </style>

@@ -1,2 +1,2 @@
-export { default as BoForm } from './bo-form.vue';
-export { default as BoFormField } from './bo-form-field.vue';
+export { default as BoForm } from '#/components/bo-form/bo-form.vue';
+export { default as BoFormField } from '#/components/bo-form/bo-form-field.vue';

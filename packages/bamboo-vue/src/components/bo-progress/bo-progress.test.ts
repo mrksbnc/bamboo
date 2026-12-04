@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
-import BoProgress from './bo-progress.vue';
+import BoProgress from '#/components/bo-progress/bo-progress.vue';
 
 describe('BoProgress', () => {
 	it('renders bounded progress and value text', () => {

@@ -19,7 +19,7 @@ import {
 	type BoCommandEmptyProps,
 } from '@workspace/bamboo-core';
 import { inject, onMounted, ref } from 'vue';
-import { commandContextKey } from './keys.js';
+import { commandContextKey } from '#/components/bo-command/keys.js';
 
 withDefaults(defineProps<BoCommandEmptyProps>(), {
 	id: () => generateComponentId('command-empty'),
@@ -38,6 +38,6 @@ onMounted(() => {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/command.manifest.css';
 </style>

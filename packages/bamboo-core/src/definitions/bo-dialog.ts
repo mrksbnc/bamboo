@@ -1,5 +1,5 @@
 import { HTMLAttributes } from 'vue';
-import { ComponentManifest, ManifestDefaults } from '../manifests/types.js';
+import { ComponentManifest, ManifestDefaults } from '#/manifests/types.js';
 
 export type BoDialogSize = 'sm' | 'default' | 'lg' | 'xl' | 'full';
 export type BoDialogVariant = 'default' | 'info' | 'warning' | 'destructive';

@@ -1,4 +1,4 @@
-import { EmptyManifest } from '../definitions/index.js';
+import { EmptyManifest } from '#/definitions/index.js';
 
 export const EMPTY_MANIFEST = {
 	meta: { name: 'Empty', version: '1.0.0' },

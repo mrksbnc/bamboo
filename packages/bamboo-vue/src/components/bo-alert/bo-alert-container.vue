@@ -23,8 +23,8 @@
 import type { BoAlertContainerProps, BoAlertPosition } from '@workspace/bamboo-core';
 import { ALERT_MANIFEST, mergeTwClasses } from '@workspace/bamboo-core';
 import { computed } from 'vue';
-import { useAlert } from '../../composables/use-alert.js';
-import BoAlert from './bo-alert.vue';
+import BoAlert from '#/components/bo-alert/bo-alert.vue';
+import { useAlert } from '#/composables/use-alert.js';
 
 const props = withDefaults(defineProps<BoAlertContainerProps>(), {
 	position: 'top-right',

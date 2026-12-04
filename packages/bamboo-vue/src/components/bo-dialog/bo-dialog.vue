@@ -97,8 +97,8 @@ import {
 	type Icon,
 } from '@workspace/bamboo-core';
 import { computed, useSlots, useTemplateRef } from 'vue';
-import { useOverlay } from '../../composables/internal/use-overlay.js';
-import { BoIcon } from '../bo-icon';
+import { BoIcon } from '#/components/bo-icon/index.js';
+import { useOverlay } from '#/composables/internal/use-overlay.js';
 
 const props = withDefaults(defineProps<BoDialogProps>(), {
 	id: () => generateComponentId('dialog'),
@@ -178,6 +178,6 @@ useOverlay({
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/dialog.manifest.css';
 </style>

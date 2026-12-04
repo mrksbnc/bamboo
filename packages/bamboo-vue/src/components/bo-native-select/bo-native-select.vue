@@ -84,8 +84,8 @@ import {
 	NATIVE_SELECT_MANIFEST,
 } from '@workspace/bamboo-core';
 import { computed, onMounted, useTemplateRef } from 'vue';
-import { BoIcon } from '../bo-icon';
-import { BoLabel } from '../bo-label';
+import { BoIcon } from '#/components/bo-icon/index.js';
+import { BoLabel } from '#/components/bo-label/index.js';
 
 const props = withDefaults(defineProps<BoNativeSelectProps>(), {
 	id: () => generateComponentId('native-select'),
@@ -176,6 +176,6 @@ onMounted(() => {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/native-select.manifest.css';
 </style>

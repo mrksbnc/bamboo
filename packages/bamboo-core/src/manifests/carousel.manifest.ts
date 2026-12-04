@@ -1,4 +1,4 @@
-import { CarouselManifest } from '../definitions/index.js';
+import { CarouselManifest } from '#/definitions/index.js';
 export const CAROUSEL_MANIFEST = {
 	meta: { name: 'Carousel', version: '1.0.0' },
 	styles: {

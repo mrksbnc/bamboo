@@ -8,8 +8,8 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { BoDatePicker } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoDatePicker } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const selected = ref<Date | undefined>(new Date(2026, 2, 12));
 const open = ref(true);

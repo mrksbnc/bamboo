@@ -34,7 +34,11 @@ import type { BoResizableDirection, BoResizableHandleProps } from '@workspace/ba
 import { RESIZABLE_MANIFEST } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId } from '@workspace/bamboo-core';
 import { computed, inject, onBeforeUnmount, onMounted, shallowRef, useTemplateRef } from 'vue';
-import { resizableDirectionKey, resizablePanelsKey, type ResizablePanelState } from './keys.js';
+import {
+	resizableDirectionKey,
+	resizablePanelsKey,
+	type ResizablePanelState,
+} from '#/components/bo-resizable/keys.js';
 
 const KEYBOARD_STEP = 5;
 const GRIP_DOTS = [9, 15].flatMap((x) => [5, 12, 19].map((y) => [x, y] as const));

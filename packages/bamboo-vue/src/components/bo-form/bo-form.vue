@@ -51,6 +51,6 @@ function onReset(event: Event): void {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/form.manifest.css';
 </style>

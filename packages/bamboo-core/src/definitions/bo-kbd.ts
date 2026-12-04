@@ -1,4 +1,4 @@
-import type { ComponentManifest } from '../manifests/types.js';
+import type { ComponentManifest } from '#/manifests/types.js';
 
 export interface BoKbdProps {
 	/** The id of the element. The default is a generated id. */

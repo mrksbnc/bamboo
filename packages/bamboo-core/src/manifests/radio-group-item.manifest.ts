@@ -1,4 +1,4 @@
-import { RadioGroupItemManifest } from '../definitions/bo-radio-group.js';
+import { RadioGroupItemManifest } from '#/definitions/bo-radio-group.js';
 
 export const RADIO_GROUP_ITEM_MANIFEST = {
 	meta: {

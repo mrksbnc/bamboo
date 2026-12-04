@@ -1,4 +1,4 @@
-import type { PopoverManifest } from '../definitions/bo-popover.js';
+import type { PopoverManifest } from '#/definitions/bo-popover.js';
 
 export const POPOVER_MANIFEST = {
 	meta: { name: 'Popover', version: '1.0.0' },

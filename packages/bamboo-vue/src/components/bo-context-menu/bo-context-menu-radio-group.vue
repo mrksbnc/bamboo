@@ -5,7 +5,7 @@
 <script setup lang="ts">
 import type { BoContextMenuRadioGroupProps } from '@workspace/bamboo-core';
 import { provide } from 'vue';
-import { contextMenuRadioValueKey } from './keys';
+import { contextMenuRadioValueKey } from '#/components/bo-context-menu/keys.js';
 
 defineProps<BoContextMenuRadioGroupProps>();
 const value = defineModel<string | number>('value');

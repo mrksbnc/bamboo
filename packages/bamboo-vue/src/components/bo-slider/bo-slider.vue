@@ -78,6 +78,6 @@ defineExpose({ inputRef });
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/slider.manifest.css';
 </style>

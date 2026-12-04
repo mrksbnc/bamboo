@@ -48,8 +48,8 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { BoNumberField } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoNumberField } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const quantity = ref<number | undefined>(4);
 const empty = ref<number | undefined>(undefined);

@@ -1,9 +1,9 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
 import { nextTick } from 'vue';
-import { BoButton } from '../bo-button';
-import { BoText } from '../bo-text';
-import BoSheet from './bo-sheet.vue';
+import { BoButton } from '#/components/bo-button/index.js';
+import BoSheet from '#/components/bo-sheet/bo-sheet.vue';
+import { BoText } from '#/components/bo-text/index.js';
 
 describe('BoSheet', () => {
 	it('closes from its backdrop', async () => {

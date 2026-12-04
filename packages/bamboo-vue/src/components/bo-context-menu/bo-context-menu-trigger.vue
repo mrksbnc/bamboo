@@ -7,7 +7,7 @@
 <script setup lang="ts">
 import { CONTEXT_MENU_MANIFEST } from '@workspace/bamboo-core';
 import { inject } from 'vue';
-import { contextMenuContextKey } from './keys';
+import { contextMenuContextKey } from '#/components/bo-context-menu/keys.js';
 
 const context = inject(contextMenuContextKey);
 if (!context) {

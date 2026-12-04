@@ -38,7 +38,7 @@ import {
 	tabsSelectKey,
 	tabsUnregisterKey,
 	tabsValueKey,
-} from './keys.js';
+} from '#/components/bo-tabs/keys.js';
 
 const props = withDefaults(defineProps<BoTabsTriggerProps>(), {
 	dataTestId: () => generateDataTestId('tabs-trigger'),
@@ -145,6 +145,6 @@ onUnmounted(() => unregister?.(props.value));
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/tabs.manifest.css';
 </style>

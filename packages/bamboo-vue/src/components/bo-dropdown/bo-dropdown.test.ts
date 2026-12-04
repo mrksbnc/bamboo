@@ -1,16 +1,16 @@
 import { flushPromises, mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
 import { nextTick, ref } from 'vue';
-import BoDropdownCheckboxItem from './bo-dropdown-checkbox-item.vue';
-import BoDropdownContent from './bo-dropdown-content.vue';
-import BoDropdownItem from './bo-dropdown-item.vue';
-import BoDropdownLabel from './bo-dropdown-label.vue';
-import BoDropdownRadioGroup from './bo-dropdown-radio-group.vue';
-import BoDropdownRadioItem from './bo-dropdown-radio-item.vue';
-import BoDropdownSeparator from './bo-dropdown-separator.vue';
-import BoDropdownSub from './bo-dropdown-sub.vue';
-import BoDropdownTrigger from './bo-dropdown-trigger.vue';
-import BoDropdown from './bo-dropdown.vue';
+import BoDropdownCheckboxItem from '#/components/bo-dropdown/bo-dropdown-checkbox-item.vue';
+import BoDropdownContent from '#/components/bo-dropdown/bo-dropdown-content.vue';
+import BoDropdownItem from '#/components/bo-dropdown/bo-dropdown-item.vue';
+import BoDropdownLabel from '#/components/bo-dropdown/bo-dropdown-label.vue';
+import BoDropdownRadioGroup from '#/components/bo-dropdown/bo-dropdown-radio-group.vue';
+import BoDropdownRadioItem from '#/components/bo-dropdown/bo-dropdown-radio-item.vue';
+import BoDropdownSeparator from '#/components/bo-dropdown/bo-dropdown-separator.vue';
+import BoDropdownSub from '#/components/bo-dropdown/bo-dropdown-sub.vue';
+import BoDropdownTrigger from '#/components/bo-dropdown/bo-dropdown-trigger.vue';
+import BoDropdown from '#/components/bo-dropdown/bo-dropdown.vue';
 
 describe('BoDropdown', () => {
 	it('opens its menu from the trigger', async () => {

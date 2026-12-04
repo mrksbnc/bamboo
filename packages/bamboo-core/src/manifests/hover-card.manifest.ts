@@ -1,4 +1,4 @@
-import type { HoverCardManifest } from '../definitions/bo-hover-card.js';
+import type { HoverCardManifest } from '#/definitions/bo-hover-card.js';
 
 export const HOVER_CARD_MANIFEST = {
 	meta: { name: 'HoverCard', version: '1.0.0' },

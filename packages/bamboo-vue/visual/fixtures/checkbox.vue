@@ -68,8 +68,8 @@
 <script setup lang="ts">
 import type { BoCheckboxSize } from '@workspace/bamboo-core';
 import { computed, reactive, ref } from 'vue';
-import { BoCheckbox } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoCheckbox } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const unchecked = ref(false);
 const checked = ref(true);

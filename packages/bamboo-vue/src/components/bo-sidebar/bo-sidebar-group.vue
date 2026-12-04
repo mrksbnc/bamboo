@@ -46,7 +46,7 @@ import type { BoSidebarGroupProps } from '@workspace/bamboo-core';
 import { SIDEBAR_MANIFEST } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId } from '@workspace/bamboo-core';
 import { computed } from 'vue';
-import { BoIcon } from '../bo-icon';
+import { BoIcon } from '#/components/bo-icon/index.js';
 
 const props = withDefaults(defineProps<BoSidebarGroupProps>(), {
 	id: () => generateComponentId('sidebar-group'),

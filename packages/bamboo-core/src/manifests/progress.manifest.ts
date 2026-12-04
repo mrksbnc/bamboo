@@ -1,4 +1,4 @@
-import { ProgressManifest } from '../definitions/index.js';
+import { ProgressManifest } from '#/definitions/index.js';
 
 export const PROGRESS_MANIFEST = {
 	meta: { name: 'Progress', version: '1.0.0' },

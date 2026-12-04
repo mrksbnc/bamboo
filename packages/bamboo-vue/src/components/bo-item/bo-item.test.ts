@@ -1,7 +1,7 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
 import { h } from 'vue';
-import { BoItem, BoItemGroup } from './index.js';
+import { BoItem, BoItemGroup } from '#/components/bo-item/index.js';
 
 describe('BoItem', () => {
 	it('renders the title, the description and the filled slots', () => {

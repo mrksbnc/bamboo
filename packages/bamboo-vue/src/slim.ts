@@ -3,4 +3,4 @@
  * build replaces `icon-source.ts`, so only the built-in icons and the icons that
  * you register with `registerIcons` are available.
  */
-export * from './index.js';
+export * from '#/index.js';

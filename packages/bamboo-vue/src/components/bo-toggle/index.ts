@@ -1,1 +1,1 @@
-export { default as BoToggle } from './bo-toggle.vue';
+export { default as BoToggle } from '#/components/bo-toggle/bo-toggle.vue';

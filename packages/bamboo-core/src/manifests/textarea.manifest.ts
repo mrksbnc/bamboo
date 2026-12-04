@@ -1,4 +1,4 @@
-import { TextareaManifest } from '../definitions/index.js';
+import { TextareaManifest } from '#/definitions/index.js';
 
 export const TEXTAREA_MANIFEST = {
 	meta: {

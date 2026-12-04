@@ -121,8 +121,8 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { BoTabs, BoTabsContent, BoTabsList, BoTabsTrigger } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoTabs, BoTabsContent, BoTabsList, BoTabsTrigger } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const controlled = ref('d-invoices');
 </script>

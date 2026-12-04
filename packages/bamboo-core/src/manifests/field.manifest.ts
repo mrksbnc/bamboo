@@ -1,4 +1,4 @@
-import type { FieldManifest } from '../definitions/bo-field.js';
+import type { FieldManifest } from '#/definitions/bo-field.js';
 
 export const FIELD_MANIFEST = {
 	meta: { name: 'Field', version: '1.0.0' },

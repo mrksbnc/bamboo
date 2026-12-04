@@ -24,7 +24,7 @@ import {
 	type BoCommandGroupProps,
 } from '@workspace/bamboo-core';
 import { computed, inject, provide } from 'vue';
-import { commandContextKey, commandGroupKey } from './keys.js';
+import { commandContextKey, commandGroupKey } from '#/components/bo-command/keys.js';
 
 const props = withDefaults(defineProps<BoCommandGroupProps>(), {
 	id: () => generateComponentId('command-group'),
@@ -46,6 +46,6 @@ provide(
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/command.manifest.css';
 </style>

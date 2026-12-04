@@ -57,8 +57,12 @@ import {
 	type BoAccordionItemProps,
 } from '@workspace/bamboo-core';
 import { computed, inject, ref } from 'vue';
-import { BoIcon } from '../bo-icon';
-import { accordionDisabledKey, accordionOpenValuesKey, accordionToggleKey } from './keys.js';
+import {
+	accordionDisabledKey,
+	accordionOpenValuesKey,
+	accordionToggleKey,
+} from '#/components/bo-accordion/keys.js';
+import { BoIcon } from '#/components/bo-icon/index.js';
 
 type ComponentState = 'open' | 'closed';
 

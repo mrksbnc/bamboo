@@ -70,8 +70,8 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { BoInputOtp } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoInputOtp } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const lengths = [4, 6, 8];
 const partial = ref('12');

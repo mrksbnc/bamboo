@@ -1,19 +1,19 @@
 import { mount } from '@vue/test-utils';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { defineComponent, nextTick } from 'vue';
-import { BoIcon } from '../bo-icon';
-import BoSidebarContent from './bo-sidebar-content.vue';
-import BoSidebarGroupAction from './bo-sidebar-group-action.vue';
-import BoSidebarGroup from './bo-sidebar-group.vue';
-import BoSidebarInset from './bo-sidebar-inset.vue';
-import BoSidebarMenuAction from './bo-sidebar-menu-action.vue';
-import BoSidebarMenuButton from './bo-sidebar-menu-button.vue';
-import BoSidebarMenuItem from './bo-sidebar-menu-item.vue';
-import BoSidebarMenu from './bo-sidebar-menu.vue';
-import BoSidebarProvider from './bo-sidebar-provider.vue';
-import BoSidebarRail from './bo-sidebar-rail.vue';
-import BoSidebarTrigger from './bo-sidebar-trigger.vue';
-import BoSidebar from './bo-sidebar.vue';
+import { BoIcon } from '#/components/bo-icon/index.js';
+import BoSidebarContent from '#/components/bo-sidebar/bo-sidebar-content.vue';
+import BoSidebarGroupAction from '#/components/bo-sidebar/bo-sidebar-group-action.vue';
+import BoSidebarGroup from '#/components/bo-sidebar/bo-sidebar-group.vue';
+import BoSidebarInset from '#/components/bo-sidebar/bo-sidebar-inset.vue';
+import BoSidebarMenuAction from '#/components/bo-sidebar/bo-sidebar-menu-action.vue';
+import BoSidebarMenuButton from '#/components/bo-sidebar/bo-sidebar-menu-button.vue';
+import BoSidebarMenuItem from '#/components/bo-sidebar/bo-sidebar-menu-item.vue';
+import BoSidebarMenu from '#/components/bo-sidebar/bo-sidebar-menu.vue';
+import BoSidebarProvider from '#/components/bo-sidebar/bo-sidebar-provider.vue';
+import BoSidebarRail from '#/components/bo-sidebar/bo-sidebar-rail.vue';
+import BoSidebarTrigger from '#/components/bo-sidebar/bo-sidebar-trigger.vue';
+import BoSidebar from '#/components/bo-sidebar/bo-sidebar.vue';
 
 describe('BoSidebar', () => {
 	it('renders navigation content and toggles its collapsed model', async () => {

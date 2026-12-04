@@ -87,8 +87,8 @@ import {
 	type BoInputProps,
 } from '@workspace/bamboo-core';
 import { computed, onMounted, ref, useTemplateRef } from 'vue';
-import { BoIcon } from '../bo-icon';
-import { BoLabel } from '../bo-label';
+import { BoIcon } from '#/components/bo-icon/index.js';
+import { BoLabel } from '#/components/bo-label/index.js';
 
 const props = withDefaults(defineProps<BoInputProps>(), {
 	id: () => generateComponentId('input'),
@@ -185,6 +185,6 @@ onMounted(() => {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/input.manifest.css';
 </style>

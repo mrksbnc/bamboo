@@ -14,5 +14,27 @@
 		"node": true,
 		"browser": true
 	},
-	"ignorePatterns": ["dist/**/*", "coverage/**/*", "node_modules/**/*", "**/.vitepress/cache/**/*"]
+	"ignorePatterns": ["dist/**/*", "coverage/**/*", "node_modules/**/*", "**/.vitepress/cache/**/*"],
+	"overrides": [
+		{
+			"files": [
+				"packages/*/src/**",
+				"packages/bamboo-vue/visual/**",
+				"packages/bamboo-docs/.vitepress/**"
+			],
+			"rules": {
+				"no-restricted-imports": [
+					"error",
+					{
+						"patterns": [
+							{
+								"regex": "^\\.\\.?/",
+								"message": "Import by the subpath import of the package, such as #/components/index.js. See CONTRIBUTING.md."
+							}
+						]
+					}
+				]
+			}
+		}
+	]
 }

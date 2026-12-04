@@ -31,8 +31,8 @@
 </template>
 
 <script setup lang="ts">
-import { BoCombobox, BoField } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoCombobox, BoField } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const frameworks = [
 	{ value: 'next', label: 'Next.js' },

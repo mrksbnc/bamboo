@@ -54,8 +54,8 @@ import {
 	type BoFontSize,
 } from '@workspace/bamboo-core';
 import { computed, ref, watch, type StyleValue } from 'vue';
-import { BoIcon } from '../bo-icon';
-import { BoText } from '../bo-text';
+import { BoIcon } from '#/components/bo-icon/index.js';
+import { BoText } from '#/components/bo-text/index.js';
 
 const props = withDefaults(defineProps<BoAvatarProps>(), {
 	id: () => generateComponentId('avatar'),
@@ -184,6 +184,6 @@ function onImageError($event: Event): void {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/avatar.manifest.css';
 </style>

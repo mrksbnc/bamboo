@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ref } from 'vue';
-import { useFileSelection } from './use-file-selection.js';
+import { useFileSelection } from '#/composables/use-file-selection.js';
 
 describe('useFileSelection', () => {
 	it('matches extensions, MIME types, wildcards, and selection limits', () => {

@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
-import { BoSlider } from './index.js';
+import { BoSlider } from '#/components/bo-slider/index.js';
 
 describe('BoSlider', () => {
 	it('updates its model from the native range input', async () => {

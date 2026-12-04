@@ -47,8 +47,8 @@ import {
 	BoSidebarProvider,
 	BoSidebarRail,
 	BoSidebarTrigger,
-} from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+} from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 // The provider reads the screen size after it mounts, and the sheet opens after that.
 onMounted(async () => {

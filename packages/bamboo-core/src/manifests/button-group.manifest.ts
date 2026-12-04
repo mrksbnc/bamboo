@@ -1,4 +1,4 @@
-import { ButtonGroupManifest } from '../definitions/bo-button-group.js';
+import { ButtonGroupManifest } from '#/definitions/bo-button-group.js';
 
 export const BUTTON_GROUP_MANIFEST: ButtonGroupManifest = {
 	meta: {

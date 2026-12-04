@@ -1,4 +1,4 @@
-import { SwitchManifest } from '../definitions/bo-switch.js';
+import { SwitchManifest } from '#/definitions/bo-switch.js';
 
 export const SWITCH_MANIFEST = {
 	meta: { name: 'Switch', version: '1.0.0' },

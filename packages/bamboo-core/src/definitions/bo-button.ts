@@ -1,7 +1,7 @@
 import { HTMLAttributes } from 'vue';
-import { ComponentManifest } from '../manifests/types.js';
-import { BoIconSize, Icon } from './bo-icon.js';
-import { BoLoaderSize, BoLoaderType } from './bo-loader.js';
+import { BoIconSize, Icon } from '#/definitions/bo-icon.js';
+import { BoLoaderSize, BoLoaderType } from '#/definitions/bo-loader.js';
+import { ComponentManifest } from '#/manifests/types.js';
 
 export type BoButtonVariant =
 	| 'primary'

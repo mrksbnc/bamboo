@@ -1,6 +1,6 @@
 import { HTMLAttributes } from 'vue';
-import { ComponentManifest, ManifestDefaults } from '../manifests/types.js';
-import { BoPopoverPlacement } from './bo-popover.js';
+import { BoPopoverPlacement } from '#/definitions/bo-popover.js';
+import { ComponentManifest, ManifestDefaults } from '#/manifests/types.js';
 
 export interface BoHoverCardProps {
 	id?: HTMLElement['id'];

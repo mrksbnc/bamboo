@@ -1,4 +1,4 @@
-import type { NumberFieldManifest } from '../definitions/bo-number-field.js';
+import type { NumberFieldManifest } from '#/definitions/bo-number-field.js';
 
 export const NUMBER_FIELD_MANIFEST = {
 	meta: { name: 'Number Field', version: '1.0.0' },

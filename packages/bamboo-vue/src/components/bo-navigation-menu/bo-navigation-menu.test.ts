@@ -1,9 +1,9 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
-import { BoIcon } from '../bo-icon';
-import BoNavigationMenuItem from './bo-navigation-menu-item.vue';
-import BoNavigationMenuTrigger from './bo-navigation-menu-trigger.vue';
-import BoNavigationMenu from './bo-navigation-menu.vue';
+import { BoIcon } from '#/components/bo-icon/index.js';
+import BoNavigationMenuItem from '#/components/bo-navigation-menu/bo-navigation-menu-item.vue';
+import BoNavigationMenuTrigger from '#/components/bo-navigation-menu/bo-navigation-menu-trigger.vue';
+import BoNavigationMenu from '#/components/bo-navigation-menu/bo-navigation-menu.vue';
 
 describe('BoNavigationMenu', () => {
 	it('renders links and trigger content', async () => {

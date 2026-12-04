@@ -1,4 +1,4 @@
-import { AlertDialogManifest } from '../definitions/index.js';
+import { AlertDialogManifest } from '#/definitions/index.js';
 
 export const ALERT_DIALOG_MANIFEST = {
 	meta: {

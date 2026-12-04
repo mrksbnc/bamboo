@@ -1,4 +1,4 @@
-import { SeparatorManifest } from '../definitions/index.js';
+import { SeparatorManifest } from '#/definitions/index.js';
 
 export const SEPARATOR_MANIFEST = {
 	meta: { name: 'Separator', version: '1.0.0' },

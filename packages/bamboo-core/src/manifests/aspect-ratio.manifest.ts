@@ -1,4 +1,4 @@
-import { AspectRatioManifest } from '../definitions/index.js';
+import { AspectRatioManifest } from '#/definitions/index.js';
 
 export const ASPECT_RATIO_MANIFEST = {
 	meta: { name: 'AspectRatio', version: '1.0.0' },

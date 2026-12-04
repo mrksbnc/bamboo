@@ -1,6 +1,10 @@
 import { HTMLAttributes } from 'vue';
-import { ComponentManifest } from '../manifests/types.js';
-import { BoToggleGroupOrientation, BoToggleSize, BoToggleVariant } from './bo-toggle.js';
+import {
+	BoToggleGroupOrientation,
+	BoToggleSize,
+	BoToggleVariant,
+} from '#/definitions/bo-toggle.js';
+import { ComponentManifest } from '#/manifests/types.js';
 
 export interface BoToggleGroupProps {
 	id?: HTMLElement['id'];

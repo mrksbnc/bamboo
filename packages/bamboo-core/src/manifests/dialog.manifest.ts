@@ -1,4 +1,4 @@
-import { DialogManifest } from '../definitions/index.js';
+import { DialogManifest } from '#/definitions/index.js';
 
 export const DIALOG_MANIFEST = {
 	meta: { name: 'Dialog', version: '1.0.0' },

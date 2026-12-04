@@ -1,7 +1,7 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
 import { nextTick } from 'vue';
-import BoInputOtp from './bo-input-otp.vue';
+import BoInputOtp from '#/components/bo-input-otp/bo-input-otp.vue';
 
 describe('BoInputOtp', () => {
 	it('renders one input for each configured character', () => {

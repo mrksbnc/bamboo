@@ -20,7 +20,7 @@ import {
 	type BoCommandListProps,
 } from '@workspace/bamboo-core';
 import { inject, useTemplateRef, watch } from 'vue';
-import { commandContextKey } from './keys.js';
+import { commandContextKey } from '#/components/bo-command/keys.js';
 
 const props = withDefaults(defineProps<BoCommandListProps>(), {
 	dataTestId: () => generateDataTestId('command-list'),
@@ -55,6 +55,6 @@ watch(
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/command.manifest.css';
 </style>

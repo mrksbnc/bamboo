@@ -22,7 +22,7 @@ import {
 	type BoIconProps,
 } from '@workspace/bamboo-core';
 import { computed, type HTMLAttributes, type StyleValue } from 'vue';
-import { resolveIcon } from './icons.js';
+import { resolveIcon } from '#/components/bo-icon/icons.js';
 
 const props = withDefaults(defineProps<BoIconProps>(), {
 	id: () => generateComponentId('icon'),
@@ -65,6 +65,6 @@ const styleValues = computed<StyleValue>(() => {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/icon.manifest.css';
 </style>

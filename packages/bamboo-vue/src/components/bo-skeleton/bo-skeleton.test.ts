@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
-import BoSkeleton from './bo-skeleton.vue';
+import BoSkeleton from '#/components/bo-skeleton/bo-skeleton.vue';
 
 describe('BoSkeleton', () => {
 	it('announces loading state', () => {

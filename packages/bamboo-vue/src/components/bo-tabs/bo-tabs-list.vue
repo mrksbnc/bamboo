@@ -21,7 +21,7 @@ import {
 	type BoTabsListProps,
 } from '@workspace/bamboo-core';
 import { computed, inject } from 'vue';
-import { tabsOrientationKey } from './keys.js';
+import { tabsOrientationKey } from '#/components/bo-tabs/keys.js';
 
 const props = withDefaults(defineProps<BoTabsListProps>(), {
 	id: () => generateComponentId('tabs-list'),
@@ -45,6 +45,6 @@ const listClasses = computed(() => {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/tabs.manifest.css';
 </style>

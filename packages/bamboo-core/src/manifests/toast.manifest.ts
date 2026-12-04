@@ -1,4 +1,4 @@
-import { ToastManifest } from '../definitions/index.js';
+import { ToastManifest } from '#/definitions/index.js';
 
 export const TOAST_MANIFEST = {
 	meta: { name: 'Toast', version: '1.0.0' },

@@ -1,4 +1,4 @@
-import { ButtonManifest } from '../definitions/bo-button.js';
+import { ButtonManifest } from '#/definitions/bo-button.js';
 
 export const BUTTON_MANIFEST: ButtonManifest = {
 	meta: {

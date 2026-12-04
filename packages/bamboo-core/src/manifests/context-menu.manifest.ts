@@ -1,4 +1,4 @@
-import type { ContextMenuManifest } from '../definitions/bo-context-menu.js';
+import type { ContextMenuManifest } from '#/definitions/bo-context-menu.js';
 
 export const CONTEXT_MENU_MANIFEST = {
 	meta: { name: 'ContextMenu', version: '1.0.0' },

@@ -79,8 +79,8 @@ import {
 	type BoTextareaProps,
 } from '@workspace/bamboo-core';
 import { computed, onMounted, useTemplateRef } from 'vue';
-import { BoIcon } from '../bo-icon';
-import { BoLabel } from '../bo-label';
+import { BoIcon } from '#/components/bo-icon/index.js';
+import { BoLabel } from '#/components/bo-label/index.js';
 
 const props = withDefaults(defineProps<BoTextareaProps>(), {
 	id: () => generateComponentId('textarea'),
@@ -251,6 +251,6 @@ onMounted(() => {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/textarea.manifest.css';
 </style>

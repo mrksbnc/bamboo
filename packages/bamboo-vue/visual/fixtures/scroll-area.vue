@@ -58,8 +58,8 @@
 </template>
 
 <script setup lang="ts">
-import { BoScrollArea } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoScrollArea } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const tags = Array.from({ length: 30 }, (_, index) => `v1.2.0-beta.${30 - index}`);
 const artists = ['Ornella Binni', 'Tom Byrom', 'Vladimir Malyavko', 'Alex Knight'];

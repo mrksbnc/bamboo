@@ -19,8 +19,8 @@ import type { BoNavigationMenuProps } from '@workspace/bamboo-core';
 import { NAVIGATION_MENU_MANIFEST } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId } from '@workspace/bamboo-core';
 import { provide, ref, useTemplateRef } from 'vue';
-import { useDismiss } from '../../composables/internal/use-dismiss';
-import { navigationMenuContextKey } from './keys.js';
+import { navigationMenuContextKey } from '#/components/bo-navigation-menu/keys.js';
+import { useDismiss } from '#/composables/internal/use-dismiss.js';
 
 withDefaults(defineProps<BoNavigationMenuProps>(), {
 	id: () => generateComponentId('navigation-menu'),
@@ -84,7 +84,7 @@ provide(navigationMenuContextKey, { activeId, open, close, toggle });
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/navigation-menu.manifest.css';
 @import '@workspace/bamboo-core/manifests/shared.css';
 </style>

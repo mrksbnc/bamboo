@@ -22,7 +22,7 @@ system package manager; Corepack isn't bundled with Node.js 25 and later.
 | `packages/bamboo-core`      | Definitions (`Bo*Props`), manifests (`*_MANIFEST`), shared style maps |
 | `packages/bamboo-vue`       | Vue SFCs consuming the manifests                                      |
 | `packages/bamboo-docs`      | VitePress documentation                                               |
-| `packages/workspace-config` | TypeScript and Vitest settings that the packages share                |
+| `packages/workspace-config` | TypeScript, declaration, and Vitest settings that the packages share  |
 
 ## Dependencies
 
@@ -36,6 +36,41 @@ Declare a dependency where it's used:
   to it as `catalog:`.
 - `@mrksbnc/bamboo-vue` has no `dependencies`. Vue is its only peer
   dependency; everything else is bundled.
+
+## Imports
+
+Inside a package, import a file by the subpath import of the package, not by a
+relative path:
+
+```ts
+import { BoIcon } from '#/components/bo-icon/index.js';
+```
+
+The `imports` field of each `package.json` maps the subpath imports to folders
+of the package:
+
+| Package       | Subpath import | Folder         |
+| ------------- | -------------- | -------------- |
+| `bamboo-core` | `#/*`          | `src/*`        |
+| `bamboo-vue`  | `#/*`          | `src/*`        |
+| `bamboo-vue`  | `#visual/*`    | `visual/*`     |
+| `bamboo-docs` | `#/*`          | `.vitepress/*` |
+
+- Write the file extension: `.js` for a TypeScript file, `.vue` for a
+  component, and `/index.js` for a folder. TypeScript doesn't add an extension
+  or `index` to a subpath import.
+- Import another package of the workspace by its name, such as
+  `@workspace/bamboo-core` or `@mrksbnc/bamboo-vue/theme.css`.
+- CSS uses the same subpath imports, for example `@reference '#/lib.css';`.
+- Node.js, TypeScript, Vite, and Vitest resolve subpath imports without an
+  alias. An import resolves in the package of the file that contains it, so the
+  source of `bamboo-core` still resolves when the tests of `bamboo-vue` load it.
+- The published declaration files use relative paths. The builds rewrite the
+  subpath imports with `toRelativeImports` from `@workspace/config/dts`.
+- Configuration files and `build-tools` lie outside the mapped folders and keep
+  their relative imports. Glob patterns, such as those of `import.meta.glob`
+  and `@source`, stay relative too.
+- oxlint reports a relative import in a mapped folder.
 
 ## Adding a component
 

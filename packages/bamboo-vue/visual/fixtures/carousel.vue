@@ -117,8 +117,8 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { BoButton, BoCarousel } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoButton, BoCarousel } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const first = ref(0);
 const middle = ref(1);

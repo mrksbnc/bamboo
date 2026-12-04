@@ -29,8 +29,8 @@ import {
 	type BoHoverCardProps,
 } from '@workspace/bamboo-core';
 import { computed, inject, ref, watch } from 'vue';
-import { useFloating } from '../../composables/internal/use-floating';
-import { hoverCardContextKey } from './keys';
+import { hoverCardContextKey } from '#/components/bo-hover-card/keys.js';
+import { useFloating } from '#/composables/internal/use-floating.js';
 
 defineOptions({ inheritAttrs: false });
 const props = withDefaults(defineProps<BoHoverCardProps>(), {

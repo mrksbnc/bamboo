@@ -37,6 +37,6 @@
 </template>
 
 <script setup lang="ts">
-import { BoSkeleton } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoSkeleton } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 </script>

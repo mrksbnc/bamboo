@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
-import BoCheckbox from './bo-checkbox.vue';
+import BoCheckbox from '#/components/bo-checkbox/bo-checkbox.vue';
 
 describe('BoCheckbox', () => {
 	it('renders the native control with generated identity', () => {

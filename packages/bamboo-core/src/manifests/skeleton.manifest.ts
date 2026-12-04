@@ -1,4 +1,4 @@
-import { SkeletonManifest } from '../definitions/index.js';
+import { SkeletonManifest } from '#/definitions/index.js';
 
 export const SKELETON_MANIFEST = {
 	meta: { name: 'Skeleton', version: '1.0.0' },

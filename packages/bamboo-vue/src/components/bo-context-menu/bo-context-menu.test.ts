@@ -1,16 +1,16 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it, vi } from 'vitest';
 import { defineComponent, h, nextTick, ref } from 'vue';
-import BoContextMenuCheckboxItem from './bo-context-menu-checkbox-item.vue';
-import BoContextMenuContent from './bo-context-menu-content.vue';
-import BoContextMenuItem from './bo-context-menu-item.vue';
-import BoContextMenuLabel from './bo-context-menu-label.vue';
-import BoContextMenuRadioGroup from './bo-context-menu-radio-group.vue';
-import BoContextMenuRadioItem from './bo-context-menu-radio-item.vue';
-import BoContextMenuSeparator from './bo-context-menu-separator.vue';
-import BoContextMenuSub from './bo-context-menu-sub.vue';
-import BoContextMenuTrigger from './bo-context-menu-trigger.vue';
-import BoContextMenu from './bo-context-menu.vue';
+import BoContextMenuCheckboxItem from '#/components/bo-context-menu/bo-context-menu-checkbox-item.vue';
+import BoContextMenuContent from '#/components/bo-context-menu/bo-context-menu-content.vue';
+import BoContextMenuItem from '#/components/bo-context-menu/bo-context-menu-item.vue';
+import BoContextMenuLabel from '#/components/bo-context-menu/bo-context-menu-label.vue';
+import BoContextMenuRadioGroup from '#/components/bo-context-menu/bo-context-menu-radio-group.vue';
+import BoContextMenuRadioItem from '#/components/bo-context-menu/bo-context-menu-radio-item.vue';
+import BoContextMenuSeparator from '#/components/bo-context-menu/bo-context-menu-separator.vue';
+import BoContextMenuSub from '#/components/bo-context-menu/bo-context-menu-sub.vue';
+import BoContextMenuTrigger from '#/components/bo-context-menu/bo-context-menu-trigger.vue';
+import BoContextMenu from '#/components/bo-context-menu/bo-context-menu.vue';
 
 describe('BoContextMenu', () => {
 	it('opens at the pointer and closes after selecting an item', async () => {

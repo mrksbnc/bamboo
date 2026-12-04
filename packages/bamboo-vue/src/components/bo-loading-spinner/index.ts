@@ -1,1 +1,1 @@
-export { default as BoLoadingSpinner } from './bo-loading-spinner.vue';
+export { default as BoLoadingSpinner } from '#/components/bo-loading-spinner/bo-loading-spinner.vue';

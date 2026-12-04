@@ -1,8 +1,8 @@
-export { default as BoAccordion } from './bo-accordion.vue';
-export { default as BoAccordionItem } from './bo-accordion-item.vue';
+export { default as BoAccordion } from '#/components/bo-accordion/bo-accordion.vue';
+export { default as BoAccordionItem } from '#/components/bo-accordion/bo-accordion-item.vue';
 export {
 	accordionDisabledKey,
 	accordionMultipleKey,
 	accordionOpenValuesKey,
 	accordionToggleKey,
-} from './keys.js';
+} from '#/components/bo-accordion/keys.js';

@@ -71,8 +71,8 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { BoTagsInput } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoTagsInput } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const empty = ref<string[]>([]);
 const frameworks = ref(['Vue', 'React', 'Svelte']);

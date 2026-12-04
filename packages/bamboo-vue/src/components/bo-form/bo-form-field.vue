@@ -44,7 +44,7 @@ import {
 	generateDataTestId,
 } from '@workspace/bamboo-core';
 import { computed } from 'vue';
-import { BoLabel } from '../bo-label';
+import { BoLabel } from '#/components/bo-label/index.js';
 
 const props = withDefaults(defineProps<BoFormFieldProps>(), {
 	id: () => generateComponentId('form-field'),
@@ -91,6 +91,6 @@ defineSlots<{
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/form.manifest.css';
 </style>

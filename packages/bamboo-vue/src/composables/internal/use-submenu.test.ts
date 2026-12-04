@@ -1,6 +1,6 @@
 import { flushPromises, mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { BoDropdownItem, BoDropdownSub } from '../../components/bo-dropdown';
+import { BoDropdownItem, BoDropdownSub } from '#/components/bo-dropdown/index.js';
 
 function rect(left: number, right: number): DOMRect {
 	return { left, right, top: 0, bottom: 32, width: right - left, height: 32 } as DOMRect;

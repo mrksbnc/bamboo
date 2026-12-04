@@ -24,6 +24,9 @@
 	"main": "./dist/index.es.js",
 	"module": "./dist/index.es.js",
 	"types": "./dist/index.d.ts",
+	"imports": {
+		"#/*": "./src/*"
+	},
 	"exports": {
 		".": {
 			"types": "./dist/index.d.ts",

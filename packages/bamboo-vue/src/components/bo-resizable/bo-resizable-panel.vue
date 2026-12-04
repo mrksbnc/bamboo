@@ -25,7 +25,7 @@ import {
 	useTemplateRef,
 	type StyleValue,
 } from 'vue';
-import { resizableDirectionKey, resizablePanelsKey } from './keys.js';
+import { resizableDirectionKey, resizablePanelsKey } from '#/components/bo-resizable/keys.js';
 
 const props = withDefaults(defineProps<BoResizablePanelProps>(), {
 	id: () => generateComponentId('resizable-panel'),

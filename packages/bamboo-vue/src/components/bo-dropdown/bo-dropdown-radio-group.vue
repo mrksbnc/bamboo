@@ -4,7 +4,7 @@
 <script setup lang="ts">
 import type { BoDropdownRadioGroupProps } from '@workspace/bamboo-core';
 import { provide } from 'vue';
-import { dropdownRadioValueKey } from './keys';
+import { dropdownRadioValueKey } from '#/components/bo-dropdown/keys.js';
 
 defineProps<BoDropdownRadioGroupProps>();
 const value = defineModel<string | number>('value');

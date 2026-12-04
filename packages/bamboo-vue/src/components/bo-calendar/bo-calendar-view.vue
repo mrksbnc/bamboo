@@ -95,8 +95,14 @@
 import type { BoDateRange } from '@workspace/bamboo-core';
 import { CALENDAR_MANIFEST } from '@workspace/bamboo-core';
 import { computed, nextTick, ref, watch } from 'vue';
-import { BoIcon } from '../bo-icon';
-import { addDays, dateKey, isSameDay, startOfDay, startOfMonth } from './calendar-dates';
+import {
+	addDays,
+	dateKey,
+	isSameDay,
+	startOfDay,
+	startOfMonth,
+} from '#/components/bo-calendar/calendar-dates.js';
+import { BoIcon } from '#/components/bo-icon/index.js';
 
 interface CalendarViewProps {
 	id: string;
@@ -385,6 +391,6 @@ function pick(day: CalendarDay): void {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/calendar.manifest.css';
 </style>

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { effectScope, ref, type EffectScope } from 'vue';
-import { useDismiss, type DismissReason } from './use-dismiss.js';
+import { useDismiss, type DismissReason } from '#/composables/internal/use-dismiss.js';
 
 let scope: EffectScope;
 

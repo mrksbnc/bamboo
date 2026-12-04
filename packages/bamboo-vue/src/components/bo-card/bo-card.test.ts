@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
-import BoCard from './bo-card.vue';
+import BoCard from '#/components/bo-card/bo-card.vue';
 
 describe('BoCard', () => {
 	it('renders title, description and slots with semantics', () => {

@@ -1,4 +1,4 @@
-import type { SheetManifest } from '../definitions/bo-sheet.js';
+import type { SheetManifest } from '#/definitions/bo-sheet.js';
 
 export const SHEET_MANIFEST = {
 	meta: { name: 'Sheet', version: '1.0.0' },

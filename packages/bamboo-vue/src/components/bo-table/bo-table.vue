@@ -199,9 +199,9 @@ import {
 	type BoTableSortDirection,
 } from '@workspace/bamboo-core';
 import { computed, useSlots } from 'vue';
-import { BoButton } from '../bo-button';
-import { BoCheckbox } from '../bo-checkbox';
-import { sortEntries, toEntries, type BoTableEntry } from './rows';
+import { BoButton } from '#/components/bo-button/index.js';
+import { BoCheckbox } from '#/components/bo-checkbox/index.js';
+import { sortEntries, toEntries, type BoTableEntry } from '#/components/bo-table/rows.js';
 
 const props = withDefaults(defineProps<BoTableProps>(), {
 	id: () => generateComponentId('table'),
@@ -360,6 +360,6 @@ function toggleAll(checked: boolean): void {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/table.manifest.css';
 </style>

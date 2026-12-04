@@ -1,8 +1,8 @@
 import { mount } from '@vue/test-utils';
 import { describe, it, expect } from 'vitest';
-import { BoButton } from '../bo-button';
-import BoButtonGroupItem from './bo-button-group-item.vue';
-import BoButtonGroup from './bo-button-group.vue';
+import BoButtonGroupItem from '#/components/bo-button-group/bo-button-group-item.vue';
+import BoButtonGroup from '#/components/bo-button-group/bo-button-group.vue';
+import { BoButton } from '#/components/bo-button/index.js';
 
 const buttonItems = `
 	<bo-button-group-item value="button1">Button 1</bo-button-group-item>

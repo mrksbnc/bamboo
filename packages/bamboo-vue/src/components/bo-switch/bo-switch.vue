@@ -162,6 +162,6 @@ function onKeydown(event: KeyboardEvent): void {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/switch.manifest.css';
 </style>

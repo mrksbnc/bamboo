@@ -1,4 +1,4 @@
-import { AccordionManifest } from '../definitions/index.js';
+import { AccordionManifest } from '#/definitions/index.js';
 export const ACCORDION_MANIFEST = {
 	meta: {
 		name: 'Accordion',

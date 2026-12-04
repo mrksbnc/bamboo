@@ -63,9 +63,9 @@ import {
 	type Icon,
 } from '@workspace/bamboo-core';
 import { computed, onUnmounted, useSlots, watch } from 'vue';
-import { BoButton } from '../bo-button';
-import { BoIcon } from '../bo-icon';
-import { BoText } from '../bo-text';
+import { BoButton } from '#/components/bo-button/index.js';
+import { BoIcon } from '#/components/bo-icon/index.js';
+import { BoText } from '#/components/bo-text/index.js';
 
 const props = withDefaults(defineProps<BoToastProps>(), {
 	id: () => generateComponentId('toast'),
@@ -135,7 +135,7 @@ onUnmounted(clearTimer);
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/toast.manifest.css';
 @import '@workspace/bamboo-core/manifests/shared.css';
 </style>

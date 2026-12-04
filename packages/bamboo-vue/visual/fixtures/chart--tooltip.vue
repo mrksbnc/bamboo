@@ -44,8 +44,8 @@
 <script setup lang="ts">
 import type { BoChartSeries } from '@workspace/bamboo-core';
 import { onMounted, useTemplateRef } from 'vue';
-import { BoChart } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoChart } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
 const twoSeries: BoChartSeries[] = [

@@ -1,7 +1,7 @@
 import { enableAutoUnmount, mount } from '@vue/test-utils';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { h, nextTick } from 'vue';
-import { matchesSearch } from './filter.js';
+import { matchesSearch } from '#/components/bo-command/filter.js';
 import {
 	BoCommand,
 	BoCommandDialog,
@@ -12,7 +12,7 @@ import {
 	BoCommandList,
 	BoCommandSeparator,
 	type BoCommandFilter,
-} from './index.js';
+} from '#/components/bo-command/index.js';
 
 enableAutoUnmount(afterEach);
 

@@ -1,2 +1,2 @@
-export { default as BoEmpty } from './bo-empty.vue';
+export { default as BoEmpty } from '#/components/bo-empty/bo-empty.vue';
 export { type BoEmptyProps } from '@workspace/bamboo-core';

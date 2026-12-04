@@ -11,6 +11,9 @@
 		"directory": "packages/bamboo-docs"
 	},
 	"type": "module",
+	"imports": {
+		"#/*": "./.vitepress/*"
+	},
 	"scripts": {
 		"build": "vitepress build",
 		"docs:dev": "vitepress dev",

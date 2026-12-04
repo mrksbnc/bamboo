@@ -35,7 +35,7 @@ import {
 	type BoLoaderVariant,
 } from '@workspace/bamboo-core';
 import { computed, type HTMLAttributes, type StyleValue } from 'vue';
-import { BoText } from '../bo-text';
+import { BoText } from '#/components/bo-text/index.js';
 
 interface LoadingRingProps {
 	id?: string;
@@ -87,6 +87,6 @@ const ringStyle = computed<StyleValue>(() =>
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/loading-spinner.manifest.css';
 </style>

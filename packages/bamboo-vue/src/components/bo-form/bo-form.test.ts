@@ -1,9 +1,9 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
 import { h } from 'vue';
-import { BoInputOtp } from '../bo-input-otp';
-import BoFormField from './bo-form-field.vue';
-import BoForm from './bo-form.vue';
+import BoFormField from '#/components/bo-form/bo-form-field.vue';
+import BoForm from '#/components/bo-form/bo-form.vue';
+import { BoInputOtp } from '#/components/bo-input-otp/index.js';
 
 describe('BoForm', () => {
 	it('emits submit and reset events', async () => {

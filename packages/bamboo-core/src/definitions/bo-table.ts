@@ -1,7 +1,7 @@
 import { HTMLAttributes } from 'vue';
-import { ComponentManifest, ManifestDefaults } from '../manifests/types.js';
-import { BoButtonKind, BoButtonSize, BoButtonVariant } from './bo-button.js';
-import { Icon } from './bo-icon.js';
+import { BoButtonKind, BoButtonSize, BoButtonVariant } from '#/definitions/bo-button.js';
+import { Icon } from '#/definitions/bo-icon.js';
+import { ComponentManifest, ManifestDefaults } from '#/manifests/types.js';
 
 /** The horizontal alignment of a column's header and cells. */
 export type BoTableAlign = 'start' | 'center' | 'end';

@@ -1,4 +1,4 @@
-import type { NavbarManifest } from '../definitions/bo-navbar.js';
+import type { NavbarManifest } from '#/definitions/bo-navbar.js';
 
 export const NAVBAR_MANIFEST = {
 	meta: { name: 'Navbar', version: '1.0.0' },

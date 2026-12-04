@@ -26,7 +26,7 @@ import {
 	type BoButtonGroupItemProps,
 } from '@workspace/bamboo-core';
 import { Comment, Fragment, Text, computed, inject, useSlots, type VNode } from 'vue';
-import { buttonGroupContextKey } from './keys.js';
+import { buttonGroupContextKey } from '#/components/bo-button-group/keys.js';
 
 const props = withDefaults(defineProps<BoButtonGroupItemProps>(), {
 	id: () => generateComponentId('button-group-item'),
@@ -87,6 +87,6 @@ function select(): void {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/button-group.manifest.css';
 </style>

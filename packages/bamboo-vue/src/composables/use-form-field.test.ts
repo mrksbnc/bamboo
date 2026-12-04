@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ref } from 'vue';
-import { useFormField } from './use-form-field.js';
+import { useFormField } from '#/composables/use-form-field.js';
 
 describe('useFormField', () => {
 	it('builds described-by ids from reactive content', () => {

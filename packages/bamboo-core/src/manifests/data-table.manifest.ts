@@ -1,4 +1,4 @@
-import type { DataTableManifest } from '../definitions/bo-data-table.js';
+import type { DataTableManifest } from '#/definitions/bo-data-table.js';
 
 export const DATA_TABLE_MANIFEST = {
 	meta: { name: 'DataTable', version: '1.0.0' },

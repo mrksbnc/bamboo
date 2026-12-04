@@ -1,8 +1,8 @@
 import { mount } from '@vue/test-utils';
 import { describe, it, expect } from 'vitest';
-import { BoIcon } from '../bo-icon';
-import { BoText } from '../bo-text';
-import BoInput from './bo-input.vue';
+import { BoIcon } from '#/components/bo-icon/index.js';
+import BoInput from '#/components/bo-input/bo-input.vue';
+import { BoText } from '#/components/bo-text/index.js';
 
 describe('BoInput', () => {
 	it('renders with default props', () => {

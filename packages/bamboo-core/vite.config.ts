@@ -1,6 +1,9 @@
 import { fileURLToPath } from 'node:url';
+import { toRelativeImports } from '@workspace/config/dts';
 import { defineConfig } from 'vite';
 import dts from 'vite-plugin-dts';
+
+const distDir = fileURLToPath(new URL('./dist', import.meta.url));
 
 export default defineConfig({
 	plugins: [
@@ -8,6 +11,10 @@ export default defineConfig({
 			insertTypesEntry: true,
 			exclude: ['**/*.test.ts'],
 			tsconfigPath: './tsconfig.json',
+			beforeWriteFile: (filePath, content) => ({
+				filePath,
+				content: toRelativeImports(filePath, content, distDir),
+			}),
 		}),
 	],
 	build: {

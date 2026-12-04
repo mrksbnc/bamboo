@@ -1,1 +1,1 @@
-export { default as BoSwitch } from './bo-switch.vue';
+export { default as BoSwitch } from '#/components/bo-switch/bo-switch.vue';

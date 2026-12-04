@@ -32,7 +32,7 @@ import {
 	radioGroupOrientationKey,
 	radioGroupSetValueKey,
 	radioGroupValueKey,
-} from './keys.js';
+} from '#/components/bo-radio-group/keys.js';
 
 const props = withDefaults(defineProps<BoRadioGroupProps>(), {
 	id: () => generateComponentId('radio-group'),
@@ -103,6 +103,6 @@ provide(radioGroupOrientationKey, orientation);
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/radio-group.manifest.css';
 </style>

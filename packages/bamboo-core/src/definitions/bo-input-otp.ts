@@ -1,4 +1,4 @@
-import { ComponentManifest } from '../manifests/types.js';
+import { ComponentManifest } from '#/manifests/types.js';
 
 export type BoInputOtpType = 'text' | 'password';
 export type BoInputOtpInputMode =

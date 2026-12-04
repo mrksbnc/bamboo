@@ -34,8 +34,8 @@
 
 <script setup lang="ts">
 import type { BoIconSize, BoIconVariant, Icon } from '@workspace/bamboo-core';
-import { BoIcon } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoIcon } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const sizes: BoIconSize[] = ['xs', 'sm', 'default', 'lg', 'xl'];
 const pixelSizes: BoIconSize[] = [12, 20, 32, 48];

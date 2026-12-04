@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import * as manifests from './index.js';
+import * as manifests from '#/manifests/index.js';
 
 const runtimeManifests = Object.entries(manifests).filter(([name, value]) => {
 	return name.endsWith('_MANIFEST') && typeof value === 'object' && value !== null;

@@ -1,9 +1,9 @@
 import { HTMLAttributes } from 'vue';
-import { ComponentManifest } from '../manifests/types.js';
-import { Icon } from './bo-icon.js';
-import { BoIconSize } from './bo-icon.js';
-import { BoFontSize } from './bo-text.js';
-import { BoCursor } from './component-types.js';
+import { Icon } from '#/definitions/bo-icon.js';
+import { BoIconSize } from '#/definitions/bo-icon.js';
+import { BoFontSize } from '#/definitions/bo-text.js';
+import { BoCursor } from '#/definitions/component-types.js';
+import { ComponentManifest } from '#/manifests/types.js';
 
 export type BoBadgeVariant =
 	| 'primary'

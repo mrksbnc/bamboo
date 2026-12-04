@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { getValidOrFallbackColorFromStr } from './color-utils';
+import { getValidOrFallbackColorFromStr } from '#/utils/color-utils.js';
 
 describe('getValidOrFallbackColorFromStr', () => {
 	let consoleWarnSpy: ReturnType<typeof vi.spyOn>;

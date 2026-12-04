@@ -1,5 +1,5 @@
-import { ComponentManifest } from '../manifests/types.js';
-import { Icon } from './index.js';
+import { Icon } from '#/definitions/index.js';
+import { ComponentManifest } from '#/manifests/types.js';
 
 export type BoInputType =
 	| 'button'

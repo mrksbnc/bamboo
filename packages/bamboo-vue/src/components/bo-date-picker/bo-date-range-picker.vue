@@ -20,9 +20,9 @@ import {
 	generateDataTestId,
 } from '@workspace/bamboo-core';
 import { computed } from 'vue';
-import { BoIcon } from '../bo-icon';
-import { BoPopover, BoPopoverContent, BoPopoverTrigger } from '../bo-popover';
-import BoRangeCalendar from './bo-range-calendar.vue';
+import BoRangeCalendar from '#/components/bo-date-picker/bo-range-calendar.vue';
+import { BoIcon } from '#/components/bo-icon/index.js';
+import { BoPopover, BoPopoverContent, BoPopoverTrigger } from '#/components/bo-popover/index.js';
 
 const props = withDefaults(defineProps<BoDateRangePickerProps>(), {
 	id: () => generateComponentId('date-range-picker'),
@@ -57,6 +57,6 @@ function setRange(value: BoDateRange): void {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/date-picker.manifest.css';
 </style>

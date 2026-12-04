@@ -1,5 +1,5 @@
 import { HTMLAttributes } from 'vue';
-import { ComponentManifest, ManifestDefaults } from '../manifests/types.js';
+import { ComponentManifest, ManifestDefaults } from '#/manifests/types.js';
 
 export interface BoPaginationLabels {
 	/** The visible text of the previous button. */

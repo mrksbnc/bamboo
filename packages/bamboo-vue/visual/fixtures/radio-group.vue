@@ -61,8 +61,8 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { BoRadioGroup, BoRadioGroupItem } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoRadioGroup, BoRadioGroupItem } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const plan = ref<string | number>('pro');
 const density = ref<string | number>('comfortable');

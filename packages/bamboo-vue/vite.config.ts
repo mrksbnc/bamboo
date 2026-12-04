@@ -3,6 +3,7 @@ import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
 import vue from '@vitejs/plugin-vue';
+import { toRelativeImports } from '@workspace/config/dts';
 import { defineConfig, type Plugin } from 'vite';
 import dts from 'vite-plugin-dts';
 import { toComponentsCss } from './build-tools/components-css.js';
@@ -90,9 +91,13 @@ export default defineConfig({
 			tsconfigPath: './tsconfig.app.json',
 			beforeWriteFile: (filePath, content) => ({
 				filePath,
-				content: content.replace(
-					coreSpecifierPattern,
-					(_match, quote: string) => `${quote}${toCoreTypesSpecifier(filePath)}${quote}`,
+				content: toRelativeImports(
+					filePath,
+					content.replace(
+						coreSpecifierPattern,
+						(_match, quote: string) => `${quote}${toCoreTypesSpecifier(filePath)}${quote}`,
+					),
+					distDir,
 				),
 			}),
 		}),

@@ -19,7 +19,7 @@
 import { DROPDOWN_MANIFEST } from '@workspace/bamboo-core';
 import type { BoDropdownItemProps } from '@workspace/bamboo-core';
 import { computed, inject } from 'vue';
-import { dropdownContextKey } from './keys';
+import { dropdownContextKey } from '#/components/bo-dropdown/keys.js';
 const props = withDefaults(defineProps<BoDropdownItemProps>(), {
 	destructive: false,
 });
@@ -35,6 +35,6 @@ function select(event: MouseEvent): void {
 }
 </script>
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/dropdown.manifest.css';
 </style>

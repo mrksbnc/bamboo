@@ -49,8 +49,8 @@ import type {
 	BoBadgeSize,
 	BoBadgeVariant,
 } from '@workspace/bamboo-core';
-import { BoBadge } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoBadge } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const kinds: BoBadgeKind[] = ['default', 'outline', 'ghost', 'link'];
 const variants: BoBadgeVariant[] = [

@@ -1,7 +1,7 @@
 import { HTMLAttributes } from 'vue';
-import { ComponentManifest } from '../manifests/types.js';
-import { BoLoaderSize, BoLoaderTextPosition, BoLoaderVariant } from './bo-loader.js';
-import { BoFontSize } from './bo-text.js';
+import { BoLoaderSize, BoLoaderTextPosition, BoLoaderVariant } from '#/definitions/bo-loader.js';
+import { BoFontSize } from '#/definitions/bo-text.js';
+import { ComponentManifest } from '#/manifests/types.js';
 
 export interface BoLoadingSpinnerProps {
 	/** Unique id for the loading spinner */

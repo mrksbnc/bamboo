@@ -1,4 +1,4 @@
-import { LoadingSpinnerManifest } from '../definitions/index.js';
+import { LoadingSpinnerManifest } from '#/definitions/index.js';
 
 export const LOADING_SPINNER_MANIFEST = {
 	meta: {

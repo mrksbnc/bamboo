@@ -1,5 +1,5 @@
-import type { BoIconRegistry } from '../definitions/index.js';
-import * as icons from '../icons.js';
+import type { BoIconRegistry } from '#/definitions/index.js';
+import * as icons from '#/icons.js';
 
 /** The SVG source of every icon, by icon name. */
 export const BO_ICON_REGISTRY: BoIconRegistry = {

@@ -1,4 +1,4 @@
-import type { ScrollAreaManifest } from '../definitions/bo-scroll-area.js';
+import type { ScrollAreaManifest } from '#/definitions/bo-scroll-area.js';
 
 export const SCROLL_AREA_MANIFEST = {
 	meta: { name: 'ScrollArea', version: '1.0.0' },

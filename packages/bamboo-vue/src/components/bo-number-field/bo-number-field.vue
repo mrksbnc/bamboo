@@ -95,8 +95,8 @@ import type { BoNumberFieldProps } from '@workspace/bamboo-core';
 import { NUMBER_FIELD_MANIFEST } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId } from '@workspace/bamboo-core';
 import { computed, onMounted, useTemplateRef } from 'vue';
-import { BoIcon } from '../bo-icon';
-import { BoLabel } from '../bo-label';
+import { BoIcon } from '#/components/bo-icon/index.js';
+import { BoLabel } from '#/components/bo-label/index.js';
 
 const props = withDefaults(defineProps<BoNumberFieldProps>(), {
 	id: () => generateComponentId('number-field'),
@@ -209,6 +209,6 @@ onMounted(() => {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/number-field.manifest.css';
 </style>

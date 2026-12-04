@@ -17,7 +17,7 @@
 <script setup lang="ts">
 import { DROPDOWN_MANIFEST } from '@workspace/bamboo-core';
 import { inject, onMounted, useTemplateRef } from 'vue';
-import { dropdownContextKey } from './keys';
+import { dropdownContextKey } from '#/components/bo-dropdown/keys.js';
 
 const context = inject(dropdownContextKey, null);
 const triggerRef = useTemplateRef<HTMLElement>('triggerRef');
@@ -42,6 +42,6 @@ function onKeydown(event: KeyboardEvent): void {
 }
 </script>
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/dropdown.manifest.css';
 </style>

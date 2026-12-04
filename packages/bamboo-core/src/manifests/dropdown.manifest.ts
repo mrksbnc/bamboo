@@ -1,4 +1,4 @@
-import type { DropdownManifest } from '../definitions/bo-dropdown.js';
+import type { DropdownManifest } from '#/definitions/bo-dropdown.js';
 export const DROPDOWN_MANIFEST = {
 	meta: { name: 'Dropdown', version: '1.0.0' },
 	styles: {

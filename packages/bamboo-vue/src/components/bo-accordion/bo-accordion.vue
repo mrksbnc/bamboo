@@ -24,7 +24,7 @@ import {
 	accordionMultipleKey,
 	accordionOpenValuesKey,
 	accordionToggleKey,
-} from './keys.js';
+} from '#/components/bo-accordion/keys.js';
 
 const props = withDefaults(defineProps<BoAccordionProps>(), {
 	id: () => generateComponentId('accordion'),
@@ -121,6 +121,6 @@ provide(
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/accordion.manifest.css';
 </style>

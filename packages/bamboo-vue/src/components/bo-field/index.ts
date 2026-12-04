@@ -1,7 +1,7 @@
-export { default as BoField } from './bo-field.vue';
-export { default as BoFieldGroup } from './bo-field-group.vue';
-export { default as BoFieldSeparator } from './bo-field-separator.vue';
-export { default as BoFieldSet } from './bo-field-set.vue';
+export { default as BoField } from '#/components/bo-field/bo-field.vue';
+export { default as BoFieldGroup } from '#/components/bo-field/bo-field-group.vue';
+export { default as BoFieldSeparator } from '#/components/bo-field/bo-field-separator.vue';
+export { default as BoFieldSet } from '#/components/bo-field/bo-field-set.vue';
 export {
 	type BoFieldControlPosition,
 	type BoFieldGroupProps,

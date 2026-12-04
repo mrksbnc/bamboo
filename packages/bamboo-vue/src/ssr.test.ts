@@ -3,7 +3,7 @@
 import { renderToString } from '@vue/server-renderer';
 import { describe, expect, it } from 'vitest';
 import { createSSRApp, h, type VNode } from 'vue';
-import * as Bamboo from './index.js';
+import * as Bamboo from '#/index.js';
 
 type RenderCase = readonly [name: string, render: () => VNode];
 

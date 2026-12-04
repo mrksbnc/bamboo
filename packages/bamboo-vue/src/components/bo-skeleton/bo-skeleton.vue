@@ -45,6 +45,6 @@ const styleValues = computed<StyleValue>(() => {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/skeleton.manifest.css';
 </style>

@@ -1,4 +1,4 @@
-import type { PinInputManifest } from '../definitions/bo-pin-input.js';
+import type { PinInputManifest } from '#/definitions/bo-pin-input.js';
 
 export const PIN_INPUT_MANIFEST = {
 	meta: { name: 'PIN Input', version: '1.0.0' },

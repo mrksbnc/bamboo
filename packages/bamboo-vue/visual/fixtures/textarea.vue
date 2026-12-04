@@ -103,8 +103,8 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { BoTextarea } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoTextarea } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const empty = ref('');
 const filled = ref('I build accessible interfaces with Vue and Tailwind.');

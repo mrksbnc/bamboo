@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
-import BoPinInput from './bo-pin-input.vue';
+import BoPinInput from '#/components/bo-pin-input/bo-pin-input.vue';
 
 describe('BoPinInput', () => {
 	it('uses the PIN defaults and exposes accessible cell labels', () => {

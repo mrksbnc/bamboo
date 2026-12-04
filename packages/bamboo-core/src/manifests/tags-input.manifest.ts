@@ -1,4 +1,4 @@
-import type { TagsInputManifest } from '../definitions/bo-tags-input.js';
+import type { TagsInputManifest } from '#/definitions/bo-tags-input.js';
 
 export const TAGS_INPUT_MANIFEST = {
 	meta: { name: 'Tags Input', version: '1.0.0' },

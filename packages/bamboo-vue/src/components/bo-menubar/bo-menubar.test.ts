@@ -1,13 +1,13 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
 import { nextTick } from 'vue';
-import { BoIcon } from '../bo-icon';
-import BoMenubarItem from './bo-menubar-item.vue';
-import BoMenubarLabel from './bo-menubar-label.vue';
-import BoMenubarSeparator from './bo-menubar-separator.vue';
-import BoMenubarSubTrigger from './bo-menubar-sub-trigger.vue';
-import BoMenubarTrigger from './bo-menubar-trigger.vue';
-import BoMenubar from './bo-menubar.vue';
+import { BoIcon } from '#/components/bo-icon/index.js';
+import BoMenubarItem from '#/components/bo-menubar/bo-menubar-item.vue';
+import BoMenubarLabel from '#/components/bo-menubar/bo-menubar-label.vue';
+import BoMenubarSeparator from '#/components/bo-menubar/bo-menubar-separator.vue';
+import BoMenubarSubTrigger from '#/components/bo-menubar/bo-menubar-sub-trigger.vue';
+import BoMenubarTrigger from '#/components/bo-menubar/bo-menubar-trigger.vue';
+import BoMenubar from '#/components/bo-menubar/bo-menubar.vue';
 
 describe('BoMenubar', () => {
 	it('renders a labelled menubar and opens a menu', async () => {

@@ -1,4 +1,4 @@
-import { PaginationManifest } from '../definitions/index.js';
+import { PaginationManifest } from '#/definitions/index.js';
 
 export const PAGINATION_MANIFEST = {
 	meta: { name: 'Pagination', version: '1.0.0' },

@@ -1,8 +1,8 @@
 import { mount } from '@vue/test-utils';
 import { describe, it, expect } from 'vitest';
-import { BoIcon } from '../bo-icon';
-import { BoText } from '../bo-text';
-import BoBadge from './bo-badge.vue';
+import BoBadge from '#/components/bo-badge/bo-badge.vue';
+import { BoIcon } from '#/components/bo-icon/index.js';
+import { BoText } from '#/components/bo-text/index.js';
 
 describe('BoBadge', () => {
 	it('renders with label', () => {

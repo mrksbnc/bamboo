@@ -76,8 +76,8 @@ import type { BoInputOtpProps } from '@workspace/bamboo-core';
 import { INPUT_OTP_MANIFEST } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId } from '@workspace/bamboo-core';
 import { computed, nextTick, onMounted, useTemplateRef } from 'vue';
-import { BoIcon } from '../bo-icon';
-import { BoLabel } from '../bo-label';
+import { BoIcon } from '#/components/bo-icon/index.js';
+import { BoLabel } from '#/components/bo-label/index.js';
 
 const props = withDefaults(defineProps<BoInputOtpProps>(), {
 	id: () => generateComponentId('input-otp'),
@@ -242,6 +242,6 @@ onMounted(() => {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/input-otp.manifest.css';
 </style>

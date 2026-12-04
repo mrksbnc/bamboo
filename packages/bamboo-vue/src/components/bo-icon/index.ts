@@ -1,2 +1,2 @@
-export { default as BoIcon } from './bo-icon.vue';
-export { registerIcons } from './icons.js';
+export { default as BoIcon } from '#/components/bo-icon/bo-icon.vue';
+export { registerIcons } from '#/components/bo-icon/icons.js';

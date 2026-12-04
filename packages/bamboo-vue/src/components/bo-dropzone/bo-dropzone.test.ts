@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
-import BoDropzone from './bo-dropzone.vue';
+import BoDropzone from '#/components/bo-dropzone/bo-dropzone.vue';
 
 describe('BoDropzone', () => {
 	it('renders and accepts files through its input', async () => {

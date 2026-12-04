@@ -1,7 +1,7 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it, vi } from 'vitest';
 import { nextTick } from 'vue';
-import BoScrollArea from './bo-scroll-area.vue';
+import BoScrollArea from '#/components/bo-scroll-area/bo-scroll-area.vue';
 
 function pointerEvent(type: string, values: Record<string, number> = {}): PointerEvent {
 	const event = new Event(type, { bubbles: true, cancelable: true }) as PointerEvent;

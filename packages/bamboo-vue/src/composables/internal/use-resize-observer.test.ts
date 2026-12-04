@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { effectScope, nextTick, shallowRef } from 'vue';
-import { useResizeObserver } from './use-resize-observer.js';
+import { useResizeObserver } from '#/composables/internal/use-resize-observer.js';
 
 const observers: FakeObserver[] = [];
 

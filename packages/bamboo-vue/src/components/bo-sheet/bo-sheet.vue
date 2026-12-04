@@ -87,8 +87,8 @@ import type { BoSheetProps } from '@workspace/bamboo-core';
 import { SHEET_MANIFEST } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId, mergeTwClasses } from '@workspace/bamboo-core';
 import { computed, useTemplateRef } from 'vue';
-import { useOverlay } from '../../composables/internal/use-overlay.js';
-import { BoIcon } from '../bo-icon';
+import { BoIcon } from '#/components/bo-icon/index.js';
+import { useOverlay } from '#/composables/internal/use-overlay.js';
 
 const props = withDefaults(defineProps<BoSheetProps>(), {
 	id: () => generateComponentId('sheet'),
@@ -138,6 +138,6 @@ useOverlay({
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/sheet.manifest.css';
 </style>

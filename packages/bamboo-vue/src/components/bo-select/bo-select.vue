@@ -113,11 +113,11 @@ import {
 	watch,
 	type Ref,
 } from 'vue';
-import { useDismiss } from '../../composables/internal/use-dismiss';
-import { useFlip } from '../../composables/internal/use-flip';
-import { BoIcon } from '../bo-icon';
-import BoSelectOption from './bo-select-option.vue';
-import { selectContextKey, type SelectOptionRecord } from './keys.js';
+import { BoIcon } from '#/components/bo-icon/index.js';
+import BoSelectOption from '#/components/bo-select/bo-select-option.vue';
+import { selectContextKey, type SelectOptionRecord } from '#/components/bo-select/keys.js';
+import { useDismiss } from '#/composables/internal/use-dismiss.js';
+import { useFlip } from '#/composables/internal/use-flip.js';
 
 const props = withDefaults(defineProps<Omit<BoSelectProps, 'modelValue' | 'open'>>(), {
 	id: () => generateComponentId('select'),
@@ -346,6 +346,6 @@ provide(selectContextKey, {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/select.manifest.css';
 </style>

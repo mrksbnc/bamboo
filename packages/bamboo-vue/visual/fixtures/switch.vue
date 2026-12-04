@@ -78,8 +78,8 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { BoSwitch } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoSwitch } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const off = ref(false);
 const on = ref(true);

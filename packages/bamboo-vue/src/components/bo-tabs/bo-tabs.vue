@@ -30,7 +30,7 @@ import {
 	tabsSelectKey,
 	tabsUnregisterKey,
 	type TabsItem,
-} from './keys.js';
+} from '#/components/bo-tabs/keys.js';
 
 const props = withDefaults(defineProps<BoTabsProps>(), {
 	id: () => generateComponentId('tabs'),
@@ -96,6 +96,6 @@ provide(
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/tabs.manifest.css';
 </style>

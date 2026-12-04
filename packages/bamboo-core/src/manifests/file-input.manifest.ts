@@ -1,4 +1,4 @@
-import { FileInputManifest } from '../definitions/index.js';
+import { FileInputManifest } from '#/definitions/index.js';
 
 export const FILE_INPUT_MANIFEST = {
 	meta: { name: 'File Input', version: '1.0.0' },

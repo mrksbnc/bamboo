@@ -21,7 +21,7 @@ import {
 	type BoButtonVariant,
 } from '@workspace/bamboo-core';
 import { computed, provide, ref, watch } from 'vue';
-import { buttonGroupContextKey } from './keys.js';
+import { buttonGroupContextKey } from '#/components/bo-button-group/keys.js';
 
 // `variant` has no prop default: items fall back to the manifest default themselves, and
 // `BoButton` children keep their own variant unless the group sets one.
@@ -97,6 +97,6 @@ provide(buttonGroupContextKey, {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/button-group.manifest.css';
 </style>

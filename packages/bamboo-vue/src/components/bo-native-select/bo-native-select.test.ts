@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
-import BoNativeSelect from './bo-native-select.vue';
+import BoNativeSelect from '#/components/bo-native-select/bo-native-select.vue';
 
 const options = [
 	{ value: 1, label: 'One' },

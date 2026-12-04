@@ -1,4 +1,4 @@
-import type { MenubarManifest } from '../definitions/bo-menubar.js';
+import type { MenubarManifest } from '#/definitions/bo-menubar.js';
 
 export const MENUBAR_MANIFEST = {
 	meta: { name: 'Menubar', version: '1.0.0' },

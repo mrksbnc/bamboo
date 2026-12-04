@@ -1,1 +1,1 @@
-export { default as BoTooltip } from './bo-tooltip.vue';
+export { default as BoTooltip } from '#/components/bo-tooltip/bo-tooltip.vue';

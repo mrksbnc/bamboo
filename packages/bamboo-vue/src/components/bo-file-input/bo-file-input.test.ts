@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
-import BoFileInput from './bo-file-input.vue';
+import BoFileInput from '#/components/bo-file-input/bo-file-input.vue';
 
 describe('BoFileInput', () => {
 	it('renders a file input and emits selected files', async () => {

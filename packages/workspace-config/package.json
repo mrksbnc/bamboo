@@ -2,13 +2,15 @@
 	"name": "@workspace/config",
 	"version": "0.0.1",
 	"private": true,
-	"description": "Shared TypeScript and Vitest configurations for the Bamboo monorepo",
+	"description": "Shared TypeScript, declaration, and Vitest configurations for the Bamboo monorepo",
 	"files": [
 		"tsconfig.*.json",
+		"dts.ts",
 		"vitest.base.ts"
 	],
 	"type": "module",
 	"exports": {
+		"./dts": "./dts.ts",
 		"./vitest": "./vitest.base.ts",
 		"./*.json": "./*.json"
 	},

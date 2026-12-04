@@ -1,5 +1,5 @@
 import { HTMLAttributes } from 'vue';
-import { ComponentManifest, ManifestDefaults } from '../manifests/types.js';
+import { ComponentManifest, ManifestDefaults } from '#/manifests/types.js';
 
 export type BoDrawerSide = 'top' | 'bottom' | 'left' | 'right';
 export type BoDrawerSize = 'sm' | 'default' | 'lg' | 'full';

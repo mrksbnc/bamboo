@@ -1,6 +1,6 @@
 import { HTMLAttributes } from 'vue';
-import { ComponentManifest } from '../manifests/types.js';
-import { BoCursor } from './index.js';
+import { BoCursor } from '#/definitions/index.js';
+import { ComponentManifest } from '#/manifests/types.js';
 
 export type BoFontWeight =
 	| 'thin'

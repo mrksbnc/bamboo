@@ -18,8 +18,8 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { BoIcon, BoModal } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoIcon, BoModal } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const open = ref(true);
 </script>

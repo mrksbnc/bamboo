@@ -52,7 +52,7 @@ import {
 	generateDataTestId,
 	type BoEmptyProps,
 } from '@workspace/bamboo-core';
-import { BoText } from '../bo-text';
+import { BoText } from '#/components/bo-text/index.js';
 
 withDefaults(defineProps<BoEmptyProps>(), {
 	id: () => generateComponentId('empty'),
@@ -68,6 +68,6 @@ defineSlots<{
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/empty.manifest.css';
 </style>

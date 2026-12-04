@@ -25,6 +25,6 @@
 </template>
 
 <script setup lang="ts">
-import { BoButton, BoVisuallyHidden } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoButton, BoVisuallyHidden } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 </script>

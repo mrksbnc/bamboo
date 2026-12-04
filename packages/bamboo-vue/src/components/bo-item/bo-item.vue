@@ -62,7 +62,7 @@ import {
 	type BoItemProps,
 } from '@workspace/bamboo-core';
 import { computed, inject } from 'vue';
-import { itemGroupKey } from './keys.js';
+import { itemGroupKey } from '#/components/bo-item/keys.js';
 
 const props = withDefaults(defineProps<BoItemProps>(), {
 	id: () => generateComponentId('item'),
@@ -100,6 +100,6 @@ const mediaClasses = computed<string>(() => {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/item.manifest.css';
 </style>

@@ -1,7 +1,7 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
 import { h } from 'vue';
-import { BoKbd, BoKbdGroup } from './index.js';
+import { BoKbd, BoKbdGroup } from '#/components/bo-kbd/index.js';
 
 describe('BoKbd', () => {
 	it('renders a kbd element with its content', () => {

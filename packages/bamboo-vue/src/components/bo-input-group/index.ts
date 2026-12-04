@@ -1,5 +1,5 @@
-export { default as BoInputGroup } from './bo-input-group.vue';
-export { default as BoInputGroupAddon } from './bo-input-group-addon.vue';
+export { default as BoInputGroup } from '#/components/bo-input-group/bo-input-group.vue';
+export { default as BoInputGroupAddon } from '#/components/bo-input-group/bo-input-group-addon.vue';
 export {
 	type BoInputGroupAddonAlign,
 	type BoInputGroupAddonProps,

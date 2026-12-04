@@ -35,6 +35,10 @@
 	"main": "./dist/index.umd.cjs",
 	"module": "./dist/index.es.js",
 	"types": "./dist/index.d.ts",
+	"imports": {
+		"#/*": "./src/*",
+		"#visual/*": "./visual/*"
+	},
 	"exports": {
 		".": {
 			"types": "./dist/index.d.ts",

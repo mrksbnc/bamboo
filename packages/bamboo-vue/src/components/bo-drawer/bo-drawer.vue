@@ -95,8 +95,8 @@ import type { BoDrawerProps } from '@workspace/bamboo-core';
 import { DRAWER_MANIFEST } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId, mergeTwClasses } from '@workspace/bamboo-core';
 import { computed, useTemplateRef } from 'vue';
-import { useOverlay } from '../../composables/internal/use-overlay.js';
-import { BoIcon } from '../bo-icon';
+import { BoIcon } from '#/components/bo-icon/index.js';
+import { useOverlay } from '#/composables/internal/use-overlay.js';
 
 const props = withDefaults(defineProps<BoDrawerProps>(), {
 	id: () => generateComponentId('drawer'),
@@ -154,6 +154,6 @@ useOverlay({
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/drawer.manifest.css';
 </style>

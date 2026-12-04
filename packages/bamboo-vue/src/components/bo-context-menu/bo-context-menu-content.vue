@@ -28,10 +28,10 @@ import {
 	type BoContextMenuProps,
 } from '@workspace/bamboo-core';
 import { inject, nextTick, ref, useTemplateRef, watch } from 'vue';
-import { clampToViewport, getLayoutSize } from '../../composables/internal/floating';
-import { moveMenuFocus } from '../../composables/internal/menu';
-import { useFloatingFocus } from '../../composables/internal/use-floating-focus';
-import { contextMenuContextKey } from './keys';
+import { contextMenuContextKey } from '#/components/bo-context-menu/keys.js';
+import { clampToViewport, getLayoutSize } from '#/composables/internal/floating.js';
+import { moveMenuFocus } from '#/composables/internal/menu.js';
+import { useFloatingFocus } from '#/composables/internal/use-floating-focus.js';
 
 defineOptions({ inheritAttrs: false });
 withDefaults(defineProps<BoContextMenuProps>(), {

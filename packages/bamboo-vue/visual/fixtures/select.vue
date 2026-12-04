@@ -72,8 +72,8 @@
 <script setup lang="ts">
 import type { BoSelectOptionItem, BoSelectSize } from '@workspace/bamboo-core';
 import { ref } from 'vue';
-import { BoSelect, BoSelectOption } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoSelect, BoSelectOption } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const fruits: BoSelectOptionItem[] = [
 	{ value: 'apple', label: 'Apple' },

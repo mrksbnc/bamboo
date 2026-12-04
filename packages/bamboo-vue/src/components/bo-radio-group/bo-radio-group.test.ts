@@ -1,8 +1,8 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
 import { defineComponent } from 'vue';
-import BoRadioGroupItem from './bo-radio-group-item.vue';
-import BoRadioGroup from './bo-radio-group.vue';
+import BoRadioGroupItem from '#/components/bo-radio-group/bo-radio-group-item.vue';
+import BoRadioGroup from '#/components/bo-radio-group/bo-radio-group.vue';
 
 describe('BoRadioGroup', () => {
 	function mountGroup(props: Record<string, unknown> = {}) {

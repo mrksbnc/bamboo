@@ -57,7 +57,7 @@ import type { BoScrollAreaProps } from '@workspace/bamboo-core';
 import { SCROLL_AREA_MANIFEST } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId } from '@workspace/bamboo-core';
 import { computed, ref, type StyleValue, useTemplateRef } from 'vue';
-import { useResizeObserver } from '../../composables/internal/use-resize-observer.js';
+import { useResizeObserver } from '#/composables/internal/use-resize-observer.js';
 
 const props = withDefaults(defineProps<BoScrollAreaProps>(), {
 	id: () => generateComponentId('scroll-area'),
@@ -189,6 +189,6 @@ useResizeObserver(viewportRef, () => {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/scroll-area.manifest.css';
 </style>

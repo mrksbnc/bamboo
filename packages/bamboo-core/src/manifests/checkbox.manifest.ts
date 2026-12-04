@@ -1,4 +1,4 @@
-import { CheckboxManifest } from '../definitions/bo-checkbox.js';
+import { CheckboxManifest } from '#/definitions/bo-checkbox.js';
 
 export const CHECKBOX_MANIFEST = {
 	meta: {

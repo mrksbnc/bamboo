@@ -51,7 +51,7 @@ import {
 	type BoFieldProps,
 } from '@workspace/bamboo-core';
 import { computed } from 'vue';
-import { BoLabel } from '../bo-label';
+import { BoLabel } from '#/components/bo-label/index.js';
 
 const props = withDefaults(defineProps<BoFieldProps>(), {
 	id: () => generateComponentId('field'),
@@ -110,6 +110,6 @@ const labelClasses = computed<string>(() => {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/field.manifest.css';
 </style>

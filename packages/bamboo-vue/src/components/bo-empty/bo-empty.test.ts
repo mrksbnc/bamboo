@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
-import BoEmpty from './bo-empty.vue';
+import BoEmpty from '#/components/bo-empty/bo-empty.vue';
 
 describe('BoEmpty', () => {
 	it('renders empty state content and action slot', () => {

@@ -52,8 +52,8 @@ import type { BoMenubarItemProps } from '@workspace/bamboo-core';
 import { MENUBAR_MANIFEST } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId } from '@workspace/bamboo-core';
 import { computed, useTemplateRef } from 'vue';
-import { useSubmenu } from '../../composables/internal/use-submenu';
-import { BoIcon } from '../bo-icon';
+import { BoIcon } from '#/components/bo-icon/index.js';
+import { useSubmenu } from '#/composables/internal/use-submenu.js';
 
 const props = withDefaults(defineProps<BoMenubarItemProps>(), {
 	id: () => generateComponentId('menubar-sub-trigger'),

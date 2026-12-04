@@ -1,7 +1,7 @@
 import { enableAutoUnmount, mount } from '@vue/test-utils';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { nextTick } from 'vue';
-import { BoCombobox } from './index.js';
+import { BoCombobox } from '#/components/bo-combobox/index.js';
 
 enableAutoUnmount(afterEach);
 

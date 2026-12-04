@@ -1,4 +1,4 @@
-import type { CalendarManifest } from '../definitions/bo-calendar.js';
+import type { CalendarManifest } from '#/definitions/bo-calendar.js';
 
 export const CALENDAR_MANIFEST = {
 	meta: { name: 'Calendar', version: '1.1.0' },

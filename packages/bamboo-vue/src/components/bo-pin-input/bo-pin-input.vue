@@ -69,7 +69,7 @@ import type { BoPinInputProps } from '@workspace/bamboo-core';
 import { PIN_INPUT_MANIFEST } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId } from '@workspace/bamboo-core';
 import { computed, nextTick, onMounted, ref } from 'vue';
-import { BoLabel } from '../bo-label';
+import { BoLabel } from '#/components/bo-label/index.js';
 
 const props = withDefaults(defineProps<BoPinInputProps>(), {
 	id: () => generateComponentId('pin-input'),
@@ -178,6 +178,6 @@ onMounted(() => {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/pin-input.manifest.css';
 </style>

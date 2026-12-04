@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it, vi } from 'vitest';
-import { BoTable } from './index.js';
+import { BoTable } from '#/components/bo-table/index.js';
 
 const columns = [
 	{ key: 'name', label: 'Name', sortable: true },

@@ -111,8 +111,8 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { BoAccordion, BoAccordionItem } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoAccordion, BoAccordionItem } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const openItems = ref<string[]>(['one', 'two']);
 </script>

@@ -9,6 +9,6 @@ import type { BoDropdownLabelProps } from '@workspace/bamboo-core';
 defineProps<BoDropdownLabelProps>();
 </script>
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/dropdown.manifest.css';
 </style>

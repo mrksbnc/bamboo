@@ -8,7 +8,7 @@ import {
 	type MaybeRefOrGetter,
 	type Ref,
 } from 'vue';
-import { getFloatingPosition } from './floating';
+import { getFloatingPosition } from '#/composables/internal/floating.js';
 
 export interface UseFloatingOptions {
 	/** If `true`, the content is visible and follows its trigger. */

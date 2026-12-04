@@ -1,1 +1,1 @@
-export { default as BoDropzone } from './bo-dropzone.vue';
+export { default as BoDropzone } from '#/components/bo-dropzone/bo-dropzone.vue';

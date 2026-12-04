@@ -28,9 +28,12 @@ import type { BoMenubarProps } from '@workspace/bamboo-core';
 import { MENUBAR_MANIFEST } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId } from '@workspace/bamboo-core';
 import { computed, nextTick, provide, ref, shallowRef, useTemplateRef } from 'vue';
-import { getMenuItems } from '../../composables/internal/menu';
-import { useDismiss } from '../../composables/internal/use-dismiss';
-import { menubarContextKey, type MenubarTriggerRegistration } from './keys';
+import {
+	menubarContextKey,
+	type MenubarTriggerRegistration,
+} from '#/components/bo-menubar/keys.js';
+import { getMenuItems } from '#/composables/internal/menu.js';
+import { useDismiss } from '#/composables/internal/use-dismiss.js';
 
 const props = withDefaults(defineProps<BoMenubarProps>(), {
 	id: () => generateComponentId('menubar'),
@@ -168,7 +171,7 @@ useDismiss({
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/menubar.manifest.css';
 @import '@workspace/bamboo-core/manifests/shared.css';
 </style>
