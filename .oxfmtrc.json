@@ -13,6 +13,7 @@
 		"package-lock.json",
 		"pnpm-lock.yaml",
 		"yarn.lock",
+		"packages/bamboo-vue/CHANGELOG.md",
 		"**/static/",
 		"**/.vitepress/cache/",
 		"**/__snapshots__/"
