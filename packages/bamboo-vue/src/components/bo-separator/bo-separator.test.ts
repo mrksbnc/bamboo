@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
-import BoSeparator from './bo-separator.vue';
+import BoSeparator from '#/components/bo-separator/bo-separator.vue';
 
 describe('BoSeparator', () => {
 	it('exposes orientation and supports decorative mode', () => {

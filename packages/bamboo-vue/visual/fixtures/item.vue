@@ -74,9 +74,9 @@
 </template>
 
 <script setup lang="ts">
-import avatarUrl from '../../src/components/bo-avatar/avatar.png';
-import { BoAvatar, BoButton, BoIcon, BoItem, BoItemGroup, BoSeparator } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import avatarUrl from '#/components/bo-avatar/avatar.png';
+import { BoAvatar, BoButton, BoIcon, BoItem, BoItemGroup, BoSeparator } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const variants = ['default', 'outline', 'muted'] as const;
 </script>

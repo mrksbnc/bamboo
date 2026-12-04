@@ -1,7 +1,7 @@
 import { mount, type VueWrapper } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { nextTick } from 'vue';
-import BoCalendar from './bo-calendar.vue';
+import BoCalendar from '#/components/bo-calendar/bo-calendar.vue';
 
 function selectedButton(wrapper: VueWrapper) {
 	return wrapper.find('[role="gridcell"][aria-selected="true"] button');

@@ -96,9 +96,9 @@ import {
 	type BoAlertDialogProps,
 } from '@workspace/bamboo-core';
 import { computed, useTemplateRef } from 'vue';
-import { useOverlay } from '../../composables/internal/use-overlay.js';
-import { BoButton } from '../bo-button';
-import { BoIcon } from '../bo-icon';
+import { BoButton } from '#/components/bo-button/index.js';
+import { BoIcon } from '#/components/bo-icon/index.js';
+import { useOverlay } from '#/composables/internal/use-overlay.js';
 
 const props = withDefaults(defineProps<BoAlertDialogProps>(), {
 	id: () => generateComponentId('alert-dialog'),
@@ -157,6 +157,6 @@ useOverlay({
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/alert-dialog.manifest.css';
 </style>

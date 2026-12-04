@@ -1,4 +1,4 @@
-import { ModalManifest } from '../definitions/index.js';
+import { ModalManifest } from '#/definitions/index.js';
 
 export const MODAL_MANIFEST = {
 	meta: {

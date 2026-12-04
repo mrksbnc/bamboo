@@ -1,4 +1,4 @@
-import { CardManifest } from '../definitions/index.js';
+import { CardManifest } from '#/definitions/index.js';
 
 export const CARD_MANIFEST = {
 	meta: { name: 'Card', version: '1.0.0' },

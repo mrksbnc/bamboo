@@ -1,1 +1,1 @@
-export { default as BoInput } from './bo-input.vue';
+export { default as BoInput } from '#/components/bo-input/bo-input.vue';

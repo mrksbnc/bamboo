@@ -1,5 +1,5 @@
 import { HTMLAttributes } from 'vue';
-import { ComponentManifest } from '../manifests/types.js';
+import { ComponentManifest } from '#/manifests/types.js';
 
 export type BoLabelSize = 'sm' | 'default' | 'lg';
 

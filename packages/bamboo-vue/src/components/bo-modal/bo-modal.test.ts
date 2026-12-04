@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
-import BoModal from './bo-modal.vue';
+import BoModal from '#/components/bo-modal/bo-modal.vue';
 
 describe('BoModal', () => {
 	it('renders dialog and emits close for close button and escape', async () => {

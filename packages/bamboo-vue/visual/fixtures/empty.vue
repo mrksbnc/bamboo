@@ -59,6 +59,6 @@
 </template>
 
 <script setup lang="ts">
-import { BoButton, BoEmpty, BoIcon } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoButton, BoEmpty, BoIcon } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 </script>

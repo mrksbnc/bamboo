@@ -22,7 +22,7 @@
 import { DROPDOWN_MANIFEST } from '@workspace/bamboo-core';
 import type { BoDropdownRadioItemProps } from '@workspace/bamboo-core';
 import { computed, inject } from 'vue';
-import { dropdownContextKey, dropdownRadioValueKey } from './keys';
+import { dropdownContextKey, dropdownRadioValueKey } from '#/components/bo-dropdown/keys.js';
 
 const props = defineProps<BoDropdownRadioItemProps>();
 const context = inject(dropdownContextKey, null);
@@ -39,6 +39,6 @@ function select(): void {
 }
 </script>
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/dropdown.manifest.css';
 </style>

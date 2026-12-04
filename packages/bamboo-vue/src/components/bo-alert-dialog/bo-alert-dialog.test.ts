@@ -1,8 +1,8 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
-import { BoButton } from '../bo-button';
-import { BoText } from '../bo-text';
-import BoAlertDialog from './bo-alert-dialog.vue';
+import BoAlertDialog from '#/components/bo-alert-dialog/bo-alert-dialog.vue';
+import { BoButton } from '#/components/bo-button/index.js';
+import { BoText } from '#/components/bo-text/index.js';
 
 describe('BoAlertDialog', () => {
 	it('renders confirmation actions', () => {

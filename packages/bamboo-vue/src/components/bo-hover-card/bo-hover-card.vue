@@ -5,8 +5,8 @@
 <script setup lang="ts">
 import { HOVER_CARD_MANIFEST, type BoHoverCardProps } from '@workspace/bamboo-core';
 import { computed, onUnmounted, provide, ref } from 'vue';
-import { useDismiss } from '../../composables/internal/use-dismiss';
-import { hoverCardContextKey } from './keys';
+import { hoverCardContextKey } from '#/components/bo-hover-card/keys.js';
+import { useDismiss } from '#/composables/internal/use-dismiss.js';
 
 const props = withDefaults(defineProps<BoHoverCardProps>(), {
 	placement: () => HOVER_CARD_MANIFEST.defaults.placement,
@@ -67,7 +67,7 @@ onUnmounted(clearTimers);
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/hover-card.manifest.css';
 @import '@workspace/bamboo-core/manifests/shared.css';
 </style>

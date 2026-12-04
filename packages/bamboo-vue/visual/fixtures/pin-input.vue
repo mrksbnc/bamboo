@@ -50,8 +50,8 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { BoPinInput } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoPinInput } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const empty = ref('');
 const partial = ref('48');

@@ -1,7 +1,11 @@
 import { mount } from '@vue/test-utils';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { defineComponent, h, nextTick, ref, useTemplateRef, type Ref } from 'vue';
-import { getTabbableElements, lockBodyScroll, useOverlay } from './use-overlay.js';
+import {
+	getTabbableElements,
+	lockBodyScroll,
+	useOverlay,
+} from '#/composables/internal/use-overlay.js';
 
 function createOverlay(open: Ref<boolean>, options: { closeOnEscape?: boolean } = {}) {
 	const onEscape = vi.fn<() => void>();

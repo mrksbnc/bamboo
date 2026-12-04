@@ -77,8 +77,8 @@
 <script setup lang="ts">
 import type { BoNativeSelectValue } from '@workspace/bamboo-core';
 import { ref } from 'vue';
-import { BoNativeSelect } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoNativeSelect } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const fruits = [
 	{ value: 'apple', label: 'Apple' },

@@ -104,8 +104,8 @@ import {
 	BoFieldSet,
 	BoInput,
 	BoSwitch,
-} from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+} from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const passwordErrors = ['Use at least 8 characters.', 'Use at least one number.'];
 </script>

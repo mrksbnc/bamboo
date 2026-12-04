@@ -20,8 +20,8 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { BoButton, BoInput, BoSheet } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoButton, BoInput, BoSheet } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const open = ref(true);
 const name = ref('Pedro Duarte');

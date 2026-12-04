@@ -33,8 +33,8 @@ import {
 	type BoCommandInputProps,
 } from '@workspace/bamboo-core';
 import { inject, onMounted, useTemplateRef } from 'vue';
-import { BoIcon } from '../bo-icon';
-import { commandContextKey } from './keys.js';
+import { commandContextKey } from '#/components/bo-command/keys.js';
+import { BoIcon } from '#/components/bo-icon/index.js';
 
 const props = withDefaults(defineProps<BoCommandInputProps>(), {
 	id: () => generateComponentId('command-input'),
@@ -57,6 +57,6 @@ onMounted(() => {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/command.manifest.css';
 </style>

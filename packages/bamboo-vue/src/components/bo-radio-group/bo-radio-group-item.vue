@@ -47,7 +47,7 @@ import {
 	radioGroupNameKey,
 	radioGroupSetValueKey,
 	radioGroupValueKey,
-} from './keys.js';
+} from '#/components/bo-radio-group/keys.js';
 
 const props = withDefaults(defineProps<BoRadioGroupItemProps>(), {
 	id: () => generateComponentId('radio-item'),
@@ -91,6 +91,6 @@ function onChange(): void {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/radio-group-item.manifest.css';
 </style>

@@ -1,4 +1,4 @@
-import type { InputOtpManifest } from '../definitions/bo-input-otp.js';
+import type { InputOtpManifest } from '#/definitions/bo-input-otp.js';
 
 export const INPUT_OTP_MANIFEST = {
 	meta: { name: 'Input OTP', version: '1.0.0' },

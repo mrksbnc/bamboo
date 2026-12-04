@@ -16,7 +16,7 @@
 <script setup lang="ts">
 import type { BoCalendarProps } from '@workspace/bamboo-core';
 import { CALENDAR_MANIFEST, generateComponentId, generateDataTestId } from '@workspace/bamboo-core';
-import BoCalendarView from './bo-calendar-view.vue';
+import BoCalendarView from '#/components/bo-calendar/bo-calendar-view.vue';
 
 const props = withDefaults(defineProps<BoCalendarProps>(), {
 	id: () => generateComponentId('calendar'),

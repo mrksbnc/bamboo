@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
-import BoPagination from './bo-pagination.vue';
+import BoPagination from '#/components/bo-pagination/bo-pagination.vue';
 
 describe('BoPagination', () => {
 	it('renders current page accessibly and updates page navigation', async () => {

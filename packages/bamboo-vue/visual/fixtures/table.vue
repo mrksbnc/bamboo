@@ -109,8 +109,8 @@ import type {
 	BoTableSort,
 } from '@workspace/bamboo-core';
 import { ref } from 'vue';
-import { BoBadge, BoTable } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoBadge, BoTable } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const columns: BoTableColumn[] = [
 	{ key: 'invoice', label: 'Invoice', width: '100px' },

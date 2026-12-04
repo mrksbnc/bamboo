@@ -27,12 +27,12 @@ import type { BoNavigationMenuTriggerProps } from '@workspace/bamboo-core';
 import { NAVIGATION_MENU_MANIFEST } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId } from '@workspace/bamboo-core';
 import { computed, inject, provide, useId } from 'vue';
-import { BoIcon } from '../bo-icon';
+import { BoIcon } from '#/components/bo-icon/index.js';
 import {
 	defaultNavigationMenuContext,
 	navigationMenuContextKey,
 	navigationMenuTriggerKey,
-} from './keys.js';
+} from '#/components/bo-navigation-menu/keys.js';
 
 const props = withDefaults(defineProps<BoNavigationMenuTriggerProps>(), {
 	id: () => generateComponentId('navigation-trigger'),

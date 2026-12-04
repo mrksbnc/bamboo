@@ -1,5 +1,5 @@
-export { default as BoItem } from './bo-item.vue';
-export { default as BoItemGroup } from './bo-item-group.vue';
+export { default as BoItem } from '#/components/bo-item/bo-item.vue';
+export { default as BoItemGroup } from '#/components/bo-item/bo-item-group.vue';
 export {
 	type BoItemGroupProps,
 	type BoItemMediaVariant,

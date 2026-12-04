@@ -28,6 +28,6 @@ const props = withDefaults(defineProps<BoAspectRatioProps>(), {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/aspect-ratio.manifest.css';
 </style>

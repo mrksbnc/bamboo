@@ -2,7 +2,7 @@ import { enableAutoUnmount, mount } from '@vue/test-utils';
 import type { BoTableAction } from '@workspace/bamboo-core';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { h, type VNode } from 'vue';
-import { BoDataTable } from './index.js';
+import { BoDataTable } from '#/components/bo-data-table/index.js';
 
 enableAutoUnmount(afterEach);
 

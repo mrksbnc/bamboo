@@ -25,7 +25,11 @@ import {
 	type BoCommandItemProps,
 } from '@workspace/bamboo-core';
 import { computed, inject, onBeforeUnmount } from 'vue';
-import { commandContextKey, commandGroupKey, type CommandItemRecord } from './keys.js';
+import {
+	commandContextKey,
+	commandGroupKey,
+	type CommandItemRecord,
+} from '#/components/bo-command/keys.js';
 
 const props = withDefaults(defineProps<BoCommandItemProps>(), {
 	id: () => generateComponentId('command-item'),
@@ -77,6 +81,6 @@ onBeforeUnmount(() => unregister?.());
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/command.manifest.css';
 </style>

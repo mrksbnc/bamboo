@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
-import BoNavbar from './bo-navbar.vue';
+import BoNavbar from '#/components/bo-navbar/bo-navbar.vue';
 
 describe('BoNavbar', () => {
 	it('renders vertical content slots and toggles navigation with Escape', async () => {

@@ -182,8 +182,14 @@ import {
 	generateDataTestId,
 } from '@workspace/bamboo-core';
 import { computed, type CSSProperties, onMounted, ref } from 'vue';
-import { useResizeObserver } from '../../composables/internal/use-resize-observer.js';
-import { barPath, linePath, type Point, roundScale, slicePath } from './geometry.js';
+import {
+	barPath,
+	linePath,
+	type Point,
+	roundScale,
+	slicePath,
+} from '#/components/bo-chart/geometry.js';
+import { useResizeObserver } from '#/composables/internal/use-resize-observer.js';
 
 /** The width until the element has been measured, such as on the server. */
 const DEFAULT_WIDTH = 640;
@@ -636,6 +642,6 @@ function onKeydown(event: KeyboardEvent): void {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/chart.manifest.css';
 </style>

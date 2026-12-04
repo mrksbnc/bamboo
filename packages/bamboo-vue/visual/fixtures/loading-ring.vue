@@ -58,8 +58,8 @@
 
 <script setup lang="ts">
 import type { BoLoaderSize, BoLoaderTextPosition, BoLoaderVariant } from '@workspace/bamboo-core';
-import { BoLoadingRing } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoLoadingRing } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const sizes: BoLoaderSize[] = ['xs', 'sm', 'default', 'lg', 'xl'];
 const variants: BoLoaderVariant[] = [

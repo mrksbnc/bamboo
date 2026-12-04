@@ -1,4 +1,4 @@
-import { TableManifest } from '../definitions/index.js';
+import { TableManifest } from '#/definitions/index.js';
 export const TABLE_MANIFEST = {
 	meta: { name: 'Table', version: '2.0.0' },
 	styles: {

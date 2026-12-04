@@ -1,8 +1,8 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
 import { h } from 'vue';
-import BoSelectOption from './bo-select-option.vue';
-import BoSelect from './bo-select.vue';
+import BoSelectOption from '#/components/bo-select/bo-select-option.vue';
+import BoSelect from '#/components/bo-select/bo-select.vue';
 
 const options = [
 	{ value: 'one', label: 'One' },

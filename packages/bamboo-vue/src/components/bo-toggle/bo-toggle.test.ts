@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
-import BoToggle from './bo-toggle.vue';
+import BoToggle from '#/components/bo-toggle/bo-toggle.vue';
 
 describe('BoToggle', () => {
 	it('renders a pressed button state', () => {

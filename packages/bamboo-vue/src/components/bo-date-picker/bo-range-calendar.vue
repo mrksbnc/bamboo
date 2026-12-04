@@ -20,7 +20,7 @@ import {
 	generateDataTestId,
 	RANGE_CALENDAR_MANIFEST,
 } from '@workspace/bamboo-core';
-import BoCalendarView from '../bo-calendar/bo-calendar-view.vue';
+import BoCalendarView from '#/components/bo-calendar/bo-calendar-view.vue';
 
 withDefaults(defineProps<BoRangeCalendarProps>(), {
 	id: () => generateComponentId('range-calendar'),

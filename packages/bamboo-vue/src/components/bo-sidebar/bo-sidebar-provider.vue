@@ -21,7 +21,7 @@ import type { BoSidebarProviderProps } from '@workspace/bamboo-core';
 import { SIDEBAR_MANIFEST } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId } from '@workspace/bamboo-core';
 import { onMounted, onUnmounted, provide, ref, watch } from 'vue';
-import { createSidebarContext, sidebarContextKey } from './keys.js';
+import { createSidebarContext, sidebarContextKey } from '#/components/bo-sidebar/keys.js';
 
 const props = withDefaults(defineProps<BoSidebarProviderProps>(), {
 	id: () => generateComponentId('sidebar-provider'),
@@ -81,7 +81,7 @@ onUnmounted(() => {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/sidebar.manifest.css';
 @import '@workspace/bamboo-core/manifests/shared.css';
 </style>

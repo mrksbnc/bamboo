@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
-import BoLabel from './bo-label.vue';
+import BoLabel from '#/components/bo-label/bo-label.vue';
 
 describe('BoLabel', () => {
 	it('places the required marker directly after the text', () => {

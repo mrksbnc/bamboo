@@ -46,8 +46,8 @@ import {
 	type BoToastViewportProps,
 } from '@workspace/bamboo-core';
 import { computed } from 'vue';
-import { useToast } from '../../composables/use-toast.js';
-import BoToast from './bo-toast.vue';
+import BoToast from '#/components/bo-toast/bo-toast.vue';
+import { useToast } from '#/composables/use-toast.js';
 
 const props = withDefaults(defineProps<BoToastViewportProps>(), {
 	position: 'top-right' as BoToastPosition,
@@ -85,6 +85,6 @@ const viewportClasses = computed(() => {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/toast.manifest.css';
 </style>

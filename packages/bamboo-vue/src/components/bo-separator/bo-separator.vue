@@ -48,6 +48,6 @@ const classValues = computed<string>(() => {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/separator.manifest.css';
 </style>

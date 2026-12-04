@@ -94,13 +94,13 @@ import {
 	type BoTableSort,
 } from '@workspace/bamboo-core';
 import { computed, useSlots, watch } from 'vue';
-import { BoButton } from '../bo-button';
-import { matchesSearch } from '../bo-command/filter';
-import { BoDropdown, BoDropdownCheckboxItem } from '../bo-dropdown';
-import { BoIcon } from '../bo-icon';
-import { BoInput } from '../bo-input';
-import { BoTable } from '../bo-table';
-import { sortEntries, toEntries, type BoTableEntry } from '../bo-table/rows';
+import { BoButton } from '#/components/bo-button/index.js';
+import { matchesSearch } from '#/components/bo-command/filter.js';
+import { BoDropdown, BoDropdownCheckboxItem } from '#/components/bo-dropdown/index.js';
+import { BoIcon } from '#/components/bo-icon/index.js';
+import { BoInput } from '#/components/bo-input/index.js';
+import { BoTable } from '#/components/bo-table/index.js';
+import { sortEntries, toEntries, type BoTableEntry } from '#/components/bo-table/rows.js';
 
 const styles = DATA_TABLE_MANIFEST.styles;
 const defaults = DATA_TABLE_MANIFEST.defaults;
@@ -237,6 +237,6 @@ function toggleColumn(key: string, visible: boolean): void {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/data-table.manifest.css';
 </style>

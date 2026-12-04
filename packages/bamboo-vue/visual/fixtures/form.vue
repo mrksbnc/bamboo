@@ -179,8 +179,8 @@ import {
 	BoNumberField,
 	BoSelect,
 	BoTextarea,
-} from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+} from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const email = ref('ada@example.com');
 const role = ref<string | number | undefined>('editor');

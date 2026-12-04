@@ -1,7 +1,7 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
 import { defineComponent, h } from 'vue';
-import BoSwitch from './bo-switch.vue';
+import BoSwitch from '#/components/bo-switch/bo-switch.vue';
 
 describe('BoSwitch', () => {
 	it('renders a switch with an accessible state', () => {

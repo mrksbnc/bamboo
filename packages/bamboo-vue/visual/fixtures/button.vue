@@ -50,8 +50,8 @@
 
 <script setup lang="ts">
 import type { BoButtonKind, BoButtonSize, BoButtonVariant } from '@workspace/bamboo-core';
-import { BoButton } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoButton } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const kinds: BoButtonKind[] = ['default', 'outline', 'ghost', 'link'];
 const variants: BoButtonVariant[] = [

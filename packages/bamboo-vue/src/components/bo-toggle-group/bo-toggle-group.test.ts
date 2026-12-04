@@ -1,7 +1,7 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it, vi } from 'vitest';
-import BoToggleGroupItem from './bo-toggle-group-item.vue';
-import BoToggleGroup from './bo-toggle-group.vue';
+import BoToggleGroupItem from '#/components/bo-toggle-group/bo-toggle-group-item.vue';
+import BoToggleGroup from '#/components/bo-toggle-group/bo-toggle-group.vue';
 
 function mountGroup(props: Record<string, unknown> = {}) {
 	return mount(BoToggleGroup, {

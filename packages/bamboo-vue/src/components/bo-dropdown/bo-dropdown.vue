@@ -15,11 +15,11 @@
 import { DROPDOWN_MANIFEST, generateComponentId, generateDataTestId } from '@workspace/bamboo-core';
 import type { BoDropdownProps } from '@workspace/bamboo-core';
 import { computed, Fragment, nextTick, provide, ref, useId, useTemplateRef, type VNode } from 'vue';
-import { getMenuItems } from '../../composables/internal/menu';
-import { useDismiss } from '../../composables/internal/use-dismiss';
-import BoDropdownContent from './bo-dropdown-content.vue';
-import BoDropdownTrigger from './bo-dropdown-trigger.vue';
-import { dropdownContextKey } from './keys';
+import BoDropdownContent from '#/components/bo-dropdown/bo-dropdown-content.vue';
+import BoDropdownTrigger from '#/components/bo-dropdown/bo-dropdown-trigger.vue';
+import { dropdownContextKey } from '#/components/bo-dropdown/keys.js';
+import { getMenuItems } from '#/composables/internal/menu.js';
+import { useDismiss } from '#/composables/internal/use-dismiss.js';
 
 const props = withDefaults(defineProps<BoDropdownProps>(), {
 	id: () => generateComponentId('dropdown'),
@@ -104,6 +104,6 @@ useDismiss({
 });
 </script>
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/dropdown.manifest.css';
 </style>

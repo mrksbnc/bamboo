@@ -1,9 +1,9 @@
 import { mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { nextTick } from 'vue';
-import BoDatePicker from './bo-date-picker.vue';
-import BoDateRangePicker from './bo-date-range-picker.vue';
-import BoRangeCalendar from './bo-range-calendar.vue';
+import BoDatePicker from '#/components/bo-date-picker/bo-date-picker.vue';
+import BoDateRangePicker from '#/components/bo-date-picker/bo-date-range-picker.vue';
+import BoRangeCalendar from '#/components/bo-date-picker/bo-range-calendar.vue';
 
 function captions(): string[] {
 	return Array.from(document.body.querySelectorAll('.bo-calendar__caption-label')).map(

@@ -28,8 +28,8 @@ import {
 	type BoContextMenuCheckboxItemProps,
 } from '@workspace/bamboo-core';
 import { computed, inject } from 'vue';
-import { BoIcon } from '../bo-icon';
-import { contextMenuContextKey } from './keys';
+import { contextMenuContextKey } from '#/components/bo-context-menu/keys.js';
+import { BoIcon } from '#/components/bo-icon/index.js';
 
 const props = withDefaults(defineProps<BoContextMenuCheckboxItemProps>(), {
 	id: () => generateComponentId('context-menu-checkbox-item'),

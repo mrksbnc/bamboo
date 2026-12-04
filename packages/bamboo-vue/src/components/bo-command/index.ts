@@ -1,12 +1,12 @@
-export { default as BoCommand } from './bo-command.vue';
-export { default as BoCommandDialog } from './bo-command-dialog.vue';
-export { default as BoCommandEmpty } from './bo-command-empty.vue';
-export { default as BoCommandGroup } from './bo-command-group.vue';
-export { default as BoCommandInput } from './bo-command-input.vue';
-export { default as BoCommandItem } from './bo-command-item.vue';
-export { default as BoCommandList } from './bo-command-list.vue';
-export { default as BoCommandSeparator } from './bo-command-separator.vue';
-export { default as BoCommandShortcut } from './bo-command-shortcut.vue';
+export { default as BoCommand } from '#/components/bo-command/bo-command.vue';
+export { default as BoCommandDialog } from '#/components/bo-command/bo-command-dialog.vue';
+export { default as BoCommandEmpty } from '#/components/bo-command/bo-command-empty.vue';
+export { default as BoCommandGroup } from '#/components/bo-command/bo-command-group.vue';
+export { default as BoCommandInput } from '#/components/bo-command/bo-command-input.vue';
+export { default as BoCommandItem } from '#/components/bo-command/bo-command-item.vue';
+export { default as BoCommandList } from '#/components/bo-command/bo-command-list.vue';
+export { default as BoCommandSeparator } from '#/components/bo-command/bo-command-separator.vue';
+export { default as BoCommandShortcut } from '#/components/bo-command/bo-command-shortcut.vue';
 export {
 	type BoCommandDialogProps,
 	type BoCommandEmptyProps,

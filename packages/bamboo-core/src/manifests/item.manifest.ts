@@ -1,4 +1,4 @@
-import type { ItemManifest } from '../definitions/bo-item.js';
+import type { ItemManifest } from '#/definitions/bo-item.js';
 
 export const ITEM_MANIFEST = {
 	meta: { name: 'Item', version: '1.0.0' },

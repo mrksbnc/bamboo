@@ -1,4 +1,4 @@
-import { BadgeManifest } from '../definitions/index.js';
+import { BadgeManifest } from '#/definitions/index.js';
 
 export const BADGE_MANIFEST = {
 	meta: {

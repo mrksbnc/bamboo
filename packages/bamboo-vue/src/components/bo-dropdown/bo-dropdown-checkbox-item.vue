@@ -22,8 +22,8 @@
 import { DROPDOWN_MANIFEST } from '@workspace/bamboo-core';
 import type { BoDropdownCheckboxItemProps } from '@workspace/bamboo-core';
 import { inject } from 'vue';
-import { BoIcon } from '../bo-icon';
-import { dropdownContextKey } from './keys';
+import { dropdownContextKey } from '#/components/bo-dropdown/keys.js';
+import { BoIcon } from '#/components/bo-icon/index.js';
 
 defineProps<BoDropdownCheckboxItemProps>();
 const checked = defineModel<boolean>('checked', { default: false });
@@ -35,6 +35,6 @@ function select(): void {
 }
 </script>
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/dropdown.manifest.css';
 </style>

@@ -129,8 +129,8 @@
 <script setup lang="ts">
 import type { BoButtonSize, BoButtonVariant } from '@workspace/bamboo-core';
 import { ref } from 'vue';
-import { BoButton, BoButtonGroup, BoButtonGroupItem, BoIcon } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoButton, BoButtonGroup, BoButtonGroupItem, BoIcon } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const alignment = ref<string | number>('center');
 const filters = ref<(string | number)[]>(['open', 'review']);

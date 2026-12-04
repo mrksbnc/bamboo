@@ -29,10 +29,10 @@ import type { BoPopoverProps } from '@workspace/bamboo-core';
 import { POPOVER_MANIFEST } from '@workspace/bamboo-core';
 import { generateDataTestId, mergeTwClasses } from '@workspace/bamboo-core';
 import { computed, inject, ref, useAttrs, watch, type StyleValue } from 'vue';
-import { useFloating } from '../../composables/internal/use-floating';
-import { useFloatingFocus } from '../../composables/internal/use-floating-focus';
-import { getTabbableElements } from '../../composables/internal/use-overlay';
-import { popoverContextKey } from './keys';
+import { popoverContextKey } from '#/components/bo-popover/keys.js';
+import { useFloatingFocus } from '#/composables/internal/use-floating-focus.js';
+import { useFloating } from '#/composables/internal/use-floating.js';
+import { getTabbableElements } from '#/composables/internal/use-overlay.js';
 
 const props = withDefaults(defineProps<BoPopoverProps>(), {
 	dataTestId: () => generateDataTestId('popover-content'),

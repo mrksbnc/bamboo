@@ -1,5 +1,5 @@
 import { HTMLAttributes } from 'vue';
-import { ComponentManifest, ManifestDefaults } from '../manifests/types.js';
+import { ComponentManifest, ManifestDefaults } from '#/manifests/types.js';
 
 export type BoToastVariant = 'default' | 'primary' | 'success' | 'warning' | 'destructive';
 export type BoToastPosition =

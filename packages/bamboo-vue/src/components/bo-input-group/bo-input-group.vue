@@ -29,6 +29,6 @@ defineSlots<{ default?: () => unknown }>();
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/input-group.manifest.css';
 </style>

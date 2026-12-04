@@ -51,8 +51,8 @@
 import { DROPDOWN_MANIFEST, generateComponentId, generateDataTestId } from '@workspace/bamboo-core';
 import type { BoDropdownSubProps } from '@workspace/bamboo-core';
 import { computed, useTemplateRef, type VNode } from 'vue';
-import { useSubmenu } from '../../composables/internal/use-submenu';
-import { BoIcon } from '../bo-icon';
+import { BoIcon } from '#/components/bo-icon/index.js';
+import { useSubmenu } from '#/composables/internal/use-submenu.js';
 
 const props = withDefaults(defineProps<BoDropdownSubProps>(), {
 	id: () => generateComponentId('dropdown-sub'),
@@ -77,6 +77,6 @@ const { side, onTriggerClick, onTriggerKeydown, onContentKeydown, onPointerenter
 	});
 </script>
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/dropdown.manifest.css';
 </style>

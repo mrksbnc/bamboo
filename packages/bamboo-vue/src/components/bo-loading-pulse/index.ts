@@ -1,1 +1,1 @@
-export { default as BoLoadingPulse } from './bo-loading-pulse.vue';
+export { default as BoLoadingPulse } from '#/components/bo-loading-pulse/bo-loading-pulse.vue';

@@ -1,11 +1,11 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
 import { h, nextTick } from 'vue';
-import { useDrawer } from '../../composables/use-drawer.js';
-import { BoButton } from '../bo-button';
-import { BoText } from '../bo-text';
-import BoDrawerViewport from './bo-drawer-viewport.vue';
-import BoDrawer from './bo-drawer.vue';
+import { BoButton } from '#/components/bo-button/index.js';
+import BoDrawerViewport from '#/components/bo-drawer/bo-drawer-viewport.vue';
+import BoDrawer from '#/components/bo-drawer/bo-drawer.vue';
+import { BoText } from '#/components/bo-text/index.js';
+import { useDrawer } from '#/composables/use-drawer.js';
 
 describe('BoDrawer', () => {
 	it('renders its panel and closes from Escape', async () => {

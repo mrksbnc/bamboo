@@ -1,4 +1,4 @@
-import { InputManifest } from '../definitions/index.js';
+import { InputManifest } from '#/definitions/index.js';
 
 export const INPUT_MANIFEST = {
 	meta: {

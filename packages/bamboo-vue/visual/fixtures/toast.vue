@@ -63,8 +63,8 @@
 <script setup lang="ts">
 import type { BoToastVariant } from '@workspace/bamboo-core';
 import { reactive, ref } from 'vue';
-import { BoToast } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoToast } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const variants: BoToastVariant[] = ['default', 'primary', 'success', 'warning', 'destructive'];
 const open = reactive<Record<BoToastVariant, boolean>>({

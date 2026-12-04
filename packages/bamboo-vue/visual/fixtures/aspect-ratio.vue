@@ -43,9 +43,9 @@
 </template>
 
 <script setup lang="ts">
-import avatarUrl from '../../src/components/bo-avatar/avatar.png';
-import { BoAspectRatio } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import avatarUrl from '#/components/bo-avatar/avatar.png';
+import { BoAspectRatio } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const ratios = [
 	{ label: '16 / 9', ratio: 16 / 9 },

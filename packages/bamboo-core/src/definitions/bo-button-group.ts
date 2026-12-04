@@ -1,6 +1,6 @@
 import { HTMLAttributes } from 'vue';
-import { ComponentManifest } from '../manifests/types.js';
-import { BoButtonSize, BoButtonVariant } from './bo-button.js';
+import { BoButtonSize, BoButtonVariant } from '#/definitions/bo-button.js';
+import { ComponentManifest } from '#/manifests/types.js';
 
 export type BoButtonGroupOrientation = 'horizontal' | 'vertical';
 

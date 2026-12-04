@@ -1,7 +1,7 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it, vi } from 'vitest';
 import { defineComponent, h, nextTick, ref } from 'vue';
-import { BoCarousel } from './index.js';
+import { BoCarousel } from '#/components/bo-carousel/index.js';
 
 describe('BoCarousel', () => {
 	it('moves between named slides', async () => {

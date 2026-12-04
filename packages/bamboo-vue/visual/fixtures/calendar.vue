@@ -26,8 +26,8 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { BoCalendar } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoCalendar } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const selected = ref<Date | undefined>(new Date(2026, 2, 12));
 const empty = ref<Date | undefined>(undefined);

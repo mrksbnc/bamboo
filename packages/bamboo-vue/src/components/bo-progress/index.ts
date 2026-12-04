@@ -1,4 +1,4 @@
-export { default as BoProgress } from './bo-progress.vue';
+export { default as BoProgress } from '#/components/bo-progress/bo-progress.vue';
 export {
 	type BoProgressProps,
 	type BoProgressVariant,

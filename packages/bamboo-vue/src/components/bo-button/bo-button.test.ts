@@ -1,10 +1,10 @@
 import { mount } from '@vue/test-utils';
 import { describe, it, expect, vi } from 'vitest';
-import { BoIcon } from '../bo-icon';
-import { BoLoadingPulse } from '../bo-loading-pulse';
-import { BoLoadingSpinner } from '../bo-loading-spinner';
-import { BoText } from '../bo-text';
-import BoButton from './bo-button.vue';
+import BoButton from '#/components/bo-button/bo-button.vue';
+import { BoIcon } from '#/components/bo-icon/index.js';
+import { BoLoadingPulse } from '#/components/bo-loading-pulse/index.js';
+import { BoLoadingSpinner } from '#/components/bo-loading-spinner/index.js';
+import { BoText } from '#/components/bo-text/index.js';
 
 describe('BoButton', () => {
 	it('renders with label', () => {

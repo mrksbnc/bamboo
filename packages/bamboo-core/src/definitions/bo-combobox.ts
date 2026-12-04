@@ -1,7 +1,7 @@
 import type { HTMLAttributes } from 'vue';
-import type { ComponentManifest, ManifestDefaults } from '../manifests/types.js';
-import type { BoCommandFilter } from './bo-command.js';
-import type { BoSelectOptionItem, BoSelectSize } from './bo-select.js';
+import type { BoCommandFilter } from '#/definitions/bo-command.js';
+import type { BoSelectOptionItem, BoSelectSize } from '#/definitions/bo-select.js';
+import type { ComponentManifest, ManifestDefaults } from '#/manifests/types.js';
 
 export type BoComboboxSize = BoSelectSize;
 

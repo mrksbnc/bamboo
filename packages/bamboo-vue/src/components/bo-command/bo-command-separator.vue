@@ -17,7 +17,7 @@ import {
 	type BoCommandSeparatorProps,
 } from '@workspace/bamboo-core';
 import { inject } from 'vue';
-import { commandContextKey } from './keys.js';
+import { commandContextKey } from '#/components/bo-command/keys.js';
 
 withDefaults(defineProps<BoCommandSeparatorProps>(), {
 	id: () => generateComponentId('command-separator'),
@@ -28,6 +28,6 @@ const context = inject(commandContextKey, undefined);
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/command.manifest.css';
 </style>

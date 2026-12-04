@@ -1,4 +1,4 @@
-import { AvatarManifest } from '../definitions/index.js';
+import { AvatarManifest } from '#/definitions/index.js';
 
 export const AVATAR_MANIFEST = {
 	meta: {

@@ -15,7 +15,7 @@ import type { BoResizableProps } from '@workspace/bamboo-core';
 import { RESIZABLE_MANIFEST } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId } from '@workspace/bamboo-core';
 import { computed, provide } from 'vue';
-import { resizableDirectionKey, resizablePanelsKey } from './keys.js';
+import { resizableDirectionKey, resizablePanelsKey } from '#/components/bo-resizable/keys.js';
 
 const props = withDefaults(defineProps<BoResizableProps>(), {
 	id: () => generateComponentId('resizable'),
@@ -32,6 +32,6 @@ provide(resizablePanelsKey, new Map());
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/resizable.manifest.css';
 </style>

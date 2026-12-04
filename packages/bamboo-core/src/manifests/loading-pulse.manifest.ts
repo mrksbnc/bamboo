@@ -1,4 +1,4 @@
-import { LoadingPulseManifest } from '../definitions/index.js';
+import { LoadingPulseManifest } from '#/definitions/index.js';
 
 export const LOADING_PULSE_MANIFEST = {
 	meta: {

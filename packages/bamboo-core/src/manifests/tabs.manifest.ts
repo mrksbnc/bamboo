@@ -1,4 +1,4 @@
-import { TabsManifest } from '../definitions/index.js';
+import { TabsManifest } from '#/definitions/index.js';
 
 export const TABS_MANIFEST = {
 	meta: { name: 'Tabs', version: '1.0.0' },

@@ -5,7 +5,7 @@ export {
 	type BoAccordionItemProps,
 	type BoAccordionStyleManifest,
 	type AccordionManifest,
-} from './bo-accordion.js';
+} from '#/definitions/bo-accordion.js';
 
 // # bo-avatar
 export {
@@ -20,7 +20,7 @@ export {
 	type BoAvatarIndicatorKind,
 	type BoAvatarIndicatorPosition,
 	type AvatarManifest,
-} from './bo-avatar.js';
+} from '#/definitions/bo-avatar.js';
 
 // # bo-badge
 export {
@@ -30,7 +30,7 @@ export {
 	type BoBadgeShape,
 	type BoBadgeProps,
 	type BadgeManifest,
-} from './bo-badge.js';
+} from '#/definitions/bo-badge.js';
 
 // # bo-button
 export {
@@ -40,7 +40,7 @@ export {
 	type BoButtonProps,
 	type BoButtonKind,
 	type ButtonManifest,
-} from './bo-button.js';
+} from '#/definitions/bo-button.js';
 
 // # bo-button-group
 export {
@@ -48,7 +48,7 @@ export {
 	type BoButtonGroupProps,
 	type BoButtonGroupItemProps,
 	type ButtonGroupManifest,
-} from './bo-button-group.js';
+} from '#/definitions/bo-button-group.js';
 
 // # bo-icon
 export {
@@ -58,10 +58,10 @@ export {
 	type BoIconProps,
 	type BoIconRegistry,
 	type IconManifest,
-} from './bo-icon.js';
+} from '#/definitions/bo-icon.js';
 
 // # bo-modal
-export { type BoModalSize, type BoModalProps, type ModalManifest } from './bo-modal.js';
+export { type BoModalSize, type BoModalProps, type ModalManifest } from '#/definitions/bo-modal.js';
 
 // # bo-input
 export {
@@ -69,21 +69,21 @@ export {
 	type BoInputState,
 	type BoInputProps,
 	type InputManifest,
-} from './bo-input.js';
+} from '#/definitions/bo-input.js';
 
 // # bo-file-input
 export {
 	type BoFileInputProps,
 	type BoFileInputStyleManifest,
 	type FileInputManifest,
-} from './bo-file-input.js';
+} from '#/definitions/bo-file-input.js';
 
 // # bo-dropzone
 export {
 	type BoDropzoneProps,
 	type BoDropzoneStyleManifest,
 	type DropzoneManifest,
-} from './bo-dropzone.js';
+} from '#/definitions/bo-dropzone.js';
 
 // # bo-loader
 export {
@@ -91,24 +91,24 @@ export {
 	type BoLoaderType,
 	type BoLoaderTextPosition,
 	type BoLoaderVariant,
-} from './bo-loader.js';
+} from '#/definitions/bo-loader.js';
 
 // # bo-loading-pulse
 export {
 	type BoLoadingPulseStyleManifest,
 	type LoadingPulseManifest,
 	type BoLoadingPulseProps,
-} from './bo-loading-pulse.js';
+} from '#/definitions/bo-loading-pulse.js';
 
 // # bo-loading-spinner
 export {
 	type BoLoadingSpinnerProps,
 	type BoLoadingSpinnerStyleManifest,
 	type LoadingSpinnerManifest,
-} from './bo-loading-spinner.js';
+} from '#/definitions/bo-loading-spinner.js';
 
 // # bo-loading-ring
-export type { BoLoadingRingProps } from './bo-loading-ring.js';
+export type { BoLoadingRingProps } from '#/definitions/bo-loading-ring.js';
 
 // # bo-text
 export {
@@ -122,7 +122,7 @@ export {
 	type BoTextWhiteSpace,
 	type BoTextProps,
 	type TextManifest,
-} from './bo-text.js';
+} from '#/definitions/bo-text.js';
 
 // # bo-textarea
 export {
@@ -130,7 +130,7 @@ export {
 	type BoTextareaVariant,
 	type BoTextareaProps,
 	type TextareaManifest,
-} from './bo-textarea.js';
+} from '#/definitions/bo-textarea.js';
 
 // # bo-tooltip
 export {
@@ -138,14 +138,14 @@ export {
 	type BoTooltipTrigger,
 	type BoTooltipProps,
 	type TooltipManifest,
-} from './bo-tooltip.js';
+} from '#/definitions/bo-tooltip.js';
 
 // # bo-aspect-ratio
 export {
 	type BoAspectRatioProps,
 	type BoAspectRatioStyleManifest,
 	type AspectRatioManifest,
-} from './bo-aspect-ratio.js';
+} from '#/definitions/bo-aspect-ratio.js';
 
 // # bo-breadcrumb
 export {
@@ -153,13 +153,21 @@ export {
 	type BoBreadcrumbProps,
 	type BoBreadcrumbStyleManifest,
 	type BreadcrumbManifest,
-} from './bo-breadcrumb.js';
+} from '#/definitions/bo-breadcrumb.js';
 
 // # bo-card
-export { type BoCardProps, type BoCardStyleManifest, type CardManifest } from './bo-card.js';
+export {
+	type BoCardProps,
+	type BoCardStyleManifest,
+	type CardManifest,
+} from '#/definitions/bo-card.js';
 
 // # bo-checkbox
-export { type BoCheckboxSize, type BoCheckboxProps, type CheckboxManifest } from './bo-checkbox.js';
+export {
+	type BoCheckboxSize,
+	type BoCheckboxProps,
+	type CheckboxManifest,
+} from '#/definitions/bo-checkbox.js';
 
 // # bo-radio-group
 export {
@@ -170,7 +178,7 @@ export {
 	type BoRadioGroupItemStyleManifest,
 	type RadioGroupManifest,
 	type RadioGroupItemManifest,
-} from './bo-radio-group.js';
+} from '#/definitions/bo-radio-group.js';
 
 // # bo-dialog
 export {
@@ -179,7 +187,7 @@ export {
 	type BoDialogProps,
 	type BoDialogStyleManifest,
 	type DialogManifest,
-} from './bo-dialog.js';
+} from '#/definitions/bo-dialog.js';
 
 // # bo-tabs
 export {
@@ -193,7 +201,7 @@ export {
 	type BoTabsContentProps,
 	type BoTabsStyleManifest,
 	type TabsManifest,
-} from './bo-tabs.js';
+} from '#/definitions/bo-tabs.js';
 
 // # bo-toast
 export {
@@ -203,7 +211,7 @@ export {
 	type BoToastViewportProps,
 	type BoToastStyleManifest,
 	type ToastManifest,
-} from './bo-toast.js';
+} from '#/definitions/bo-toast.js';
 
 // # bo-empty
 export {
@@ -211,14 +219,14 @@ export {
 	type BoEmptyProps,
 	type BoEmptyStyleManifest,
 	type EmptyManifest,
-} from './bo-empty.js';
+} from '#/definitions/bo-empty.js';
 
 // # bo-pagination
 export {
 	type BoPaginationProps,
 	type BoPaginationStyleManifest,
 	type PaginationManifest,
-} from './bo-pagination.js';
+} from '#/definitions/bo-pagination.js';
 
 // # bo-progress
 export {
@@ -227,7 +235,7 @@ export {
 	type BoProgressProps,
 	type BoProgressStyleManifest,
 	type ProgressManifest,
-} from './bo-progress.js';
+} from '#/definitions/bo-progress.js';
 
 // # bo-chart
 export {
@@ -237,10 +245,10 @@ export {
 	type BoChartProps,
 	type BoChartStyleManifest,
 	type ChartManifest,
-} from './bo-chart.js';
+} from '#/definitions/bo-chart.js';
 
 // # bo-radio
-export { type BoRadioSize, type BoRadioProps, type RadioManifest } from './bo-radio.js';
+export { type BoRadioSize, type BoRadioProps, type RadioManifest } from '#/definitions/bo-radio.js';
 
 // # bo-separator
 export {
@@ -248,7 +256,7 @@ export {
 	type BoSeparatorProps,
 	type BoSeparatorStyleManifest,
 	type SeparatorManifest,
-} from './bo-separator.js';
+} from '#/definitions/bo-separator.js';
 
 // # bo-skeleton
 export {
@@ -256,26 +264,26 @@ export {
 	type BoSkeletonProps,
 	type BoSkeletonStyleManifest,
 	type SkeletonManifest,
-} from './bo-skeleton.js';
+} from '#/definitions/bo-skeleton.js';
 
 // # bo-visually-hidden
 export {
 	type BoVisuallyHiddenProps,
 	type BoVisuallyHiddenStyleManifest,
 	type VisuallyHiddenManifest,
-} from './bo-visually-hidden.js';
+} from '#/definitions/bo-visually-hidden.js';
 
 // # bo-carousel
 export {
 	type BoCarouselProps,
 	type BoCarouselStyleManifest,
 	type CarouselManifest,
-} from './bo-carousel.js';
+} from '#/definitions/bo-carousel.js';
 export {
 	type BoSliderProps,
 	type BoSliderStyleManifest,
 	type SliderManifest,
-} from './bo-slider.js';
+} from '#/definitions/bo-slider.js';
 export {
 	type BoTableAlign,
 	type BoTableColumn,
@@ -287,50 +295,50 @@ export {
 	type BoTableSortDirection,
 	type BoTableStyleManifest,
 	type TableManifest,
-} from './bo-table.js';
+} from '#/definitions/bo-table.js';
 
 // # generated component definitions
-export * from './bo-collapsible.js';
-export * from './bo-context-menu.js';
-export * from './bo-drawer.js';
-export * from './bo-input-otp.js';
-export * from './bo-menubar.js';
-export * from './bo-navbar.js';
-export * from './bo-form.js';
-export * from './bo-calendar.js';
-export * from './bo-date-picker.js';
-export * from './bo-number-field.js';
-export * from './bo-popover.js';
-export * from './bo-resizable.js';
-export * from './bo-scroll-area.js';
-export * from './bo-switch.js';
-export * from './bo-tags-input.js';
-export * from './bo-toggle-group.js';
-export * from './bo-toggle.js';
-export * from './bo-alert.js';
-export * from './bo-alert-dialog.js';
-export * from './bo-hover-card.js';
-export * from './bo-label.js';
-export * from './bo-marker.js';
-export * from './bo-navigation-menu.js';
-export * from './bo-native-select.js';
-export * from './bo-pin-input.js';
-export * from './bo-select.js';
-export * from './bo-sheet.js';
-export * from './bo-sidebar.js';
-export * from './bo-kbd.js';
-export * from './bo-item.js';
-export * from './bo-field.js';
-export * from './bo-input-group.js';
-export * from './bo-command.js';
-export * from './bo-combobox.js';
-export * from './bo-data-table.js';
+export * from '#/definitions/bo-collapsible.js';
+export * from '#/definitions/bo-context-menu.js';
+export * from '#/definitions/bo-drawer.js';
+export * from '#/definitions/bo-input-otp.js';
+export * from '#/definitions/bo-menubar.js';
+export * from '#/definitions/bo-navbar.js';
+export * from '#/definitions/bo-form.js';
+export * from '#/definitions/bo-calendar.js';
+export * from '#/definitions/bo-date-picker.js';
+export * from '#/definitions/bo-number-field.js';
+export * from '#/definitions/bo-popover.js';
+export * from '#/definitions/bo-resizable.js';
+export * from '#/definitions/bo-scroll-area.js';
+export * from '#/definitions/bo-switch.js';
+export * from '#/definitions/bo-tags-input.js';
+export * from '#/definitions/bo-toggle-group.js';
+export * from '#/definitions/bo-toggle.js';
+export * from '#/definitions/bo-alert.js';
+export * from '#/definitions/bo-alert-dialog.js';
+export * from '#/definitions/bo-hover-card.js';
+export * from '#/definitions/bo-label.js';
+export * from '#/definitions/bo-marker.js';
+export * from '#/definitions/bo-navigation-menu.js';
+export * from '#/definitions/bo-native-select.js';
+export * from '#/definitions/bo-pin-input.js';
+export * from '#/definitions/bo-select.js';
+export * from '#/definitions/bo-sheet.js';
+export * from '#/definitions/bo-sidebar.js';
+export * from '#/definitions/bo-kbd.js';
+export * from '#/definitions/bo-item.js';
+export * from '#/definitions/bo-field.js';
+export * from '#/definitions/bo-input-group.js';
+export * from '#/definitions/bo-command.js';
+export * from '#/definitions/bo-combobox.js';
+export * from '#/definitions/bo-data-table.js';
 
 // # component-types
 export {
 	type Booleanish,
 	type ConditionalCssProperties,
 	type BoCursor,
-} from './component-types.js';
+} from '#/definitions/component-types.js';
 
-export * from './bo-dropdown.js';
+export * from '#/definitions/bo-dropdown.js';

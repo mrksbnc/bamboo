@@ -79,8 +79,8 @@ import {
 	type BoDropzoneProps,
 } from '@workspace/bamboo-core';
 import { computed, useTemplateRef, watch } from 'vue';
-import { useFileSelection } from '../../composables/use-file-selection';
-import { BoIcon } from '../bo-icon';
+import { BoIcon } from '#/components/bo-icon/index.js';
+import { useFileSelection } from '#/composables/use-file-selection.js';
 
 const props = withDefaults(defineProps<BoDropzoneProps>(), {
 	id: () => generateComponentId('dropzone'),
@@ -176,6 +176,6 @@ function removeFile(index: number): void {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/dropzone.manifest.css';
 </style>

@@ -1,4 +1,4 @@
-import { ComponentManifest, ManifestDefaults } from '../manifests/types.js';
+import { ComponentManifest, ManifestDefaults } from '#/manifests/types.js';
 
 export type BoContextMenuItemVariant = 'default' | 'destructive';
 

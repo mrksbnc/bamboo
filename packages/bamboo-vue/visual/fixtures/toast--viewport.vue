@@ -9,8 +9,8 @@
 
 <script setup lang="ts">
 import { onUnmounted } from 'vue';
-import { BoToastViewport, useToast } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoToastViewport, useToast } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const { show, clear } = useToast();
 

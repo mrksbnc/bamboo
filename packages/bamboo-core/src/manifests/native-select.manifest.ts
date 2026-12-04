@@ -1,4 +1,4 @@
-import type { NativeSelectManifest } from '../definitions/bo-native-select.js';
+import type { NativeSelectManifest } from '#/definitions/bo-native-select.js';
 
 export const NATIVE_SELECT_MANIFEST = {
 	meta: { name: 'Native Select', version: '1.0.0' },

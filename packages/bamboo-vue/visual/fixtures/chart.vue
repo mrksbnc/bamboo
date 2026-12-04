@@ -102,8 +102,8 @@
 
 <script setup lang="ts">
 import type { BoChartSeries } from '@workspace/bamboo-core';
-import { BoChart } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoChart } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
 const sources = ['Direct', 'Search', 'Social', 'Referral', 'Email'];

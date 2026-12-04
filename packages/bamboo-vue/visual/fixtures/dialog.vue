@@ -20,8 +20,8 @@
 <script setup lang="ts">
 import type { BoDialogVariant } from '@workspace/bamboo-core';
 import { ref } from 'vue';
-import { BoButton, BoDialog } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoButton, BoDialog } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const closed = ref(false);
 const variants: BoDialogVariant[] = ['default', 'info', 'warning', 'destructive'];

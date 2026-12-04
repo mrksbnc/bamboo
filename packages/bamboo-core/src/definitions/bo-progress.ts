@@ -1,5 +1,5 @@
 import { HTMLAttributes } from 'vue';
-import { ComponentManifest, ManifestDefaults } from '../manifests/types.js';
+import { ComponentManifest, ManifestDefaults } from '#/manifests/types.js';
 
 export type BoProgressVariant = 'primary' | 'secondary' | 'destructive' | 'warning' | 'success';
 export type BoProgressSize = 'sm' | 'default' | 'lg';

@@ -21,8 +21,8 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { BoPagination } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoPagination } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const pageA = ref(1);
 const pageB = ref(10);

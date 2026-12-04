@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { createApp } from 'vue';
-import { useDrawer } from './composables/use-drawer.js';
-import { useModal } from './composables/use-modal.js';
-import { useToast } from './composables/use-toast.js';
-import { BambooVue } from './plugin.js';
+import { useDrawer } from '#/composables/use-drawer.js';
+import { useModal } from '#/composables/use-modal.js';
+import { useToast } from '#/composables/use-toast.js';
+import { BambooVue } from '#/plugin.js';
 
 describe('BambooVue', () => {
 	it('registers every public component with a Vue app', () => {

@@ -59,6 +59,6 @@ import {
 	BoInputGroupAddon,
 	BoKbd,
 	BoTextarea,
-} from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+} from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 </script>

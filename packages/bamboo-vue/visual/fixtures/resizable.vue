@@ -75,8 +75,8 @@
 </template>
 
 <script setup lang="ts">
-import { BoResizable, BoResizableHandle, BoResizablePanel } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoResizable, BoResizableHandle, BoResizablePanel } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const cell = 'flex h-full items-center justify-center p-6 text-sm font-medium';
 </script>

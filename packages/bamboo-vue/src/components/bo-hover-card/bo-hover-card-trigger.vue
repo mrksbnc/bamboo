@@ -14,7 +14,7 @@
 <script setup lang="ts">
 import { HOVER_CARD_MANIFEST } from '@workspace/bamboo-core';
 import { inject, ref, watch } from 'vue';
-import { hoverCardContextKey } from './keys';
+import { hoverCardContextKey } from '#/components/bo-hover-card/keys.js';
 
 const context = inject(hoverCardContextKey);
 if (!context) {

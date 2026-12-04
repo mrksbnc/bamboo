@@ -74,7 +74,7 @@ import {
 	type BoPaginationProps,
 } from '@workspace/bamboo-core';
 import { computed } from 'vue';
-import { BoIcon } from '../bo-icon';
+import { BoIcon } from '#/components/bo-icon/index.js';
 
 const DEFAULT_LABELS = PAGINATION_MANIFEST.defaults.labels;
 
@@ -144,6 +144,6 @@ function onNext(): void {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/pagination.manifest.css';
 </style>

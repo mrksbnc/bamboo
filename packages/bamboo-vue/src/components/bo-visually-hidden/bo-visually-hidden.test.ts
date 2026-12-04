@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
-import BoVisuallyHidden from './bo-visually-hidden.vue';
+import BoVisuallyHidden from '#/components/bo-visually-hidden/bo-visually-hidden.vue';
 
 describe('BoVisuallyHidden', () => {
 	it('keeps accessible text in the DOM', () => {

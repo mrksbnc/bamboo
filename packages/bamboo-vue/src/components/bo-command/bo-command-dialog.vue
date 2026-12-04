@@ -50,8 +50,8 @@ import {
 	type BoCommandDialogProps,
 } from '@workspace/bamboo-core';
 import { useTemplateRef, watch } from 'vue';
-import { useOverlay } from '../../composables/internal/use-overlay.js';
-import BoCommand from './bo-command.vue';
+import BoCommand from '#/components/bo-command/bo-command.vue';
+import { useOverlay } from '#/composables/internal/use-overlay.js';
 
 const props = withDefaults(defineProps<Omit<BoCommandDialogProps, 'open' | 'search'>>(), {
 	id: () => generateComponentId('command-dialog'),
@@ -102,7 +102,7 @@ watch(open, (isOpen) => {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/dialog.manifest.css';
 @import '@workspace/bamboo-core/manifests/command.manifest.css';
 </style>

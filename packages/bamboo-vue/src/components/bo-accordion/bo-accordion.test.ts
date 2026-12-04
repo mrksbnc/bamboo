@@ -1,8 +1,8 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
 import { defineComponent } from 'vue';
-import BoAccordionItem from './bo-accordion-item.vue';
-import BoAccordion from './bo-accordion.vue';
+import BoAccordionItem from '#/components/bo-accordion/bo-accordion-item.vue';
+import BoAccordion from '#/components/bo-accordion/bo-accordion.vue';
 
 describe('BoAccordion', () => {
 	it('renders accessible items and toggles model values', async () => {

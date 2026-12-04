@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { useDrawer } from './use-drawer.js';
+import { useDrawer } from '#/composables/use-drawer.js';
 
 describe('useDrawer', () => {
 	it('opens and dismisses shared drawer messages', () => {

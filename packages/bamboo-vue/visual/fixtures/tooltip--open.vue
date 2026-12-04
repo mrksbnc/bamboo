@@ -13,6 +13,6 @@
 </template>
 
 <script setup lang="ts">
-import { BoButton, BoTooltip } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoButton, BoTooltip } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 </script>

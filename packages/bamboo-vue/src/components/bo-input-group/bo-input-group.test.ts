@@ -1,10 +1,10 @@
 import { mount } from '@vue/test-utils';
 import { afterEach, describe, expect, it } from 'vitest';
 import { h } from 'vue';
-import { BoButton } from '../bo-button';
-import { BoInput } from '../bo-input';
-import { BoTextarea } from '../bo-textarea';
-import { BoInputGroup, BoInputGroupAddon } from './index.js';
+import { BoButton } from '#/components/bo-button/index.js';
+import { BoInputGroup, BoInputGroupAddon } from '#/components/bo-input-group/index.js';
+import { BoInput } from '#/components/bo-input/index.js';
+import { BoTextarea } from '#/components/bo-textarea/index.js';
 
 afterEach(() => {
 	document.body.innerHTML = '';

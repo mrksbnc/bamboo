@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { nextTick } from 'vue';
-import { useModal } from './use-modal.js';
+import { useModal } from '#/composables/use-modal.js';
 
 describe('useModal', () => {
 	it('opens and closes modal instances', async () => {

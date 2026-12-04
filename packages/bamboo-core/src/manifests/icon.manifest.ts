@@ -1,4 +1,4 @@
-import { IconManifest } from '../definitions/index.js';
+import { IconManifest } from '#/definitions/index.js';
 
 export const ICON_MANIFEST = {
 	meta: {

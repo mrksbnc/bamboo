@@ -1,6 +1,6 @@
-import type { ComponentManifest, ManifestDefaults } from '../manifests/types.js';
-import type { BoButtonKind, BoButtonSize, BoButtonVariant } from './bo-button.js';
-import type { BoTableColumn, BoTableProps } from './bo-table.js';
+import type { BoButtonKind, BoButtonSize, BoButtonVariant } from '#/definitions/bo-button.js';
+import type { BoTableColumn, BoTableProps } from '#/definitions/bo-table.js';
+import type { ComponentManifest, ManifestDefaults } from '#/manifests/types.js';
 
 export interface BoDataTableColumn extends BoTableColumn {
 	/**

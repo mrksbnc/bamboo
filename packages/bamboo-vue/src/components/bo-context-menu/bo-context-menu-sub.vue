@@ -55,8 +55,8 @@ import {
 } from '@workspace/bamboo-core';
 import type { BoContextMenuSubProps } from '@workspace/bamboo-core';
 import { computed, useTemplateRef, type VNode } from 'vue';
-import { useSubmenu } from '../../composables/internal/use-submenu';
-import { BoIcon } from '../bo-icon';
+import { BoIcon } from '#/components/bo-icon/index.js';
+import { useSubmenu } from '#/composables/internal/use-submenu.js';
 
 const props = withDefaults(defineProps<BoContextMenuSubProps>(), {
 	id: () => generateComponentId('context-menu-sub'),

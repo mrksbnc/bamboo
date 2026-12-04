@@ -54,8 +54,8 @@
 
 <script setup lang="ts">
 import type { BoLoaderSize, BoLoaderTextPosition, BoLoaderVariant } from '@workspace/bamboo-core';
-import { BoLoadingPulse } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoLoadingPulse } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const sizes: BoLoaderSize[] = ['xs', 'sm', 'default', 'lg', 'xl'];
 const variants: BoLoaderVariant[] = [

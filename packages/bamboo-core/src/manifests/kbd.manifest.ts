@@ -1,4 +1,4 @@
-import type { KbdManifest } from '../definitions/bo-kbd.js';
+import type { KbdManifest } from '#/definitions/bo-kbd.js';
 
 export const KBD_MANIFEST = {
 	meta: { name: 'Kbd', version: '1.0.0' },

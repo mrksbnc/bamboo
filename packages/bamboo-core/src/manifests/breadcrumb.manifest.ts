@@ -1,4 +1,4 @@
-import { BreadcrumbManifest } from '../definitions/index.js';
+import { BreadcrumbManifest } from '#/definitions/index.js';
 
 export const BREADCRUMB_MANIFEST = {
 	meta: { name: 'Breadcrumb', version: '1.0.0' },

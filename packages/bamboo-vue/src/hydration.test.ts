@@ -1,7 +1,7 @@
 import { renderToString } from '@vue/server-renderer';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createSSRApp, h, nextTick } from 'vue';
-import * as Bamboo from './index.js';
+import * as Bamboo from '#/index.js';
 
 function renderTree() {
 	return h('main', null, [

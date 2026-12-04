@@ -1,6 +1,6 @@
 import type { Icon } from '@workspace/bamboo-core';
 import { shallowReactive } from 'vue';
-import { ICON_SOURCE } from './icon-source.js';
+import { ICON_SOURCE } from '#/components/bo-icon/icon-source.js';
 
 const registeredIcons = /* @__PURE__ */ shallowReactive(new Map<Icon, string>());
 

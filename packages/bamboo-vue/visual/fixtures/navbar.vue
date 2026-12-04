@@ -71,8 +71,8 @@
 </template>
 
 <script setup lang="ts">
-import { BoAvatar, BoButton, BoNavbar } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoAvatar, BoButton, BoNavbar } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const links = ['Home', 'Projects', 'Reports', 'Settings'];
 const states = [

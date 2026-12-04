@@ -1,4 +1,4 @@
-import { SliderManifest } from '../definitions/index.js';
+import { SliderManifest } from '#/definitions/index.js';
 export const SLIDER_MANIFEST = {
 	meta: { name: 'Slider', version: '1.0.0' },
 	styles: {

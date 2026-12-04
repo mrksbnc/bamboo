@@ -25,9 +25,9 @@ import {
 	generateDataTestId,
 } from '@workspace/bamboo-core';
 import { computed } from 'vue';
-import { BoCalendar } from '../bo-calendar';
-import { BoIcon } from '../bo-icon';
-import { BoPopover, BoPopoverContent, BoPopoverTrigger } from '../bo-popover';
+import { BoCalendar } from '#/components/bo-calendar/index.js';
+import { BoIcon } from '#/components/bo-icon/index.js';
+import { BoPopover, BoPopoverContent, BoPopoverTrigger } from '#/components/bo-popover/index.js';
 
 const props = withDefaults(defineProps<BoDatePickerProps>(), {
 	id: () => generateComponentId('date-picker'),
@@ -59,6 +59,6 @@ function setDate(value: Date | undefined): void {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/date-picker.manifest.css';
 </style>

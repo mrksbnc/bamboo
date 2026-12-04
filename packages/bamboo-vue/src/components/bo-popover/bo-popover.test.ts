@@ -1,9 +1,9 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it, vi } from 'vitest';
 import { defineComponent, nextTick } from 'vue';
-import BoPopoverContent from './bo-popover-content.vue';
-import BoPopoverTrigger from './bo-popover-trigger.vue';
-import BoPopover from './bo-popover.vue';
+import BoPopoverContent from '#/components/bo-popover/bo-popover-content.vue';
+import BoPopoverTrigger from '#/components/bo-popover/bo-popover-trigger.vue';
+import BoPopover from '#/components/bo-popover/bo-popover.vue';
 
 describe('BoPopover', () => {
 	it('toggles content from its trigger and closes outside', async () => {

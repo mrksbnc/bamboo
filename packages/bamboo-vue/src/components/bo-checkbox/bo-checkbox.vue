@@ -57,7 +57,7 @@ import {
 	type BoCheckboxProps,
 } from '@workspace/bamboo-core';
 import { computed, nextTick, onMounted, useTemplateRef, watch } from 'vue';
-import { BoIcon } from '../bo-icon';
+import { BoIcon } from '#/components/bo-icon/index.js';
 
 const props = withDefaults(defineProps<Omit<BoCheckboxProps, 'modelValue' | 'indeterminate'>>(), {
 	id: () => generateComponentId('checkbox'),
@@ -118,6 +118,6 @@ onMounted(syncInput);
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/checkbox.manifest.css';
 </style>

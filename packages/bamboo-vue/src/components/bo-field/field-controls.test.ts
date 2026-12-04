@@ -1,15 +1,15 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
 import { h, type Component } from 'vue';
-import { BoCheckbox } from '../bo-checkbox';
-import { BoInput } from '../bo-input';
-import { BoNativeSelect } from '../bo-native-select';
-import { BoNumberField } from '../bo-number-field';
-import { BoRadioGroup } from '../bo-radio-group';
-import { BoSelect } from '../bo-select';
-import { BoSwitch } from '../bo-switch';
-import { BoTextarea } from '../bo-textarea';
-import { BoField } from './index.js';
+import { BoCheckbox } from '#/components/bo-checkbox/index.js';
+import { BoField } from '#/components/bo-field/index.js';
+import { BoInput } from '#/components/bo-input/index.js';
+import { BoNativeSelect } from '#/components/bo-native-select/index.js';
+import { BoNumberField } from '#/components/bo-number-field/index.js';
+import { BoRadioGroup } from '#/components/bo-radio-group/index.js';
+import { BoSelect } from '#/components/bo-select/index.js';
+import { BoSwitch } from '#/components/bo-switch/index.js';
+import { BoTextarea } from '#/components/bo-textarea/index.js';
 
 const controls: [string, Component][] = [
 	['input', BoInput],

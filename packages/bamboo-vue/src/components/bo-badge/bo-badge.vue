@@ -37,7 +37,7 @@ import {
 	type Icon,
 } from '@workspace/bamboo-core';
 import { computed, type StyleValue } from 'vue';
-import { BoIcon } from '../bo-icon';
+import { BoIcon } from '#/components/bo-icon/index.js';
 
 const props = withDefaults(defineProps<BoBadgeProps>(), {
 	id: () => generateComponentId('badge'),
@@ -130,6 +130,6 @@ function getSafeIcon(icon?: Icon): Icon {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/badge.manifest.css';
 </style>

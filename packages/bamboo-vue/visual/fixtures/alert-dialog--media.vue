@@ -12,5 +12,5 @@
 </template>
 
 <script setup lang="ts">
-import { BoAlertDialog, BoIcon } from '../../src/index.js';
+import { BoAlertDialog, BoIcon } from '#/index.js';
 </script>

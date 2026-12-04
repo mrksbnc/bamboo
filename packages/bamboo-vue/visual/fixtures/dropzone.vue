@@ -59,8 +59,8 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { BoDropzone } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoDropzone } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const lastModified = new Date(2026, 2, 18).getTime();
 const files = ref<File | File[] | null>(null);

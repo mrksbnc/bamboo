@@ -1,4 +1,4 @@
-import type { FormFieldManifest, FormManifest } from '../definitions/bo-form.js';
+import type { FormFieldManifest, FormManifest } from '#/definitions/bo-form.js';
 
 export const FORM_MANIFEST = {
 	meta: { name: 'Form', version: '1.0.0' },

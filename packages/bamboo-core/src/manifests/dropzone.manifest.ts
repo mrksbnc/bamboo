@@ -1,4 +1,4 @@
-import { DropzoneManifest } from '../definitions/index.js';
+import { DropzoneManifest } from '#/definitions/index.js';
 
 export const DROPZONE_MANIFEST = {
 	meta: { name: 'Dropzone', version: '1.1.0' },

@@ -17,7 +17,7 @@
 <script setup lang="ts">
 import { POPOVER_MANIFEST } from '@workspace/bamboo-core';
 import { inject, ref, useAttrs, watch } from 'vue';
-import { popoverContextKey } from './keys';
+import { popoverContextKey } from '#/components/bo-popover/keys.js';
 
 defineOptions({ inheritAttrs: false });
 const context = inject(popoverContextKey);

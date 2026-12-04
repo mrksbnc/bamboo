@@ -1,4 +1,4 @@
-import type { ComponentManifest } from '../manifests/types.js';
+import type { ComponentManifest } from '#/manifests/types.js';
 
 /** A date range. Either boundary can be missing while the user is still choosing. */
 export interface BoDateRange {

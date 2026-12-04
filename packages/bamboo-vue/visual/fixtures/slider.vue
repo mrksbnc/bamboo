@@ -41,8 +41,8 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { BoSlider } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoSlider } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const zero = ref(0);
 const half = ref(50);

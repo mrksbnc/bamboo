@@ -1,4 +1,4 @@
-export { default as BoButton } from './bo-button.vue';
+export { default as BoButton } from '#/components/bo-button/bo-button.vue';
 export {
 	type BoButtonVariant,
 	type BoButtonSize,

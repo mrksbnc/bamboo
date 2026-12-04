@@ -54,7 +54,7 @@ import {
 	generateDataTestId,
 	type BoCardProps,
 } from '@workspace/bamboo-core';
-import { BoText } from '../bo-text';
+import { BoText } from '#/components/bo-text/index.js';
 
 const props = withDefaults(defineProps<BoCardProps>(), {
 	id: () => generateComponentId('card'),
@@ -71,6 +71,6 @@ defineSlots<{
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/card.manifest.css';
 </style>

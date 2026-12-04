@@ -27,8 +27,8 @@
 
 <script setup lang="ts">
 import type { BoBreadcrumbItem } from '@workspace/bamboo-core';
-import { BoBreadcrumb } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoBreadcrumb } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const items: BoBreadcrumbItem[] = [
 	{ label: 'Home', href: '/' },

@@ -13,8 +13,8 @@
 </template>
 
 <script setup lang="ts">
-import { useDrawer } from '../../composables/use-drawer.js';
-import BoDrawer from './bo-drawer.vue';
+import BoDrawer from '#/components/bo-drawer/bo-drawer.vue';
+import { useDrawer } from '#/composables/use-drawer.js';
 
 const { drawers, dismiss } = useDrawer();
 </script>

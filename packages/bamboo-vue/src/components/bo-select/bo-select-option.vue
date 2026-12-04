@@ -33,8 +33,8 @@ import {
 	type BoSelectOptionItem,
 } from '@workspace/bamboo-core';
 import { computed, inject, onBeforeUnmount } from 'vue';
-import { BoIcon } from '../bo-icon';
-import { selectContextKey, type SelectOptionRecord } from './keys.js';
+import { BoIcon } from '#/components/bo-icon/index.js';
+import { selectContextKey, type SelectOptionRecord } from '#/components/bo-select/keys.js';
 
 interface BoSelectOptionProps extends BoSelectOptionItem {
 	/** The id of the option element. If you don't set it, Bamboo generates one. */
@@ -92,6 +92,6 @@ onBeforeUnmount(() => unregister?.());
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/select.manifest.css';
 </style>

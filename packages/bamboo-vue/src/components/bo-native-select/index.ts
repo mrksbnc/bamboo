@@ -1,4 +1,4 @@
-export { default as BoNativeSelect } from './bo-native-select.vue';
+export { default as BoNativeSelect } from '#/components/bo-native-select/bo-native-select.vue';
 export type {
 	BoNativeSelectOption,
 	BoNativeSelectProps,

@@ -11,8 +11,8 @@
 
 <script setup lang="ts">
 import type { BoPopoverPlacement } from '@workspace/bamboo-core';
-import { BoPopover, BoPopoverContent, BoPopoverTrigger } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoPopover, BoPopoverContent, BoPopoverTrigger } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const placements: BoPopoverPlacement[] = ['bottom', 'top-start', 'right', 'left-end'];
 </script>

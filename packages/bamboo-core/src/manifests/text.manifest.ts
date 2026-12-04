@@ -1,4 +1,4 @@
-import { TextManifest } from '../definitions/bo-text';
+import { TextManifest } from '#/definitions/bo-text.js';
 
 export const TEXT_MANIFEST = {
 	meta: {

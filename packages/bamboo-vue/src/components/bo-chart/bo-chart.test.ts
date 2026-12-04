@@ -1,8 +1,8 @@
 import { enableAutoUnmount, mount } from '@vue/test-utils';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { nextTick } from 'vue';
-import BoChart from './bo-chart.vue';
-import { roundScale } from './geometry.js';
+import BoChart from '#/components/bo-chart/bo-chart.vue';
+import { roundScale } from '#/components/bo-chart/geometry.js';
 
 enableAutoUnmount(afterEach);
 

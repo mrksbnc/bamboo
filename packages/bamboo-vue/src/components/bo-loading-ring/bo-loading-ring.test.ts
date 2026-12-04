@@ -1,7 +1,7 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
-import { BoText } from '../bo-text';
-import BoLoadingRing from './bo-loading-ring.vue';
+import BoLoadingRing from '#/components/bo-loading-ring/bo-loading-ring.vue';
+import { BoText } from '#/components/bo-text/index.js';
 
 describe('BoLoadingRing', () => {
 	it('renders intersecting SVG rings with loader text', () => {

@@ -1,4 +1,4 @@
-export { BO_BUILT_IN_ICONS, BO_ICON_REGISTRY } from './components/index.js';
+export { BO_BUILT_IN_ICONS, BO_ICON_REGISTRY } from '#/components/index.js';
 
 export {
 	// Accordion
@@ -234,9 +234,9 @@ export {
 	type Booleanish,
 	type ConditionalCssProperties,
 	type BoCursor,
-} from './definitions/index.js';
+} from '#/definitions/index.js';
 
-export type * from './definitions/index.js';
+export type * from '#/definitions/index.js';
 
 export {
 	ACCORDION_MANIFEST,
@@ -274,13 +274,13 @@ export {
 	TABS_MANIFEST,
 	TOAST_MANIFEST,
 	type ComponentManifest,
-} from './manifests/index.js';
+} from '#/manifests/index.js';
 
-export * from './manifests/index.js';
+export * from '#/manifests/index.js';
 
 export {
 	generateComponentId,
 	generateDataTestId,
 	mergeTwClasses,
 	getValidOrFallbackColorFromStr,
-} from './utils/index.js';
+} from '#/utils/index.js';

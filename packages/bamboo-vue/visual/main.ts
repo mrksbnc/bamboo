@@ -1,7 +1,7 @@
 import { createApp, defineAsyncComponent } from 'vue';
-import { BambooVue } from '../src/index.js';
-import App from './app.vue';
-import './visual.css';
+import { BambooVue } from '#/index.js';
+import App from '#visual/app.vue';
+import '#visual/visual.css';
 
 const fixtures = import.meta.glob('./fixtures/*.vue');
 const params = new URLSearchParams(window.location.search);

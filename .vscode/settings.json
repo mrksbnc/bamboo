@@ -4,6 +4,8 @@
 	"tailwindCSS.classAttributes": ["tw", "class"],
 	"css.lint.unknownAtRules": "ignore",
 	"typescript.experimental.useTsgo": true,
+	"typescript.preferences.importModuleSpecifier": "non-relative",
+	"typescript.preferences.importModuleSpecifierEnding": "js",
 	"editor.defaultFormatter": "oxc.oxc-vscode",
 	"explorer.fileNesting.patterns": {
 		"tsconfig.json": "tsconfig.*.json, env.d.ts",

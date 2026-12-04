@@ -2,10 +2,10 @@ import { mount } from '@vue/test-utils';
 import type { BoTabsValue } from '@workspace/bamboo-core';
 import { describe, expect, it } from 'vitest';
 import { defineComponent, h, nextTick, ref } from 'vue';
-import BoTabsContent from './bo-tabs-content.vue';
-import BoTabsList from './bo-tabs-list.vue';
-import BoTabsTrigger from './bo-tabs-trigger.vue';
-import BoTabs from './bo-tabs.vue';
+import BoTabsContent from '#/components/bo-tabs/bo-tabs-content.vue';
+import BoTabsList from '#/components/bo-tabs/bo-tabs-list.vue';
+import BoTabsTrigger from '#/components/bo-tabs/bo-tabs-trigger.vue';
+import BoTabs from '#/components/bo-tabs/bo-tabs.vue';
 
 const TabsFixture = defineComponent({
 	setup() {

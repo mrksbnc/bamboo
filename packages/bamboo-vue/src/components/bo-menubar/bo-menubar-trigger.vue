@@ -42,8 +42,8 @@ import type { BoMenubarTriggerProps } from '@workspace/bamboo-core';
 import { MENUBAR_MANIFEST } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId } from '@workspace/bamboo-core';
 import { computed, inject, nextTick, onMounted, onUnmounted, useTemplateRef } from 'vue';
-import { getMenuItems, moveMenuFocus } from '../../composables/internal/menu';
-import { menubarContextKey } from './keys';
+import { menubarContextKey } from '#/components/bo-menubar/keys.js';
+import { getMenuItems, moveMenuFocus } from '#/composables/internal/menu.js';
 
 const props = withDefaults(defineProps<BoMenubarTriggerProps>(), {
 	id: () => generateComponentId('menubar-trigger'),

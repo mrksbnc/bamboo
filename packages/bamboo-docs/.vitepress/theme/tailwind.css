@@ -8,7 +8,7 @@
 @import 'tailwindcss/utilities.css' layer(utilities) source(none);
 
 /* Adds the `bo-*` utilities, such as `bg-bo-primary`. */
-@import '../../../bamboo-vue/src/theme.css';
+@import '@mrksbnc/bamboo-vue/theme.css';
 
 @source '../../src/**/*.md';
 @source './**/*.vue';

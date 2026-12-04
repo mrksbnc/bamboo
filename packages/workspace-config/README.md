@@ -1,6 +1,6 @@
 # @workspace/config
 
-Shared TypeScript and Vitest configurations for the Bamboo monorepo.
+Shared TypeScript, declaration, and Vitest configurations for the Bamboo monorepo.
 
 ## Available Configurations
 
@@ -19,6 +19,21 @@ Configuration for Vue.js applications, components, and libraries with declaratio
 ### `tsconfig.vitest.json`
 
 Configuration for Vitest test files.
+
+### `dts.ts`
+
+`toRelativeImports` rewrites the `#/…` subpath imports of an emitted declaration file to relative paths, because a package doesn't publish the `src` folder that `#/*` maps to. Call it in the `beforeWriteFile` hook of `vite-plugin-dts`:
+
+```ts
+import { toRelativeImports } from '@workspace/config/dts';
+
+dts({
+	beforeWriteFile: (filePath, content) => ({
+		filePath,
+		content: toRelativeImports(filePath, content, distDir),
+	}),
+});
+```
 
 ### `vitest.base.ts`
 

@@ -32,8 +32,8 @@
 
 <script setup lang="ts">
 import type { BoProgressSize, BoProgressVariant } from '@workspace/bamboo-core';
-import { BoProgress } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoProgress } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const variants: BoProgressVariant[] = ['primary', 'secondary', 'destructive', 'warning', 'success'];
 const sizes: BoProgressSize[] = ['sm', 'default', 'lg'];

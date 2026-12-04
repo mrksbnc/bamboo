@@ -1,8 +1,8 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
-import BoAvatarGroupCount from './bo-avatar-group-count.vue';
-import BoAvatarGroup from './bo-avatar-group.vue';
-import BoAvatar from './bo-avatar.vue';
+import BoAvatarGroupCount from '#/components/bo-avatar/bo-avatar-group-count.vue';
+import BoAvatarGroup from '#/components/bo-avatar/bo-avatar-group.vue';
+import BoAvatar from '#/components/bo-avatar/bo-avatar.vue';
 
 describe('BoAvatarGroup', () => {
 	it('renders a named group with its avatars and a count', () => {

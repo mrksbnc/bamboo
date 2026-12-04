@@ -1,5 +1,5 @@
-import type { Icon } from '../definitions/index.js';
-import * as icons from '../icons.js';
+import type { Icon } from '#/definitions/index.js';
+import * as icons from '#/icons.js';
 
 /** The icons that the components themselves render. */
 export const BO_BUILT_IN_ICONS = {

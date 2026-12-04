@@ -52,8 +52,8 @@ import {
 	type Icon,
 } from '@workspace/bamboo-core';
 import { computed, useSlots } from 'vue';
-import { BoIcon } from '../bo-icon';
-import { BoText } from '../bo-text';
+import { BoIcon } from '#/components/bo-icon/index.js';
+import { BoText } from '#/components/bo-text/index.js';
 
 const props = withDefaults(defineProps<BoAlertProps>(), {
 	id: () => generateComponentId('alert'),
@@ -113,6 +113,6 @@ const ariaLabelledBy = computed<string | undefined>(() => {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/alert.manifest.css';
 </style>

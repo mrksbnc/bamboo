@@ -1,4 +1,4 @@
-import type { NavigationMenuManifest } from '../definitions/bo-navigation-menu.js';
+import type { NavigationMenuManifest } from '#/definitions/bo-navigation-menu.js';
 
 export const NAVIGATION_MENU_MANIFEST = {
 	meta: { name: 'NavigationMenu', version: '1.0.0' },

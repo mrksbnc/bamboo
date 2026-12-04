@@ -1,4 +1,4 @@
-import { MarkerManifest } from '../definitions/index.js';
+import { MarkerManifest } from '#/definitions/index.js';
 
 export const MARKER_MANIFEST = {
 	meta: { name: 'Marker', version: '1.0.0' },

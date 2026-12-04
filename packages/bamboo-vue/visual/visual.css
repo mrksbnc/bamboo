@@ -2,7 +2,7 @@
 @layer theme, base, components, utilities;
 
 /* The library stylesheet brings Tailwind, the theme tokens and the global rules, as in an app. */
-@import '../src/lib.css';
+@import '#/lib.css';
 @import '@fontsource-variable/inter';
 
 @source './**/*.vue';

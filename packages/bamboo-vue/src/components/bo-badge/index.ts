@@ -1,1 +1,1 @@
-export { default as BoBadge } from './bo-badge.vue';
+export { default as BoBadge } from '#/components/bo-badge/bo-badge.vue';

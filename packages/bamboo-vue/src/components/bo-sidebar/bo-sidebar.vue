@@ -59,8 +59,12 @@ import {
 	watchEffect,
 	type StyleValue,
 } from 'vue';
-import { useOverlay } from '../../composables/internal/use-overlay.js';
-import { createSidebarContext, sidebarContextKey, sidebarPanelKey } from './keys.js';
+import {
+	createSidebarContext,
+	sidebarContextKey,
+	sidebarPanelKey,
+} from '#/components/bo-sidebar/keys.js';
+import { useOverlay } from '#/composables/internal/use-overlay.js';
 
 defineOptions({ inheritAttrs: false });
 
@@ -128,7 +132,7 @@ const styleValues = computed<StyleValue>(() => {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/sidebar.manifest.css';
 @import '@workspace/bamboo-core/manifests/shared.css';
 </style>

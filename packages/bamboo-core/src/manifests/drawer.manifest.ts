@@ -1,4 +1,4 @@
-import type { DrawerManifest } from '../definitions/bo-drawer.js';
+import type { DrawerManifest } from '#/definitions/bo-drawer.js';
 
 export const DRAWER_MANIFEST = {
 	meta: { name: 'Drawer', version: '1.0.0' },

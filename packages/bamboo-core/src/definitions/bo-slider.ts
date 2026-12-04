@@ -1,5 +1,5 @@
 import { HTMLAttributes, InputHTMLAttributes } from 'vue';
-import { ComponentManifest, ManifestDefaults } from '../manifests/types.js';
+import { ComponentManifest, ManifestDefaults } from '#/manifests/types.js';
 
 export interface BoSliderProps {
 	/** The id of the native range input. If you don't set it, Bamboo generates one. */

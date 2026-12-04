@@ -1,4 +1,4 @@
-import { ChartManifest } from '../definitions/index.js';
+import { ChartManifest } from '#/definitions/index.js';
 
 export const CHART_MANIFEST = {
 	meta: { name: 'Chart', version: '1.0.0' },

@@ -1,6 +1,6 @@
 import { HTMLAttributes } from 'vue';
-import { ComponentManifest, ManifestDefaults } from '../manifests/types.js';
-import { Icon } from './bo-icon.js';
+import { Icon } from '#/definitions/bo-icon.js';
+import { ComponentManifest, ManifestDefaults } from '#/manifests/types.js';
 
 export type BoAlertVariant = 'default' | 'primary' | 'success' | 'warning' | 'destructive';
 

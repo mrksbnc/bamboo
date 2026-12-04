@@ -23,8 +23,8 @@ import type { BoSidebarMenuButtonProps } from '@workspace/bamboo-core';
 import { SIDEBAR_MANIFEST } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId } from '@workspace/bamboo-core';
 import { computed, useTemplateRef } from 'vue';
-import { BoIcon } from '../bo-icon';
-import SidebarTooltip from './sidebar-tooltip.vue';
+import { BoIcon } from '#/components/bo-icon/index.js';
+import SidebarTooltip from '#/components/bo-sidebar/sidebar-tooltip.vue';
 
 defineOptions({ inheritAttrs: false });
 

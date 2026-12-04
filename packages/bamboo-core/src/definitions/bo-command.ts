@@ -1,5 +1,5 @@
 import type { HTMLAttributes } from 'vue';
-import type { ComponentManifest, ManifestDefaults } from '../manifests/types.js';
+import type { ComponentManifest, ManifestDefaults } from '#/manifests/types.js';
 
 /**
  * Decides whether an item matches the search text.

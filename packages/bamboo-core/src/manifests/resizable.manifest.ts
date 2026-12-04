@@ -1,4 +1,4 @@
-import type { ResizableManifest } from '../definitions/bo-resizable.js';
+import type { ResizableManifest } from '#/definitions/bo-resizable.js';
 
 export const RESIZABLE_MANIFEST = {
 	meta: { name: 'Resizable', version: '1.0.0' },

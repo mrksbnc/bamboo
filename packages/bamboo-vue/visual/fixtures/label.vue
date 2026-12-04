@@ -37,8 +37,8 @@
 
 <script setup lang="ts">
 import type { BoLabelSize } from '@workspace/bamboo-core';
-import { BoCheckbox, BoIcon, BoInput, BoLabel } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoCheckbox, BoIcon, BoInput, BoLabel } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const sizes: BoLabelSize[] = ['sm', 'default', 'lg'];
 </script>

@@ -19,7 +19,7 @@ import {
 	type BoItemGroupProps,
 } from '@workspace/bamboo-core';
 import { provide } from 'vue';
-import { itemGroupKey } from './keys.js';
+import { itemGroupKey } from '#/components/bo-item/keys.js';
 
 withDefaults(defineProps<BoItemGroupProps>(), {
 	id: () => generateComponentId('item-group'),
@@ -32,6 +32,6 @@ provide(itemGroupKey, true);
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/item.manifest.css';
 </style>

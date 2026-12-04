@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
-import BoTagsInput from './bo-tags-input.vue';
+import BoTagsInput from '#/components/bo-tags-input/bo-tags-input.vue';
 
 describe('BoTagsInput', () => {
 	it('adds and removes tags through the keyboard and controls', async () => {

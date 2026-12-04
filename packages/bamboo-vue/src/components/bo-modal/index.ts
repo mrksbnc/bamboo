@@ -1,1 +1,1 @@
-export { default as BoModal } from './bo-modal.vue';
+export { default as BoModal } from '#/components/bo-modal/bo-modal.vue';

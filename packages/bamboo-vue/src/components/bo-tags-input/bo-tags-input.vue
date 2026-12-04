@@ -90,8 +90,8 @@ import type { BoTagsInputProps } from '@workspace/bamboo-core';
 import { TAGS_INPUT_MANIFEST } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId } from '@workspace/bamboo-core';
 import { computed, onMounted, ref, useTemplateRef } from 'vue';
-import { BoIcon } from '../bo-icon';
-import { BoLabel } from '../bo-label';
+import { BoIcon } from '#/components/bo-icon/index.js';
+import { BoLabel } from '#/components/bo-label/index.js';
 
 const props = withDefaults(defineProps<BoTagsInputProps>(), {
 	id: () => generateComponentId('tags-input'),
@@ -213,6 +213,6 @@ onMounted(() => {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/tags-input.manifest.css';
 </style>

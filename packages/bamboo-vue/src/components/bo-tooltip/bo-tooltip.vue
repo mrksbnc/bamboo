@@ -38,8 +38,8 @@ import {
 	type BoTooltipProps,
 } from '@workspace/bamboo-core';
 import { computed, nextTick, onMounted, onUnmounted, ref, useId, useTemplateRef, watch } from 'vue';
-import { useDismiss } from '../../composables/internal/use-dismiss';
-import { useFloating } from '../../composables/internal/use-floating';
+import { useDismiss } from '#/composables/internal/use-dismiss.js';
+import { useFloating } from '#/composables/internal/use-floating.js';
 
 const props = withDefaults(defineProps<BoTooltipProps>(), {
 	placement: () => TOOLTIP_MANIFEST.defaults.placement,
@@ -228,7 +228,7 @@ onUnmounted(() => {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/tooltip.manifest.css';
 @import '@workspace/bamboo-core/manifests/shared.css';
 </style>

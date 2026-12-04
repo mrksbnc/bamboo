@@ -3,6 +3,6 @@
 import { DROPDOWN_MANIFEST } from '@workspace/bamboo-core';
 </script>
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/dropdown.manifest.css';
 </style>

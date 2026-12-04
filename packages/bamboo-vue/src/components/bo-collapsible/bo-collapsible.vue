@@ -36,7 +36,7 @@ import type { BoCollapsibleProps } from '@workspace/bamboo-core';
 import { COLLAPSIBLE_MANIFEST } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId } from '@workspace/bamboo-core';
 import { computed } from 'vue';
-import { BoIcon } from '../bo-icon';
+import { BoIcon } from '#/components/bo-icon/index.js';
 
 const props = withDefaults(defineProps<BoCollapsibleProps>(), {
 	id: () => generateComponentId('collapsible'),
@@ -60,6 +60,6 @@ function toggle(): void {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/collapsible.manifest.css';
 </style>

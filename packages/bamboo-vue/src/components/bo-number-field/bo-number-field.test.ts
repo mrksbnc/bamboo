@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it, vi } from 'vitest';
-import BoNumberField from './bo-number-field.vue';
+import BoNumberField from '#/components/bo-number-field/bo-number-field.vue';
 
 describe('BoNumberField', () => {
 	it('renders a spinbutton and updates its numeric model', async () => {

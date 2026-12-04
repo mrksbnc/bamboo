@@ -1,4 +1,4 @@
-import { AlertManifest } from '../definitions/index.js';
+import { AlertManifest } from '#/definitions/index.js';
 
 export const ALERT_MANIFEST = {
 	meta: {

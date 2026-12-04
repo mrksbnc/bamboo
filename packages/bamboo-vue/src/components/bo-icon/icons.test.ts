@@ -4,8 +4,8 @@ import { mount } from '@vue/test-utils';
 import { BO_BUILT_IN_ICONS, BO_ICON_REGISTRY, type Icon } from '@workspace/bamboo-core';
 import { describe, expect, it } from 'vitest';
 import { nextTick } from 'vue';
-import BoIcon from './bo-icon.vue';
-import { registerIcons, resolveIcon } from './icons.js';
+import BoIcon from '#/components/bo-icon/bo-icon.vue';
+import { registerIcons, resolveIcon } from '#/components/bo-icon/icons.js';
 
 const COMPONENTS = join(import.meta.dirname, '..');
 

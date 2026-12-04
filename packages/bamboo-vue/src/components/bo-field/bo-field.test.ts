@@ -1,7 +1,7 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
 import { h } from 'vue';
-import { BoField, BoFieldSeparator, BoFieldSet } from './index.js';
+import { BoField, BoFieldSeparator, BoFieldSet } from '#/components/bo-field/index.js';
 
 interface ControlProps {
 	id: string;

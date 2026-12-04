@@ -98,8 +98,8 @@
 <script setup lang="ts">
 import type { BoInputState, BoInputType } from '@workspace/bamboo-core';
 import { ref } from 'vue';
-import { BoInput } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoInput } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const states: BoInputState[] = ['default', 'valid', 'invalid'];
 const types: BoInputType[] = [

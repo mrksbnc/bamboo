@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils';
 import { describe, it, expect } from 'vitest';
-import BoIcon from './bo-icon.vue';
+import BoIcon from '#/components/bo-icon/bo-icon.vue';
 
 describe('BoIcon', () => {
 	it('renders with default props', () => {

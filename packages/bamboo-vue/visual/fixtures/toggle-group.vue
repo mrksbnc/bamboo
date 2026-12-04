@@ -116,8 +116,8 @@
 <script setup lang="ts">
 import type { BoToggleSize, BoToggleVariant } from '@workspace/bamboo-core';
 import { ref } from 'vue';
-import { BoIcon, BoToggleGroup, BoToggleGroupItem } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoIcon, BoToggleGroup, BoToggleGroupItem } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const variants: BoToggleVariant[] = ['default', 'outline'];
 const sizes: BoToggleSize[] = ['sm', 'default', 'lg'];

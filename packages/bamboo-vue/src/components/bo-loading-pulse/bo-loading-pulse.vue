@@ -34,7 +34,7 @@ import {
 	type BoLoadingPulseProps,
 } from '@workspace/bamboo-core';
 import { computed, type StyleValue } from 'vue';
-import { BoText } from '../bo-text';
+import { BoText } from '#/components/bo-text/index.js';
 
 const props = withDefaults(defineProps<BoLoadingPulseProps>(), {
 	id: () => generateComponentId('loading-pulse'),
@@ -76,6 +76,6 @@ const styleValues = computed<StyleValue>(() => {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/loading-pulse.manifest.css';
 </style>

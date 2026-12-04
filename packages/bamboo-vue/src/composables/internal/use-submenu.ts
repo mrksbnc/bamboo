@@ -1,6 +1,6 @@
 import { nextTick, onScopeDispose, ref, toValue, type MaybeRefOrGetter, type Ref } from 'vue';
-import { getLayoutSize } from './floating';
-import { getMenuItems, moveMenuFocus } from './menu';
+import { getLayoutSize } from '#/composables/internal/floating.js';
+import { getMenuItems, moveMenuFocus } from '#/composables/internal/menu.js';
 
 /** How long in milliseconds the pointer rests on the trigger before the submenu opens. */
 const OPEN_DELAY = 100;

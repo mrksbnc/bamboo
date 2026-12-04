@@ -1,4 +1,4 @@
-import type { CollapsibleManifest } from '../definitions/bo-collapsible.js';
+import type { CollapsibleManifest } from '#/definitions/bo-collapsible.js';
 
 export const COLLAPSIBLE_MANIFEST = {
 	meta: { name: 'Collapsible', version: '1.0.0' },

@@ -1,5 +1,5 @@
 import { describe, it, expect, suite, vi } from 'vitest';
-import { generateComponentId, generateDataTestId } from './identity-utils.js';
+import { generateComponentId, generateDataTestId } from '#/utils/identity-utils.js';
 
 describe('identity-utils', () => {
 	suite('generateComponentId', () => {

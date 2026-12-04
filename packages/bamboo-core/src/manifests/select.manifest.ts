@@ -1,4 +1,4 @@
-import { SelectManifest } from '../definitions/bo-select.js';
+import { SelectManifest } from '#/definitions/bo-select.js';
 
 export const SELECT_MANIFEST = {
 	meta: { name: 'Select', version: '1.0.0' },

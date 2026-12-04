@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { effectScope, nextTick, ref } from 'vue';
-import { useFlip } from './use-flip.js';
+import { useFlip } from '#/composables/internal/use-flip.js';
 
 /** Creates a trigger with the given box, and content of 200 by 300 pixels. */
 async function flip(box: { top: number; left: number }, align: 'start' | 'end', direction = 'ltr') {

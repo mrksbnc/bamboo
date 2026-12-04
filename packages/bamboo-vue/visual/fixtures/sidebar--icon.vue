@@ -76,8 +76,8 @@ import {
 	BoSidebarProvider,
 	BoSidebarRail,
 	BoSidebarTrigger,
-} from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+} from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const shell =
 	'flex w-full overflow-hidden rounded-lg border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-950';

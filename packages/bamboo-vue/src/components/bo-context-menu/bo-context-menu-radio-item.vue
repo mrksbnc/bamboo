@@ -27,7 +27,10 @@ import {
 	type BoContextMenuRadioItemProps,
 } from '@workspace/bamboo-core';
 import { computed, inject } from 'vue';
-import { contextMenuContextKey, contextMenuRadioValueKey } from './keys';
+import {
+	contextMenuContextKey,
+	contextMenuRadioValueKey,
+} from '#/components/bo-context-menu/keys.js';
 
 const props = withDefaults(defineProps<BoContextMenuRadioItemProps>(), {
 	id: () => generateComponentId('context-menu-radio-item'),

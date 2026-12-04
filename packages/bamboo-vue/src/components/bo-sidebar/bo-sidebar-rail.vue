@@ -15,7 +15,7 @@
 import type { BoSidebarRailProps } from '@workspace/bamboo-core';
 import { SIDEBAR_MANIFEST } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId } from '@workspace/bamboo-core';
-import { useSidebar } from './keys.js';
+import { useSidebar } from '#/components/bo-sidebar/keys.js';
 
 withDefaults(defineProps<BoSidebarRailProps>(), {
 	id: () => generateComponentId('sidebar-rail'),

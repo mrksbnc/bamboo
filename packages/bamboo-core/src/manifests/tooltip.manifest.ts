@@ -1,4 +1,4 @@
-import { TooltipManifest } from '../definitions/bo-tooltip';
+import { TooltipManifest } from '#/definitions/bo-tooltip.js';
 
 export const TOOLTIP_MANIFEST: TooltipManifest = {
 	meta: {

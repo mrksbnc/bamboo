@@ -1,1 +1,1 @@
-export { default as BoCheckbox } from './bo-checkbox.vue';
+export { default as BoCheckbox } from '#/components/bo-checkbox/bo-checkbox.vue';

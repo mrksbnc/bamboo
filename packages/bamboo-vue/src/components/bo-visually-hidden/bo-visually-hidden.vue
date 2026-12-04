@@ -24,6 +24,6 @@ const props = withDefaults(defineProps<BoVisuallyHiddenProps>(), {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/visually-hidden.manifest.css';
 </style>

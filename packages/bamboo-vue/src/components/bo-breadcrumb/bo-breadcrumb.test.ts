@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
-import BoBreadcrumb from './bo-breadcrumb.vue';
+import BoBreadcrumb from '#/components/bo-breadcrumb/bo-breadcrumb.vue';
 
 describe('BoBreadcrumb', () => {
 	it('renders links, current page, separators and label', () => {

@@ -1,10 +1,10 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
 import { nextTick } from 'vue';
-import { BoButton } from '../bo-button';
-import { BoIcon } from '../bo-icon';
-import { BoText } from '../bo-text';
-import BoDialog from './bo-dialog.vue';
+import { BoButton } from '#/components/bo-button/index.js';
+import BoDialog from '#/components/bo-dialog/bo-dialog.vue';
+import { BoIcon } from '#/components/bo-icon/index.js';
+import { BoText } from '#/components/bo-text/index.js';
 
 describe('BoDialog', () => {
 	it('renders its accessible content when open', () => {

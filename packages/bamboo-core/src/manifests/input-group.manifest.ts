@@ -1,4 +1,4 @@
-import type { InputGroupManifest } from '../definitions/bo-input-group.js';
+import type { InputGroupManifest } from '#/definitions/bo-input-group.js';
 
 export const INPUT_GROUP_MANIFEST = {
 	meta: { name: 'InputGroup', version: '1.0.0' },

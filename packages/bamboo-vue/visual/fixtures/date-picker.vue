@@ -47,8 +47,8 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { BoDatePicker, BoDateRangePicker, BoRangeCalendar } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoDatePicker, BoDateRangePicker, BoRangeCalendar } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 interface DateRange {
 	start?: Date;

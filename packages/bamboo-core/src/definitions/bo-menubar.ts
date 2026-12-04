@@ -1,6 +1,6 @@
 import { HTMLAttributes } from 'vue';
-import { ComponentManifest } from '../manifests/types.js';
-import { Icon } from './bo-icon.js';
+import { Icon } from '#/definitions/bo-icon.js';
+import { ComponentManifest } from '#/manifests/types.js';
 
 export type BoMenubarPlacement = 'top' | 'bottom';
 

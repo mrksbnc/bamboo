@@ -23,7 +23,7 @@ import { generateComponentId, generateDataTestId, mergeTwClasses } from '@worksp
 import type { BoToggleGroupItemProps } from '@workspace/bamboo-core';
 import { TOGGLE_GROUP_MANIFEST } from '@workspace/bamboo-core';
 import { computed, inject } from 'vue';
-import { toggleGroupContextKey } from './keys.js';
+import { toggleGroupContextKey } from '#/components/bo-toggle-group/keys.js';
 
 const props = withDefaults(defineProps<BoToggleGroupItemProps>(), {
 	id: () => generateComponentId('toggle-group-item'),
@@ -65,6 +65,6 @@ function onKeydown(event: KeyboardEvent): void {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/toggle-group.manifest.css';
 </style>

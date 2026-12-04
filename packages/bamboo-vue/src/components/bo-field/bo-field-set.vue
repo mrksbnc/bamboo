@@ -46,6 +46,6 @@ const legendClasses = computed<string>(() => {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/field.manifest.css';
 </style>

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { useToast } from './use-toast.js';
+import { useToast } from '#/composables/use-toast.js';
 
 describe('useToast', () => {
 	it('assigns positions, dismisses timed toasts, and clears persistent toasts', () => {

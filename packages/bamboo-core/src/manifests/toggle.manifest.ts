@@ -1,4 +1,4 @@
-import { ToggleManifest } from '../definitions/bo-toggle.js';
+import { ToggleManifest } from '#/definitions/bo-toggle.js';
 
 export const TOGGLE_MANIFEST = {
 	meta: { name: 'Toggle', version: '1.0.0' },

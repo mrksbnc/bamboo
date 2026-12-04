@@ -54,10 +54,10 @@ import {
 	type BoLoaderSize,
 } from '@workspace/bamboo-core';
 import { computed, inject, useSlots, watch, type StyleValue } from 'vue';
-import { buttonGroupContextKey } from '../bo-button-group/keys.js';
-import { BoIcon } from '../bo-icon';
-import { BoLoadingPulse } from '../bo-loading-pulse';
-import { BoLoadingSpinner } from '../bo-loading-spinner';
+import { buttonGroupContextKey } from '#/components/bo-button-group/keys.js';
+import { BoIcon } from '#/components/bo-icon/index.js';
+import { BoLoadingPulse } from '#/components/bo-loading-pulse/index.js';
+import { BoLoadingSpinner } from '#/components/bo-loading-spinner/index.js';
 
 const props = withDefaults(defineProps<BoButtonProps>(), {
 	id: () => generateComponentId('button'),
@@ -191,6 +191,6 @@ watch(
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/button.manifest.css';
 </style>

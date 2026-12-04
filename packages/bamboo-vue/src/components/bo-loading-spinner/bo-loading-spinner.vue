@@ -35,7 +35,7 @@ import {
 	type BoLoadingSpinnerProps,
 } from '@workspace/bamboo-core';
 import { computed, type StyleValue } from 'vue';
-import { BoText } from '../bo-text';
+import { BoText } from '#/components/bo-text/index.js';
 
 const props = withDefaults(defineProps<BoLoadingSpinnerProps>(), {
 	id: () => generateComponentId('loading-spinner'),
@@ -82,6 +82,6 @@ const styleValues = computed<StyleValue>(() => {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/loading-spinner.manifest.css';
 </style>

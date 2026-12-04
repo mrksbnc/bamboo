@@ -18,7 +18,12 @@
 <script setup lang="ts">
 import { TABS_MANIFEST, generateDataTestId, type BoTabsContentProps } from '@workspace/bamboo-core';
 import { computed, inject } from 'vue';
-import { tabsActiveValueKey, tabsIdKey, tabsItemsKey, tabsValueKey } from './keys.js';
+import {
+	tabsActiveValueKey,
+	tabsIdKey,
+	tabsItemsKey,
+	tabsValueKey,
+} from '#/components/bo-tabs/keys.js';
 
 const props = withDefaults(defineProps<BoTabsContentProps>(), {
 	dataTestId: () => generateDataTestId('tabs-content'),
@@ -44,6 +49,6 @@ const triggerId = computed(() => {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/tabs.manifest.css';
 </style>

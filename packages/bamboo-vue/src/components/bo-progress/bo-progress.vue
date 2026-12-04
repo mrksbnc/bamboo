@@ -26,7 +26,7 @@ import {
 	type BoProgressProps,
 } from '@workspace/bamboo-core';
 import { computed } from 'vue';
-import { BoText } from '../bo-text';
+import { BoText } from '#/components/bo-text/index.js';
 
 const props = withDefaults(defineProps<BoProgressProps>(), {
 	id: () => generateComponentId('progress'),
@@ -67,6 +67,6 @@ const indicatorClasses = computed<string>(() => {
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/progress.manifest.css';
 </style>

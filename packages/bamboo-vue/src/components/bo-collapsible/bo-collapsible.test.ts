@@ -1,7 +1,7 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
-import { BoIcon } from '../bo-icon';
-import BoCollapsible from './bo-collapsible.vue';
+import BoCollapsible from '#/components/bo-collapsible/bo-collapsible.vue';
+import { BoIcon } from '#/components/bo-icon/index.js';
 
 describe('BoCollapsible', () => {
 	it('toggles its controlled content state', async () => {

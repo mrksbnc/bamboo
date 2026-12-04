@@ -1,8 +1,8 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it, vi } from 'vitest';
-import BoResizableHandle from './bo-resizable-handle.vue';
-import BoResizablePanel from './bo-resizable-panel.vue';
-import BoResizable from './bo-resizable.vue';
+import BoResizableHandle from '#/components/bo-resizable/bo-resizable-handle.vue';
+import BoResizablePanel from '#/components/bo-resizable/bo-resizable-panel.vue';
+import BoResizable from '#/components/bo-resizable/bo-resizable.vue';
 
 function pointerEvent(type: string, values: Record<string, number> = {}): PointerEvent {
 	const event = new Event(type, { bubbles: true, cancelable: true }) as PointerEvent;

@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it, vi } from 'vitest';
-import BoTooltip from './bo-tooltip.vue';
+import BoTooltip from '#/components/bo-tooltip/bo-tooltip.vue';
 
 describe('BoTooltip', () => {
 	it('shows on hover and describes its trigger', async () => {

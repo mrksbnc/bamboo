@@ -51,8 +51,8 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { BoCollapsible, BoIcon } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoCollapsible, BoIcon } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const closed = ref(false);
 const open = ref(true);

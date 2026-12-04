@@ -83,7 +83,7 @@ import {
 	watch,
 	type StyleValue,
 } from 'vue';
-import { BoIcon } from '../bo-icon';
+import { BoIcon } from '#/components/bo-icon/index.js';
 
 const props = withDefaults(defineProps<BoCarouselProps>(), {
 	id: () => generateComponentId('carousel'),
@@ -203,6 +203,6 @@ defineExpose({ next, previous, goTo, pause, resume, viewportRef });
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/carousel.manifest.css';
 </style>

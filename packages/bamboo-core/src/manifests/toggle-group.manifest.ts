@@ -1,4 +1,4 @@
-import { ToggleGroupManifest } from '../definitions/bo-toggle-group.js';
+import { ToggleGroupManifest } from '#/definitions/bo-toggle-group.js';
 
 export const TOGGLE_GROUP_MANIFEST = {
 	meta: { name: 'ToggleGroup', version: '1.0.0' },

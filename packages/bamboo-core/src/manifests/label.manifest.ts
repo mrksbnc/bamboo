@@ -1,4 +1,4 @@
-import { LabelManifest } from '../definitions/index.js';
+import { LabelManifest } from '#/definitions/index.js';
 
 export const LABEL_MANIFEST = {
 	meta: { name: 'Label', version: '1.0.0' },

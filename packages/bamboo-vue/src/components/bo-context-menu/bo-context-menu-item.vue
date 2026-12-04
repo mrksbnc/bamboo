@@ -26,7 +26,7 @@ import {
 	type BoContextMenuItemProps,
 } from '@workspace/bamboo-core';
 import { computed, inject } from 'vue';
-import { contextMenuContextKey } from './keys';
+import { contextMenuContextKey } from '#/components/bo-context-menu/keys.js';
 
 const props = withDefaults(defineProps<BoContextMenuItemProps>(), {
 	id: () => generateComponentId('context-menu-item'),

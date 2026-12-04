@@ -53,8 +53,8 @@
 import type { BoNavbarProps } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId, NAVBAR_MANIFEST } from '@workspace/bamboo-core';
 import { computed, nextTick, useTemplateRef } from 'vue';
-import { useDismiss } from '../../composables/internal/use-dismiss';
-import { BoIcon } from '../bo-icon';
+import { BoIcon } from '#/components/bo-icon/index.js';
+import { useDismiss } from '#/composables/internal/use-dismiss.js';
 
 const props = withDefaults(defineProps<BoNavbarProps>(), {
 	id: () => generateComponentId('navbar'),
@@ -85,6 +85,6 @@ useDismiss({
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/navbar.manifest.css';
 </style>

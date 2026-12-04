@@ -1,2 +1,2 @@
-export { default as BoSeparator } from './bo-separator.vue';
+export { default as BoSeparator } from '#/components/bo-separator/bo-separator.vue';
 export { type BoSeparatorProps, type BoSeparatorOrientation } from '@workspace/bamboo-core';

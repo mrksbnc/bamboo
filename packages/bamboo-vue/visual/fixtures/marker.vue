@@ -39,8 +39,8 @@
 
 <script setup lang="ts">
 import type { BoMarkerVariant } from '@workspace/bamboo-core';
-import { BoButton, BoMarker } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoButton, BoMarker } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const variants: BoMarkerVariant[] = [
 	'default',

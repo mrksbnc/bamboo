@@ -2,7 +2,7 @@ import type {
 	DatePickerManifest,
 	DateRangePickerManifest,
 	RangeCalendarManifest,
-} from '../definitions/bo-date-picker.js';
+} from '#/definitions/bo-date-picker.js';
 
 export const DATE_PICKER_MANIFEST = {
 	meta: { name: 'Date Picker', version: '1.1.0' },

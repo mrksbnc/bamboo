@@ -1,5 +1,5 @@
 import { nextTick, ref, toValue, watch, type MaybeRefOrGetter, type Ref } from 'vue';
-import { getLayoutSize } from './floating';
+import { getLayoutSize } from '#/composables/internal/floating.js';
 
 export interface UseFlipOptions {
 	/** If `true`, the content is visible. */

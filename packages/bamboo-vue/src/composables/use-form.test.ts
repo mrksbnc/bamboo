@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { useForm } from './use-form.js';
+import { useForm } from '#/composables/use-form.js';
 
 describe('useForm', () => {
 	it('validates, submits, and resets values', async () => {

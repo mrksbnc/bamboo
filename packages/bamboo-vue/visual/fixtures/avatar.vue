@@ -92,9 +92,9 @@ import type {
 	BoAvatarSize,
 	BoAvatarVariant,
 } from '@workspace/bamboo-core';
-import avatarUrl from '../../src/components/bo-avatar/avatar.png';
-import { BoAvatar, BoAvatarGroup, BoAvatarGroupCount } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import avatarUrl from '#/components/bo-avatar/avatar.png';
+import { BoAvatar, BoAvatarGroup, BoAvatarGroupCount } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const kinds: BoAvatarKind[] = [
 	'default',

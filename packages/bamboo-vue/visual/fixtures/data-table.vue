@@ -44,13 +44,8 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import {
-	BoButton,
-	BoDataTable,
-	type BoDataTableColumn,
-	type BoTableAction,
-} from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoButton, BoDataTable, type BoDataTableColumn, type BoTableAction } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const columns: BoDataTableColumn[] = [
 	{ key: 'status', label: 'Status', hideable: false },

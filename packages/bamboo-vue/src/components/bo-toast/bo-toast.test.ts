@@ -1,12 +1,12 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it, vi } from 'vitest';
 import { nextTick } from 'vue';
-import { useToast } from '../../composables/use-toast.js';
-import { BoButton } from '../bo-button';
-import { BoIcon } from '../bo-icon';
-import { BoText } from '../bo-text';
-import BoToastViewport from './bo-toast-viewport.vue';
-import BoToast from './bo-toast.vue';
+import { BoButton } from '#/components/bo-button/index.js';
+import { BoIcon } from '#/components/bo-icon/index.js';
+import { BoText } from '#/components/bo-text/index.js';
+import BoToastViewport from '#/components/bo-toast/bo-toast-viewport.vue';
+import BoToast from '#/components/bo-toast/bo-toast.vue';
+import { useToast } from '#/composables/use-toast.js';
 
 describe('BoToast', () => {
 	it('dismisses when its close button is clicked', async () => {

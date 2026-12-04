@@ -19,7 +19,7 @@
 import type { BoSidebarMenuSubButtonProps } from '@workspace/bamboo-core';
 import { SIDEBAR_MANIFEST } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId } from '@workspace/bamboo-core';
-import { BoIcon } from '../bo-icon';
+import { BoIcon } from '#/components/bo-icon/index.js';
 
 withDefaults(defineProps<BoSidebarMenuSubButtonProps>(), {
 	id: () => generateComponentId('sidebar-menu-sub-button'),

@@ -1,5 +1,5 @@
 import { describe, it, expect, suite } from 'vitest';
-import { mergeTwClasses } from './tailwind-utils.js';
+import { mergeTwClasses } from '#/utils/tailwind-utils.js';
 
 describe('mergeTwClasses', () => {
 	suite('basic functionality', () => {

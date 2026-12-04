@@ -14,8 +14,8 @@
 import type { BoPopoverProps } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId, POPOVER_MANIFEST } from '@workspace/bamboo-core';
 import { computed, provide, ref, useId } from 'vue';
-import { useDismiss } from '../../composables/internal/use-dismiss';
-import { popoverContextKey } from './keys';
+import { popoverContextKey } from '#/components/bo-popover/keys.js';
+import { useDismiss } from '#/composables/internal/use-dismiss.js';
 
 const props = withDefaults(defineProps<BoPopoverProps>(), {
 	placement: () => POPOVER_MANIFEST.defaults.placement,
@@ -64,7 +64,7 @@ useDismiss({
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/popover.manifest.css';
 @import '@workspace/bamboo-core/manifests/shared.css';
 </style>

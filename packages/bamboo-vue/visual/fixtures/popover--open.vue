@@ -20,8 +20,8 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { BoInput, BoPopover, BoPopoverContent, BoPopoverTrigger } from '../../src/index.js';
-import FixtureRow from '../fixture-row.vue';
+import { BoInput, BoPopover, BoPopoverContent, BoPopoverTrigger } from '#/index.js';
+import FixtureRow from '#visual/fixture-row.vue';
 
 const open = ref(true);
 const width = ref('100%');

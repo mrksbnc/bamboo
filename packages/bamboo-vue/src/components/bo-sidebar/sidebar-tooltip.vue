@@ -22,9 +22,9 @@
 <script setup lang="ts">
 import { TOOLTIP_MANIFEST } from '@workspace/bamboo-core';
 import { computed, inject, onUnmounted, ref, useTemplateRef, watch } from 'vue';
-import { useDismiss } from '../../composables/internal/use-dismiss.js';
-import { useFloating } from '../../composables/internal/use-floating.js';
-import { sidebarPanelKey } from './keys.js';
+import { sidebarPanelKey } from '#/components/bo-sidebar/keys.js';
+import { useDismiss } from '#/composables/internal/use-dismiss.js';
+import { useFloating } from '#/composables/internal/use-floating.js';
 
 /**
  * Shows the name of a menu item next to a sidebar that is collapsed to its icons. The tooltip is
@@ -84,6 +84,6 @@ useDismiss({ open: isVisible, consumeEscape: false, onDismiss: hide });
 </script>
 
 <style>
-@reference '../../lib.css';
+@reference '#/lib.css';
 @import '@workspace/bamboo-core/manifests/tooltip.manifest.css';
 </style>
