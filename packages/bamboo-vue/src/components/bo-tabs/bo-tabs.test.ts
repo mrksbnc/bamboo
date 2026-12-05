@@ -109,4 +109,30 @@ describe('BoTabs', () => {
 		expect(line.classes()).toContain('bo-tabs__list--line');
 		expect(line.classes()).not.toContain('bo-tabs__list--default');
 	});
+
+	it('moves to the next tab with ArrowLeft in right-to-left text', async () => {
+		document.body.style.direction = 'rtl';
+		const wrapper = mount(
+			defineComponent({
+				setup: () => () =>
+					h(BoTabs, { defaultValue: 'a' }, () => [
+						h(BoTabsList, null, () => [
+							h(BoTabsTrigger, { value: 'a' }, () => 'A'),
+							h(BoTabsTrigger, { value: 'b' }, () => 'B'),
+						]),
+					]),
+			}),
+			{ attachTo: document.body },
+		);
+		try {
+			const triggers = wrapper.findAll('[role="tab"]');
+			await triggers[0]!.trigger('keydown', { key: 'ArrowLeft' });
+			expect(triggers[1]!.attributes('aria-selected')).toBe('true');
+			await triggers[1]!.trigger('keydown', { key: 'ArrowRight' });
+			expect(triggers[0]!.attributes('aria-selected')).toBe('true');
+		} finally {
+			wrapper.unmount();
+			document.body.style.direction = '';
+		}
+	});
 });

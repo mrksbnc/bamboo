@@ -8,6 +8,7 @@ import {
 	type MaybeRefOrGetter,
 	type Ref,
 } from 'vue';
+import { isRtl } from '#/composables/internal/direction.js';
 import { getFloatingPosition } from '#/composables/internal/floating.js';
 
 export interface UseFloatingOptions {
@@ -54,7 +55,7 @@ export function useFloating(options: UseFloatingOptions): UseFloatingReturn {
 			content,
 			toValue(options.placement),
 			toValue(options.offset),
-			getComputedStyle(trigger).direction === 'rtl',
+			isRtl(trigger),
 		);
 		const isAbsolute = options.strategy === 'absolute';
 		const scrollTop = isAbsolute ? window.scrollY || document.documentElement.scrollTop || 0 : 0;

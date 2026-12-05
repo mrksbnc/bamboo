@@ -46,4 +46,27 @@ describe('BoNavigationMenu', () => {
 		expect(wrapper.find('input').exists()).toBe(false);
 		wrapper.unmount();
 	});
+
+	it('moves to the next trigger with ArrowLeft in right-to-left text', async () => {
+		document.body.style.direction = 'rtl';
+		const wrapper = mount(BoNavigationMenu, {
+			attachTo: document.body,
+			global: { components: { BoNavigationMenuTrigger, BoIcon } },
+			slots: {
+				default:
+					'<bo-navigation-menu-trigger label="Products">Products</bo-navigation-menu-trigger><bo-navigation-menu-trigger label="Docs">Docs</bo-navigation-menu-trigger>',
+			},
+		});
+		try {
+			const triggers = wrapper.findAll<HTMLElement>('[data-slot="navigation-menu-trigger"]');
+			triggers[0]!.element.focus();
+			await triggers[0]!.trigger('keydown', { key: 'ArrowLeft' });
+			expect(document.activeElement).toBe(triggers[1]!.element);
+			await triggers[1]!.trigger('keydown', { key: 'ArrowRight' });
+			expect(document.activeElement).toBe(triggers[0]!.element);
+		} finally {
+			wrapper.unmount();
+			document.body.style.direction = '';
+		}
+	});
 });

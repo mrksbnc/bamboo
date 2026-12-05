@@ -152,4 +152,20 @@ describe('BoCalendar', () => {
 			wrapper.unmount();
 		});
 	});
+
+	it('moves to the next day with ArrowLeft in right-to-left text', async () => {
+		document.body.style.direction = 'rtl';
+		const wrapper = mount(BoCalendar, {
+			attachTo: document.body,
+			props: { id: 'cal', modelValue: new Date(2026, 2, 31) },
+		});
+		try {
+			await selectedButton(wrapper).trigger('keydown', { key: 'ArrowLeft' });
+			await nextTick();
+			expect(document.activeElement?.id).toBe('cal-2026-04-01');
+		} finally {
+			wrapper.unmount();
+			document.body.style.direction = '';
+		}
+	});
 });

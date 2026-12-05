@@ -1,4 +1,5 @@
 import { nextTick, ref, toValue, watch, type MaybeRefOrGetter, type Ref } from 'vue';
+import { isRtl } from '#/composables/internal/direction.js';
 import { getLayoutSize } from '#/composables/internal/floating.js';
 
 export interface UseFlipOptions {
@@ -42,12 +43,12 @@ export function useFlip(options: UseFlipOptions): UseFlipReturn {
 		const fitsBelow = box.bottom + height <= window.innerHeight;
 		side.value = !fitsBelow && box.top - height >= 0 ? 'top' : 'bottom';
 
-		const isRtl = getComputedStyle(trigger).direction === 'rtl';
+		const rtl = isRtl(trigger);
 		const fitsFromLeft = box.left + width <= window.innerWidth;
 		const fitsFromRight = box.right - width >= 0;
 		const fits = {
-			start: isRtl ? fitsFromRight : fitsFromLeft,
-			end: isRtl ? fitsFromLeft : fitsFromRight,
+			start: rtl ? fitsFromRight : fitsFromLeft,
+			end: rtl ? fitsFromLeft : fitsFromRight,
 		};
 		const other = preferredAlign === 'start' ? 'end' : 'start';
 		align.value = !fits[preferredAlign] && fits[other] ? other : preferredAlign;

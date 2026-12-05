@@ -22,6 +22,7 @@ import type { BoToggleGroupProps } from '@workspace/bamboo-core';
 import { TOGGLE_GROUP_MANIFEST } from '@workspace/bamboo-core';
 import { computed, getCurrentInstance, provide, ref, useTemplateRef } from 'vue';
 import { toggleGroupContextKey } from '#/components/bo-toggle-group/keys.js';
+import { getArrowKeys } from '#/composables/internal/direction.js';
 
 const props = withDefaults(defineProps<BoToggleGroupProps>(), {
 	id: () => generateComponentId('toggle-group'),
@@ -90,9 +91,8 @@ function select(value: string): void {
 }
 
 function onKeydown(event: KeyboardEvent): void {
-	const previousKey = orientation.value === 'vertical' ? 'ArrowUp' : 'ArrowLeft';
-	const nextKey = orientation.value === 'vertical' ? 'ArrowDown' : 'ArrowRight';
 	const group = groupRef.value;
+	const { previous: previousKey, next: nextKey } = getArrowKeys(group, orientation.value);
 
 	if (!group || ![previousKey, nextKey, 'Home', 'End'].includes(event.key)) {
 		return;

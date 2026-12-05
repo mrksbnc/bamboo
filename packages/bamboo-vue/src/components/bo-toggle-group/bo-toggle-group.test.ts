@@ -90,4 +90,29 @@ describe('BoToggleGroup', () => {
 		const wrapper = mountGroup({ variant: 'outline' });
 		expect(wrapper.attributes('data-variant')).toBe('outline');
 	});
+
+	it('moves focus to the next item with ArrowLeft in right-to-left text', async () => {
+		document.body.style.direction = 'rtl';
+		const wrapper = mount(BoToggleGroup, {
+			attachTo: document.body,
+			global: { components: { BoToggleGroupItem } },
+			slots: {
+				default: {
+					template: `
+						<BoToggleGroupItem value="one">One</BoToggleGroupItem>
+						<BoToggleGroupItem value="two">Two</BoToggleGroupItem>
+					`,
+				},
+			},
+		});
+		try {
+			const items = wrapper.findAll('[role="button"]');
+			(items[0]!.element as HTMLButtonElement).focus();
+			await items[0]!.trigger('keydown', { key: 'ArrowLeft' });
+			expect(document.activeElement).toBe(items[1]!.element);
+		} finally {
+			wrapper.unmount();
+			document.body.style.direction = '';
+		}
+	});
 });

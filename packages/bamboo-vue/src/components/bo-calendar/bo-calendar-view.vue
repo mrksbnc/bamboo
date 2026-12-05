@@ -103,6 +103,7 @@ import {
 	startOfMonth,
 } from '#/components/bo-calendar/calendar-dates.js';
 import { BoIcon } from '#/components/bo-icon/index.js';
+import { isRtl } from '#/composables/internal/direction.js';
 
 interface CalendarViewProps {
 	id: string;
@@ -338,11 +339,13 @@ function onDayFocus(day: CalendarDay): void {
 }
 
 function keyboardTarget(date: Date, event: KeyboardEvent): Date | undefined {
+	// Days run along the line of text, so right-to-left text puts the next day on the left.
+	const forward = isRtl(event.target as Element) ? -1 : 1;
 	switch (event.key) {
 		case 'ArrowLeft':
-			return addDays(date, -1);
+			return addDays(date, -forward);
 		case 'ArrowRight':
-			return addDays(date, 1);
+			return addDays(date, forward);
 		case 'ArrowUp':
 			return addDays(date, -7);
 		case 'ArrowDown':

@@ -63,4 +63,19 @@ describe('BoCarousel', () => {
 		wrapper.unmount();
 		vi.useRealTimers();
 	});
+
+	it('moves to the next slide with ArrowLeft in right-to-left text', async () => {
+		document.body.style.direction = 'rtl';
+		const wrapper = mount(BoCarousel, {
+			attachTo: document.body,
+			slots: { 'item-0': 'One', 'item-1': 'Two' },
+		});
+		try {
+			await wrapper.trigger('keydown', { key: 'ArrowLeft' });
+			expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([1]);
+		} finally {
+			wrapper.unmount();
+			document.body.style.direction = '';
+		}
+	});
 });

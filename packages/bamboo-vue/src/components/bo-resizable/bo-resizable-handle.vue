@@ -39,6 +39,7 @@ import {
 	resizablePanelsKey,
 	type ResizablePanelState,
 } from '#/components/bo-resizable/keys.js';
+import { getArrowKeys, isRtl } from '#/composables/internal/direction.js';
 
 const KEYBOARD_STEP = 5;
 const GRIP_DOTS = [9, 15].flatMap((x) => [5, 12, 19].map((y) => [x, y] as const));
@@ -104,12 +105,9 @@ function resize(size: number): void {
 	next.value.size.value = total - value;
 }
 
-function isRtl(): boolean {
-	return (
-		direction.value === 'horizontal' &&
-		handleRef.value !== null &&
-		getComputedStyle(handleRef.value).direction === 'rtl'
-	);
+/** Whether the panels run from right to left, so that moving the handle left grows the next panel. */
+function isMirrored(): boolean {
+	return direction.value === 'horizontal' && isRtl(handleRef.value);
 }
 
 function getPosition(event: PointerEvent): number {
@@ -127,7 +125,7 @@ function onPointerDown(event: PointerEvent): void {
 		startPosition: getPosition(event),
 		startSize: previous.value.size.value,
 		groupSize: Math.max(direction.value === 'horizontal' ? group.width : group.height, 1),
-		sign: isRtl() ? -1 : 1,
+		sign: isMirrored() ? -1 : 1,
 	};
 }
 
@@ -156,9 +154,10 @@ onBeforeUnmount(() => {
 });
 
 function onKeydown(event: KeyboardEvent): void {
-	const horizontal = direction.value === 'horizontal';
-	const decreaseKey = horizontal ? (isRtl() ? 'ArrowRight' : 'ArrowLeft') : 'ArrowUp';
-	const increaseKey = horizontal ? (isRtl() ? 'ArrowLeft' : 'ArrowRight') : 'ArrowDown';
+	const { previous: decreaseKey, next: increaseKey } = getArrowKeys(
+		handleRef.value,
+		direction.value,
+	);
 	if (!['Home', 'End', decreaseKey, increaseKey].includes(event.key)) {
 		return;
 	}

@@ -39,6 +39,7 @@ import {
 	tabsUnregisterKey,
 	tabsValueKey,
 } from '#/components/bo-tabs/keys.js';
+import { getArrowKeys } from '#/composables/internal/direction.js';
 
 const props = withDefaults(defineProps<BoTabsTriggerProps>(), {
 	dataTestId: () => generateDataTestId('tabs-trigger'),
@@ -89,9 +90,10 @@ function focusItem(item: { value: BoTabsValue; id: string }): void {
 
 function onKeydown(event: KeyboardEvent): void {
 	const key = event.key;
-	const horizontal = orientation?.value !== 'vertical';
-	const previousKey = horizontal ? 'ArrowLeft' : 'ArrowUp';
-	const nextKey = horizontal ? 'ArrowRight' : 'ArrowDown';
+	const { previous: previousKey, next: nextKey } = getArrowKeys(
+		event.currentTarget as Element,
+		orientation?.value === 'vertical' ? 'vertical' : 'horizontal',
+	);
 
 	if (key === 'Enter' || key === ' ') {
 		event.preventDefault();

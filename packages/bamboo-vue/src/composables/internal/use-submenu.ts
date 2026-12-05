@@ -1,4 +1,5 @@
 import { nextTick, onScopeDispose, ref, toValue, type MaybeRefOrGetter, type Ref } from 'vue';
+import { getArrowKeys, isRtl } from '#/composables/internal/direction.js';
 import { getLayoutSize } from '#/composables/internal/floating.js';
 import { getMenuItems, moveMenuFocus } from '#/composables/internal/menu.js';
 
@@ -38,11 +39,6 @@ export function useSubmenu(options: UseSubmenuOptions): UseSubmenuReturn {
 	const side = ref<'start' | 'end'>('end');
 	let timer: ReturnType<typeof setTimeout> | undefined;
 
-	function isRtl(): boolean {
-		const trigger = toValue(options.trigger);
-		return !!trigger && getComputedStyle(trigger).direction === 'rtl';
-	}
-
 	function updateSide(): void {
 		const trigger = toValue(options.trigger);
 		const content = toValue(options.content);
@@ -53,7 +49,7 @@ export function useSubmenu(options: UseSubmenuOptions): UseSubmenuReturn {
 		const { width } = getLayoutSize(content);
 		const fitsRight = box.right + width <= window.innerWidth;
 		const fitsLeft = box.left - width >= 0;
-		const [fitsEnd, fitsStart] = isRtl() ? [fitsLeft, fitsRight] : [fitsRight, fitsLeft];
+		const [fitsEnd, fitsStart] = isRtl(trigger) ? [fitsLeft, fitsRight] : [fitsRight, fitsLeft];
 		side.value = !fitsEnd && fitsStart ? 'start' : 'end';
 	}
 
@@ -80,8 +76,7 @@ export function useSubmenu(options: UseSubmenuOptions): UseSubmenuReturn {
 	}
 
 	function onTriggerKeydown(event: KeyboardEvent): void {
-		const openKey = isRtl() ? 'ArrowLeft' : 'ArrowRight';
-		const closeKey = isRtl() ? 'ArrowRight' : 'ArrowLeft';
+		const { next: openKey, previous: closeKey } = getArrowKeys(toValue(options.trigger));
 		if (['Enter', ' ', openKey].includes(event.key)) {
 			event.preventDefault();
 			event.stopPropagation();
@@ -94,7 +89,7 @@ export function useSubmenu(options: UseSubmenuOptions): UseSubmenuReturn {
 	}
 
 	function onContentKeydown(event: KeyboardEvent): void {
-		const closeKey = isRtl() ? 'ArrowRight' : 'ArrowLeft';
+		const closeKey = getArrowKeys(toValue(options.trigger)).previous;
 		if (event.key === 'Escape' || event.key === closeKey) {
 			event.preventDefault();
 			event.stopPropagation();

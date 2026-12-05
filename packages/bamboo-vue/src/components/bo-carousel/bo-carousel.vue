@@ -84,6 +84,7 @@ import {
 	type StyleValue,
 } from 'vue';
 import { BoIcon } from '#/components/bo-icon/index.js';
+import { getArrowKeys } from '#/composables/internal/direction.js';
 
 const props = withDefaults(defineProps<BoCarouselProps>(), {
 	id: () => generateComponentId('carousel'),
@@ -185,11 +186,11 @@ function onKeydown(event: KeyboardEvent): void {
 	) {
 		return;
 	}
-	const vertical = props.orientation === 'vertical';
-	if (event.key === (vertical ? 'ArrowUp' : 'ArrowLeft')) {
+	const keys = getArrowKeys(target, props.orientation);
+	if (event.key === keys.previous) {
 		event.preventDefault();
 		previous();
-	} else if (event.key === (vertical ? 'ArrowDown' : 'ArrowRight')) {
+	} else if (event.key === keys.next) {
 		event.preventDefault();
 		next();
 	}
