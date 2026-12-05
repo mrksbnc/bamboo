@@ -1,7 +1,6 @@
 import { HTMLAttributes } from 'vue';
 import { Icon } from '#/definitions/bo-icon.js';
 import { BoIconSize } from '#/definitions/bo-icon.js';
-import { BoFontSize } from '#/definitions/bo-text.js';
 import { BoCursor } from '#/definitions/component-types.js';
 import { ComponentManifest } from '#/manifests/types.js';
 
@@ -89,11 +88,6 @@ export interface BoBadgeStyleManifest {
 		ghost: BoBadgeVariantStyleMap;
 		link: BoBadgeVariantStyleMap;
 	};
-	textColor: {
-		filled: BoBadgeVariantStyleMap;
-		outline: BoBadgeVariantStyleMap;
-	};
-	fontSize: Record<BoBadgeSize, BoFontSize>;
 	iconSize: Record<BoBadgeSize, BoIconSize>;
 }
 

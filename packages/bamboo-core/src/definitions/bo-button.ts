@@ -137,13 +137,7 @@ type BoButtonShapeStyleMap = Record<BoButtonShape, string>;
 
 type BoButtonIconSizeStyleMap = Record<BoIconSize, string>;
 
-type BoButtonFontSizeStyleMap = Record<BoButtonSize, string>;
-
 type BoButtonLoaderSizeStyleMap = Record<BoLoaderSize, string>;
-
-type BoButtonShadowStyleMap = Record<BoButtonKind, BoButtonVariantStyleMap>;
-
-type BoButtonTextColorStyleMap = Record<BoButtonKind, BoButtonVariantStyleMap>;
 
 type BoButtonCursorStyleMap = {
 	default: string;
@@ -164,11 +158,8 @@ export interface BoButtonStyleManifest {
 	linkVariantWithShadow: string;
 	size: BoButtonSizeStyleMap;
 	shape: BoButtonShapeStyleMap;
-	shadow: BoButtonShadowStyleMap;
 	iconOnlySize: BoButtonSizeStyleMap;
 	iconSize: BoButtonIconSizeStyleMap;
-	fontSize: BoButtonFontSizeStyleMap;
-	textColor: BoButtonTextColorStyleMap;
 	loaderSize: BoButtonLoaderSizeStyleMap;
 	variants: BoButtonVariantByKindStyleMap;
 	cursor: BoButtonCursorStyleMap;

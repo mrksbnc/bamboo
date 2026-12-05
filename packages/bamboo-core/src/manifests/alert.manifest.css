@@ -64,10 +64,6 @@
 		@apply text-bo-destructive;
 	}
 
-	.bo-alert__icon {
-		@apply size-4 translate-y-0.5 shrink-0;
-	}
-
 	.bo-alert__content {
 		@apply col-start-2 flex min-w-0 flex-col gap-0.5;
 	}
