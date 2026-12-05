@@ -89,35 +89,19 @@
 	}
 
 	.bo-toast--primary {
-		@apply border-blue-200 bg-blue-50 text-blue-800;
+		@apply border-bo-primary/50;
 	}
 
 	.bo-toast--success {
-		@apply border-green-200 bg-green-50 text-green-800;
+		@apply border-bo-success/50;
 	}
 
 	.bo-toast--warning {
-		@apply border-yellow-200 bg-yellow-50 text-yellow-900;
+		@apply border-bo-warning/50;
 	}
 
 	.bo-toast--destructive {
-		@apply border-red-200 bg-red-50 text-red-800;
-	}
-
-	.dark .bo-toast--primary {
-		@apply border-blue-800 bg-blue-950 text-blue-200;
-	}
-
-	.dark .bo-toast--success {
-		@apply border-green-800 bg-green-950 text-green-200;
-	}
-
-	.dark .bo-toast--warning {
-		@apply border-yellow-800 bg-yellow-950 text-yellow-200;
-	}
-
-	.dark .bo-toast--destructive {
-		@apply border-red-800 bg-red-950 text-red-200;
+		@apply text-bo-destructive;
 	}
 
 	.bo-toast__icon {
@@ -136,36 +120,8 @@
 		@apply leading-relaxed text-bo-muted-foreground;
 	}
 
-	.bo-toast--primary .bo-toast__description {
-		@apply text-blue-700;
-	}
-
-	.bo-toast--success .bo-toast__description {
-		@apply text-green-700;
-	}
-
-	.bo-toast--warning .bo-toast__description {
-		@apply text-yellow-800;
-	}
-
 	.bo-toast--destructive .bo-toast__description {
-		@apply text-red-700;
-	}
-
-	.dark .bo-toast--primary .bo-toast__description {
-		@apply text-blue-200;
-	}
-
-	.dark .bo-toast--success .bo-toast__description {
-		@apply text-green-200;
-	}
-
-	.dark .bo-toast--warning .bo-toast__description {
-		@apply text-yellow-200;
-	}
-
-	.dark .bo-toast--destructive .bo-toast__description {
-		@apply text-red-200;
+		@apply text-bo-destructive/90;
 	}
 
 	.bo-toast__close {

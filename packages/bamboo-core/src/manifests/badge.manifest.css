@@ -71,7 +71,7 @@
 	}
 
 	.bo-badge--filled-destructive {
-		@apply border-transparent bg-bo-destructive text-white dark:bg-bo-destructive/60;
+		@apply border-transparent bg-bo-destructive text-bo-destructive-foreground dark:bg-bo-destructive/60;
 	}
 
 	.bo-badge--filled-warning {
