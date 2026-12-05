@@ -1,4 +1,8 @@
 @layer components {
+	.bo-progress {
+		@apply w-full;
+	}
+
 	.bo-progress__track {
 		@apply relative w-full overflow-hidden rounded-full bg-bo-primary/20;
 	}
@@ -60,5 +64,10 @@
 
 	.bo-progress__label {
 		@apply mb-1.5 flex items-center gap-2 text-sm text-bo-foreground;
+	}
+
+	/* The value sits at the end of the row, after the label. */
+	.bo-progress__value {
+		@apply ms-auto tabular-nums;
 	}
 }

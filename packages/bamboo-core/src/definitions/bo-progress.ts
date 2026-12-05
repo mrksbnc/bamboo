@@ -23,11 +23,13 @@ type BoProgressManifestDefaults = ManifestDefaults<
 >;
 
 export interface BoProgressStyleManifest {
+	readonly base: 'bo-progress';
 	readonly track: 'bo-progress__track';
 	readonly indicator: 'bo-progress__indicator';
 	readonly size: Record<BoProgressSize, string>;
 	readonly variant: Record<BoProgressVariant, string>;
 	readonly label: 'bo-progress__label';
+	readonly value: 'bo-progress__value';
 }
 
 export type ProgressManifest = ComponentManifest<

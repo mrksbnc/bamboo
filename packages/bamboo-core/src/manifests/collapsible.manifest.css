@@ -12,6 +12,10 @@
 		@apply shrink-0 text-bo-muted-foreground transition-transform duration-200;
 	}
 
+	.bo-collapsible__trigger[data-state='open'] > .bo-collapsible__icon {
+		@apply rotate-180;
+	}
+
 	.bo-collapsible__content {
 		@apply w-full max-w-full min-w-0 overflow-hidden px-3 py-2 text-sm break-words text-bo-muted-foreground;
 	}

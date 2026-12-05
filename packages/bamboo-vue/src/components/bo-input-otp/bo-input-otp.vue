@@ -1,7 +1,7 @@
 <template>
 	<div ref="rootRef" :data-testid="dataTestId" :class="INPUT_OTP_MANIFEST.styles.base">
 		<bo-label
-			v-if="label || required"
+			v-if="label"
 			:for="inputId(0)"
 			:required="required"
 			:disabled="disabled"

@@ -4,7 +4,7 @@
 	}
 
 	.bo-radio-group--horizontal {
-		@apply grid-flow-col justify-start;
+		@apply grid-flow-col justify-start gap-x-6;
 	}
 
 	.bo-radio-group--vertical {

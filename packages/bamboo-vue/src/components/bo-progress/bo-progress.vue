@@ -1,8 +1,15 @@
 <template>
-	<div :id="id" :data-testid="dataTestId">
+	<div :id="id" :data-testid="dataTestId" :class="PROGRESS_MANIFEST.styles.base">
 		<div v-if="label || showValue" :class="PROGRESS_MANIFEST.styles.label">
-			<bo-text v-if="label" font-size="sm" variant="secondary">{{ label }}</bo-text>
-			<bo-text v-if="showValue" font-size="sm" variant="secondary"> {{ percentage }}% </bo-text>
+			<bo-text v-if="label" font-size="sm" font-weight="medium">{{ label }}</bo-text>
+			<bo-text
+				v-if="showValue"
+				font-size="sm"
+				variant="secondary"
+				:class="PROGRESS_MANIFEST.styles.value"
+			>
+				{{ percentage }}%
+			</bo-text>
 		</div>
 		<div
 			:role="role"

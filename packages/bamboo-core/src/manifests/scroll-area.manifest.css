@@ -3,7 +3,8 @@
 		@apply relative h-full max-h-full w-full max-w-full overflow-hidden rounded-[inherit];
 	}
 
-	.bo-scroll-area--masked {
+	/* The mask fades the content only, so the scrollbars stay fully visible. */
+	.bo-scroll-area--masked > .bo-scroll-area__viewport {
 		mask-image: linear-gradient(to bottom, black calc(100% - 1.5rem), transparent);
 		@apply [mask-repeat:no-repeat];
 	}

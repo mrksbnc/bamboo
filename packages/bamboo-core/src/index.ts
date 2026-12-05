@@ -282,5 +282,6 @@ export {
 	generateComponentId,
 	generateDataTestId,
 	mergeTwClasses,
+	getContrastTextColor,
 	getValidOrFallbackColorFromStr,
 } from '#/utils/index.js';

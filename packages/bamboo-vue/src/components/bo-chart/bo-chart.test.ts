@@ -70,7 +70,7 @@ describe('BoChart', () => {
 			props: { type: 'donut', labels: ['Complete'], series: [{ name: 'Progress', data: [100] }] },
 		});
 		expect(donut.find('path').attributes('d')).toContain('A');
-		expect(donut.find('p.sr-only').text()).toContain('donut chart');
+		expect(donut.find('p.bo-chart__sr-only').text()).toContain('donut chart');
 	});
 
 	it('renders an empty state without a chart surface', () => {

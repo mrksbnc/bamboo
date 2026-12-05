@@ -106,4 +106,9 @@
 	.bo-chart__empty {
 		@apply flex items-center justify-center text-sm text-bo-muted-foreground;
 	}
+
+	/* The summary, the data table and the announcements for screen readers. */
+	.bo-chart__sr-only {
+		@apply sr-only;
+	}
 }

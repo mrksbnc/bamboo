@@ -24,7 +24,7 @@ describe('BoResizable', () => {
 		const handle = wrapper.find('[role="separator"]');
 		expect(handle.attributes('tabindex')).toBe('0');
 		await handle.trigger('keydown', { key: 'ArrowRight' });
-		expect(wrapper.find('[data-resizable-panel]').attributes('style')).toContain('flex-basis');
+		expect(wrapper.find('[data-resizable-panel]').attributes('style')).toContain('flex:');
 	});
 
 	it('resizes panels from pointer movement and clamps the range', async () => {
@@ -47,12 +47,12 @@ describe('BoResizable', () => {
 		document.dispatchEvent(pointerEvent('pointermove', { clientX: 95 }));
 		await wrapper.vm.$nextTick();
 		const panels = wrapper.findAll('[data-resizable-panel]');
-		expect(panels[0]?.attributes('style')).toContain('flex-basis: 90%');
-		expect(panels[1]?.attributes('style')).toContain('flex-basis: 10%');
+		expect(panels[0]?.attributes('style')).toContain('flex: 90 1 0%');
+		expect(panels[1]?.attributes('style')).toContain('flex: 10 1 0%');
 		document.dispatchEvent(pointerEvent('pointerup'));
 		document.dispatchEvent(pointerEvent('pointermove', { clientX: 20 }));
 		await wrapper.vm.$nextTick();
-		expect(panels[0]?.attributes('style')).toContain('flex-basis: 90%');
+		expect(panels[0]?.attributes('style')).toContain('flex: 90 1 0%');
 		wrapper.unmount();
 	});
 
@@ -68,15 +68,15 @@ describe('BoResizable', () => {
 		expect(handle.attributes('aria-orientation')).toBe('horizontal');
 		await handle.trigger('keydown', { key: 'Home' });
 		expect(wrapper.findAll('[data-resizable-panel]')[0]?.attributes('style')).toContain(
-			'flex-basis: 10%',
+			'flex: 10 1 0%',
 		);
 		await handle.trigger('keydown', { key: 'End' });
 		expect(wrapper.findAll('[data-resizable-panel]')[0]?.attributes('style')).toContain(
-			'flex-basis: 90%',
+			'flex: 90 1 0%',
 		);
 		await handle.trigger('keydown', { key: 'ArrowUp' });
 		expect(wrapper.findAll('[data-resizable-panel]')[0]?.attributes('style')).toContain(
-			'flex-basis: 85%',
+			'flex: 85 1 0%',
 		);
 	});
 

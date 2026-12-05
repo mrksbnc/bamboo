@@ -1,7 +1,7 @@
 <template>
 	<div :data-testid="dataTestId" :class="baseClasses">
 		<bo-label
-			v-if="label || required"
+			v-if="label"
 			:for="id"
 			:required="required"
 			:disabled="disabled"

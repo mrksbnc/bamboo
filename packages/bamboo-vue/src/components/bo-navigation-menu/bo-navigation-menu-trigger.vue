@@ -14,7 +14,7 @@
 			@keydown.arrow-down.prevent="open"
 		>
 			{{ label }}
-			<bo-icon icon="chevron_down" size="sm" aria-hidden="true" :class="iconClasses" />
+			<bo-icon icon="chevron_down" size="sm" aria-hidden="true" />
 		</button>
 		<div v-if="isOpen" :id="panelId" :class="NAVIGATION_MENU_MANIFEST.styles.panel">
 			<slot />
@@ -42,7 +42,6 @@ const context = inject(navigationMenuContextKey, defaultNavigationMenuContext);
 const itemId = useId();
 const panelId = `${itemId}-panel`;
 const isOpen = computed(() => context.activeId.value === itemId);
-const iconClasses = computed(() => (isOpen.value ? 'rotate-180' : ''));
 provide(navigationMenuTriggerKey, { id: itemId });
 function open(): void {
 	if (!props.disabled) {

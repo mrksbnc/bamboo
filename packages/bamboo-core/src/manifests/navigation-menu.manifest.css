@@ -27,6 +27,10 @@
 		@apply relative top-px ms-1 size-3;
 	}
 
+	.bo-navigation-menu__trigger[data-state='open'] > .bo-icon {
+		@apply rotate-180;
+	}
+
 	.bo-navigation-menu__link {
 		@apply inline-flex items-center gap-1 rounded-bo-sm p-2 text-sm text-bo-foreground no-underline transition-[color,background-color,border-color];
 		@apply hover:bg-bo-accent hover:text-bo-accent-foreground focus-visible:bg-bo-accent focus-visible:text-bo-accent-foreground;
@@ -37,6 +41,11 @@
 
 	.bo-navigation-menu__link[data-active='true'] {
 		@apply bg-bo-accent/50 text-bo-accent-foreground hover:bg-bo-accent;
+	}
+
+	/* A link in the menu bar matches the triggers next to it. A link in a panel keeps the compact style. */
+	.bo-navigation-menu__list > .bo-navigation-menu__item > .bo-navigation-menu__link {
+		@apply h-9 rounded-bo-md px-4 py-2 font-medium;
 	}
 
 	.bo-navigation-menu__content {

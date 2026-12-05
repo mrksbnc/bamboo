@@ -229,12 +229,13 @@
   <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">required without label, and long label, description and error</h2>
   <div class="flex flex-wrap items-start gap-4">
     <div class="flex w-md flex-col gap-4">
-      <fieldset id="form-field-v-76" data-testid="data-testid-form-field-v-77" class="bo-form-field"><label id="label-v-78" data-testid="data-testid-label-v-79" for="form-field-v-76-control" class="bo-label bo-label--default bo-form-field__label"><span class="bo-label__required" aria-hidden="true">*</span></label>
+      <fieldset id="form-field-v-76" data-testid="data-testid-form-field-v-77" class="bo-form-field">
+        <!--v-if-->
         <div class="bo-form-field__control">
           <div class="bo-input">
             <!--v-if-->
             <div class="bo-input__container">
-              <!--v-if--><input id="form-field-v-76-control" data-testid="data-testid-input-v-80" type="text" class="bo-input__field" aria-label="Unlabelled required field">
+              <!--v-if--><input id="form-field-v-76-control" data-testid="data-testid-input-v-78" type="text" class="bo-input__field" aria-label="Unlabelled required field">
               <!--v-if-->
             </div>
             <!--v-if-->
@@ -243,21 +244,21 @@
         <!--v-if-->
         <!--v-if-->
       </fieldset>
-      <fieldset id="form-field-v-81" data-testid="data-testid-form-field-v-82" class="bo-form-field"><label id="label-v-83" data-testid="data-testid-label-v-84" for="form-field-v-81-control" class="bo-label bo-label--default bo-form-field__label bo-form-field__label--invalid">The legal name of the organisation as it appears on your registration documents
+      <fieldset id="form-field-v-79" data-testid="data-testid-form-field-v-80" class="bo-form-field"><label id="label-v-81" data-testid="data-testid-label-v-82" for="form-field-v-79-control" class="bo-label bo-label--default bo-form-field__label bo-form-field__label--invalid">The legal name of the organisation as it appears on your registration documents
           <!--v-if-->
         </label>
         <div class="bo-form-field__control bo-form-field__control--invalid" aria-invalid="true">
           <div class="bo-input">
             <!--v-if-->
             <div class="bo-input__container bo-input__container--invalid">
-              <!--v-if--><input id="form-field-v-81-control" data-testid="data-testid-input-v-85" type="text" class="bo-input__field" aria-describedby="form-field-v-81-description form-field-v-81-error" aria-invalid="true">
+              <!--v-if--><input id="form-field-v-79-control" data-testid="data-testid-input-v-83" type="text" class="bo-input__field" aria-describedby="form-field-v-79-description form-field-v-79-error" aria-invalid="true">
               <!--v-if-->
             </div>
             <!--v-if-->
           </div>
         </div>
-        <p id="form-field-v-81-description" class="bo-form-field__description">This name is printed on every invoice and must match the name your tax authority has on record.</p>
-        <p id="form-field-v-81-error" class="bo-form-field__error" role="alert">The organisation name does not match the registration number you entered in the previous step.</p>
+        <p id="form-field-v-79-description" class="bo-form-field__description">This name is printed on every invoice and must match the name your tax authority has on record.</p>
+        <p id="form-field-v-79-error" class="bo-form-field__error" role="alert">The organisation name does not match the registration number you entered in the previous step.</p>
       </fieldset>
     </div>
   </div>

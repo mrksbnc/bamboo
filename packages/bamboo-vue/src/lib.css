@@ -1,12 +1,13 @@
-@import 'tailwindcss';
+/*
+ * Components style themselves through their manifest classes, which `@apply` the utilities they need,
+ * so this stylesheet scans no source files and emits no utility classes of its own. A utility shipped
+ * here would come after the utilities of the app and override them, such as `hidden` over `md:block`.
+ */
+@import 'tailwindcss' source(none);
 
 @import '#/theme.css';
 
 @plugin 'tailwindcss-animate';
-
-@source './components/**/*.vue';
-@source './components/**/*.ts';
-@source '@workspace/bamboo-core/src/manifests/**/*.ts';
 
 @custom-variant dark (&:where(.dark, .dark *));
 

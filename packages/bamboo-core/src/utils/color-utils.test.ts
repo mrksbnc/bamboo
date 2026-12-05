@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { getValidOrFallbackColorFromStr } from '#/utils/color-utils.js';
+import { getContrastTextColor, getValidOrFallbackColorFromStr } from '#/utils/color-utils.js';
 
 describe('getValidOrFallbackColorFromStr', () => {
 	let consoleWarnSpy: ReturnType<typeof vi.spyOn>;
@@ -312,5 +312,20 @@ describe('getValidOrFallbackColorFromStr', () => {
 			expect(getValidOrFallbackColorFromStr('RGB(255, 0, 0)')).toBe('RGB(255, 0, 0)');
 			expect(getValidOrFallbackColorFromStr('#FF0000')).toBe('#FF0000');
 		});
+	});
+});
+
+describe('getContrastTextColor', () => {
+	it('derives the text color from the lightness of the background', () => {
+		expect(getContrastTextColor('#880808')).toBe(
+			'oklch(from #880808 clamp(0, (0.62 - l) * 1000, 1) 0 0)',
+		);
+		expect(getContrastTextColor('var(--brand)')).toBe(
+			'oklch(from var(--brand) clamp(0, (0.62 - l) * 1000, 1) 0 0)',
+		);
+	});
+
+	it('returns an empty string for an empty color', () => {
+		expect(getContrastTextColor('')).toBe('');
 	});
 });

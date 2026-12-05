@@ -1,7 +1,7 @@
 <template>
 	<div :class="TEXTAREA_MANIFEST.styles.base">
 		<bo-label
-			v-if="label || required"
+			v-if="label"
 			:for="id"
 			:required="required"
 			:disabled="disabled"

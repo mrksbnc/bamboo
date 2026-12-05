@@ -1,7 +1,7 @@
 <template>
 	<div :data-testid="dataTestId" :class="TAGS_INPUT_MANIFEST.styles.base">
 		<bo-label
-			v-if="label || required"
+			v-if="label"
 			:id="labelId"
 			:for="inputId"
 			:required="required"

@@ -6,7 +6,7 @@
 		:class="FORM_FIELD_MANIFEST.styles.base"
 	>
 		<bo-label
-			v-if="label || required"
+			v-if="label"
 			:for="controlId"
 			:required="required"
 			:disabled="disabled"
