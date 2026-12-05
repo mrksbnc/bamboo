@@ -136,7 +136,7 @@ To see the fixtures in a browser while you work, run `pnpm visual:dev` and open 
 
 ## Translations
 
-The docs site is in English and German. Each language has a folder in `packages/bamboo-docs/src/`, such as `en` and `de`, and English is the source.
+The docs site is in English, German and Hungarian. Each language has a folder in `packages/bamboo-docs/src/`: `en`, `de` and `hu`. English is the source.
 
 - When you change an English page, make the same change to the page with the same path in every other language. If you can't write a language, say in the pull request which pages still need the change.
 - Copy the `<script>` blocks, the `<ExampleFrame>` blocks and the fenced code blocks unchanged, so that every language shows the same examples. Translate the prose, the frontmatter `description`, the headings and the table cells that describe something.

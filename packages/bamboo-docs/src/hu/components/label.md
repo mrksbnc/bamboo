@@ -1,0 +1,82 @@
+---
+title: Label
+description: Űrlapvezérlő megnevezése akadálymentes címkével.
+category: form
+tags: [label, form, accessibility]
+---
+
+<script setup lang="ts">
+import { BoIcon, BoInput, BoLabel } from '@mrksbnc/bamboo-vue';
+
+const example = `<div class="grid w-full max-w-sm gap-2">
+  <bo-label for="label-docs-email" required>Email</bo-label>
+  <bo-input id="label-docs-email" placeholder="you@example.com" />
+</div>`;
+const sizeExample = `<div class="flex flex-wrap items-center gap-4">
+  <bo-label size="sm">Small</bo-label>
+  <bo-label>Default</bo-label>
+  <bo-label size="lg">Large</bo-label>
+  <bo-label disabled>Disabled</bo-label>
+</div>`;
+const iconExample = `<bo-label>
+  <bo-icon icon="lock" aria-hidden="true" />
+  Password
+</bo-label>`;
+</script>
+
+# Label
+
+A `bo-label` komponenssel űrlapvezérlőket nevezhet meg. Egy natív `<label>` elemet jelenít meg 14 px-es, közepes vastagságú szöveggel, 1-es sormagassággal, valamint 8 px-es térközzel az ikon és a szöveg között. A többi Bamboo űrlapvezérlő is ezt használja a `label` propjához, így az önálló címkék igazodnak hozzájuk.
+
+## Használat {#usage}
+
+A `for` értékét állítsa a vezérlő azonosítójára. Ha beállítja a `required` propot, a szöveget közvetlenül egy destruktív színű csillag követi. A csillag rejtve marad a kisegítő technológiák elől, ezért a vezérlőn is állítsa be a `required` attribútumot.
+
+<ExampleFrame :code="example">
+  <div class="grid w-full max-w-sm gap-2">
+    <bo-label for="label-docs-email" required>Email</bo-label>
+    <bo-input id="label-docs-email" placeholder="you@example.com" />
+  </div>
+</ExampleFrame>
+
+## Méretek és letiltott állapot {#sizes-and-disabled-state}
+
+Ha beállítja a `disabled` propot, a címke halványabban jelenik meg, hogy illeszkedjen a letiltott vezérlőhöz.
+
+<ExampleFrame :code="sizeExample">
+  <div class="flex flex-wrap items-center gap-4">
+    <bo-label size="sm">Small</bo-label>
+    <bo-label>Default</bo-label>
+    <bo-label size="lg">Large</bo-label>
+    <bo-label disabled>Disabled</bo-label>
+  </div>
+</ExampleFrame>
+
+## Ikonnal {#with-an-icon}
+
+<ExampleFrame :code="iconExample">
+  <bo-label>
+    <bo-icon icon="lock" aria-hidden="true" />
+    Password
+  </bo-label>
+</ExampleFrame>
+
+## API {#api}
+
+### Propok {#props}
+
+| Prop                | Típus                 | Alapértelmezett        | Leírás                                                                                      |
+| ------------------- | --------------------- | ---------------------- | ------------------------------------------------------------------------------------------- |
+| `id` / `dataTestId` | `string`              | Automatikusan generált | A címke azonosítója és teszt azonosítója.                                                   |
+| `for`               | `string`              | -                      | A címke által megnevezett vezérlő azonosítója.                                              |
+| `required`          | `boolean`             | `false`                | Ha `true`, a szöveget egy destruktív színű csillag követi.                                  |
+| `disabled`          | `boolean`             | `false`                | Ha `true`, a címke halványabban jelenik meg, és figyelmen kívül hagyja a mutatóeseményeket. |
+| `size`              | `sm \| default \| lg` | `'default'`            | A szöveg mérete: 12 px, 14 px vagy 16 px.                                                   |
+| `role`              | `string`              | -                      | A címke ARIA-szerepköre.                                                                    |
+| `ariaLabel`         | `string`              | -                      | Az akadálymentes név, ha el kell térnie a látható szövegtől.                                |
+
+### Slotok {#slots}
+
+| Név       | Leírás                                               |
+| --------- | ---------------------------------------------------- |
+| `default` | A címke szövege és egy opcionális, előtte álló ikon. |
