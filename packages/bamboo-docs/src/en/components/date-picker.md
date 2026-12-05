@@ -28,7 +28,7 @@ maxDate.setDate(today.getDate() + 30);
 
 const basicExample = `<bo-date-picker v-model="date" placeholder="Pick a date" />`;
 
-const openExample = `<bo-button kind="outline" @click="pickerOpen = !pickerOpen">
+const openExample = `<bo-button kind="outline" class="min-w-44" @click="pickerOpen = !pickerOpen">
   {{ pickerOpen ? 'Close' : 'Open' }} the calendar
 </bo-button>
 <bo-date-picker v-model="controlledDate" v-model:open="pickerOpen" />`;
@@ -63,7 +63,7 @@ Bind `v-model:open` to open or close the calendar from your own code, or to reac
 
 <ExampleFrame :code="openExample">
   <div class="flex flex-wrap items-center gap-3">
-    <bo-button kind="outline" @click="pickerOpen = !pickerOpen">
+    <bo-button kind="outline" class="min-w-44" @click="pickerOpen = !pickerOpen">
       {{ pickerOpen ? 'Close' : 'Open' }} the calendar
     </bo-button>
     <bo-date-picker v-model="controlledDate" v-model:open="pickerOpen" />

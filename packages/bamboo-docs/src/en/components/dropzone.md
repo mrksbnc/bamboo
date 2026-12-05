@@ -58,7 +58,7 @@ Bind `v-model` to read the selected files. If `multiple` is off, the model is `F
 
 Files that you put in the model are listed right away. If the model changes later, the list follows it.
 
-<ExampleFrame :code="presetExample">
+<ExampleFrame align="start" :code="presetExample">
   <div class="w-full max-w-xl">
     <bo-dropzone v-model="presetFiles" label="Attachments" multiple />
   </div>

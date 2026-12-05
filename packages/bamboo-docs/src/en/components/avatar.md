@@ -58,10 +58,10 @@ const cursorExample = `<bo-avatar label="cursor-auto" cursor="cursor-auto" />
 <bo-avatar label="cursor-not-allowed" cursor="cursor-not-allowed" />`;
 
 const groupExample = `<bo-avatar-group aria-label="Members">
-  <bo-avatar label="AL" aria-label="Ada Lovelace" />
-  <bo-avatar label="GH" aria-label="Grace Hopper" />
-  <bo-avatar label="KJ" aria-label="Katherine Johnson" />
-  <bo-avatar-group-count aria-label="3 more members">+3</bo-avatar-group-count>
+  <bo-avatar label="AL" size="lg" aria-label="Ada Lovelace" />
+  <bo-avatar label="GH" size="lg" aria-label="Grace Hopper" />
+  <bo-avatar label="KJ" size="lg" aria-label="Katherine Johnson" />
+  <bo-avatar-group-count size="lg" aria-label="3 more members">+3</bo-avatar-group-count>
 </bo-avatar-group>`;
 </script>
 
@@ -155,10 +155,10 @@ Put avatars in a `bo-avatar-group` to overlap them. Add a `bo-avatar-group-count
 
 <ExampleFrame :code="groupExample">
   <bo-avatar-group aria-label="Members">
-    <bo-avatar label="AL" aria-label="Ada Lovelace" />
-    <bo-avatar label="GH" aria-label="Grace Hopper" />
-    <bo-avatar label="KJ" aria-label="Katherine Johnson" />
-    <bo-avatar-group-count aria-label="3 more members">+3</bo-avatar-group-count>
+    <bo-avatar label="AL" size="lg" aria-label="Ada Lovelace" />
+    <bo-avatar label="GH" size="lg" aria-label="Grace Hopper" />
+    <bo-avatar label="KJ" size="lg" aria-label="Katherine Johnson" />
+    <bo-avatar-group-count size="lg" aria-label="3 more members">+3</bo-avatar-group-count>
   </bo-avatar-group>
 </ExampleFrame>
 

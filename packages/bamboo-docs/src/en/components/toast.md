@@ -20,10 +20,15 @@ const primaryToastOpen = ref(true);
 const successToastOpen = ref(true);
 const warningToastOpen = ref(true);
 const destructiveToastOpen = ref(true);
-const closeMessage = ref('The toast is open.');
+const closeMessage = ref('The toast is closed.');
 const lastToastId = ref('');
 
 const { show, dismiss, clear } = useToast();
+
+function openDismissibleToast(): void {
+  open.value = true;
+  closeMessage.value = 'The toast is open.';
+}
 
 function showBasicToast(): void {
   show({
@@ -83,7 +88,7 @@ const closeExample = `<bo-toast
   title="Dismissible toast"
   description="Close it with the button or programmatically."
   :duration="0"
-  @close="closeMessage = 'Toast closed'"
+  @close="closeMessage = 'The toast is closed.'"
 />`;
 
 const stackingExample = `<bo-button @click="addManagedToast">Add queued toast</bo-button>
@@ -150,17 +155,17 @@ Mount one viewport for each position that the application uses. A toast shown wi
 
 Toasts are closable by default. The close button sets `open` to `false` and emits `close`; set `closable` to `false` when an automatic duration or programmatic dismissal is the only close path. `useToast().dismiss(id)` removes one queued toast, while `clear()` removes all queued toasts.
 
-<ExampleFrame :code="closeExample">
-  <div class="grid max-w-xl gap-2">
-    <bo-button @click="open = true">Open dismissible toast</bo-button>
+<ExampleFrame align="start" :code="closeExample">
+  <div class="grid w-full max-w-sm justify-items-start gap-2">
+    <bo-button @click="openDismissibleToast">Open dismissible toast</bo-button>
     <bo-toast
       v-model:open="open"
       title="Dismissible toast"
       description="Close it with the button or programmatically."
       :duration="0"
-      @close="closeMessage = 'Toast closed'"
+      @close="closeMessage = 'The toast is closed.'"
     />
-    <span class="text-sm text-bo-muted-foreground">{{ closeMessage }}</span>
+    <span class="min-h-5 text-sm text-bo-muted-foreground">{{ closeMessage }}</span>
   </div>
 </ExampleFrame>
 

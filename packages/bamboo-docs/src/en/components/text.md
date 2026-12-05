@@ -16,14 +16,14 @@ const fontFamilies = ['sans', 'serif', 'mono'] as const;
 
 const basicExample = `<bo-text>Project overview</bo-text>`;
 
-const sizesExample = `<div class="grid w-full gap-3">
+const sizesExample = `<div class="grid w-full grid-cols-1 gap-3">
   <div
     v-for="size in fontSizes"
     :key="size"
     class="flex items-baseline gap-4 border-b border-bo-border pb-2 last:border-0"
   >
     <bo-text class="w-16 shrink-0 text-xs text-bo-muted-foreground" font-family="mono">{{ size }}</bo-text>
-    <bo-text :font-size="size">The quick brown fox</bo-text>
+    <bo-text class="min-w-0 truncate" :font-size="size">The quick brown fox</bo-text>
   </div>
 </div>`;
 
@@ -31,7 +31,7 @@ const variantsExample = `<div class="grid w-full grid-cols-2 gap-x-6 gap-y-3 sm:
   <bo-text v-for="variant in variants" :key="variant" :variant="variant">{{ variant }}</bo-text>
 </div>`;
 
-const familiesExample = `<div class="grid w-full gap-3">
+const familiesExample = `<div class="grid w-full grid-cols-1 gap-3">
   <div v-for="family in fontFamilies" :key="family" class="flex flex-wrap items-baseline gap-4">
     <bo-text class="w-16 shrink-0 text-xs text-bo-muted-foreground" font-family="mono">
       {{ family }}
@@ -70,7 +70,7 @@ const behaviorExample = `<div class="grid w-full gap-4 sm:grid-cols-2">
     </bo-text>
   </div>
   <bo-text line-clamp="2" class="max-w-sm">
-    Long content can be limited to two lines without changing the source text.
+    Long content can be limited to two lines without changing the source text. The hidden lines stay in the document, so assistive technology and search still read them.
   </bo-text>
   <bo-text white-space="nowrap" class="max-w-full overflow-hidden text-ellipsis">
     This single line stays truncated when its container is narrow.
@@ -93,10 +93,10 @@ Use `bo-text` for text whose size, weight, color, or casing should come from the
 `font-size` ranges from `xs` through `9xl`. The default is `sm`; use the larger sizes for hierarchy rather than styling arbitrary headings with utility classes.
 
 <ExampleFrame :code="sizesExample" align="start">
-  <div class="grid w-full gap-3">
+  <div class="grid w-full grid-cols-1 gap-3">
     <div v-for="size in fontSizes" :key="size" class="flex items-baseline gap-4 border-b border-bo-border pb-2 last:border-0">
       <bo-text class="w-16 shrink-0 text-xs text-bo-muted-foreground" font-family="mono">{{ size }}</bo-text>
-      <bo-text :font-size="size">The quick brown fox</bo-text>
+      <bo-text class="min-w-0 truncate" :font-size="size">The quick brown fox</bo-text>
     </div>
   </div>
 </ExampleFrame>
@@ -116,7 +116,7 @@ Variants provide the standard semantic text colors. Disabled text is intentional
 By default, the text uses the font of its parent (`inherit`). Use `sans` for the sans-serif font of the theme, `serif` for editorial emphasis, and `mono` for code, identifiers, or tabular values.
 
 <ExampleFrame :code="familiesExample" align="start">
-  <div class="grid w-full gap-3">
+  <div class="grid w-full grid-cols-1 gap-3">
     <div v-for="family in fontFamilies" :key="family" class="flex flex-wrap items-baseline gap-4">
       <bo-text class="w-16 shrink-0 text-xs text-bo-muted-foreground" font-family="mono">{{ family }}</bo-text>
       <bo-text :font-family="family" font-size="lg">A considered type choice</bo-text>
@@ -172,7 +172,7 @@ Set `clickable` to communicate pointer interaction, or provide an explicit `curs
       <bo-text font-weight="semibold">Clickable</bo-text>
       <bo-text clickable cursor="cursor-pointer" @click="selected = 'Text selected'">{{ selected }}</bo-text>
     </div>
-    <bo-text line-clamp="2" class="max-w-sm">Long content can be limited to two lines without changing the source text.</bo-text>
+    <bo-text line-clamp="2" class="max-w-sm">Long content can be limited to two lines without changing the source text. The hidden lines stay in the document, so assistive technology and search still read them.</bo-text>
     <bo-text white-space="nowrap" class="max-w-full overflow-hidden text-ellipsis">This single line stays truncated when its container is narrow.</bo-text>
   </div>
 </ExampleFrame>

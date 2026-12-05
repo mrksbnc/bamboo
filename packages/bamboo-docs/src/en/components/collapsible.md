@@ -10,10 +10,11 @@ import { ref } from 'vue';
 import { BoCollapsible } from '@mrksbnc/bamboo-vue';
 
 const open = ref(false);
+const customOpen = ref(false);
 const basicExample = `<bo-collapsible v-model:open="open" label="Account details">
   <p>Additional account information.</p>
 </bo-collapsible>`;
-const customExample = `<bo-collapsible v-model:open="open">
+const customExample = `<bo-collapsible v-model:open="customOpen">
   <template #trigger>Advanced settings</template>
   <p>Optional settings.</p>
 </bo-collapsible>`;
@@ -25,7 +26,7 @@ Use `bo-collapsible` for one independent disclosure. Use [`Accordion`](./accordi
 
 ## Basic usage
 
-<ExampleFrame :code="basicExample">
+<ExampleFrame align="start" :code="basicExample">
   <bo-collapsible v-model:open="open" label="Account details">
     <p>Additional account information.</p>
   </bo-collapsible>
@@ -35,8 +36,8 @@ Use `bo-collapsible` for one independent disclosure. Use [`Accordion`](./accordi
 
 Replace the default label with the `trigger` slot. Use `disabled` to prevent toggling.
 
-<ExampleFrame :code="customExample">
-  <bo-collapsible v-model:open="open">
+<ExampleFrame align="start" :code="customExample">
+  <bo-collapsible v-model:open="customOpen">
     <template #trigger>Advanced settings</template>
     <p>Optional settings.</p>
   </bo-collapsible>

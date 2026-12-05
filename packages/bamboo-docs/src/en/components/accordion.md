@@ -81,7 +81,7 @@ The `bo-accordion` component renders vertically stacked collapsible sections. It
 
 Use `bo-accordion` with one or more `bo-accordion-item` components. Set `default-value` to open an item initially without using `v-model`:
 
-<ExampleFrame :code="basicExample">
+<ExampleFrame align="start" :code="basicExample">
   <bo-accordion default-value="one">
     <bo-accordion-item value="one">
       <template #trigger>What is Bamboo?</template>
@@ -102,7 +102,7 @@ Use `bo-accordion` with one or more `bo-accordion-item` components. Set `default
 
 Set `multiple` to allow more than one item to remain open. With `multiple`, the model value is an array:
 
-<ExampleFrame :code="multipleExample">
+<ExampleFrame align="start" :code="multipleExample">
   <div class="w-full">
     <bo-accordion v-model="openItems" multiple>
       <bo-accordion-item value="one">
@@ -130,7 +130,7 @@ Set `collapsible` to `false` to prevent the last open item from closing. It defa
 
 Set `disabled` on the accordion to disable every item, or set it on an individual item:
 
-<ExampleFrame :code="disabledExample">
+<ExampleFrame align="start" :code="disabledExample">
   <bo-accordion default-value="one">
     <bo-accordion-item value="one">
       <template #trigger>Available section</template>
@@ -147,7 +147,7 @@ Set `disabled` on the accordion to disable every item, or set it on an individua
 
 The `value` prop identifies an item and accepts a string or number. Use the `trigger` slot for the clickable heading and the `content` slot for the collapsible body. The default slot is used as trigger content when `trigger` is not provided:
 
-<ExampleFrame :code="slotsExample">
+<ExampleFrame align="start" :code="slotsExample">
   <bo-accordion default-value="one">
     <bo-accordion-item value="one">
       Default slot as trigger

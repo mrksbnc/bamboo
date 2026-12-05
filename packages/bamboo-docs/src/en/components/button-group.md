@@ -97,7 +97,7 @@ const itemExample = `<div class="flex flex-wrap items-center gap-3">
     </bo-button-group-item>
     <bo-button-group-item value="disabled" disabled>Unavailable</bo-button-group-item>
   </bo-button-group>
-  <span class="text-sm text-bo-muted-foreground">{{ view }}</span>
+  <span class="w-12 text-sm text-bo-muted-foreground">{{ view }}</span>
 </div>`;
 </script>
 
@@ -217,7 +217,7 @@ An item that holds only an icon is square. Give it an accessible name with `aria
       </bo-button-group-item>
       <bo-button-group-item value="disabled" disabled>Unavailable</bo-button-group-item>
     </bo-button-group>
-    <span class="text-sm text-bo-muted-foreground">{{ view }}</span>
+    <span class="w-12 text-sm text-bo-muted-foreground">{{ view }}</span>
   </div>
 </ExampleFrame>
 

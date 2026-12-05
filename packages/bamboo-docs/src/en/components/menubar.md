@@ -25,7 +25,7 @@ import {
 const selected = ref('No item selected');
 
 const basicExample = `<bo-menubar aria-label="Workspace menu">
-  <template #start><strong>Bamboo</strong></template>
+  <template #start><strong class="px-2 text-sm">Bamboo</strong></template>
   <template #main>
     <bo-menubar-trigger label="Workspace">
       <bo-menubar-item value="overview" @select="selected = 'Overview'">Overview</bo-menubar-item>
@@ -39,14 +39,14 @@ const basicExample = `<bo-menubar aria-label="Workspace menu">
 </bo-menubar>`;
 
 const slotsExample = `<bo-menubar aria-label="Workspace">
-  <template #start>Workspace</template>
+  <template #start><span class="px-2 text-sm">Workspace</span></template>
   <template #main>
     <bo-menubar-trigger>
       <template #trigger>Projects</template>
       <bo-menubar-item value="all">All projects</bo-menubar-item>
     </bo-menubar-trigger>
   </template>
-  <template #end><span>Online</span></template>
+  <template #end><span class="px-2 text-sm">Online</span></template>
 </bo-menubar>`;
 
 const submenuExample = `<bo-menubar aria-label="View menu">
@@ -84,12 +84,24 @@ const placementExample = `<bo-menubar placement="bottom" aria-label="Bottom menu
 </bo-menubar>`;
 
 const responsiveExample = `<bo-menubar class="w-[calc(100vw-2rem)]" aria-label="Responsive menu">
-  <template #start><strong>Brand</strong></template>
+  <template #start><strong class="px-2 text-sm">Brand</strong></template>
   <template #main>
-    <bo-menubar-trigger label="Overview" />
-    <bo-menubar-trigger label="Projects" />
-    <bo-menubar-trigger label="Reports" />
-    <bo-menubar-trigger label="Settings" />
+    <bo-menubar-trigger label="Overview">
+      <bo-menubar-item value="dashboard">Dashboard</bo-menubar-item>
+      <bo-menubar-item value="activity">Activity</bo-menubar-item>
+    </bo-menubar-trigger>
+    <bo-menubar-trigger label="Projects">
+      <bo-menubar-item value="all-projects">All projects</bo-menubar-item>
+      <bo-menubar-item value="new-project">New project</bo-menubar-item>
+    </bo-menubar-trigger>
+    <bo-menubar-trigger label="Reports">
+      <bo-menubar-item value="monthly">Monthly</bo-menubar-item>
+      <bo-menubar-item value="yearly">Yearly</bo-menubar-item>
+    </bo-menubar-trigger>
+    <bo-menubar-trigger label="Settings">
+      <bo-menubar-item value="profile">Profile</bo-menubar-item>
+      <bo-menubar-item value="billing">Billing</bo-menubar-item>
+    </bo-menubar-trigger>
   </template>
 </bo-menubar>`;
 
@@ -115,9 +127,9 @@ const keyboardExample = `<bo-menubar aria-label="Keyboard menu">
 Put top-level menus inside `bo-menubar-trigger`. Each trigger owns its menu items, and opening one trigger closes another.
 
 <ExampleFrame :code="basicExample">
-  <div class="min-h-24 w-full">
+  <div class="flex min-h-24 w-full flex-col gap-4">
     <bo-menubar aria-label="Workspace menu">
-      <template #start><strong>Bamboo</strong></template>
+      <template #start><strong class="px-2 text-sm">Bamboo</strong></template>
       <template #main>
         <bo-menubar-trigger label="Workspace">
           <bo-menubar-item value="overview" @select="selected = 'Overview'">Overview</bo-menubar-item>
@@ -129,8 +141,8 @@ Put top-level menus inside `bo-menubar-trigger`. Each trigger owns its menu item
       </template>
       <template #end><bo-button size="sm" kind="outline">Account</bo-button></template>
     </bo-menubar>
+    <span class="text-sm text-bo-muted-foreground">{{ selected }}</span>
   </div>
-  <span class="text-sm text-bo-muted-foreground">{{ selected }}</span>
 </ExampleFrame>
 
 ## Floating placement
@@ -156,14 +168,14 @@ Use `start`, `main`, and `end` to divide the bar into brand, menu, and trailing-
 <ExampleFrame :code="slotsExample">
   <div class="min-h-24 w-full">
     <bo-menubar aria-label="Workspace">
-      <template #start>Workspace</template>
+      <template #start><span class="px-2 text-sm">Workspace</span></template>
       <template #main>
         <bo-menubar-trigger>
           <template #trigger>Projects</template>
           <bo-menubar-item value="all">All projects</bo-menubar-item>
         </bo-menubar-trigger>
       </template>
-      <template #end><span>Online</span></template>
+      <template #end><span class="px-2 text-sm">Online</span></template>
     </bo-menubar>
   </div>
 </ExampleFrame>
@@ -217,12 +229,24 @@ The floating bar is constrained to the viewport. Its `main` region scrolls horiz
 <ExampleFrame :code="responsiveExample">
   <div class="min-h-24 w-full">
     <bo-menubar class="w-[calc(100vw-2rem)]" aria-label="Responsive menu">
-      <template #start><strong>Brand</strong></template>
+      <template #start><strong class="px-2 text-sm">Brand</strong></template>
       <template #main>
-        <bo-menubar-trigger label="Overview" />
-        <bo-menubar-trigger label="Projects" />
-        <bo-menubar-trigger label="Reports" />
-        <bo-menubar-trigger label="Settings" />
+        <bo-menubar-trigger label="Overview">
+          <bo-menubar-item value="dashboard">Dashboard</bo-menubar-item>
+          <bo-menubar-item value="activity">Activity</bo-menubar-item>
+        </bo-menubar-trigger>
+        <bo-menubar-trigger label="Projects">
+          <bo-menubar-item value="all-projects">All projects</bo-menubar-item>
+          <bo-menubar-item value="new-project">New project</bo-menubar-item>
+        </bo-menubar-trigger>
+        <bo-menubar-trigger label="Reports">
+          <bo-menubar-item value="monthly">Monthly</bo-menubar-item>
+          <bo-menubar-item value="yearly">Yearly</bo-menubar-item>
+        </bo-menubar-trigger>
+        <bo-menubar-trigger label="Settings">
+          <bo-menubar-item value="profile">Profile</bo-menubar-item>
+          <bo-menubar-item value="billing">Billing</bo-menubar-item>
+        </bo-menubar-trigger>
       </template>
     </bo-menubar>
   </div>
