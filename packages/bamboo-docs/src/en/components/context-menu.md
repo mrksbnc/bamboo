@@ -81,17 +81,19 @@ const submenuExample = `<bo-context-menu>
 ## Basic usage
 
 <ExampleFrame :code="basicExample">
-  <bo-context-menu>
-    <bo-context-menu-trigger><div class="rounded border border-bo-border p-8">Right-click this surface</div></bo-context-menu-trigger>
-    <bo-context-menu-content>
-      <bo-context-menu-label>Actions</bo-context-menu-label>
-      <bo-context-menu-item @select="action = 'Open'">Open</bo-context-menu-item>
-      <bo-context-menu-item @select="action = 'Rename'">Rename</bo-context-menu-item>
-      <bo-context-menu-separator />
-      <bo-context-menu-item variant="destructive" @select="action = 'Delete'">Delete</bo-context-menu-item>
-    </bo-context-menu-content>
-  </bo-context-menu>
-  <p class="mt-2 text-sm text-neutral-500">{{ action ? `Selected: ${action}` : 'No action selected' }}</p>
+  <div class="grid justify-items-center">
+    <bo-context-menu>
+      <bo-context-menu-trigger><div class="rounded border border-bo-border p-8">Right-click this surface</div></bo-context-menu-trigger>
+      <bo-context-menu-content>
+        <bo-context-menu-label>Actions</bo-context-menu-label>
+        <bo-context-menu-item @select="action = 'Open'">Open</bo-context-menu-item>
+        <bo-context-menu-item @select="action = 'Rename'">Rename</bo-context-menu-item>
+        <bo-context-menu-separator />
+        <bo-context-menu-item variant="destructive" @select="action = 'Delete'">Delete</bo-context-menu-item>
+      </bo-context-menu-content>
+    </bo-context-menu>
+    <p class="mt-2 text-sm text-bo-muted-foreground">{{ action ? `Selected: ${action}` : 'No action selected' }}</p>
+  </div>
 </ExampleFrame>
 
 ## Checkboxes and Radio Items
@@ -99,18 +101,20 @@ const submenuExample = `<bo-context-menu>
 Items close the menu after selection. Checkbox items use `v-model:checked`; radio items must be inside `bo-context-menu-radio-group` and use `v-model:value` on that group.
 
 <ExampleFrame :code="stateExample">
-  <bo-context-menu>
-    <bo-context-menu-trigger><div class="rounded border border-bo-border p-8">Right-click for options</div></bo-context-menu-trigger>
-    <bo-context-menu-content>
-      <bo-context-menu-checkbox-item v-model:checked="checked">Show grid</bo-context-menu-checkbox-item>
-      <bo-context-menu-radio-group v-model:value="color">
-        <bo-context-menu-label>Color</bo-context-menu-label>
-        <bo-context-menu-radio-item value="blue">Blue</bo-context-menu-radio-item>
-        <bo-context-menu-radio-item value="green">Green</bo-context-menu-radio-item>
-      </bo-context-menu-radio-group>
-    </bo-context-menu-content>
-  </bo-context-menu>
-  <p class="mt-2 text-sm text-neutral-500">Grid: {{ checked ? 'shown' : 'hidden' }}. Color: {{ color }}</p>
+  <div class="grid justify-items-center">
+    <bo-context-menu>
+      <bo-context-menu-trigger><div class="rounded border border-bo-border p-8">Right-click for options</div></bo-context-menu-trigger>
+      <bo-context-menu-content>
+        <bo-context-menu-checkbox-item v-model:checked="checked">Show grid</bo-context-menu-checkbox-item>
+        <bo-context-menu-radio-group v-model:value="color">
+          <bo-context-menu-label>Color</bo-context-menu-label>
+          <bo-context-menu-radio-item value="blue">Blue</bo-context-menu-radio-item>
+          <bo-context-menu-radio-item value="green">Green</bo-context-menu-radio-item>
+        </bo-context-menu-radio-group>
+      </bo-context-menu-content>
+    </bo-context-menu>
+    <p class="mt-2 text-sm text-bo-muted-foreground">Grid: {{ checked ? 'shown' : 'hidden' }}. Color: {{ color }}</p>
+  </div>
 </ExampleFrame>
 
 ## Shortcuts and submenus

@@ -49,24 +49,22 @@ const ghostExample = `<div class="flex flex-wrap gap-2">
   <bo-button kind="ghost" variant="destructive">Destructive ghost</bo-button>
 </div>`;
 
-const matrixExample = `<div class="w-full overflow-x-auto">
-  <div class="min-w-[44rem] space-y-3">
-    <div
-      v-for="kind in buttonKinds"
-      :key="kind"
-      class="grid grid-cols-[5rem_1fr] items-center gap-3"
-    >
-      <span class="text-sm font-medium">{{ kind }}</span>
-      <div class="flex flex-wrap gap-2">
-        <bo-button
-          v-for="variant in buttonVariants"
-          :key="\`\${kind}-\${variant}\`"
-          :kind="kind"
-          :variant="variant"
-        >
-          {{ variant }}
-        </bo-button>
-      </div>
+const matrixExample = `<div class="w-full space-y-3">
+  <div
+    v-for="kind in buttonKinds"
+    :key="kind"
+    class="grid grid-cols-[5rem_1fr] items-center gap-3"
+  >
+    <span class="text-sm font-medium">{{ kind }}</span>
+    <div class="flex flex-wrap gap-2">
+      <bo-button
+        v-for="variant in buttonVariants"
+        :key="\`\${kind}-\${variant}\`"
+        :kind="kind"
+        :variant="variant"
+      >
+        {{ variant }}
+      </bo-button>
     </div>
   </div>
 </div>`;
@@ -187,15 +185,13 @@ Kinds change the surface without changing the variant. Every kind has a 1px bord
 Every variant works with every kind. Use this matrix to compare the combinations in the light and dark themes.
 
 <ExampleFrame :code="matrixExample" align="start">
-  <div class="w-full overflow-x-auto">
-    <div class="min-w-[44rem] space-y-3">
-      <div v-for="kind in buttonKinds" :key="kind" class="grid grid-cols-[5rem_1fr] items-center gap-3">
-        <span class="text-sm font-medium">{{ kind }}</span>
-        <div class="flex flex-wrap gap-2">
-          <bo-button v-for="variant in buttonVariants" :key="`${kind}-${variant}`" :kind="kind" :variant="variant">
-            {{ variant }}
-          </bo-button>
-        </div>
+  <div class="w-full space-y-3">
+    <div v-for="kind in buttonKinds" :key="kind" class="grid grid-cols-[5rem_1fr] items-center gap-3">
+      <span class="text-sm font-medium">{{ kind }}</span>
+      <div class="flex flex-wrap gap-2">
+        <bo-button v-for="variant in buttonVariants" :key="`${kind}-${variant}`" :kind="kind" :variant="variant">
+          {{ variant }}
+        </bo-button>
       </div>
     </div>
   </div>

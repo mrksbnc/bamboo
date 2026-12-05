@@ -36,7 +36,7 @@ const singleExample = `<div class="grid gap-2">
     <bo-button-group-item value="center">Center</bo-button-group-item>
     <bo-button-group-item value="right">Right</bo-button-group-item>
   </bo-button-group>
-  <span class="text-sm text-neutral-500">Selected: {{ alignment }}</span>
+  <span class="text-sm text-bo-muted-foreground">Selected: {{ alignment }}</span>
 </div>`;
 
 const multipleExample = `<div class="grid gap-2">
@@ -45,7 +45,7 @@ const multipleExample = `<div class="grid gap-2">
     <bo-button-group-item value="assigned">Assigned</bo-button-group-item>
     <bo-button-group-item value="review">Review</bo-button-group-item>
   </bo-button-group>
-  <span class="text-sm text-neutral-500">
+  <span class="text-sm text-bo-muted-foreground">
     {{ filters.length ? filters.join(', ') : 'Nothing selected' }}
   </span>
 </div>`;
@@ -97,7 +97,7 @@ const itemExample = `<div class="flex flex-wrap items-center gap-3">
     </bo-button-group-item>
     <bo-button-group-item value="disabled" disabled>Unavailable</bo-button-group-item>
   </bo-button-group>
-  <span class="text-sm text-neutral-500">{{ view }}</span>
+  <span class="text-sm text-bo-muted-foreground">{{ view }}</span>
 </div>`;
 </script>
 
@@ -126,7 +126,7 @@ Use `bo-button-group-item` children and `v-model` for a selection control. By de
       <bo-button-group-item value="center">Center</bo-button-group-item>
       <bo-button-group-item value="right">Right</bo-button-group-item>
     </bo-button-group>
-    <span class="text-sm text-neutral-500">Selected: {{ alignment }}</span>
+    <span class="text-sm text-bo-muted-foreground">Selected: {{ alignment }}</span>
   </div>
 </ExampleFrame>
 
@@ -141,7 +141,7 @@ If you set `multiple`, `v-model` holds an array. Set `required` when at least on
       <bo-button-group-item value="assigned">Assigned</bo-button-group-item>
       <bo-button-group-item value="review">Review</bo-button-group-item>
     </bo-button-group>
-    <span class="text-sm text-neutral-500">{{ filters.length ? filters.join(', ') : 'Nothing selected' }}</span>
+    <span class="text-sm text-bo-muted-foreground">{{ filters.length ? filters.join(', ') : 'Nothing selected' }}</span>
   </div>
 </ExampleFrame>
 
@@ -215,7 +215,7 @@ An item that holds only an icon is square. Give it an accessible name with `aria
       </bo-button-group-item>
       <bo-button-group-item value="disabled" disabled>Unavailable</bo-button-group-item>
     </bo-button-group>
-    <span class="text-sm text-neutral-500">{{ view }}</span>
+    <span class="text-sm text-bo-muted-foreground">{{ view }}</span>
   </div>
 </ExampleFrame>
 

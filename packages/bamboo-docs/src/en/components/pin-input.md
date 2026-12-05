@@ -14,7 +14,7 @@ const completed = ref('');
 const masked = ref('');
 const example = `<div class="grid gap-2">
   <bo-pin-input v-model="pin" label="Verification code" @complete="completed = $event" />
-  <span class="text-sm text-neutral-500">
+  <span class="text-sm text-bo-muted-foreground">
     {{ completed ? \`Completed: \${completed}\` : 'Waiting for code' }}
   </span>
 </div>`;
@@ -33,7 +33,7 @@ The component emits `complete` with the full value when the last cell is filled,
 <ExampleFrame :code="example">
   <div class="grid gap-2">
     <bo-pin-input v-model="pin" label="Verification code" @complete="completed = $event" />
-    <span class="text-sm text-neutral-500">{{ completed ? `Completed: ${completed}` : 'Waiting for code' }}</span>
+    <span class="text-sm text-bo-muted-foreground">{{ completed ? `Completed: ${completed}` : 'Waiting for code' }}</span>
   </div>
 </ExampleFrame>
 
@@ -42,7 +42,9 @@ The component emits `complete` with the full value when the last cell is filled,
 The characters are visible by default. Set `type="password"` to mask them, and use `placeholder` to mark empty cells.
 
 <ExampleFrame :code="maskedExample">
-  <bo-pin-input v-model="masked" type="password" :length="4" label="Card PIN" placeholder="○" />
+  <div class="grid gap-2">
+    <bo-pin-input v-model="masked" type="password" :length="4" label="Card PIN" placeholder="○" />
+  </div>
 </ExampleFrame>
 
 ## Errors
@@ -50,7 +52,9 @@ The characters are visible by default. Set `type="password"` to mask them, and u
 If you set `error`, every cell renders the invalid border and `aria-invalid="true"`.
 
 <ExampleFrame :code="errorExample">
-  <bo-pin-input model-value="48" :length="4" label="Code" error="The code is incorrect." />
+  <div class="grid gap-2">
+    <bo-pin-input model-value="48" :length="4" label="Code" error="The code is incorrect." />
+  </div>
 </ExampleFrame>
 
 ## Use with a form field

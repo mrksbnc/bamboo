@@ -41,7 +41,7 @@ const example = `<div class="grid w-full max-w-md gap-3">
       <bo-button type="submit">Save</bo-button>
     </div>
   </bo-form>
-  <span class="text-sm text-neutral-500">{{ submitted ? 'Saved' : 'Not submitted' }}</span>
+  <span class="text-sm text-bo-muted-foreground">{{ submitted ? 'Saved' : 'Not submitted' }}</span>
 </div>`;
 const errorExample = `<div class="w-full max-w-md">
   <bo-form-field
@@ -82,7 +82,7 @@ Use `bo-form` as the form element and `bo-form-field` to group a label, a contro
         <bo-button type="submit">Save</bo-button>
       </div>
     </bo-form>
-    <span class="text-sm text-neutral-500">{{ submitted ? 'Saved' : 'Not submitted' }}</span>
+    <span class="text-sm text-bo-muted-foreground">{{ submitted ? 'Saved' : 'Not submitted' }}</span>
   </div>
 </ExampleFrame>
 

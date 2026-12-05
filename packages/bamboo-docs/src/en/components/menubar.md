@@ -130,7 +130,7 @@ Put top-level menus inside `bo-menubar-trigger`. Each trigger owns its menu item
       <template #end><bo-button size="sm" kind="outline">Account</bo-button></template>
     </bo-menubar>
   </div>
-  <span class="text-sm text-neutral-500">{{ selected }}</span>
+  <span class="text-sm text-bo-muted-foreground">{{ selected }}</span>
 </ExampleFrame>
 
 ## Floating Placement

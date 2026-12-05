@@ -13,7 +13,7 @@ outline: deep
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { BoAccordion, BoAccordionItem } from '@mrksbnc/bamboo-vue';
+import { BoAccordion, BoAccordionItem, BoBadge } from '@mrksbnc/bamboo-vue';
 
 const openItems = ref(['one', 'two']);
 
@@ -66,9 +66,7 @@ const slotsExample = `<bo-accordion default-value="one">
   <bo-accordion-item value="two">
     <template #trigger>
       <span class="font-semibold">Plans</span>
-      <span class="ms-auto rounded bg-neutral-600 px-1.5 py-0.5 text-xs">
-        Pro
-      </span>
+      <bo-badge class="ms-auto" variant="secondary" size="sm" label="Pro" />
     </template>
     <template #content>Any markup can be placed in the content slot.</template>
   </bo-accordion-item>
@@ -120,7 +118,7 @@ Set `multiple` to allow more than one item to remain open. With `multiple`, the 
         <template #content>Manage billing details and invoices.</template>
       </bo-accordion-item>
     </bo-accordion>
-    <p class="mt-3 text-sm text-neutral-500 dark:text-neutral-400">
+    <p class="mt-3 text-sm text-bo-muted-foreground">
       Open values: {{ openItems.join(', ') }}
     </p>
   </div>
@@ -158,9 +156,7 @@ The `value` prop identifies an item and accepts a string or number. Use the `tri
     <bo-accordion-item value="two">
       <template #trigger>
         <span class="font-semibold">Plans</span>
-        <span class="ms-auto rounded bg-neutral-600 px-1.5 py-0.5 text-xs">
-          Pro
-        </span>
+        <bo-badge class="ms-auto" variant="secondary" size="sm" label="Pro" />
       </template>
       <template #content>Any markup can be placed in the content slot.</template>
     </bo-accordion-item>

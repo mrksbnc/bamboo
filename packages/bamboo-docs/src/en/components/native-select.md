@@ -20,7 +20,7 @@ const city = ref('budapest');
 const size = ref('m');
 const example = `<div class="grid gap-2">
   <bo-native-select v-model="fruit" :options="fruits" label="Fruit" placeholder="Select a fruit" />
-  <span class="text-sm text-neutral-500">Selected: {{ fruit ?? 'nothing' }}</span>
+  <span class="text-sm text-bo-muted-foreground">Selected: {{ fruit ?? 'nothing' }}</span>
 </div>`;
 const slotExample = `<bo-native-select v-model="city" label="City">
   <optgroup label="Hungary">
@@ -66,7 +66,7 @@ Pass `options` as `{ value, label, disabled? }` objects. The model receives the 
 <ExampleFrame :code="example">
   <div class="grid gap-2">
     <bo-native-select v-model="fruit" :options="fruits" label="Fruit" placeholder="Select a fruit" />
-    <span class="text-sm text-neutral-500">Selected: {{ fruit ?? 'nothing' }}</span>
+    <span class="text-sm text-bo-muted-foreground">Selected: {{ fruit ?? 'nothing' }}</span>
   </div>
 </ExampleFrame>
 

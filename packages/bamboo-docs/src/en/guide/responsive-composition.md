@@ -12,10 +12,10 @@ Responsive design is a content rule, not a desktop layout scaled down. Compose c
 
 ```vue
 <template>
-	<div class="min-h-screen bg-neutral-50">
-		<bo-navbar class="border-b border-neutral-200" />
+	<div class="min-h-screen bg-bo-muted">
+		<bo-navbar class="border-b border-bo-border" />
 		<div class="mx-auto grid w-full max-w-7xl lg:grid-cols-[16rem_minmax(0,1fr)]">
-			<aside class="hidden border-e border-neutral-200 p-4 lg:block">
+			<aside class="hidden border-e border-bo-border p-4 lg:block">
 				<nav aria-label="Workspace navigation">...</nav>
 			</aside>
 			<main class="min-w-0 px-4 py-6 sm:px-6 lg:px-8">

@@ -47,7 +47,7 @@ Keep the value in the field after validation, identify the failed field, and ann
 	:error="passwordError"
 	aria-describedby="password-requirements"
 />
-<p id="password-requirements" class="text-sm text-neutral-500">
+<p id="password-requirements" class="text-sm text-bo-muted-foreground">
   Use at least 12 characters.
 </p>
 ```

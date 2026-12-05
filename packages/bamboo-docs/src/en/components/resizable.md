@@ -13,7 +13,7 @@ outline: deep
 <script setup lang="ts">
 import { BoResizable, BoResizableHandle, BoResizablePanel } from '@mrksbnc/bamboo-vue';
 
-const horizontalExample = `<bo-resizable class="min-h-40 w-full">
+const horizontalExample = `<bo-resizable class="min-h-40 w-full rounded-lg border border-bo-border">
   <bo-resizable-panel :default-size="35" :min-size="20">
     <div class="p-4">Navigation</div>
   </bo-resizable-panel>
@@ -22,12 +22,12 @@ const horizontalExample = `<bo-resizable class="min-h-40 w-full">
     <div class="p-4">Main content</div>
   </bo-resizable-panel>
 </bo-resizable>`;
-const verticalExample = `<bo-resizable direction="vertical" class="min-h-64 w-full">
+const verticalExample = `<bo-resizable direction="vertical" class="min-h-64 w-full rounded-lg border border-bo-border">
   <bo-resizable-panel :default-size="60"><div class="p-4">Preview</div></bo-resizable-panel>
   <bo-resizable-handle />
   <bo-resizable-panel :default-size="40"><div class="p-4">Details</div></bo-resizable-panel>
 </bo-resizable>`;
-const gripExample = `<bo-resizable class="min-h-40 w-full">
+const gripExample = `<bo-resizable class="min-h-40 w-full rounded-lg border border-bo-border">
   <bo-resizable-panel :default-size="50">
     <div class="p-4">Left</div>
   </bo-resizable-panel>
@@ -45,13 +45,13 @@ const gripExample = `<bo-resizable class="min-h-40 w-full">
 ## Horizontal Panels
 
 <ExampleFrame :code="horizontalExample">
-  <bo-resizable class="min-h-40 w-full"><bo-resizable-panel :default-size="35" :min-size="20"><div class="p-4">Navigation</div></bo-resizable-panel><bo-resizable-handle /><bo-resizable-panel :default-size="65" :min-size="30"><div class="p-4">Main content</div></bo-resizable-panel></bo-resizable>
+  <bo-resizable class="min-h-40 w-full rounded-lg border border-bo-border"><bo-resizable-panel :default-size="35" :min-size="20"><div class="p-4">Navigation</div></bo-resizable-panel><bo-resizable-handle /><bo-resizable-panel :default-size="65" :min-size="30"><div class="p-4">Main content</div></bo-resizable-panel></bo-resizable>
 </ExampleFrame>
 
 ## Vertical Panels
 
 <ExampleFrame :code="verticalExample">
-  <bo-resizable direction="vertical" class="min-h-64 w-full"><bo-resizable-panel :default-size="60"><div class="p-4">Preview</div></bo-resizable-panel><bo-resizable-handle /><bo-resizable-panel :default-size="40"><div class="p-4">Details</div></bo-resizable-panel></bo-resizable>
+  <bo-resizable direction="vertical" class="min-h-64 w-full rounded-lg border border-bo-border"><bo-resizable-panel :default-size="60"><div class="p-4">Preview</div></bo-resizable-panel><bo-resizable-handle /><bo-resizable-panel :default-size="40"><div class="p-4">Details</div></bo-resizable-panel></bo-resizable>
 </ExampleFrame>
 
 ## Grip
@@ -59,7 +59,7 @@ const gripExample = `<bo-resizable class="min-h-40 w-full">
 Set `withHandle` to show a grip on the handle.
 
 <ExampleFrame :code="gripExample">
-  <bo-resizable class="min-h-40 w-full">
+  <bo-resizable class="min-h-40 w-full rounded-lg border border-bo-border">
     <bo-resizable-panel :default-size="50">
       <div class="p-4">Left</div>
     </bo-resizable-panel>

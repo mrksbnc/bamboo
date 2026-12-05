@@ -18,7 +18,7 @@ const example = `<div class="grid w-full max-w-md gap-2">
     placeholder="Add a tag"
     hint="Press Enter or type a comma."
   />
-  <span class="text-sm text-neutral-500">{{ tags.join(', ') }}</span>
+  <span class="text-sm text-bo-muted-foreground">{{ tags.join(', ') }}</span>
 </div>`;
 const limitsExample = `<div class="w-full max-w-md">
   <bo-tags-input
@@ -46,7 +46,7 @@ Use `bo-tags-input` when users enter a list of short text values. Enter or a del
       placeholder="Add a tag"
       hint="Press Enter or type a comma."
     />
-    <span class="text-sm text-neutral-500">{{ tags.join(', ') }}</span>
+    <span class="text-sm text-bo-muted-foreground">{{ tags.join(', ') }}</span>
   </div>
 </ExampleFrame>
 

@@ -109,7 +109,7 @@ const variantExample = `<div class="grid justify-items-start gap-3">
       </bo-button>
     </template>
   </bo-dialog>
-  <span class="text-sm text-neutral-500">{{ variantResult }}</span>
+  <span class="text-sm text-bo-muted-foreground">{{ variantResult }}</span>
 </div>`;
 </script>
 
@@ -162,7 +162,7 @@ The `default` variant is a neutral surface. The `info`, `warning` and `destructi
         <bo-button size="sm" variant="destructive" @click="variantOpen = false; variantResult = 'Project deletion confirmed'">Delete project</bo-button>
       </template>
     </bo-dialog>
-    <span class="text-sm text-neutral-500">{{ variantResult }}</span>
+    <span class="text-sm text-bo-muted-foreground">{{ variantResult }}</span>
   </div>
 </ExampleFrame>
 

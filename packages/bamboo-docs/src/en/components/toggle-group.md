@@ -17,7 +17,7 @@ const singleExample = `<div class="grid gap-2">
     <bo-toggle-group-item value="list">List</bo-toggle-group-item>
     <bo-toggle-group-item value="grid">Grid</bo-toggle-group-item>
   </bo-toggle-group>
-  <span class="text-sm text-neutral-500">{{ format || 'No format selected' }}</span>
+  <span class="text-sm text-bo-muted-foreground">{{ format || 'No format selected' }}</span>
 </div>`;
 
 const multipleExample = `<div class="grid gap-2">
@@ -25,7 +25,7 @@ const multipleExample = `<div class="grid gap-2">
     <bo-toggle-group-item value="open">Open</bo-toggle-group-item>
     <bo-toggle-group-item value="assigned">Assigned</bo-toggle-group-item>
   </bo-toggle-group>
-  <span class="text-sm text-neutral-500">{{ filters.join(', ') }}</span>
+  <span class="text-sm text-bo-muted-foreground">{{ filters.join(', ') }}</span>
 </div>`;
 
 const iconExample = `<bo-toggle-group size="sm" variant="outline" default-value="center" aria-label="Text alignment">
@@ -61,7 +61,7 @@ Use `v-model` to bind the selected value. If you pass `modelValue`, with `v-mode
       <bo-toggle-group-item value="list">List</bo-toggle-group-item>
       <bo-toggle-group-item value="grid">Grid</bo-toggle-group-item>
     </bo-toggle-group>
-    <span class="text-sm text-neutral-500">{{ format || 'No format selected' }}</span>
+    <span class="text-sm text-bo-muted-foreground">{{ format || 'No format selected' }}</span>
   </div>
 </ExampleFrame>
 
@@ -75,7 +75,7 @@ If you set `multiple`, `v-model` holds a `string[]`.
       <bo-toggle-group-item value="open">Open</bo-toggle-group-item>
       <bo-toggle-group-item value="assigned">Assigned</bo-toggle-group-item>
     </bo-toggle-group>
-    <span class="text-sm text-neutral-500">{{ filters.join(', ') }}</span>
+    <span class="text-sm text-bo-muted-foreground">{{ filters.join(', ') }}</span>
   </div>
 </ExampleFrame>
 

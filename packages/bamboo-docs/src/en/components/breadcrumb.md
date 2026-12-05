@@ -29,7 +29,7 @@ const iconsExample = `<bo-breadcrumb
   ]"
 />`;
 
-const separatorExample = `<bo-breadcrumb :items="items" separator="›" />`;
+const separatorExample = `<bo-breadcrumb :items="items" separator="/" />`;
 
 const longItems = [
   { label: 'Home', href: '#home' },
@@ -59,7 +59,7 @@ Pass an ordered `items` array. `label` is required for every item, while `href` 
 <ExampleFrame :code="basicExample">
   <div class="grid gap-3">
     <bo-breadcrumb :items="items" @click="selectBreadcrumb" />
-    <span class="text-sm text-neutral-500">Current page: {{ selected }}</span>
+    <span class="text-sm text-bo-muted-foreground">Current page: {{ selected }}</span>
   </div>
 </ExampleFrame>
 
@@ -76,7 +76,7 @@ Set `icon` on an item to render an icon before its label. The icon is decorative
 Use `separator` to replace the default chevron between items with your own text. The separator is hidden from assistive technology because it is visual decoration.
 
 <ExampleFrame :code="separatorExample">
-  <bo-breadcrumb :items="items" separator="›" />
+  <bo-breadcrumb :items="items" separator="/" />
 </ExampleFrame>
 
 ## Collapsed items

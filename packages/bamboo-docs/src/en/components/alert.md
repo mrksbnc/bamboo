@@ -11,7 +11,7 @@ outline: deep
 ---
 
 <script setup lang="ts">
-import { BoAlert, BoAlertContainer, useAlert } from '@mrksbnc/bamboo-vue';
+import { BoAlert, BoAlertContainer, BoButton, useAlert } from '@mrksbnc/bamboo-vue';
 
 const alertPositions = [
   'top-left',
@@ -42,9 +42,9 @@ const customIconExample = `<bo-alert
 
 const dispatchExample = `const { show } = useAlert();
 
-<button @click="show({ position: 'top-left', title: 'Top left', description: 'Your changes were saved.' })">
+<bo-button kind="outline" @click="show({ position: 'top-left', title: 'Top left', description: 'Your changes were saved.' })">
   Show top-left notification
-</button>
+</bo-button>
 <BoAlertContainer position="top-left" />`;
 
 const { show } = useAlert();
@@ -75,7 +75,7 @@ Use `variant` to communicate the message severity:
 
 ## Icons and Slots
 
-Variant icons are shown by default when a variant provides one. Set `show-icon="false"` to hide the icon or pass `icon` to override it. The default slot replaces the generated title and description content with custom markup.
+Variant icons are shown by default when a variant provides one. Set `:show-icon="false"` to hide the icon or pass `icon` to override it. The default slot replaces the generated title and description content with custom markup.
 
 <ExampleFrame :code="slotsExample">
   <bo-alert variant="primary">
@@ -99,14 +99,14 @@ Mount one `BoAlertContainer` for each position you want to support and use `useA
 
 <ExampleFrame :code="dispatchExample">
   <div class="grid w-full gap-2 sm:grid-cols-2">
-    <button
+    <bo-button
       v-for="position in alertPositions"
       :key="position"
-      class="rounded-md border border-neutral-300 px-3 py-2 text-start text-sm font-medium dark:border-neutral-700"
+      kind="outline"
       @click="show({ position, title: position, description: 'Your changes were saved.', variant: 'primary' })"
     >
       Show {{ position }}
-    </button>
+    </bo-button>
   </div>
   <BoAlertContainer v-for="position in alertPositions" :key="position" :position="position" />
 </ExampleFrame>

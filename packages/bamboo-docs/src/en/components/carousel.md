@@ -39,7 +39,7 @@ const loopExample = `<bo-carousel v-model="compactSlide" loop aria-label="Releas
       <template #item-1><div class="rounded-xl bg-emerald-100 p-12 text-center dark:bg-emerald-950">Team activity</div></template>
       <template #item-2><div class="rounded-xl bg-amber-100 p-12 text-center dark:bg-amber-950">Release notes</div></template>
     </bo-carousel>
-    <p class="mt-3 text-center text-sm text-neutral-500">Slide {{ slide + 1 }} of 3</p>
+    <p class="mt-3 text-center text-sm text-bo-muted-foreground">Slide {{ slide + 1 }} of 3</p>
   </div>
 </ExampleFrame>
 

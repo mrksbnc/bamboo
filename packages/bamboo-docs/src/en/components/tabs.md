@@ -15,6 +15,7 @@ import { ref } from 'vue';
 import { BoTabs, BoTabsContent, BoTabsList, BoTabsTrigger } from '@mrksbnc/bamboo-vue';
 
 const active = ref('overview');
+const settingsTab = ref('profile');
 const basicExample = `<bo-tabs v-model="active">
   <bo-tabs-list aria-label="Project sections">
     <bo-tabs-trigger value="overview">Overview</bo-tabs-trigger>
@@ -23,7 +24,7 @@ const basicExample = `<bo-tabs v-model="active">
   <bo-tabs-content value="overview">Project overview.</bo-tabs-content>
   <bo-tabs-content value="activity">Recent project activity.</bo-tabs-content>
 </bo-tabs>`;
-const verticalExample = `<bo-tabs v-model="active" orientation="vertical" activation-mode="manual">
+const verticalExample = `<bo-tabs v-model="settingsTab" orientation="vertical" activation-mode="manual">
   <bo-tabs-list aria-label="Settings sections">
     <bo-tabs-trigger value="profile">Profile</bo-tabs-trigger>
     <bo-tabs-trigger value="security">Security</bo-tabs-trigger>
@@ -64,7 +65,7 @@ Set `variant="line"` on `bo-tabs-list` to remove the background and to mark the 
 `orientation` changes the tab-list direction and arrow-key navigation. `activationMode="automatic"` selects while focus moves; `manual` moves focus without selecting until Enter or Space.
 
 <ExampleFrame :code="verticalExample">
-  <bo-tabs v-model="active" orientation="vertical" activation-mode="manual"><bo-tabs-list aria-label="Settings sections"><bo-tabs-trigger value="profile">Profile</bo-tabs-trigger><bo-tabs-trigger value="security">Security</bo-tabs-trigger></bo-tabs-list><bo-tabs-content value="profile">Profile settings.</bo-tabs-content><bo-tabs-content value="security">Security settings.</bo-tabs-content></bo-tabs>
+  <bo-tabs v-model="settingsTab" orientation="vertical" activation-mode="manual"><bo-tabs-list aria-label="Settings sections"><bo-tabs-trigger value="profile">Profile</bo-tabs-trigger><bo-tabs-trigger value="security">Security</bo-tabs-trigger></bo-tabs-list><bo-tabs-content value="profile">Profile settings.</bo-tabs-content><bo-tabs-content value="security">Security settings.</bo-tabs-content></bo-tabs>
 </ExampleFrame>
 
 ## Accessibility
