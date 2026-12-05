@@ -33,7 +33,7 @@ Use `bo-tooltip` for brief, non-interactive context attached to a control.
 
 ## Placement
 
-Use one of the side and alignment placements. The default placement is `top`.
+Use one of the side and alignment placements. The default placement is `top`. On the top and bottom sides, `start` and `end` follow the text direction, so they mirror in right-to-left text.
 
 <ExampleFrame :code="placementExample">
   <bo-tooltip content="Shown above" placement="top" :arrow="false">

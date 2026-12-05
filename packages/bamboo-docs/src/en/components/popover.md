@@ -90,6 +90,8 @@ Use `bo-popover-trigger` in the root `trigger` slot and `bo-popover-content` in 
 
 The root supports twelve placements: `top`, `top-start`, `top-end`, `bottom`, `bottom-start`, `bottom-end`, `left`, `left-start`, `left-end`, `right`, `right-start`, and `right-end`. `offset` is the gap from the trigger in pixels. Content can override `placement` or `offset` for one surface.
 
+On the top and bottom sides, `start` and `end` follow the text direction: in right-to-left text, `bottom-start` lines the content up with the right edge of the trigger. The `left` and `right` sides keep their physical side in both directions.
+
 <ExampleFrame :code="placementExample">
   <div class="flex flex-wrap items-center gap-3">
     <bo-popover placement="top-start" :offset="12">

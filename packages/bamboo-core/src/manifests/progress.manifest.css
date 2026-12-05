@@ -17,7 +17,8 @@
 
 	.bo-progress__indicator {
 		@apply h-full w-full flex-1 transition-all;
-		@apply origin-left;
+		/* The bar fills from the end that the text starts at. */
+		@apply rtl:-scale-x-100;
 	}
 
 	.bo-progress__indicator--primary {

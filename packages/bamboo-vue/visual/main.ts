@@ -9,6 +9,7 @@ const name = params.get('fixture') ?? '';
 const loader = fixtures[`./fixtures/${name}.vue`];
 
 document.documentElement.classList.toggle('dark', params.get('theme') === 'dark');
+document.documentElement.dir = params.get('dir') === 'rtl' ? 'rtl' : 'ltr';
 
 // Load the font before mounting, so that components that measure text on mount (tooltips,
 // popovers) measure the final glyphs.

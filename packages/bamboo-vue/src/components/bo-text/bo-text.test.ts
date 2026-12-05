@@ -64,14 +64,19 @@ describe('BoText', () => {
 	});
 
 	it('applies text align classes correctly', () => {
-		const aligns = ['left', 'center', 'right', 'justify'] as const;
+		const aligns = ['start', 'end', 'left', 'center', 'right', 'justify'] as const;
 		aligns.forEach((align) => {
 			const wrapper = mount(BoText, {
 				props: { textAlign: align },
 				slots: { default: 'Test' },
 			});
-			expect(wrapper.find('span').exists()).toBe(true);
+			expect(wrapper.find('span').classes()).toContain(`bo-text--align-${align}`);
 		});
+	});
+
+	it('aligns to the start of the text direction by default', () => {
+		const wrapper = mount(BoText, { slots: { default: 'Test' } });
+		expect(wrapper.find('span').classes()).toContain('bo-text--align-start');
 	});
 
 	it('applies variant classes correctly', () => {

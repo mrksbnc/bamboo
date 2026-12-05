@@ -8,27 +8,27 @@
 	}
 
 	.bo-alert-container--top-left {
-		@apply start-4 top-4 items-start;
+		@apply top-4 left-4 items-start rtl:items-end;
 	}
 
 	.bo-alert-container--top-center {
-		@apply start-1/2 top-4 -translate-x-1/2 items-center;
+		@apply top-4 left-1/2 -translate-x-1/2 items-center;
 	}
 
 	.bo-alert-container--top-right {
-		@apply end-4 top-4 items-end;
+		@apply top-4 right-4 items-end rtl:items-start;
 	}
 
 	.bo-alert-container--bottom-left {
-		@apply bottom-4 start-4 items-start;
+		@apply bottom-4 left-4 items-start rtl:items-end;
 	}
 
 	.bo-alert-container--bottom-center {
-		@apply bottom-4 start-1/2 -translate-x-1/2 items-center;
+		@apply bottom-4 left-1/2 -translate-x-1/2 items-center;
 	}
 
 	.bo-alert-container--bottom-right {
-		@apply end-4 bottom-4 items-end;
+		@apply right-4 bottom-4 items-end rtl:items-start;
 	}
 
 	.bo-alert {

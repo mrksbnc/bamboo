@@ -108,10 +108,9 @@ function getItemCount(): number {
 	return Object.keys(slots).filter((name) => /^item-\d+$/.test(name)).length;
 }
 
+/** The stylesheet moves horizontal slides by this index, in the direction of the text. */
 function getContentStyle(): StyleValue {
-	return props.orientation === 'vertical'
-		? undefined
-		: { transform: `translateX(-${current.value * 100}%)` };
+	return props.orientation === 'vertical' ? undefined : { '--bo-carousel-index': current.value };
 }
 
 /** Vertical slides share one grid cell, so each one moves on its own by its height and the gap. */

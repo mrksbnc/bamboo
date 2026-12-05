@@ -71,6 +71,14 @@
 		@apply text-9xl;
 	}
 
+	.bo-text--align-start {
+		@apply text-start;
+	}
+
+	.bo-text--align-end {
+		@apply text-end;
+	}
+
 	.bo-text--align-left {
 		@apply text-left;
 	}

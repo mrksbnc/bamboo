@@ -42,7 +42,7 @@
 		@apply -bottom-1;
 	}
 	.bo-popover-content--top .bo-popover-content__arrow {
-		@apply start-1/2 -translate-x-1/2;
+		@apply left-1/2 -translate-x-1/2;
 	}
 	.bo-popover-content--top-start .bo-popover-content__arrow {
 		@apply start-6;
@@ -56,7 +56,7 @@
 		@apply -top-1;
 	}
 	.bo-popover-content--bottom .bo-popover-content__arrow {
-		@apply start-1/2 -translate-x-1/2;
+		@apply left-1/2 -translate-x-1/2;
 	}
 	.bo-popover-content--bottom-start .bo-popover-content__arrow {
 		@apply start-6;
@@ -67,7 +67,7 @@
 	.bo-popover-content--left .bo-popover-content__arrow,
 	.bo-popover-content--left-start .bo-popover-content__arrow,
 	.bo-popover-content--left-end .bo-popover-content__arrow {
-		@apply -end-1;
+		@apply -right-1;
 	}
 	.bo-popover-content--left .bo-popover-content__arrow {
 		@apply top-1/2 -translate-y-1/2;
@@ -81,7 +81,7 @@
 	.bo-popover-content--right .bo-popover-content__arrow,
 	.bo-popover-content--right-start .bo-popover-content__arrow,
 	.bo-popover-content--right-end .bo-popover-content__arrow {
-		@apply -start-1;
+		@apply -left-1;
 	}
 	.bo-popover-content--right .bo-popover-content__arrow {
 		@apply top-1/2 -translate-y-1/2;

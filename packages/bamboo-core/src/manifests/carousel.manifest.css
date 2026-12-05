@@ -7,12 +7,21 @@
 	}
 	.bo-carousel__content {
 		@apply -ms-4 flex transition-transform duration-300 ease-out;
+		transform: translateX(calc(var(--bo-carousel-index, 0) * -100%));
+
+		/* Slides follow the text direction, so right-to-left text moves them the other way. */
+		@variant rtl {
+			transform: translateX(calc(var(--bo-carousel-index, 0) * 100%));
+		}
 	}
 	.bo-carousel__item {
 		@apply min-w-full shrink-0 ps-4;
 	}
 	.bo-carousel__controls {
 		@apply mt-3 flex items-center justify-center gap-2;
+	}
+	.bo-carousel__button .bo-icon {
+		@apply rtl:rotate-180;
 	}
 	.bo-carousel__button {
 		@apply inline-flex size-8 items-center justify-center rounded-full border border-bo-border bg-bo-background text-bo-foreground shadow-xs transition-[color,background-color,border-color];
@@ -29,7 +38,7 @@
 		@apply bg-bo-primary;
 	}
 	.bo-carousel[data-orientation='vertical'] .bo-carousel__content {
-		@apply ms-0 grid;
+		@apply ms-0 grid transform-none;
 	}
 	.bo-carousel[data-orientation='vertical'] .bo-carousel__item {
 		@apply col-start-1 row-start-1 ps-0 transition-transform duration-300 ease-out;

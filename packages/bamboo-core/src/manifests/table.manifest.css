@@ -84,7 +84,7 @@
 	}
 
 	.bo-table__cell--select {
-		@apply pr-0;
+		@apply pe-0;
 	}
 
 	.bo-table--bordered .bo-table__header,

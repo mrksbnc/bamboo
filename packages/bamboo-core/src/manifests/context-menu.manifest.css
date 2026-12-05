@@ -56,7 +56,7 @@
 
 	/* The parent selector outranks the size class of `bo-icon`. */
 	.bo-context-menu-item > .bo-context-menu-sub__trigger-icon {
-		@apply ms-auto size-4;
+		@apply ms-auto size-4 rtl:rotate-180;
 	}
 
 	/* The top of the first item lines up with the trigger. */

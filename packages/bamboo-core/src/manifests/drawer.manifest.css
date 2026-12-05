@@ -49,12 +49,12 @@
 	}
 
 	.bo-drawer-header {
-		@apply flex shrink-0 flex-col gap-0.5 p-4 md:gap-1.5 md:text-left;
+		@apply flex shrink-0 flex-col gap-0.5 p-4 md:gap-1.5 md:text-start;
 	}
 
 	.bo-drawer-panel--bottom .bo-drawer-header,
 	.bo-drawer-panel--top .bo-drawer-header {
-		@apply text-center md:text-left;
+		@apply text-center md:text-start;
 	}
 
 	.bo-drawer-panel:has(> .bo-drawer-close) .bo-drawer-header {

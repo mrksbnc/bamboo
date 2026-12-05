@@ -17,11 +17,11 @@
 	}
 
 	.bo-tooltip__arrow--top-start {
-		@apply top-full left-4 -translate-y-1/2;
+		@apply start-4 top-full -translate-y-1/2;
 	}
 
 	.bo-tooltip__arrow--top-end {
-		@apply top-full right-4 -translate-y-1/2;
+		@apply end-4 top-full -translate-y-1/2;
 	}
 
 	.bo-tooltip__arrow--bottom {
@@ -29,11 +29,11 @@
 	}
 
 	.bo-tooltip__arrow--bottom-start {
-		@apply bottom-full left-4 translate-y-1/2;
+		@apply start-4 bottom-full translate-y-1/2;
 	}
 
 	.bo-tooltip__arrow--bottom-end {
-		@apply bottom-full right-4 translate-y-1/2;
+		@apply end-4 bottom-full translate-y-1/2;
 	}
 
 	.bo-tooltip__arrow--left {
