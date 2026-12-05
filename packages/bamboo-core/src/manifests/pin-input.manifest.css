@@ -4,12 +4,11 @@
 	}
 
 	.bo-pin-input__group {
-		@apply flex items-center;
+		@apply flex items-center gap-2;
 	}
 
 	.bo-pin-input__input {
-		@apply relative flex size-9 items-center justify-center border-y border-e border-bo-input bg-transparent p-0 text-center text-sm text-bo-foreground shadow-xs transition-[color,background-color,border-color];
-		@apply first:rounded-s-bo-md first:border-s last:rounded-e-bo-md;
+		@apply flex size-9 items-center justify-center rounded-bo-md border border-bo-input bg-transparent p-0 text-center text-sm text-bo-foreground shadow-xs transition-[color,background-color,border-color];
 		@apply dark:bg-bo-input/30;
 	}
 
@@ -18,7 +17,7 @@
 	}
 
 	.bo-pin-input__input:focus-visible {
-		@apply z-10 border-bo-ring outline-2 -outline-offset-1 outline-bo-ring;
+		@apply border-bo-ring outline-2 -outline-offset-1 outline-bo-ring;
 	}
 
 	.bo-pin-input__input[aria-invalid='true'] {
