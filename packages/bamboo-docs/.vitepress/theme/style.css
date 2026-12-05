@@ -254,7 +254,7 @@
 	inset: auto;
 	width: 100%;
 	max-width: 100%;
-	transform: none;
+	translate: none;
 }
 
 .VPDoc .example-frame-preview .bo-menubar__main {
@@ -273,25 +273,43 @@
 	align-items: flex-end;
 }
 
-.VPDoc .example-frame-preview p {
-	margin: 0;
-}
-
-.vp-doc .example-frame-preview ul,
-.vp-doc .example-frame-preview ol {
-	margin: 0;
-	padding: 0;
-	list-style: none;
-}
-
-.vp-doc .example-frame-preview li,
-.vp-doc .example-frame-preview li + li {
-	margin: 0;
-}
-
-.vp-doc .example-frame-preview p {
-	margin: 0;
-	line-height: inherit;
+/*
+ * The prose styles of VitePress aren't in a cascade layer, so they beat the layered styles of the
+ * components and the Tailwind classes of an example. `revert-layer` drops them inside a preview, and
+ * each element keeps the styles of its component, its classes or the base styles.
+ */
+.vp-doc
+	.example-frame-preview
+	:is(
+		h1,
+		h2,
+		h3,
+		h4,
+		h5,
+		h6,
+		p,
+		a,
+		ul,
+		ol,
+		li,
+		table,
+		thead,
+		tbody,
+		tr,
+		th,
+		td,
+		blockquote,
+		hr,
+		img,
+		code,
+		kbd,
+		strong,
+		em,
+		dl,
+		dt,
+		dd
+	) {
+	all: revert-layer;
 }
 
 .VPDoc .example-frame-code {
