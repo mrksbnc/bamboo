@@ -40,7 +40,6 @@ Die folgenden Komponentenfamilien werden derzeit von `@mrksbnc/bamboo-vue` expor
 | [`bo-dropzone`](./dropzone)               | Dateiauswahl per Drag-and-drop.                                                   |
 | [`bo-empty`](./empty)                     | Layout für leere Zustände mit Medien und Aktionen.                                |
 | [`bo-field`](./field)                     | Beschriftung, Beschreibung und Fehler eines Steuerelements.                       |
-| [`bo-file-input`](./file-input)           | Native Dateiauswahl mit Validierung und Dateizeilen.                              |
 | [`bo-form`](./form)                       | Bausteine für Formulare und Formularfelder.                                       |
 | [`bo-hover-card`](./hover-card)           | Vorschau beim Darüberfahren oder bei Fokus.                                       |
 | [`bo-icon`](./icon)                       | SVG-Icon mit Unterstützung für Größe und Farbe.                                   |
@@ -52,16 +51,13 @@ Die folgenden Komponentenfamilien werden derzeit von `@mrksbnc/bamboo-vue` expor
 | [`bo-label`](./label)                     | Zugängliche Beschriftung für ein Formularsteuerelement.                           |
 | [`bo-loading-pulse`](./loading-pulse)     | Kompakter, pulsierender Ladeindikator.                                            |
 | [`bo-loading-spinner`](./loading-spinner) | Rotierender Ladeindikator.                                                        |
-| [`bo-loading-ring`](./loading-ring)       | Ladeindikator aus sich schneidenden Ringen.                                       |
 | [`bo-marker`](./marker)                   | Statuspunkt neben einer Beschriftung.                                             |
 | [`bo-menubar`](./menubar)                 | Horizontale Menüleiste mit Tastaturnavigation.                                    |
-| [`bo-modal`](./modal)                     | Imperatives oder deklaratives modales Overlay.                                    |
 | [`bo-native-select`](./native-select)     | Gestaltetes Browser-Select mit Optionen und Gruppen.                              |
 | [`bo-navbar`](./navbar)                   | Responsive Navigationshülle von oben nach unten.                                  |
 | [`bo-navigation-menu`](./navigation-menu) | Website-Links mit Panels.                                                         |
 | [`bo-number-field`](./number-field)       | Numerische Eingabe mit Steuerelementen zum Erhöhen und Verringern.                |
 | [`bo-pagination`](./pagination)           | Steuerelement für die Seitennavigation.                                           |
-| [`bo-pin-input`](./pin-input)             | Eingabe einer kurzen PIN oder eines Codes in separaten Zellen.                    |
 | [`bo-popover`](./popover)                 | Positionierte Fläche für beliebige Inhalte.                                       |
 | [`bo-progress`](./progress)               | Determinierter Fortschrittsindikator.                                             |
 | [`bo-radio-group`](./radio-group)         | Radio-Gruppe für eine Einzelauswahl.                                              |

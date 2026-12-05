@@ -101,7 +101,7 @@ import '@mrksbnc/bamboo-vue/lib.css';
 createApp(App).use(BambooVue).mount('#app');
 ```
 
-Das Plug-in registriert jede `Bo*`-Komponente und stellt den gemeinsamen Zustand bereit, den `useToast`, `useDrawer` und `useModal` verwenden. Es fügt keinen Router hinzu und ändert nicht die Styles Ihrer Anwendung.
+Das Plug-in registriert jede `Bo*`-Komponente und stellt den gemeinsamen Zustand bereit, den `useToast` und `useDrawer` verwenden. Es fügt keinen Router hinzu und ändert nicht die Styles Ihrer Anwendung.
 
 ### Nur die verwendeten Icons ausliefern {#ship-only-the-icons-you-use}
 

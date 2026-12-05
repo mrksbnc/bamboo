@@ -40,7 +40,6 @@ A `@mrksbnc/bamboo-vue` jelenleg a következő komponenscsaládokat exportálja.
 | [`bo-dropzone`](./dropzone)               | Fájlkijelölés húzással.                                                                 |
 | [`bo-empty`](./empty)                     | Üres állapot elrendezése médiával és műveletekkel.                                      |
 | [`bo-field`](./field)                     | Egy vezérlő címkéje, leírása és hibái.                                                  |
-| [`bo-file-input`](./file-input)           | Natív fájlkijelölés validációval és fájlsorokkal.                                       |
 | [`bo-form`](./form)                       | Űrlap- és űrlapmező-alapelemek.                                                         |
 | [`bo-hover-card`](./hover-card)           | Előnézet rámutatáskor vagy fókuszáláskor.                                               |
 | [`bo-icon`](./icon)                       | SVG-ikon méret- és színtámogatással.                                                    |
@@ -52,16 +51,13 @@ A `@mrksbnc/bamboo-vue` jelenleg a következő komponenscsaládokat exportálja.
 | [`bo-label`](./label)                     | Akadálymentes címke egy űrlapvezérlőhöz.                                                |
 | [`bo-loading-pulse`](./loading-pulse)     | Kompakt, pulzáló betöltésjelző.                                                         |
 | [`bo-loading-spinner`](./loading-spinner) | Forgó betöltésjelző.                                                                    |
-| [`bo-loading-ring`](./loading-ring)       | Egymást metsző gyűrűkből álló betöltésjelző.                                            |
 | [`bo-marker`](./marker)                   | Állapotjelző pont egy címke mellett.                                                    |
 | [`bo-menubar`](./menubar)                 | Vízszintes menüsor billentyűzetes navigációval.                                         |
-| [`bo-modal`](./modal)                     | Imperatív vagy deklaratív modális fedőréteg.                                            |
 | [`bo-native-select`](./native-select)     | Stílusozott böngészős választómező opciókkal és csoportokkal.                           |
 | [`bo-navbar`](./navbar)                   | Függőleges, reszponzív navigációs keret.                                                |
 | [`bo-navigation-menu`](./navigation-menu) | Webhelyhivatkozások panelekkel.                                                         |
 | [`bo-number-field`](./number-field)       | Numerikus beviteli mező növelő és csökkentő vezérlőkkel.                                |
 | [`bo-pagination`](./pagination)           | Lapozóvezérlő.                                                                          |
-| [`bo-pin-input`](./pin-input)             | Rövid PIN-kód vagy más kód megadása külön cellákban.                                    |
 | [`bo-popover`](./popover)                 | Pozicionált felület tetszőleges tartalomhoz.                                            |
 | [`bo-progress`](./progress)               | Meghatározott értékű folyamatjelző.                                                     |
 | [`bo-radio-group`](./radio-group)         | Egyetlen választást engedő rádiógombcsoport.                                            |

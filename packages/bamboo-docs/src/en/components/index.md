@@ -40,7 +40,6 @@ The following component families are currently exported by `@mrksbnc/bamboo-vue`
 | [`bo-dropzone`](./dropzone)               | Drag-and-drop file selection.                                  |
 | [`bo-empty`](./empty)                     | Empty-state layout with media and actions.                     |
 | [`bo-field`](./field)                     | Label, description, and errors of a control.                   |
-| [`bo-file-input`](./file-input)           | Native file selection with validation and file rows.           |
 | [`bo-form`](./form)                       | Form and form-field primitives.                                |
 | [`bo-hover-card`](./hover-card)           | Preview on hover or focus.                                     |
 | [`bo-icon`](./icon)                       | SVG icon with size and color support.                          |
@@ -52,16 +51,13 @@ The following component families are currently exported by `@mrksbnc/bamboo-vue`
 | [`bo-label`](./label)                     | Accessible label for a form control.                           |
 | [`bo-loading-pulse`](./loading-pulse)     | Compact pulsing loading indicator.                             |
 | [`bo-loading-spinner`](./loading-spinner) | Rotating loading indicator.                                    |
-| [`bo-loading-ring`](./loading-ring)       | Intersecting-ring loading indicator.                           |
 | [`bo-marker`](./marker)                   | Status dot next to a label.                                    |
 | [`bo-menubar`](./menubar)                 | Horizontal menu bar with keyboard navigation.                  |
-| [`bo-modal`](./modal)                     | Imperative or declarative modal overlay.                       |
 | [`bo-native-select`](./native-select)     | Styled browser select with options and groups.                 |
 | [`bo-navbar`](./navbar)                   | Top-to-bottom responsive navigation shell.                     |
 | [`bo-navigation-menu`](./navigation-menu) | Site links with panels.                                        |
 | [`bo-number-field`](./number-field)       | Numeric input with increment and decrement controls.           |
 | [`bo-pagination`](./pagination)           | Page navigation control.                                       |
-| [`bo-pin-input`](./pin-input)             | Short PIN or code entry in separate cells.                     |
 | [`bo-popover`](./popover)                 | Positioned arbitrary content surface.                          |
 | [`bo-progress`](./progress)               | Determinate progress indicator.                                |
 | [`bo-radio-group`](./radio-group)         | Single-choice radio group.                                     |

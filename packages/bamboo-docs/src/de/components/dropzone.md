@@ -35,7 +35,7 @@ const validationExample = `<bo-dropzone
 
 # Dropzone
 
-Verwenden Sie `bo-dropzone`, wenn Nutzer Dateien in einen großen Zielbereich ziehen oder darauf klicken, um Dateien zu durchsuchen. Für ein kompaktes Bedienelement verwenden Sie [`File input`](./file-input).
+Verwenden Sie `bo-dropzone`, wenn Nutzer Dateien in einen großen Zielbereich ziehen oder darauf klicken, um Dateien zu durchsuchen. Für ein kompaktes Bedienelement verwenden Sie [`Input`](./input) mit `type="file"`.
 
 ## Verwendung {#usage}
 

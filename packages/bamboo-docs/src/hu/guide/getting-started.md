@@ -101,7 +101,7 @@ import '@mrksbnc/bamboo-vue/lib.css';
 createApp(App).use(BambooVue).mount('#app');
 ```
 
-A plugin regisztrál minden `Bo*` komponenst, és biztosítja a `useToast`, a `useDrawer` és a `useModal` által használt közös állapotot. Nem ad hozzá routert, és nem módosítja az alkalmazás stílusait.
+A plugin regisztrál minden `Bo*` komponenst, és biztosítja a `useToast` és a `useDrawer` által használt közös állapotot. Nem ad hozzá routert, és nem módosítja az alkalmazás stílusait.
 
 ### Csak a használt ikonok szállítása {#ship-only-the-icons-you-use}
 
