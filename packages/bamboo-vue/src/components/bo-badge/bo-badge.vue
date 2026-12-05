@@ -30,6 +30,7 @@ import {
 	BADGE_MANIFEST,
 	generateComponentId,
 	generateDataTestId,
+	getContrastTextColor,
 	getValidOrFallbackColorFromStr,
 	mergeTwClasses,
 	type BoBadgeProps,
@@ -119,6 +120,11 @@ const styleValues = computed<StyleValue>(() => {
 
 	if (props.customColor && (!props.kind || props.kind === 'default')) {
 		style.backgroundColor = getValidOrFallbackColorFromStr(props.customColor);
+
+		// Without a text color, the text turns white or black, whichever reads on the background.
+		if (!props.customTextColor) {
+			style.color = getContrastTextColor(style.backgroundColor);
+		}
 	}
 
 	return style;

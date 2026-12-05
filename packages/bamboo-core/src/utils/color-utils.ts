@@ -252,3 +252,18 @@ export function getValidOrFallbackColorFromStr(prop: string): string {
 	console.warn(UNKNOWN_COLOR_WARNING.replace(TEXT_REPLACE_PLACEHOLDER, prop));
 	return '';
 }
+
+/**
+ * Returns a CSS color for text on a background of `color`: white on a dark background and black on a
+ * light one.
+ *
+ * The browser picks the text color from the OKLCH lightness of the background, so `color` can be any
+ * CSS color, including a CSS variable. A browser without relative color syntax ignores the value, and
+ * the text keeps its inherited color.
+ *
+ * @param color - A valid CSS color, such as a value returned by `getValidOrFallbackColorFromStr`.
+ * @returns A relative `oklch()` color, or an empty string when `color` is empty.
+ */
+export function getContrastTextColor(color: string): string {
+	return color ? `oklch(from ${color} clamp(0, (0.62 - l) * 1000, 1) 0 0)` : '';
+}

@@ -148,6 +148,28 @@ describe('BoBadge', () => {
 		expect(element.attributes('style')).toContain('background-color');
 	});
 
+	it('derives a readable text color from a custom color', () => {
+		const wrapper = mount(BoBadge, {
+			props: { label: 'Test', customColor: '#880808' },
+			global: {
+				components: { BoIcon, BoText },
+			},
+		});
+		const element = wrapper.find('span[data-testid]');
+		expect(element.attributes('style')).toContain('color: oklch(from');
+	});
+
+	it('keeps the custom text color over the derived one', () => {
+		const wrapper = mount(BoBadge, {
+			props: { label: 'Test', customColor: '#880808', customTextColor: '#00ff00' },
+			global: {
+				components: { BoIcon, BoText },
+			},
+		});
+		const element = wrapper.find('span[data-testid]');
+		expect(element.attributes('style')).not.toContain('oklch(from');
+	});
+
 	it('applies custom text color styles', () => {
 		const wrapper = mount(BoBadge, {
 			props: { label: 'Test', customTextColor: '#00ff00' },
