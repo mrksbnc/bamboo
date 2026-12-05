@@ -43,7 +43,9 @@ const minSize = computed(() => {
 });
 const panelStyle = computed<StyleValue>(() => {
 	return {
-		flexBasis: `${size.value}%`,
+		// The size grows the panel from zero, so the panels keep their ratio in a group whose
+		// height is only a minimum, which a percentage basis would ignore.
+		flex: `${size.value} 1 0%`,
 		minWidth: direction?.value === 'vertical' ? undefined : `${props.minSize}%`,
 		minHeight: direction?.value === 'vertical' ? `${props.minSize}%` : undefined,
 	};
