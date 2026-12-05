@@ -1,11 +1,13 @@
 import { useData, withBase } from 'vitepress';
 import { computed, type ComputedRef } from 'vue';
+import { de } from '#/theme/messages/de.js';
 import { en } from '#/theme/messages/en.js';
 import type { ThemeMessages } from '#/theme/messages/types.js';
 
 /** The theme text of each locale, keyed like the `locales` of the site config. */
 const MESSAGES: Readonly<Record<string, ThemeMessages>> = {
 	root: en,
+	de,
 };
 
 /**

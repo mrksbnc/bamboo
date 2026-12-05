@@ -16,6 +16,7 @@ ignorePaths:
   - '**/node_modules/**'
   - '**/config/cspell/**'
   - '**/pnpm-workspace.yaml'
+  - 'packages/bamboo-docs/src/de/**'
 
 dictionaryDefinitions:
   - name: common-terms
