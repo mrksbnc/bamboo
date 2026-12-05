@@ -24,8 +24,6 @@ export interface ThemeMessages {
 		lead: string;
 		getStarted: string;
 		viewOnGitHub: string;
-		/** A note under the install commands, with a link to the getting started page. */
-		installNote?: { text: string; linkText: string };
 		exampleTitle: string;
 		exampleDescription: string;
 		themingTitle: string;

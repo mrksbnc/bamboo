@@ -61,8 +61,7 @@ jobs:
       contents: write # to be able to publish a GitHub release
       issues: write # to be able to comment on released issues
       pull-requests: write # to be able to comment on released pull requests
-      id-token: write # to enable use of OIDC for trusted publishing
-      packages: write # to be able to publish to GitHub Packages
+      id-token: write # to publish to npm with trusted publishing and provenance
 
     steps:
       - name: Checkout
@@ -78,7 +77,6 @@ jobs:
         with:
           node-version: 'lts/*'
           cache: 'pnpm'
-          registry-url: 'https://npm.pkg.github.com'
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -89,6 +87,6 @@ jobs:
       - name: Release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Used only until trusted publishing is set up for the package on npm.
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: pnpm exec semantic-release

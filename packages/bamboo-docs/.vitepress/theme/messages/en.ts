@@ -16,10 +16,6 @@ export const en: ThemeMessages = {
 		lead: 'Typed, manifest-driven components for Vue. Every color and radius comes from a token, so you can change the look without rewriting component styles.',
 		getStarted: 'Get started',
 		viewOnGitHub: 'View on GitHub',
-		installNote: {
-			text: 'Bamboo is published to GitHub Packages. Before you install,',
-			linkText: 'set up the registry',
-		},
 		exampleTitle: 'Compose components in your template',
 		exampleDescription: 'The preview is the code next to it, rendered with the published styles.',
 		themingTitle: 'Change the theme with CSS variables',
