@@ -13,7 +13,7 @@
 		"ib": "pnpm install && pnpm build",
 		"lint": "run-p lint:*",
 		"lint:oxlint": "oxlint",
-		"lint:spell": "cspell --config ./cspell.yaml \"**/*.{ts,md,json,vue}\" --verbose",
+		"lint:spell": "cspell --config ./cspell.config.yaml \"**/*.{ts,md,json,vue}\" --verbose",
 		"prepare": "husky",
 		"purge": "turbo run purge && rm -rf node_modules .turbo",
 		"size": "pnpm --filter @mrksbnc/bamboo-vue size",
