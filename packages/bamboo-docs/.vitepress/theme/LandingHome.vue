@@ -36,10 +36,6 @@ const weeklyDigest = ref(true);
 
 			<div class="landing-install vp-doc">
 				<slot name="install" />
-				<p v-if="text.installNote" class="landing-install-note">
-					{{ text.installNote.text }}
-					<a :href="localePath('guide/getting-started')">{{ text.installNote.linkText }}</a>.
-				</p>
 			</div>
 		</section>
 
@@ -222,13 +218,6 @@ const weeklyDigest = ref(true);
 	width: min(100%, 32rem);
 	margin-top: 2rem;
 	text-align: start;
-}
-
-.landing .landing-install-note {
-	margin-top: 0.75rem;
-	color: var(--site-muted);
-	font-size: 0.8125rem;
-	text-align: center;
 }
 
 .landing-section {

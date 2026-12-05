@@ -14,22 +14,6 @@ Bamboo is a library of typed, accessible Vue 3 components. This page shows you h
 - Node.js 18 or later.
 - A bundler that supports Vue single-file components and CSS imports, such as Vite.
 
-## Configure the registry
-
-Bamboo is published to GitHub Packages, not to the public npm registry. Before you install it, tell your package manager where to find the `@mrksbnc` scope and how to authenticate:
-
-1. Create a GitHub personal access token (classic) with the `read:packages` scope.
-2. Add an `.npmrc` file to the root of your project:
-
-   ```ini [.npmrc]
-   @mrksbnc:registry=https://npm.pkg.github.com
-   //npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
-   ```
-
-3. Set the `GITHUB_TOKEN` environment variable to your token. In GitHub Actions, the built-in `GITHUB_TOKEN` works if the workflow has the `packages: read` permission.
-
-Don't commit the token itself. The `${GITHUB_TOKEN}` placeholder is read from the environment when you install.
-
 ## Install the package
 
 ::: code-group
@@ -217,10 +201,6 @@ document.documentElement.classList.toggle('dark', prefersDarkMode);
 To avoid a flash of the wrong theme, set the class before the first paint, for example in an inline script in `index.html`. For more information, see [Color and theming](./color-and-theming).
 
 ## Troubleshooting
-
-### The install fails with a 401 or 404 error
-
-Your package manager can't read the GitHub Packages registry. Check that `.npmrc` contains the `@mrksbnc:registry` line, that `GITHUB_TOKEN` is set in the shell that runs the install, and that the token has the `read:packages` scope.
 
 ### Components render without styles
 

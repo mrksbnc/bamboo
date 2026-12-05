@@ -62,7 +62,7 @@
 	},
 	"publishConfig": {
 		"access": "public",
-		"registry": "https://npm.pkg.github.com/"
+		"provenance": true
 	},
 	"scripts": {
 		"build": "pnpm type-check && vite build --mode production && vite build --mode production --config vite.slim.config.ts",
