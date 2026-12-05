@@ -242,7 +242,7 @@ A loading button shows a loader, sets `aria-busy`, and is disabled until loading
 
 ## Toggle buttons
 
-If you set `pressed`, the button renders `aria-pressed` with that value, so assistive technologies announce it as a toggle button. If you don't set it, `aria-pressed` isn't rendered. For a styled on and off control, use [Toggle](./toggle).
+If you set `pressed`, the button renders `aria-pressed` with that value, so assistive technologies announce it as a toggle button. If you don't set it, `aria-pressed` isn't rendered. While `pressed` is `true`, the button keeps its size and shows the hover colour of its kind. For a toolbar of on and off controls, use [Toggle](./toggle) or [Toggle group](./toggle-group).
 
 <ExampleFrame :code="pressedExample">
   <bo-button kind="outline" variant="secondary" :pressed="pressed" @click="pressed = !pressed">
