@@ -160,7 +160,7 @@ Toasts are closable by default. The close button updates `open` to false and emi
       :duration="0"
       @close="closeMessage = 'Toast closed'"
     />
-    <span class="text-sm text-neutral-500">{{ closeMessage }}</span>
+    <span class="text-sm text-bo-muted-foreground">{{ closeMessage }}</span>
   </div>
 </ExampleFrame>
 

@@ -13,7 +13,7 @@ outline: deep
 import { BoAspectRatio } from '@mrksbnc/bamboo-vue';
 
 const basicExample = `<bo-aspect-ratio :ratio="16 / 9">
-  <div class="flex h-full items-center justify-center bg-neutral-200 dark:bg-neutral-800">
+  <div class="flex h-full items-center justify-center bg-bo-muted">
     16:9 content
   </div>
 </bo-aspect-ratio>`;
@@ -33,7 +33,7 @@ Pass a numeric `ratio`, such as `16 / 9` or `1`, and place content in the defaul
 <ExampleFrame :code="basicExample">
   <div class="w-full max-w-lg">
     <bo-aspect-ratio :ratio="16 / 9">
-      <div class="flex h-full items-center justify-center bg-neutral-200 dark:bg-neutral-800">
+      <div class="flex h-full items-center justify-center bg-bo-muted">
         16:9 content
       </div>
     </bo-aspect-ratio>

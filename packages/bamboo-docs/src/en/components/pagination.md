@@ -23,7 +23,7 @@ Use `bo-pagination` when a collection is split into discrete pages. It calculate
 <ExampleFrame :code="example">
   <div class="grid gap-2">
     <bo-pagination v-model:page="page" :total="42" :page-size="10" />
-    <span class="text-sm text-neutral-500">Page {{ page }}</span>
+    <span class="text-sm text-bo-muted-foreground">Page {{ page }}</span>
   </div>
 </ExampleFrame>
 
@@ -34,7 +34,7 @@ Increase `sibling-count` for more visible pages around the current page.
 <ExampleFrame :code="largeExample">
   <div class="grid gap-2">
     <bo-pagination v-model:page="page" :total="240" :page-size="10" :sibling-count="2" />
-    <span class="text-sm text-neutral-500">Page {{ page }} of 24</span>
+    <span class="text-sm text-bo-muted-foreground">Page {{ page }} of 24</span>
   </div>
 </ExampleFrame>
 

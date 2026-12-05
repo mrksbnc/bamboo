@@ -20,7 +20,7 @@ const example = `<div class="grid gap-2">
     hint="Enter the code sent to your email."
     @complete="completed = $event"
   />
-  <span class="text-sm text-neutral-500">
+  <span class="text-sm text-bo-muted-foreground">
     {{ completed ? \`Completed: \${completed}\` : 'Waiting for code' }}
   </span>
 </div>`;
@@ -50,7 +50,7 @@ The component emits `complete` with the full code when the last cell is filled, 
       hint="Enter the code sent to your email."
       @complete="completed = $event"
     />
-    <span class="text-sm text-neutral-500">{{ completed ? `Completed: ${completed}` : 'Waiting for code' }}</span>
+    <span class="text-sm text-bo-muted-foreground">{{ completed ? `Completed: ${completed}` : 'Waiting for code' }}</span>
   </div>
 </ExampleFrame>
 

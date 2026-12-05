@@ -20,7 +20,7 @@ const childOpen = ref(false);
 
 const basicExample = `<bo-popover v-model:open="open">
   <template #trigger>
-    <bo-popover-trigger>Show details</bo-popover-trigger>
+    <bo-popover-trigger class="h-9 items-center rounded-bo-md border border-bo-border px-4 text-sm font-medium hover:bg-bo-accent">Show details</bo-popover-trigger>
   </template>
   <bo-popover-content>
     <p class="max-w-xs">Content is positioned against the trigger.</p>
@@ -29,16 +29,16 @@ const basicExample = `<bo-popover v-model:open="open">
 
 const placementExample = `<bo-popover placement="top-start" :offset="12">
   <template #trigger>
-    <bo-popover-trigger>Top start</bo-popover-trigger>
+    <bo-popover-trigger class="h-9 items-center rounded-bo-md border border-bo-border px-4 text-sm font-medium hover:bg-bo-accent">Top start</bo-popover-trigger>
   </template>
   <bo-popover-content>Additional actions</bo-popover-content>
 </bo-popover>`;
 
 const scrollExample = `<div class="h-48 overflow-y-auto">
-  <div class="h-64 pt-40">
+  <div class="h-96 pt-32">
     <bo-popover v-model:open="scrollOpen">
       <template #trigger>
-        <bo-popover-trigger>Scroll around this trigger</bo-popover-trigger>
+        <bo-popover-trigger class="h-9 items-center rounded-bo-md border border-bo-border px-4 text-sm font-medium hover:bg-bo-accent">Scroll around this trigger</bo-popover-trigger>
       </template>
       <bo-popover-content>
         <p>The content follows the trigger while its scroll container moves.</p>
@@ -49,13 +49,13 @@ const scrollExample = `<div class="h-48 overflow-y-auto">
 
 const nestedExample = `<bo-popover v-model:open="parentOpen">
   <template #trigger>
-    <bo-popover-trigger>Open parent</bo-popover-trigger>
+    <bo-popover-trigger class="h-9 items-center rounded-bo-md border border-bo-border px-4 text-sm font-medium hover:bg-bo-accent">Open parent</bo-popover-trigger>
   </template>
   <bo-popover-content>
     <p>Parent content</p>
     <bo-popover v-model:open="childOpen" placement="right-start">
       <template #trigger>
-        <bo-popover-trigger>Open nested content</bo-popover-trigger>
+        <bo-popover-trigger class="h-9 items-center rounded-bo-md border border-bo-border px-4 text-sm font-medium hover:bg-bo-accent">Open nested content</bo-popover-trigger>
       </template>
       <bo-popover-content>Nested content</bo-popover-content>
     </bo-popover>
@@ -69,12 +69,12 @@ Use `bo-popover` for short interactive content that should remain associated wit
 
 ## Basic usage
 
-Use `bo-popover-trigger` in the root `trigger` slot and `bo-popover-content` in the default slot. The root owns the open state and positioning context.
+Use `bo-popover-trigger` in the root `trigger` slot and `bo-popover-content` in the default slot. The root owns the open state and positioning context. `bo-popover-trigger` renders a button without styles of its own, so give it classes or content that show it can be clicked.
 
 <ExampleFrame :code="basicExample">
   <bo-popover v-model:open="open">
     <template #trigger>
-      <bo-popover-trigger>Show details</bo-popover-trigger>
+      <bo-popover-trigger class="h-9 items-center rounded-bo-md border border-bo-border px-4 text-sm font-medium hover:bg-bo-accent">Show details</bo-popover-trigger>
     </template>
     <bo-popover-content>
       <p class="max-w-xs">Content is positioned against the trigger.</p>
@@ -96,13 +96,13 @@ On the top and bottom sides, `start` and `end` follow the text direction: in rig
   <div class="flex flex-wrap items-center gap-3">
     <bo-popover placement="top-start" :offset="12">
       <template #trigger>
-        <bo-popover-trigger>Top start</bo-popover-trigger>
+        <bo-popover-trigger class="h-9 items-center rounded-bo-md border border-bo-border px-4 text-sm font-medium hover:bg-bo-accent">Top start</bo-popover-trigger>
       </template>
       <bo-popover-content>Additional actions</bo-popover-content>
     </bo-popover>
     <bo-popover placement="right-end">
       <template #trigger>
-        <bo-popover-trigger>Right end</bo-popover-trigger>
+        <bo-popover-trigger class="h-9 items-center rounded-bo-md border border-bo-border px-4 text-sm font-medium hover:bg-bo-accent">Right end</bo-popover-trigger>
       </template>
       <bo-popover-content>Aligned to the trigger end.</bo-popover-content>
     </bo-popover>
@@ -115,10 +115,10 @@ Popover content is positioned against the trigger and recalculated after opening
 
 <ExampleFrame :code="scrollExample">
   <div class="h-48 max-w-md overflow-y-auto rounded-md border border-bo-border p-4">
-    <div class="h-64 pt-40">
+    <div class="h-96 pt-32">
       <bo-popover v-model:open="scrollOpen">
         <template #trigger>
-          <bo-popover-trigger>Scroll around this trigger</bo-popover-trigger>
+          <bo-popover-trigger class="h-9 items-center rounded-bo-md border border-bo-border px-4 text-sm font-medium hover:bg-bo-accent">Scroll around this trigger</bo-popover-trigger>
         </template>
         <bo-popover-content>
           <p>The content follows the trigger while its scroll container moves.</p>
@@ -135,13 +135,13 @@ A popover can contain another popover. Give nested content an explicit placement
 <ExampleFrame :code="nestedExample">
   <bo-popover v-model:open="parentOpen">
     <template #trigger>
-      <bo-popover-trigger>Open parent</bo-popover-trigger>
+      <bo-popover-trigger class="h-9 items-center rounded-bo-md border border-bo-border px-4 text-sm font-medium hover:bg-bo-accent">Open parent</bo-popover-trigger>
     </template>
     <bo-popover-content>
       <p>Parent content</p>
       <bo-popover v-model:open="childOpen" placement="right-start">
         <template #trigger>
-          <bo-popover-trigger>Open nested content</bo-popover-trigger>
+          <bo-popover-trigger class="h-9 items-center rounded-bo-md border border-bo-border px-4 text-sm font-medium hover:bg-bo-accent">Open nested content</bo-popover-trigger>
         </template>
         <bo-popover-content>Nested content</bo-popover-content>
       </bo-popover>

@@ -10,7 +10,7 @@ outline: deep
 ---
 
 <script setup lang="ts">
-import { BoIcon } from '@mrksbnc/bamboo-vue';
+import { BoIcon, BoInput } from '@mrksbnc/bamboo-vue';
 import { BO_ICON_REGISTRY } from '@workspace/bamboo-core';
 import { ref, computed } from 'vue';
 
@@ -42,7 +42,7 @@ const variantsExample = `<div class="flex gap-4 items-center" style="padding: 0.
   </span>
 </div>`;
 
-const sizesExample = `<div class="flex gap-4">
+const sizesExample = `<div class="flex items-center gap-4">
   <bo-icon icon="home" size="xs" />
   <bo-icon icon="home" size="sm" />
   <bo-icon icon="home" size="default" />
@@ -110,7 +110,7 @@ Use `variant` to set the color of the icon. The available values are `current`, 
 Use `size` to set the size of the icon. Set one of `xs`, `sm`, `default`, `lg`, and `xl`, or a number of pixels.
 
 <ExampleFrame :code="sizesExample">
-  <div class="flex gap-4">
+  <div class="flex items-center gap-4">
     <bo-icon icon="home" size="xs" />
     <bo-icon icon="home" size="sm" />
     <bo-icon icon="home" size="default" />
@@ -195,9 +195,9 @@ Components render the source as HTML, so register only SVG that you trust.
 
 The Bamboo icon set includes the following icons:
 
-<div class="flex flex-col gap-4">
-  <div class="flex pb-3 border-b border-neutral-500">
-    <input v-model="searchString" class="rounded-md border border-neutral-700 px-2 py-1" type="text" placeholder="Search icons" />
+<div class="vp-raw flex flex-col gap-4">
+  <div class="flex pb-3 border-b border-bo-border">
+    <bo-input v-model="searchString" class="max-w-xs" placeholder="Search icons" aria-label="Search icons" />
   </div>
   <div class="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-2">
     <div v-for="icon in filteredIconNames" :key="icon" class="flex flex-col gap-2 items-center border border-bo-border rounded-md px-4 pt-4">

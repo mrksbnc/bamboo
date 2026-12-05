@@ -28,7 +28,7 @@ Prefer `gap` for sibling relationships and `p-*` for a container's internal brea
 
 ```vue
 <template>
-	<main class="min-h-screen bg-neutral-50 px-4 py-8 sm:px-6 lg:px-8">
+	<main class="min-h-screen bg-bo-muted px-4 py-8 sm:px-6 lg:px-8">
 		<div class="mx-auto grid w-full max-w-7xl gap-8">
 			<header class="grid max-w-3xl gap-2">
 				<bo-text font-size="3xl" font-weight="semibold">Account settings</bo-text>
@@ -50,7 +50,7 @@ The `minmax(0, ...)` tracks prevent long content from forcing a grid wider than 
 Padding should create a target that is comfortable to use, not merely space text away from a border. Keep interactive controls at least `44px` tall or wide when practical, and do not reduce a button's hit area just to fit a dense row.
 
 ```html
-<div class="grid gap-4 rounded-lg border border-neutral-200 p-4 sm:p-6">
+<div class="grid gap-4 rounded-lg border border-bo-border p-4 sm:p-6">
 	<div class="flex flex-wrap items-center justify-between gap-3">
 		<bo-text font-weight="semibold">Notifications</bo-text>
 		<bo-button size="sm">Manage</bo-button>

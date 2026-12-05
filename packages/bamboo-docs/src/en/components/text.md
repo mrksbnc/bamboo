@@ -20,9 +20,9 @@ const sizesExample = `<div class="grid w-full gap-3">
   <div
     v-for="size in fontSizes"
     :key="size"
-    class="flex items-baseline gap-4 border-b border-neutral-200 pb-2 last:border-0"
+    class="flex items-baseline gap-4 border-b border-bo-border pb-2 last:border-0"
   >
-    <bo-text class="w-16 shrink-0 text-xs text-neutral-500" font-family="mono">{{ size }}</bo-text>
+    <bo-text class="w-16 shrink-0 text-xs text-bo-muted-foreground" font-family="mono">{{ size }}</bo-text>
     <bo-text :font-size="size">The quick brown fox</bo-text>
   </div>
 </div>`;
@@ -33,7 +33,7 @@ const variantsExample = `<div class="grid w-full grid-cols-2 gap-x-6 gap-y-3 sm:
 
 const familiesExample = `<div class="grid w-full gap-3">
   <div v-for="family in fontFamilies" :key="family" class="flex flex-wrap items-baseline gap-4">
-    <bo-text class="w-16 shrink-0 text-xs text-neutral-500" font-family="mono">
+    <bo-text class="w-16 shrink-0 text-xs text-bo-muted-foreground" font-family="mono">
       {{ family }}
     </bo-text>
     <bo-text :font-family="family" font-size="lg">A considered type choice</bo-text>
@@ -43,21 +43,21 @@ const familiesExample = `<div class="grid w-full gap-3">
 const stylesExample = `<div class="grid w-full gap-4 sm:grid-cols-2">
   <bo-text font-weight="light" font-size="lg">Light weight</bo-text>
   <bo-text font-weight="bold" font-size="lg">Bold weight</bo-text>
-  <bo-text text-align="center" class="rounded bg-neutral-100 p-2">Centered text</bo-text>
+  <bo-text text-align="center" class="rounded bg-bo-muted p-2">Centered text</bo-text>
   <bo-text text-transform="uppercase" font-size="xs" font-weight="semibold">
     Uppercase label
   </bo-text>
 </div>`;
 
 const colorExample = `<div class="flex flex-wrap items-center gap-3">
-  <bo-text custom-color="#0f766e">Teal</bo-text>
+  <bo-text custom-color="#0d9488">Teal</bo-text>
   <bo-text custom-color="rgb(124, 58, 237)">Violet</bo-text>
   <bo-text custom-color="var(--color-orange-600)">Orange token</bo-text>
 </div>`;
 
 const hoverExample = `<div class="flex flex-wrap items-center gap-3">
   <bo-text clickable class="transition-colors hover:text-blue-600">Hover to emphasize</bo-text>
-  <bo-text clickable variant="secondary" class="transition-colors hover:text-neutral-900">
+  <bo-text clickable variant="secondary" class="transition-colors hover:text-bo-foreground">
     Hover secondary text
   </bo-text>
 </div>`;
@@ -94,8 +94,8 @@ Use `bo-text` for text whose size, weight, color, or casing should come from the
 
 <ExampleFrame :code="sizesExample" align="start">
   <div class="grid w-full gap-3">
-    <div v-for="size in fontSizes" :key="size" class="flex items-baseline gap-4 border-b border-neutral-200 pb-2 last:border-0">
-      <bo-text class="w-16 shrink-0 text-xs text-neutral-500" font-family="mono">{{ size }}</bo-text>
+    <div v-for="size in fontSizes" :key="size" class="flex items-baseline gap-4 border-b border-bo-border pb-2 last:border-0">
+      <bo-text class="w-16 shrink-0 text-xs text-bo-muted-foreground" font-family="mono">{{ size }}</bo-text>
       <bo-text :font-size="size">The quick brown fox</bo-text>
     </div>
   </div>
@@ -118,7 +118,7 @@ By default, the text uses the font of its parent (`inherit`). Use `sans` for the
 <ExampleFrame :code="familiesExample" align="start">
   <div class="grid w-full gap-3">
     <div v-for="family in fontFamilies" :key="family" class="flex flex-wrap items-baseline gap-4">
-      <bo-text class="w-16 shrink-0 text-xs text-neutral-500" font-family="mono">{{ family }}</bo-text>
+      <bo-text class="w-16 shrink-0 text-xs text-bo-muted-foreground" font-family="mono">{{ family }}</bo-text>
       <bo-text :font-family="family" font-size="lg">A considered type choice</bo-text>
     </div>
   </div>
@@ -134,7 +134,7 @@ Text aligns to `start` by default, which is the left edge in left-to-right text 
   <div class="grid w-full gap-4 sm:grid-cols-2">
     <bo-text font-weight="light" font-size="lg">Light weight</bo-text>
     <bo-text font-weight="bold" font-size="lg">Bold weight</bo-text>
-    <bo-text text-align="center" class="rounded bg-neutral-100 p-2">Centered text</bo-text>
+    <bo-text text-align="center" class="rounded bg-bo-muted p-2">Centered text</bo-text>
     <bo-text text-transform="uppercase" font-size="xs" font-weight="semibold">Uppercase label</bo-text>
   </div>
 </ExampleFrame>
@@ -145,7 +145,7 @@ Use `custom-color` when a design token or product color is not represented by a 
 
 <ExampleFrame :code="colorExample">
   <div class="flex flex-wrap items-center gap-3">
-    <bo-text custom-color="#0f766e">Teal</bo-text>
+    <bo-text custom-color="#0d9488">Teal</bo-text>
     <bo-text custom-color="rgb(124, 58, 237)">Violet</bo-text>
     <bo-text custom-color="var(--color-orange-600)">Orange token</bo-text>
   </div>
@@ -158,7 +158,7 @@ Use `custom-color` when a design token or product color is not represented by a 
 <ExampleFrame :code="hoverExample">
   <div class="flex flex-wrap items-center gap-3">
     <bo-text clickable class="transition-colors hover:text-blue-600">Hover to emphasize</bo-text>
-    <bo-text clickable variant="secondary" class="transition-colors hover:text-neutral-900">Hover secondary text</bo-text>
+    <bo-text clickable variant="secondary" class="transition-colors hover:text-bo-foreground">Hover secondary text</bo-text>
   </div>
 </ExampleFrame>
 

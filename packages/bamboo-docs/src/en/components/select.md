@@ -29,7 +29,7 @@ const slotExample = `<bo-select v-model="plan" label="Plan" placeholder="Choose 
 </bo-select>`;
 
 const openExample = `<bo-select v-model="fruit" v-model:open="open" :options="fruits" aria-label="Fruit" />
-<bo-button variant="outline" @click="open = !open">Toggle list</bo-button>`;
+<bo-button kind="outline" @click="open = !open">Toggle list</bo-button>`;
 
 const statesExample = `<bo-select v-model="empty" :options="fruits" label="Fruit" required error="Choose a fruit." />
 <bo-select v-model="fruit" :options="fruits" label="Fruit" hint="You can change this later." />
@@ -71,7 +71,7 @@ Bind `v-model:open` to open or close the list from your own code, or to react wh
 <ExampleFrame :code="openExample">
   <div class="flex h-56 items-start gap-3">
     <bo-select v-model="fruit" v-model:open="open" :options="fruits" aria-label="Fruit" />
-    <bo-button variant="outline" @click="open = !open">Toggle list</bo-button>
+    <bo-button kind="outline" @click="open = !open">Toggle list</bo-button>
   </div>
 </ExampleFrame>
 

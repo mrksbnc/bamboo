@@ -35,7 +35,7 @@ const headerExample = `<bo-card>
     <div class="flex items-center justify-between gap-4">
       <div>
         <p class="font-semibold">Custom header</p>
-        <p class="text-sm text-neutral-500">Header content is fully controlled.</p>
+        <p class="text-sm text-bo-muted-foreground">Header content is fully controlled.</p>
       </div>
       <bo-button size="sm" kind="outline">Edit</bo-button>
     </div>
@@ -58,13 +58,11 @@ const actionExample = `<bo-card title="Sign in" description="Enter your email ad
   <p>The form goes here.</p>
 </bo-card>`;
 
-const contentExample = `<bo-card title="Usage">
-  <div class="grid gap-3">
-    <p>Monthly usage is shown here.</p>
-    <div class="h-2 rounded-full bg-neutral-200">
-      <div class="h-2 w-3/4 rounded-full bg-blue-600" />
-    </div>
-  </div>
+const contentExample = `<bo-card class="max-w-sm" title="Mountain retreat" description="Three nights in the Alps.">
+  <template #media>
+    <div class="h-40 bg-linear-to-br from-blue-500 to-violet-600" />
+  </template>
+  <p>Check-in starts at 3 PM.</p>
 </bo-card>`;
 </script>
 
@@ -113,13 +111,11 @@ The `media` slot is rendered before the body and clips to the card surface. Give
 Use media together with a generated header and body content for previews, summaries, and other visual cards.
 
 <ExampleFrame :code="contentExample">
-  <bo-card title="Usage">
-    <div class="grid gap-3">
-      <p>Monthly usage is shown here.</p>
-      <div class="h-2 rounded-full bg-neutral-200">
-        <div class="h-2 w-3/4 rounded-full bg-blue-600" />
-      </div>
-    </div>
+  <bo-card class="max-w-sm" title="Mountain retreat" description="Three nights in the Alps.">
+    <template #media>
+      <div class="h-40 bg-linear-to-br from-blue-500 to-violet-600" />
+    </template>
+    <p>Check-in starts at 3 PM.</p>
   </bo-card>
 </ExampleFrame>
 
@@ -146,7 +142,7 @@ The `header` slot replaces the generated title and description together. Use it 
       <div class="flex items-center justify-between gap-4">
         <div>
           <p class="font-semibold">Custom header</p>
-          <p class="text-sm text-neutral-500">Header content is fully controlled.</p>
+          <p class="text-sm text-bo-muted-foreground">Header content is fully controlled.</p>
         </div>
         <bo-button size="sm" kind="outline">Edit</bo-button>
       </div>

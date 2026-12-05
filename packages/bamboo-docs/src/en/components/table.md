@@ -11,7 +11,7 @@ outline: deep
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { BoBadge, BoTable } from '@mrksbnc/bamboo-vue';
+import { BoBadge, BoButton, BoTable } from '@mrksbnc/bamboo-vue';
 
 const columns = [
   { key: 'invoice', label: 'Invoice', width: '100px' },
@@ -118,7 +118,7 @@ const emptyExample = `<bo-table :columns="columns" :rows="emptyRows" aria-label=
 </bo-table>`;
 
 const loadingExample = `<bo-table :columns="columns" :rows="rows" :loading="loading" outlined aria-label="Invoices" />
-<button type="button" @click="loading = !loading">Toggle loading</button>`;
+<bo-button kind="outline" @click="loading = !loading">Toggle loading</bo-button>`;
 
 const overflowExample = `<div style="max-width: 320px">
   <bo-table :columns="columns" :rows="rows" outlined aria-label="Invoices" />
@@ -196,8 +196,10 @@ To add a footer row, pass `footer` with values keyed by column key, for example 
 Pass `actions` to add an actions column at the end of every row. Each action renders as a button. By default, it's a small ghost button. If the action has an `icon`, the button shows only the icon and uses `label` as its accessible name. Set `variant: 'destructive'` for actions that delete data, and `kind` for another button style. When someone clicks the button, `onClick` receives the row and its index in `rows`.
 
 <ExampleFrame :code="actionsExample">
-<bo-table :columns="columns" :rows="rows" :actions="actions" aria-label="Invoices" />
-<p>{{ actionMessage }}</p>
+  <div class="grid w-full justify-items-start gap-3">
+  <bo-table :columns="columns" :rows="rows" :actions="actions" aria-label="Invoices" />
+  <p>{{ actionMessage }}</p>
+  </div>
 </ExampleFrame>
 
 To render your own content in the actions column, use the `actions` slot. It receives `actions`, `row` and `index`. If you use the slot, the table renders the actions column even when `actions` is empty.
@@ -211,17 +213,19 @@ Set `selectable` to add a checkbox column. The header checkbox selects or clears
 Set `outlined` to draw a rounded border around the table.
 
 <ExampleFrame :code="dataTableExample">
-<bo-table
-  v-model:sort="sort"
-  v-model:selected="selected"
-  :columns="sortableColumns"
-  :rows="rows"
-  row-key="invoice"
-  selectable
-  outlined
-  aria-label="Invoices"
-/>
-<p>Selected: {{ selected.join(', ') || 'none' }}</p>
+  <div class="grid w-full justify-items-start gap-3">
+  <bo-table
+    v-model:sort="sort"
+    v-model:selected="selected"
+    :columns="sortableColumns"
+    :rows="rows"
+    row-key="invoice"
+    selectable
+    outlined
+    aria-label="Invoices"
+  />
+  <p>Selected: {{ selected.join(', ') || 'none' }}</p>
+  </div>
 </ExampleFrame>
 
 ## Long content
@@ -247,8 +251,10 @@ If `rows` is empty, the table shows one row with `No results.` across all column
 If you set `loading`, the table shows a loading row instead of the body rows and sets `aria-busy="true"`. To change the `Loading…` text, use the `loading` slot.
 
 <ExampleFrame :code="loadingExample">
-<bo-table :columns="columns" :rows="rows" :loading="loading" outlined aria-label="Invoices" />
-<button type="button" @click="loading = !loading">Toggle loading</button>
+  <div class="grid w-full justify-items-start gap-3">
+  <bo-table :columns="columns" :rows="rows" :loading="loading" outlined aria-label="Invoices" />
+  <bo-button kind="outline" @click="loading = !loading">Toggle loading</bo-button>
+  </div>
 </ExampleFrame>
 
 ## Horizontal scrolling

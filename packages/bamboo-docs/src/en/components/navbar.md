@@ -35,9 +35,15 @@ const example = `<bo-navbar class="h-full shrink-0" v-model:open="open" aria-lab
 </bo-navbar>`;
 const regionsExample = `<bo-navbar class="h-full shrink-0">
   <template #header>Workspace</template>
-  <template #top>Team switcher</template>
-  <template #content>Primary links</template>
-  <template #bottom>Version 1.0</template>
+  <template #top>
+    <span class="text-xs text-bo-muted-foreground">Team switcher</span>
+  </template>
+  <template #content>
+    <button type="button" class="bo-navbar__link">Primary links</button>
+  </template>
+  <template #bottom>
+    <span class="px-2 text-xs text-bo-muted-foreground">Version 1.0</span>
+  </template>
 </bo-navbar>`;
 </script>
 
@@ -48,7 +54,7 @@ Use `bo-navbar` as a vertical shell for product identity, navigation links, and 
 ## Basic usage
 
 <ExampleFrame :code="example">
-  <div class="flex h-[32rem] w-full max-w-3xl overflow-hidden rounded-lg border border-neutral-200 bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-950">
+  <div class="flex h-[32rem] w-full max-w-3xl overflow-hidden rounded-lg border border-bo-border bg-bo-background">
     <bo-navbar class="h-full shrink-0" v-model:open="open" aria-label="Workspace">
       <template #header>
         <div class="flex items-center gap-2 px-1">
@@ -64,7 +70,7 @@ Use `bo-navbar` as a vertical shell for product identity, navigation links, and 
     </bo-navbar>
     <main class="hidden min-w-0 flex-1 p-6 md:block">
       <h3 class="font-medium">Workspace overview</h3>
-      <p class="mt-2 text-sm text-neutral-500">The navbar stays in the side rail while page content occupies the remaining space.</p>
+      <p class="mt-2 text-sm text-bo-muted-foreground">The navbar stays in the side rail while page content occupies the remaining space.</p>
     </main>
   </div>
 </ExampleFrame>
@@ -74,16 +80,16 @@ Use `bo-navbar` as a vertical shell for product identity, navigation links, and 
 Use `top`, `middle`, and `bottom` for content around the primary `content` region.
 
 <ExampleFrame :code="regionsExample">
-  <div class="flex h-[32rem] w-full max-w-3xl overflow-hidden rounded-lg border border-neutral-200 bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-950">
+  <div class="flex h-[32rem] w-full max-w-3xl overflow-hidden rounded-lg border border-bo-border bg-bo-background">
     <bo-navbar class="h-full shrink-0">
       <template #header>Workspace</template>
-      <template #top><span class="text-xs text-neutral-500">Team switcher</span></template>
-       <template #content><button type="button" class="bo-navbar__link">Primary links</button></template>
-      <template #bottom><span class="text-xs text-neutral-500">Version 1.0</span></template>
+      <template #top><span class="text-xs text-bo-muted-foreground">Team switcher</span></template>
+      <template #content><button type="button" class="bo-navbar__link">Primary links</button></template>
+      <template #bottom><span class="px-2 text-xs text-bo-muted-foreground">Version 1.0</span></template>
     </bo-navbar>
     <main class="hidden min-w-0 flex-1 p-6 md:block">
       <h3 class="font-medium">Primary content</h3>
-      <p class="mt-2 text-sm text-neutral-500">Use the named regions to keep the side navigation structured.</p>
+      <p class="mt-2 text-sm text-bo-muted-foreground">Use the named regions to keep the side navigation structured.</p>
     </main>
   </div>
 </ExampleFrame>

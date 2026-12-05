@@ -138,7 +138,7 @@ Use `bo-dropdown` for a compact set of related commands that does not need persi
       <bo-dropdown-separator />
       <bo-dropdown-item destructive @select="selectAction('Delete')">Delete</bo-dropdown-item>
     </bo-dropdown>
-    <span class="text-sm text-neutral-500">{{ selected }}</span>
+    <span class="text-sm text-bo-muted-foreground">{{ selected }}</span>
   </div>
 </ExampleFrame>
 
@@ -224,7 +224,7 @@ Use `bo-dropdown-checkbox-item` for a setting that is on or off, and `bo-dropdow
         <bo-dropdown-radio-item value="comfortable">Comfortable</bo-dropdown-radio-item>
       </bo-dropdown-radio-group>
     </bo-dropdown>
-    <span class="text-sm text-neutral-500">Grid: {{ showGrid ? 'shown' : 'hidden' }}. Density: {{ density }}</span>
+    <span class="text-sm text-bo-muted-foreground">Grid: {{ showGrid ? 'shown' : 'hidden' }}. Density: {{ density }}</span>
   </div>
 </ExampleFrame>
 
@@ -279,7 +279,7 @@ The trigger and menu support keyboard navigation:
       <bo-dropdown-item>Second item</bo-dropdown-item>
       <bo-dropdown-item>Third item</bo-dropdown-item>
     </bo-dropdown>
-    <span class="text-sm text-neutral-500">Focus the trigger, then use ArrowDown, Home, End, or Escape.</span>
+    <span class="text-sm text-bo-muted-foreground">Focus the trigger, then use ArrowDown, Home, End, or Escape.</span>
   </div>
 </ExampleFrame>
 

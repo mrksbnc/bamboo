@@ -18,7 +18,7 @@ const keyboardPressed = ref(false);
 
 const basicExample = `<div class="grid justify-items-start gap-2">
   <bo-toggle v-model="pressed">Notifications</bo-toggle>
-  <span class="text-sm text-neutral-500">{{ pressed ? 'Pressed' : 'Not pressed' }}</span>
+  <span class="text-sm text-bo-muted-foreground">{{ pressed ? 'Pressed' : 'Not pressed' }}</span>
 </div>`;
 
 const variantsExample = `<div class="flex flex-wrap gap-2">
@@ -51,7 +51,7 @@ const labelExample = `<div class="flex flex-wrap gap-2">
 
 const keyboardExample = `<div class="grid justify-items-start gap-2">
   <bo-toggle v-model="keyboardPressed">Keyboard toggle</bo-toggle>
-  <span class="text-sm text-neutral-500">{{ keyboardPressed ? 'On' : 'Off' }}</span>
+  <span class="text-sm text-bo-muted-foreground">{{ keyboardPressed ? 'On' : 'Off' }}</span>
 </div>`;
 </script>
 
@@ -66,7 +66,7 @@ Use `v-model` to bind the pressed state. The toggle emits `update:modelValue` wh
 <ExampleFrame :code="basicExample">
   <div class="grid justify-items-start gap-2">
     <bo-toggle v-model="pressed">Notifications</bo-toggle>
-    <span class="text-sm text-neutral-500">{{ pressed ? 'Pressed' : 'Not pressed' }}</span>
+    <span class="text-sm text-bo-muted-foreground">{{ pressed ? 'Pressed' : 'Not pressed' }}</span>
   </div>
 </ExampleFrame>
 
@@ -129,7 +129,7 @@ The toggle renders `aria-pressed="true"` or `aria-pressed="false"` and `data-sta
 <ExampleFrame :code="keyboardExample">
   <div class="grid justify-items-start gap-2">
     <bo-toggle v-model="keyboardPressed">Keyboard toggle</bo-toggle>
-    <span class="text-sm text-neutral-500">{{ keyboardPressed ? 'On' : 'Off' }}</span>
+    <span class="text-sm text-bo-muted-foreground">{{ keyboardPressed ? 'On' : 'Off' }}</span>
   </div>
 </ExampleFrame>
 

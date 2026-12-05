@@ -169,7 +169,7 @@ Use `bo-sidebar-menu-item` for a link and `bo-sidebar-menu-button` for an action
 A group has a label and its own menu. Set `collapsible` to let people close the group, and bind `v-model:open` to control it. Nest `bo-sidebar-menu-sub` in a menu for a second level.
 
 <ExampleFrame :code="groupExample">
-  <div class="flex h-80 overflow-hidden rounded-lg border border-bo-border">
+  <div class="flex h-80 w-full overflow-hidden rounded-lg border border-bo-border">
     <bo-sidebar aria-label="Projects">
       <bo-sidebar-content>
         <bo-sidebar-group label="Projects">
