@@ -110,7 +110,7 @@
 		@apply [&>*]:w-full;
 	}
 
-	/* Attached groups join their children like the shadcn/ui ButtonGroup: shared borders and no inner radius. */
+	/* Attached groups join their children: shared borders and no inner radius. */
 	.bo-button-group--attached-horizontal,
 	.bo-button-group--attached-vertical {
 		@apply gap-0;

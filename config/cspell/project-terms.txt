@@ -337,7 +337,6 @@ Northwind
 EMEA
 Globex
 Initech
-shadcn
 budapest
 debrecen
 vienna

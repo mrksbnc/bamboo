@@ -26,7 +26,7 @@ const iconExample = `<bo-label>
 
 # Label
 
-Use `bo-label` to name a form control. It renders a native `<label>` with the shadcn/ui label style: 14px medium text with a line height of 1 and an 8px gap between an icon and the text. The other Bamboo form controls use it for their `label` prop, so standalone labels line up with them.
+Use `bo-label` to name a form control. It renders a native `<label>` with 14px medium text, a line height of 1, and an 8px gap between an icon and the text. The other Bamboo form controls use it for their `label` prop, so standalone labels line up with them.
 
 ## Usage
 

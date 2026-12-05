@@ -1,5 +1,5 @@
 @layer components {
-	/* Only the outline kind (and the light variant) has a border, like shadcn/ui. */
+	/* Only the outline kind (and the light variant) has a border. */
 	.bo-button {
 		@apply inline-flex shrink-0 items-center justify-center gap-2 font-medium whitespace-nowrap transition-[color,background-color,border-color];
 		@apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bo-ring;
@@ -53,7 +53,7 @@
 		@apply rounded-none;
 	}
 
-	/* Sizes. A button with an icon uses a smaller inline padding, like shadcn/ui. */
+	/* Sizes. A button with an icon uses a smaller inline padding. */
 
 	.bo-button--xs {
 		@apply h-6 gap-1 px-2 text-xs has-[>.bo-icon]:px-1.5;
@@ -142,7 +142,7 @@
 		@apply bg-neutral-900 text-white hover:not-aria-disabled:bg-neutral-900/90;
 	}
 
-	/* Kind: outline. The secondary variant is the neutral shadcn/ui outline button. */
+	/* Kind: outline. The secondary variant is a neutral outline button. */
 
 	.bo-button--outline-primary {
 		@apply border border-bo-primary bg-bo-background text-bo-primary shadow-xs hover:not-aria-disabled:bg-bo-primary/10 dark:bg-bo-input/30 dark:hover:not-aria-disabled:bg-bo-primary/20;
@@ -172,7 +172,7 @@
 		@apply border border-neutral-700 bg-neutral-900 text-white shadow-xs hover:not-aria-disabled:bg-neutral-800;
 	}
 
-	/* Kind: ghost. The secondary variant is the neutral shadcn/ui ghost button. */
+	/* Kind: ghost. The secondary variant is a neutral ghost button. */
 
 	.bo-button--ghost-primary {
 		@apply bg-transparent text-bo-primary hover:not-aria-disabled:bg-bo-primary/10 dark:hover:not-aria-disabled:bg-bo-primary/20;

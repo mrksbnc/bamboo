@@ -36,7 +36,7 @@ const passwordExample = `<bo-input-otp
 
 # Input OTP
 
-Use `bo-input-otp` for short verification codes. It renders one cell per character, joined like the shadcn/ui input OTP, and supports typing, arrow-key navigation, Backspace, paste, and one-time-code autofill.
+Use `bo-input-otp` for short verification codes. It renders one cell per character, joined into one control, and supports typing, arrow-key navigation, Backspace, paste, and one-time-code autofill.
 
 ## Usage
 
