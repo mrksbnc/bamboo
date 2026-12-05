@@ -11,22 +11,22 @@ export const hu: ThemeMessages = {
 		codeLabel: 'Példakód',
 	},
 	landing: {
-		eyebrow: 'Komponenskönyvtár Vue 3-hoz',
-		title: ['Építsen felületeket.', 'Tartsa kézben az irányítást.'],
-		lead: 'Típusos, manifesztalapú komponensek Vue-hoz. Minden szín és lekerekítés egy tokenből származik, így a megjelenést a komponensek stílusainak átírása nélkül módosíthatja.',
+		eyebrow: 'Vue 3 komponenskönyvtár',
+		title: ['Felületépítés', 'egyszerűen.'],
+		lead: 'Típusos, manifesztalapú komponensek Vue-hoz. Minden szín és lekerekítés egy tokenből származik, így a megjelenést úgy módosíthatod, hogy a komponensek stílusait nem kell átírnod.',
 		getStarted: 'Első lépések',
-		viewOnGitHub: 'Megtekintés a GitHubon',
+		viewOnGitHub: 'Megnyitás a GitHubon',
 		exampleTitle: 'Komponensek összeállítása a sablonban',
-		exampleDescription: 'Az előnézet a mellette lévő kód, a kiadott stílusokkal renderelve.',
+		exampleDescription: 'Az előnézet a mellette lévő kódot mutatja, a kiadott stílusokkal.',
 		themingTitle: 'A téma módosítása CSS-változókkal',
 		themingDescription:
-			'Írjon felül egy tokent egyszer, és minden komponens, amely használja, követi. Nincs szükség konfigurációs fájlra vagy buildlépésre.',
+			'Írj felül egyszer egy tokent, és minden komponens, amely használja, átveszi az új értéket. Nincs szükséged konfigurációs fájlra vagy buildlépésre.',
 		sectionsLabel: 'A dokumentáció részei',
 		sections: [
 			{
 				title: 'Komponensek',
 				description:
-					'Űrlapok, overlayek, navigáció, visszajelzés és adatmegjelenítés. Minden oldalon élő példák, kód és API-referencia található.',
+					'Űrlapok, fedőrétegek, navigáció, visszajelzés és adatmegjelenítés. Minden oldalon élő példákat, kódot és API-referenciát találsz.',
 				link: 'components/index',
 				linkText: 'A komponensek böngészése',
 			},
@@ -40,11 +40,11 @@ export const hu: ThemeMessages = {
 			{
 				title: 'Akadálymentesség',
 				description:
-					'Mit intéznek el Ön helyett a komponensek, és mit kell az alkalmazásnak még biztosítania.',
+					'Mit végeznek el helyetted a komponensek, és mit kell még az alkalmazásodnak biztosítania.',
 				link: 'guide/accessibility',
 				linkText: 'Az akadálymentességi útmutató elolvasása',
 			},
 		],
-		license: 'Az MIT-licenc alatt jelent meg.',
+		license: 'MIT-licenc alatt kiadva.',
 	},
 };

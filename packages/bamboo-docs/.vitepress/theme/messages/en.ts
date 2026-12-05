@@ -12,7 +12,7 @@ export const en: ThemeMessages = {
 	},
 	landing: {
 		eyebrow: 'Vue 3 component library',
-		title: ['Build interfaces.', 'Keep control.'],
+		title: ['Building interfaces', 'made easy.'],
 		lead: 'Typed, manifest-driven components for Vue. Every color and radius comes from a token, so you can change the look without rewriting component styles.',
 		getStarted: 'Get started',
 		viewOnGitHub: 'View on GitHub',
