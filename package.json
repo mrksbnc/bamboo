@@ -4,6 +4,7 @@
 	"type": "module",
 	"scripts": {
 		"build": "turbo run build",
+		"check": "run-s fmt:check lint type-check test build size",
 		"dev": "turbo run dev",
 		"docs:build": "turbo run build --filter=@workspace/bamboo-docs",
 		"docs:dev": "turbo run docs:dev",
