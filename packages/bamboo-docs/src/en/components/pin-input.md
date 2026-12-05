@@ -24,7 +24,7 @@ const errorExample = `<bo-pin-input model-value="48" :length="4" label="Code" er
 
 # PIN Input
 
-Use `bo-pin-input` for short numeric or alphanumeric codes. It renders one cell per character, joined into one control, and supports typing, arrow-key navigation, Backspace, and paste. By default it has 6 visible cells, the same as `bo-input-otp`.
+Use `bo-pin-input` for short numeric or alphanumeric codes. It renders one cell per character, each in its own box, and supports typing, arrow-key navigation, Backspace, and paste. By default it has 6 visible cells, the same as `bo-input-otp`.
 
 ## Usage
 
