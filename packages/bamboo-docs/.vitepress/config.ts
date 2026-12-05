@@ -6,6 +6,7 @@ import { groupIconMdPlugin, groupIconVitePlugin } from 'vitepress-plugin-group-i
  */
 import { de, deSearch } from '#/locales/de.js';
 import { en } from '#/locales/en.js';
+import { hu, huSearch } from '#/locales/hu.js';
 /**
  * https://vitepress.dev/reference/site-config
  */
@@ -40,6 +41,7 @@ export default defineConfig({
 			options: {
 				locales: {
 					de: { translations: deSearch },
+					hu: { translations: huSearch },
 				},
 			},
 		},
@@ -56,6 +58,12 @@ export default defineConfig({
 			lang: 'de-DE',
 			link: '/de/',
 			...de,
+		},
+		hu: {
+			label: 'Magyar',
+			lang: 'hu-HU',
+			link: '/hu/',
+			...hu,
 		},
 	},
 	vite: {
