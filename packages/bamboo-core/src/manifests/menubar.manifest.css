@@ -98,7 +98,7 @@
 
 	/* The parent selector outranks the size class of `bo-icon`. */
 	.bo-menubar__item > .bo-menubar__sub-trigger-icon {
-		@apply ms-auto size-4;
+		@apply ms-auto size-4 rtl:rotate-180;
 	}
 
 	.bo-menubar-enter-active,

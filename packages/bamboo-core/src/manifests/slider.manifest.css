@@ -18,7 +18,7 @@
 
 	/* The range ends at the centre of the thumb, which travels 0.5rem in from each end. */
 	.bo-slider__range {
-		@apply absolute inset-y-0 left-0 bg-bo-primary;
+		@apply absolute inset-y-0 start-0 bg-bo-primary;
 		width: calc(var(--bo-slider-fraction, 0) * (100% - 1rem) + 0.5rem);
 	}
 
@@ -68,7 +68,7 @@
 	}
 
 	.bo-slider[data-orientation='vertical'] .bo-slider__range {
-		@apply inset-x-0 top-auto bottom-0 left-0 w-full;
+		@apply inset-x-0 top-auto bottom-0 w-full;
 		height: calc(var(--bo-slider-fraction, 0) * (100% - 1rem) + 0.5rem);
 	}
 

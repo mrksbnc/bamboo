@@ -21,7 +21,7 @@
 	}
 
 	.bo-breadcrumb__separator {
-		@apply inline-flex items-center [&_.bo-icon]:size-3.5;
+		@apply inline-flex items-center [&_.bo-icon]:size-3.5 rtl:[&_.bo-icon]:rotate-180;
 	}
 
 	.bo-breadcrumb__ellipsis {

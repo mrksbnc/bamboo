@@ -108,6 +108,19 @@ Truncation is appropriate for secondary labels, never for required instructions 
 
 If the full value matters, provide it through a tooltip, an accessible label, a details view, or a copy action. Do not rely on hover alone for essential information.
 
+## Right-to-left text
+
+Bamboo components mirror when an ancestor sets `dir="rtl"`, usually the `<html>` element. Padding, margins, and rounded corners use logical properties, so they follow the text direction. Directional icons, such as the chevrons in a breadcrumb, a submenu, a carousel, or pagination, turn to point the way the content moves.
+
+Some values keep their physical side on purpose:
+
+- `left` and `right` on `BoText` `text-align`. Use `start` or `end` to follow the text direction.
+- The `left` and `right` sides of a sheet, a drawer, or a sidebar.
+- The `left` and `right` positions of alert and toast containers.
+- The `left` and `right` placements of a popover or a tooltip. Their `start` and `end` alignments on the top and bottom sides do follow the text direction.
+
+In your own layouts, prefer logical utilities such as `ms-*`, `pe-*`, `start-*`, `text-start`, and `rounded-s-*` to their physical forms.
+
 ## Layout audit checklist
 
 - Does the layout remain usable at `320px` wide?
@@ -116,3 +129,4 @@ If the full value matters, provide it through a tooltip, an accessible label, a 
 - Are scroll regions labelled and keyboard reachable?
 - Are fixed overlays inside the safe viewport edges?
 - Are interactive targets large enough without relying on a tiny icon?
+- Does the layout still read correctly with `dir="rtl"` on the root element?

@@ -75,7 +75,7 @@ const classValues = computed<string>(() => {
 		lineClamp.value,
 		TEXT_MANIFEST.styles.base,
 		TEXT_MANIFEST.styles.variant[props.variant || 'default'],
-		TEXT_MANIFEST.styles.textAlign[props.textAlign || 'left'],
+		TEXT_MANIFEST.styles.textAlign[props.textAlign || 'start'],
 		TEXT_MANIFEST.styles.fontSize[props.fontSize || 'default'],
 		TEXT_MANIFEST.styles.whiteSpace[props.whiteSpace || 'normal'],
 		TEXT_MANIFEST.styles.fontFamily[props.fontFamily || 'inherit'],

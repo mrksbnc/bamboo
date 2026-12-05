@@ -12,7 +12,7 @@
 	}
 
 	.bo-alert-dialog-header {
-		@apply flex shrink-0 flex-col gap-1.5 text-center sm:text-left;
+		@apply flex shrink-0 flex-col gap-1.5 text-center sm:text-start;
 	}
 
 	/* The media is above the text. From the `sm` breakpoint, it is beside the text of the default size. */

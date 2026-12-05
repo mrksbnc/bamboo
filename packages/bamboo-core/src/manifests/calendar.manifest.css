@@ -16,7 +16,7 @@
 	}
 
 	.bo-calendar__nav-button .bo-icon {
-		@apply size-4;
+		@apply size-4 rtl:rotate-180;
 	}
 
 	.bo-calendar__month {
@@ -53,11 +53,11 @@
 
 	/* Range ends sit on an accent strip that joins them to the days in between. */
 	.bo-calendar__cell[data-range-start='true'] {
-		@apply rounded-l-bo-md bg-bo-accent;
+		@apply rounded-s-bo-md bg-bo-accent;
 	}
 
 	.bo-calendar__cell[data-range-end='true'] {
-		@apply rounded-r-bo-md bg-bo-accent;
+		@apply rounded-e-bo-md bg-bo-accent;
 	}
 
 	.bo-calendar__day {
@@ -85,11 +85,11 @@
 	}
 
 	.bo-calendar__cell:first-child .bo-calendar__day--range-middle {
-		@apply rounded-l-bo-md;
+		@apply rounded-s-bo-md;
 	}
 
 	.bo-calendar__cell:last-child .bo-calendar__day--range-middle {
-		@apply rounded-r-bo-md;
+		@apply rounded-e-bo-md;
 	}
 
 	.bo-calendar__day--selected,

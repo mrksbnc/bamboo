@@ -51,7 +51,11 @@ export type BoTextVariant =
 	| 'white'
 	| 'black';
 
-export type BoTextAlign = 'left' | 'center' | 'right' | 'justify';
+/**
+ * The alignment of text. `start` and `end` follow the text direction, so they mirror in
+ * right-to-left text. `left` and `right` keep their physical side.
+ */
+export type BoTextAlign = 'start' | 'end' | 'left' | 'center' | 'right' | 'justify';
 
 export type BoTextTransform =
 	/** No transformation. */
@@ -120,7 +124,7 @@ export interface BoTextProps {
 	clickable?: boolean;
 	/**
 	 * The text align of the element.
-	 * @default 'left'
+	 * @default 'start'
 	 */
 	textAlign?: BoTextAlign;
 	/**

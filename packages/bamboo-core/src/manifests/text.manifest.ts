@@ -32,6 +32,8 @@ export const TEXT_MANIFEST = {
 		},
 
 		textAlign: {
+			start: 'bo-text--align-start',
+			end: 'bo-text--align-end',
 			left: 'bo-text--align-left',
 			center: 'bo-text--align-center',
 			right: 'bo-text--align-right',
@@ -91,7 +93,7 @@ export const TEXT_MANIFEST = {
 		},
 	},
 	defaults: {
-		textAlign: 'left',
+		textAlign: 'start',
 		lineClamp: 'none',
 		fontFamily: 'inherit',
 		variant: 'default',

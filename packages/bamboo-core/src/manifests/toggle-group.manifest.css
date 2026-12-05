@@ -30,7 +30,7 @@
 	 * than its content shares the extra space without squeezing a long label out of its item.
 	 */
 	.bo-toggle-group--horizontal > .bo-toggle-group__item {
-		@apply flex-auto first:rounded-l-bo-md last:rounded-r-bo-md;
+		@apply flex-auto first:rounded-s-bo-md last:rounded-e-bo-md;
 	}
 
 	.bo-toggle-group--vertical > .bo-toggle-group__item {
@@ -46,7 +46,7 @@
 	}
 
 	.bo-toggle-group--horizontal > .bo-toggle-group__item--outline {
-		@apply border-l-0 first:border-l;
+		@apply border-s-0 first:border-s;
 	}
 
 	.bo-toggle-group--vertical > .bo-toggle-group__item--outline {

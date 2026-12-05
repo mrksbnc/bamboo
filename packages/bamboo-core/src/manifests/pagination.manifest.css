@@ -28,6 +28,11 @@
 		@apply w-auto px-2.5;
 	}
 
+	.bo-pagination__button--previous .bo-icon,
+	.bo-pagination__button--next .bo-icon {
+		@apply rtl:rotate-180;
+	}
+
 	.bo-pagination__label {
 		@apply hidden sm:block;
 	}

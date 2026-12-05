@@ -53,7 +53,7 @@
 	}
 
 	.bo-modal-header {
-		@apply flex shrink-0 flex-col gap-2 text-center sm:text-left;
+		@apply flex shrink-0 flex-col gap-2 text-center sm:text-start;
 	}
 
 	.bo-modal-panel:has(> .bo-modal-close) .bo-modal-header {

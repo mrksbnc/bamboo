@@ -47,12 +47,15 @@ export function clampToViewport(
  * @param element - The floating content.
  * @param placement - The side and the alignment relative to the trigger.
  * @param offset - The gap in pixels between the trigger and the content.
+ * @param rtl - If `true`, the trigger is in right-to-left text, so `start` and `end` on the top
+ * and bottom sides mean the right and the left edge. The left and right sides don't change.
  */
 export function getFloatingPosition(
 	trigger: DOMRect,
 	element: HTMLElement,
 	placement: BoPopoverPlacement,
 	offset: number,
+	rtl = false,
 ): FloatingPoint {
 	const content = getLayoutSize(element);
 	const [side, alignment] = placement.split('-') as [
@@ -65,7 +68,8 @@ export function getFloatingPosition(
 	if (side === 'top' || side === 'bottom') {
 		top = side === 'top' ? trigger.top - content.height - offset : trigger.bottom + offset;
 		if (alignment) {
-			left = alignment === 'start' ? trigger.left : trigger.right - content.width;
+			const alignsLeft = (alignment === 'start') !== rtl;
+			left = alignsLeft ? trigger.left : trigger.right - content.width;
 		}
 	} else {
 		left = side === 'left' ? trigger.left - content.width - offset : trigger.right + offset;

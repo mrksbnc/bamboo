@@ -90,7 +90,7 @@
 	}
 
 	.bo-select__menu {
-		@apply absolute top-full left-0 z-50 mt-1 max-h-60 w-max max-w-[min(24rem,calc(100vw-2rem))] min-w-[max(8rem,100%)] overflow-x-hidden overflow-y-auto rounded-bo-md border border-bo-border bg-bo-popover p-1 text-bo-popover-foreground shadow-md;
+		@apply absolute start-0 top-full z-50 mt-1 max-h-60 w-max max-w-[min(24rem,calc(100vw-2rem))] min-w-[max(8rem,100%)] overflow-x-hidden overflow-y-auto rounded-bo-md border border-bo-border bg-bo-popover p-1 text-bo-popover-foreground shadow-md;
 	}
 
 	.bo-select__menu[data-side='top'] {
@@ -98,7 +98,7 @@
 	}
 
 	.bo-select__option {
-		@apply relative flex w-full cursor-default items-center gap-2 rounded-bo-sm py-1.5 pr-8 pl-2 text-start text-sm outline-hidden select-none;
+		@apply relative flex w-full cursor-default items-center gap-2 rounded-bo-sm py-1.5 ps-2 pe-8 text-start text-sm outline-hidden select-none;
 	}
 
 	.bo-select__option[data-highlighted] {
@@ -122,7 +122,7 @@
 	}
 
 	.bo-select__option-indicator {
-		@apply absolute right-2 flex size-3.5 items-center justify-center;
+		@apply absolute end-2 flex size-3.5 items-center justify-center;
 	}
 
 	.bo-select__option-indicator .bo-icon {

@@ -37,7 +37,7 @@
 	}
 
 	.bo-switch__thumb[data-state='checked'] {
-		@apply translate-x-[calc(100%-2px)];
+		@apply translate-x-[calc(100%-2px)] rtl:-translate-x-[calc(100%-2px)];
 	}
 
 	.dark .bo-switch__thumb {

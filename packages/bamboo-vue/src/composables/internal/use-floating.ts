@@ -54,6 +54,7 @@ export function useFloating(options: UseFloatingOptions): UseFloatingReturn {
 			content,
 			toValue(options.placement),
 			toValue(options.offset),
+			getComputedStyle(trigger).direction === 'rtl',
 		);
 		const isAbsolute = options.strategy === 'absolute';
 		const scrollTop = isAbsolute ? window.scrollY || document.documentElement.scrollTop || 0 : 0;
