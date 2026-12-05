@@ -1,6 +1,6 @@
 @layer components {
 	.bo-card {
-		@apply flex w-full min-w-0 flex-col gap-6 rounded-bo-xl border border-bo-border bg-bo-card py-6 text-sm text-bo-card-foreground shadow-sm;
+		@apply flex w-full min-w-0 flex-col gap-6 rounded-bo-xl border border-bo-border bg-bo-card py-6 text-bo-card-foreground shadow-sm;
 	}
 
 	.bo-card__header {

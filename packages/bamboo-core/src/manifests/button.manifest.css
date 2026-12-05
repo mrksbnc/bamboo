@@ -31,10 +31,6 @@
 		@apply cursor-wait;
 	}
 
-	.bo-button--pressed {
-		@apply scale-95;
-	}
-
 	.bo-button--full-width {
 		@apply w-full;
 	}
@@ -111,95 +107,96 @@
 
 	/*
 	 * Kind: default (filled). Hover styles skip buttons with `aria-disabled="true"`,
-	 * because those stay interactive for focus and tooltips.
+	 * because those stay interactive for focus and tooltips. A pressed button keeps
+	 * its size and shows the hover colour of its kind.
 	 */
 
 	.bo-button--default-primary {
-		@apply bg-bo-primary text-bo-primary-foreground hover:not-aria-disabled:bg-bo-primary/90;
+		@apply bg-bo-primary text-bo-primary-foreground hover:not-aria-disabled:bg-bo-primary/90 [&.bo-button--pressed]:bg-bo-primary/90;
 	}
 
 	.bo-button--default-secondary {
-		@apply bg-bo-secondary text-bo-secondary-foreground hover:not-aria-disabled:bg-bo-secondary/80;
+		@apply bg-bo-secondary text-bo-secondary-foreground hover:not-aria-disabled:bg-bo-secondary/80 [&.bo-button--pressed]:bg-bo-secondary/80;
 	}
 
 	.bo-button--default-destructive {
-		@apply bg-bo-destructive text-bo-destructive-foreground hover:not-aria-disabled:bg-bo-destructive/90 focus-visible:outline-bo-destructive dark:bg-bo-destructive/60;
+		@apply bg-bo-destructive text-bo-destructive-foreground hover:not-aria-disabled:bg-bo-destructive/90 [&.bo-button--pressed]:bg-bo-destructive/90 focus-visible:outline-bo-destructive dark:bg-bo-destructive/60;
 	}
 
 	.bo-button--default-success {
-		@apply bg-bo-success text-bo-success-foreground hover:not-aria-disabled:bg-bo-success/90;
+		@apply bg-bo-success text-bo-success-foreground hover:not-aria-disabled:bg-bo-success/90 [&.bo-button--pressed]:bg-bo-success/90;
 	}
 
 	.bo-button--default-warning {
-		@apply bg-bo-warning text-bo-warning-foreground hover:not-aria-disabled:bg-bo-warning/90;
+		@apply bg-bo-warning text-bo-warning-foreground hover:not-aria-disabled:bg-bo-warning/90 [&.bo-button--pressed]:bg-bo-warning/90;
 	}
 
 	.bo-button--default-light {
-		@apply border border-bo-border bg-white text-neutral-950 hover:not-aria-disabled:bg-neutral-100;
+		@apply border border-bo-border bg-white text-neutral-950 hover:not-aria-disabled:bg-neutral-100 [&.bo-button--pressed]:bg-neutral-100;
 	}
 
 	.bo-button--default-dark {
-		@apply bg-neutral-900 text-white hover:not-aria-disabled:bg-neutral-900/90;
+		@apply bg-neutral-900 text-white hover:not-aria-disabled:bg-neutral-900/90 [&.bo-button--pressed]:bg-neutral-900/90;
 	}
 
 	/* Kind: outline. The secondary variant is a neutral outline button. */
 
 	.bo-button--outline-primary {
-		@apply border border-bo-primary bg-bo-background text-bo-primary shadow-xs hover:not-aria-disabled:bg-bo-primary/10 dark:bg-bo-input/30 dark:hover:not-aria-disabled:bg-bo-primary/20;
+		@apply border border-bo-primary bg-bo-background text-bo-primary shadow-xs hover:not-aria-disabled:bg-bo-primary/10 [&.bo-button--pressed]:bg-bo-primary/10 dark:bg-bo-input/30 dark:hover:not-aria-disabled:bg-bo-primary/20 dark:[&.bo-button--pressed]:bg-bo-primary/20;
 	}
 
 	.bo-button--outline-secondary {
-		@apply border border-bo-border bg-bo-background text-bo-foreground shadow-xs hover:not-aria-disabled:bg-bo-accent hover:not-aria-disabled:text-bo-accent-foreground dark:border-bo-input dark:bg-bo-input/30 dark:hover:not-aria-disabled:bg-bo-input/50;
+		@apply border border-bo-border bg-bo-background text-bo-foreground shadow-xs hover:not-aria-disabled:bg-bo-accent [&.bo-button--pressed]:bg-bo-accent hover:not-aria-disabled:text-bo-accent-foreground [&.bo-button--pressed]:text-bo-accent-foreground dark:border-bo-input dark:bg-bo-input/30 dark:hover:not-aria-disabled:bg-bo-input/50 dark:[&.bo-button--pressed]:bg-bo-input/50;
 	}
 
 	.bo-button--outline-destructive {
-		@apply border border-bo-destructive bg-bo-background text-bo-destructive shadow-xs hover:not-aria-disabled:bg-bo-destructive/10 focus-visible:outline-bo-destructive dark:bg-bo-input/30 dark:hover:not-aria-disabled:bg-bo-destructive/20;
+		@apply border border-bo-destructive bg-bo-background text-bo-destructive shadow-xs hover:not-aria-disabled:bg-bo-destructive/10 [&.bo-button--pressed]:bg-bo-destructive/10 focus-visible:outline-bo-destructive dark:bg-bo-input/30 dark:hover:not-aria-disabled:bg-bo-destructive/20 dark:[&.bo-button--pressed]:bg-bo-destructive/20;
 	}
 
 	.bo-button--outline-success {
-		@apply border border-bo-success bg-bo-background text-bo-success shadow-xs hover:not-aria-disabled:bg-bo-success/10 dark:bg-bo-input/30 dark:hover:not-aria-disabled:bg-bo-success/20;
+		@apply border border-bo-success bg-bo-background text-bo-success shadow-xs hover:not-aria-disabled:bg-bo-success/10 [&.bo-button--pressed]:bg-bo-success/10 dark:bg-bo-input/30 dark:hover:not-aria-disabled:bg-bo-success/20 dark:[&.bo-button--pressed]:bg-bo-success/20;
 	}
 
 	.bo-button--outline-warning {
-		@apply border border-bo-warning bg-bo-background text-bo-warning-foreground shadow-xs hover:not-aria-disabled:bg-bo-warning/15 dark:bg-bo-input/30 dark:text-bo-warning dark:hover:not-aria-disabled:bg-bo-warning/20;
+		@apply border border-bo-warning bg-bo-background text-bo-warning-foreground shadow-xs hover:not-aria-disabled:bg-bo-warning/15 [&.bo-button--pressed]:bg-bo-warning/15 dark:bg-bo-input/30 dark:text-bo-warning dark:hover:not-aria-disabled:bg-bo-warning/20 dark:[&.bo-button--pressed]:bg-bo-warning/20;
 	}
 
 	.bo-button--outline-light {
-		@apply border border-bo-border bg-white text-neutral-950 shadow-xs hover:not-aria-disabled:bg-neutral-100;
+		@apply border border-bo-border bg-white text-neutral-950 shadow-xs hover:not-aria-disabled:bg-neutral-100 [&.bo-button--pressed]:bg-neutral-100;
 	}
 
 	.bo-button--outline-dark {
-		@apply border border-neutral-700 bg-neutral-900 text-white shadow-xs hover:not-aria-disabled:bg-neutral-800;
+		@apply border border-neutral-700 bg-neutral-900 text-white shadow-xs hover:not-aria-disabled:bg-neutral-800 [&.bo-button--pressed]:bg-neutral-800;
 	}
 
 	/* Kind: ghost. The secondary variant is a neutral ghost button. */
 
 	.bo-button--ghost-primary {
-		@apply bg-transparent text-bo-primary hover:not-aria-disabled:bg-bo-primary/10 dark:hover:not-aria-disabled:bg-bo-primary/20;
+		@apply bg-transparent text-bo-primary hover:not-aria-disabled:bg-bo-primary/10 [&.bo-button--pressed]:bg-bo-primary/10 dark:hover:not-aria-disabled:bg-bo-primary/20 dark:[&.bo-button--pressed]:bg-bo-primary/20;
 	}
 
 	.bo-button--ghost-secondary {
-		@apply bg-transparent text-bo-foreground hover:not-aria-disabled:bg-bo-accent hover:not-aria-disabled:text-bo-accent-foreground dark:hover:not-aria-disabled:bg-bo-accent/50;
+		@apply bg-transparent text-bo-foreground hover:not-aria-disabled:bg-bo-accent [&.bo-button--pressed]:bg-bo-accent hover:not-aria-disabled:text-bo-accent-foreground [&.bo-button--pressed]:text-bo-accent-foreground dark:hover:not-aria-disabled:bg-bo-accent/50 dark:[&.bo-button--pressed]:bg-bo-accent/50;
 	}
 
 	.bo-button--ghost-destructive {
-		@apply bg-transparent text-bo-destructive hover:not-aria-disabled:bg-bo-destructive/10 dark:hover:not-aria-disabled:bg-bo-destructive/20;
+		@apply bg-transparent text-bo-destructive hover:not-aria-disabled:bg-bo-destructive/10 [&.bo-button--pressed]:bg-bo-destructive/10 dark:hover:not-aria-disabled:bg-bo-destructive/20 dark:[&.bo-button--pressed]:bg-bo-destructive/20;
 	}
 
 	.bo-button--ghost-success {
-		@apply bg-transparent text-bo-success hover:not-aria-disabled:bg-bo-success/10 dark:hover:not-aria-disabled:bg-bo-success/20;
+		@apply bg-transparent text-bo-success hover:not-aria-disabled:bg-bo-success/10 [&.bo-button--pressed]:bg-bo-success/10 dark:hover:not-aria-disabled:bg-bo-success/20 dark:[&.bo-button--pressed]:bg-bo-success/20;
 	}
 
 	.bo-button--ghost-warning {
-		@apply bg-transparent text-bo-warning-foreground hover:not-aria-disabled:bg-bo-warning/15 dark:text-bo-warning dark:hover:not-aria-disabled:bg-bo-warning/20;
+		@apply bg-transparent text-bo-warning-foreground hover:not-aria-disabled:bg-bo-warning/15 [&.bo-button--pressed]:bg-bo-warning/15 dark:text-bo-warning dark:hover:not-aria-disabled:bg-bo-warning/20 dark:[&.bo-button--pressed]:bg-bo-warning/20;
 	}
 
 	.bo-button--ghost-light {
-		@apply bg-transparent text-bo-muted-foreground hover:not-aria-disabled:bg-bo-accent hover:not-aria-disabled:text-bo-accent-foreground dark:hover:not-aria-disabled:bg-bo-accent/50;
+		@apply bg-transparent text-bo-muted-foreground hover:not-aria-disabled:bg-bo-accent [&.bo-button--pressed]:bg-bo-accent hover:not-aria-disabled:text-bo-accent-foreground [&.bo-button--pressed]:text-bo-accent-foreground dark:hover:not-aria-disabled:bg-bo-accent/50 dark:[&.bo-button--pressed]:bg-bo-accent/50;
 	}
 
 	.bo-button--ghost-dark {
-		@apply bg-transparent text-bo-foreground hover:not-aria-disabled:bg-bo-accent hover:not-aria-disabled:text-bo-accent-foreground dark:hover:not-aria-disabled:bg-bo-accent/50;
+		@apply bg-transparent text-bo-foreground hover:not-aria-disabled:bg-bo-accent [&.bo-button--pressed]:bg-bo-accent hover:not-aria-disabled:text-bo-accent-foreground [&.bo-button--pressed]:text-bo-accent-foreground dark:hover:not-aria-disabled:bg-bo-accent/50 dark:[&.bo-button--pressed]:bg-bo-accent/50;
 	}
 
 	/* Kind: link */
@@ -211,7 +208,7 @@
 	.bo-button--link-warning,
 	.bo-button--link-light,
 	.bo-button--link-dark {
-		@apply bg-transparent underline-offset-4 hover:not-aria-disabled:underline;
+		@apply bg-transparent underline-offset-4 hover:not-aria-disabled:underline [&.bo-button--pressed]:underline;
 	}
 
 	.bo-button--link-primary {
