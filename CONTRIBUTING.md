@@ -93,7 +93,7 @@ Every component reads its class names and defaults from a typed manifest in `@wo
 3. **Styles.** In `packages/bamboo-core/src/manifests/<name>.manifest.css`, style those classes inside `@layer components`, with `@apply` and the theme classes that [Styling](#styling) describes. Put a state or a variant on a data attribute, such as `[data-state='checked']`, or on a modifier class, such as `bo-button--outline`.
 4. **Component.** Write `packages/bamboo-vue/src/components/bo-<name>/bo-<name>.vue`, its `index.ts` and its `bo-<name>.test.ts`. Export the folder from `components/index.ts`. The main entry, the slim entry and the `BambooVue` plugin pick the component up from there.
 5. **Visual fixture.** Add `packages/bamboo-vue/visual/fixtures/<name>.vue`, as [Visual tests](#visual-tests) describes.
-6. **Docs page.** Add `packages/bamboo-docs/src/en/components/<name>.md`.
+6. **Docs page.** Add `packages/bamboo-docs/src/en/components/<name>.md`, and the same page in every other language, as [Translations](#translations) describes.
 
 ### Script
 
@@ -133,6 +133,17 @@ pnpm exec vitest run visual -u
 ```
 
 To see the fixtures in a browser while you work, run `pnpm visual:dev` and open the URL that Vite prints. If a component opens an overlay, add one fixture for each open state, for example `dialog--open.vue`.
+
+## Translations
+
+The docs site is in English and German. Each language has a folder in `packages/bamboo-docs/src/`, such as `en` and `de`, and English is the source.
+
+- When you change an English page, make the same change to the page with the same path in every other language. If you can't write a language, say in the pull request which pages still need the change.
+- Copy the `<script>` blocks, the `<ExampleFrame>` blocks and the fenced code blocks unchanged, so that every language shows the same examples. Translate the prose, the frontmatter `description`, the headings and the table cells that describe something.
+- Keep the `title` and the H1 of a component page in English, because they are the name of the component.
+- Give each translated heading from H2 down the anchor of the English heading, such as `{#sizes}` after the translation of "Sizes", so that links into the page work in every language.
+- The text of the theme, such as the landing page and the buttons of the examples, is in `.vitepress/theme/messages/`. The navigation, footer and search text is in `.vitepress/locales/`. Each language has one file in each folder.
+- cspell checks only the English pages.
 
 ## Commits
 

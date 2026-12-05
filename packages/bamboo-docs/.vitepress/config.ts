@@ -4,6 +4,7 @@ import { groupIconMdPlugin, groupIconVitePlugin } from 'vitepress-plugin-group-i
 /**
  * Import locale-specific configs
  */
+import { de, deSearch } from '#/locales/de.js';
 import { en } from '#/locales/en.js';
 /**
  * https://vitepress.dev/reference/site-config
@@ -36,13 +37,25 @@ export default defineConfig({
 		socialLinks: [{ icon: 'github', link: 'https://github.com/mrksbnc/bamboo' }],
 		search: {
 			provider: 'local',
+			options: {
+				locales: {
+					de: { translations: deSearch },
+				},
+			},
 		},
 	},
 	locales: {
 		root: {
 			label: 'English',
 			lang: 'en-US',
+			link: '/en/',
 			...en,
+		},
+		de: {
+			label: 'Deutsch',
+			lang: 'de-DE',
+			link: '/de/',
+			...de,
 		},
 	},
 	vite: {
