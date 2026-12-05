@@ -178,4 +178,31 @@ describe('BoMenubar', () => {
 		expect(wrapper.get('#edit').attributes('aria-expanded')).toBe('false');
 		wrapper.unmount();
 	});
+
+	it('moves between menus with the mirrored arrow keys in right-to-left text', async () => {
+		document.body.style.direction = 'rtl';
+		const wrapper = mount(BoMenubar, {
+			attachTo: document.body,
+			global: { components: { BoMenubarTrigger, BoMenubarItem, BoIcon } },
+			slots: {
+				default:
+					'<bo-menubar-trigger label="File"><bo-menubar-item value="Open" /></bo-menubar-trigger><bo-menubar-trigger label="Edit"><bo-menubar-item value="Undo" /></bo-menubar-trigger>',
+			},
+		});
+		try {
+			const triggers = wrapper.findAll('[data-menubar-trigger]');
+			await triggers[0]!.trigger('keydown', { key: 'ArrowLeft' });
+			expect(document.activeElement).toBe(triggers[1]!.element);
+			await triggers[1]!.trigger('keydown', { key: 'ArrowRight' });
+			expect(document.activeElement).toBe(triggers[0]!.element);
+
+			await triggers[0]!.trigger('keydown', { key: 'ArrowDown' });
+			await wrapper.find('[role="menu"]').trigger('keydown', { key: 'ArrowLeft' });
+			await nextTick();
+			expect(triggers[1]!.attributes('aria-expanded')).toBe('true');
+		} finally {
+			wrapper.unmount();
+			document.body.style.direction = '';
+		}
+	});
 });

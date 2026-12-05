@@ -43,6 +43,7 @@ import { MENUBAR_MANIFEST } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId } from '@workspace/bamboo-core';
 import { computed, inject, nextTick, onMounted, onUnmounted, useTemplateRef } from 'vue';
 import { menubarContextKey } from '#/components/bo-menubar/keys.js';
+import { getArrowKeys } from '#/composables/internal/direction.js';
 import { getMenuItems, moveMenuFocus } from '#/composables/internal/menu.js';
 
 const props = withDefaults(defineProps<BoMenubarTriggerProps>(), {
@@ -128,7 +129,8 @@ function onContentKeydown(event: KeyboardEvent): void {
 		triggerRef.value?.focus();
 	} else if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
 		event.preventDefault();
-		context?.openNext(event.key === 'ArrowRight' ? 1 : -1);
+		const keys = getArrowKeys(event.currentTarget as Element);
+		context?.openNext(event.key === keys.next ? 1 : -1);
 	} else if (event.key === 'Tab') {
 		// Focus the trigger first, so that the browser moves on from there.
 		triggerRef.value?.focus();

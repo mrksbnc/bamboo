@@ -78,6 +78,7 @@ import { generateComponentId, generateDataTestId } from '@workspace/bamboo-core'
 import { computed, nextTick, onMounted, useTemplateRef } from 'vue';
 import { BoIcon } from '#/components/bo-icon/index.js';
 import { BoLabel } from '#/components/bo-label/index.js';
+import { getArrowKeys } from '#/composables/internal/direction.js';
 
 const props = withDefaults(defineProps<BoInputOtpProps>(), {
 	id: () => generateComponentId('input-otp'),
@@ -200,10 +201,11 @@ function onPaste(event: ClipboardEvent): void {
 }
 
 function onKeydown(index: number, event: KeyboardEvent): void {
-	if (event.key === 'ArrowLeft') {
+	const keys = getArrowKeys(event.currentTarget as Element);
+	if (event.key === keys.previous) {
 		event.preventDefault();
 		focusInput(index - 1);
-	} else if (event.key === 'ArrowRight') {
+	} else if (event.key === keys.next) {
 		event.preventDefault();
 		focusInput(index + 1);
 	} else if (event.key === 'Backspace') {

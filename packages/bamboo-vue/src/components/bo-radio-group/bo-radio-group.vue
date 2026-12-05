@@ -33,6 +33,7 @@ import {
 	radioGroupSetValueKey,
 	radioGroupValueKey,
 } from '#/components/bo-radio-group/keys.js';
+import { getArrowKeys } from '#/composables/internal/direction.js';
 
 const props = withDefaults(defineProps<BoRadioGroupProps>(), {
 	id: () => generateComponentId('radio-group'),
@@ -80,7 +81,7 @@ function onKeydown(event: KeyboardEvent): void {
 	const activeIndex = items.indexOf(document.activeElement as HTMLInputElement);
 	const checkedIndex = items.findIndex((item) => item.checked);
 	const currentIndex = activeIndex >= 0 ? activeIndex : checkedIndex;
-	const direction = event.key === 'ArrowDown' || event.key === 'ArrowRight' ? 1 : -1;
+	const direction = event.key === 'ArrowDown' || event.key === getArrowKeys(group).next ? 1 : -1;
 	const nextIndex = (currentIndex + direction + items.length) % items.length;
 	const next = items[nextIndex];
 

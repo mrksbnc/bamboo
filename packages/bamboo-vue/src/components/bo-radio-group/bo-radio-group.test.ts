@@ -55,4 +55,28 @@ describe('BoRadioGroup', () => {
 
 		expect(wrapper.emitted('update:modelValue')).toEqual([['b']]);
 	});
+
+	it('moves selection to the next item with ArrowLeft in right-to-left text', async () => {
+		document.body.style.direction = 'rtl';
+		const wrapper = mount(BoRadioGroup, {
+			attachTo: document.body,
+			props: { modelValue: 'a', orientation: 'horizontal' },
+			slots: {
+				default: defineComponent({
+					components: { BoRadioGroupItem },
+					template: `
+						<BoRadioGroupItem value="a" label="Option A" />
+						<BoRadioGroupItem value="b" label="Option B" />
+					`,
+				}),
+			},
+		});
+		try {
+			await wrapper.findAll('input[type="radio"]')[0]!.trigger('keydown', { key: 'ArrowLeft' });
+			expect(wrapper.emitted('update:modelValue')).toEqual([['b']]);
+		} finally {
+			wrapper.unmount();
+			document.body.style.direction = '';
+		}
+	});
 });

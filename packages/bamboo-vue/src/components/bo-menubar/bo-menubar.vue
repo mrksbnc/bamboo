@@ -32,6 +32,7 @@ import {
 	menubarContextKey,
 	type MenubarTriggerRegistration,
 } from '#/components/bo-menubar/keys.js';
+import { getArrowKeys } from '#/composables/internal/direction.js';
 import { getMenuItems } from '#/composables/internal/menu.js';
 import { useDismiss } from '#/composables/internal/use-dismiss.js';
 
@@ -136,7 +137,8 @@ function onKeydown(event: KeyboardEvent): void {
 		return;
 	}
 
-	if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) {
+	const keys = getArrowKeys(target);
+	if (![keys.previous, keys.next, 'Home', 'End'].includes(event.key)) {
 		return;
 	}
 	if (!target?.matches('[data-menubar-trigger]')) {
@@ -153,7 +155,7 @@ function onKeydown(event: KeyboardEvent): void {
 			? 0
 			: event.key === 'End'
 				? triggers.length - 1
-				: (current + (event.key === 'ArrowRight' ? 1 : -1) + triggers.length) % triggers.length;
+				: (current + (event.key === keys.next ? 1 : -1) + triggers.length) % triggers.length;
 	const wasOpen = activeId.value !== null;
 	closeAll();
 	triggers[next]?.focus();

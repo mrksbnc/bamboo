@@ -89,4 +89,20 @@ describe('BoInputOtp', () => {
 			wrapper.findAll('input').every((input) => input.attributes('aria-invalid') === 'true'),
 		).toBe(true);
 	});
+
+	it('moves to the next cell with ArrowLeft in right-to-left text', async () => {
+		document.body.style.direction = 'rtl';
+		const wrapper = mount(BoInputOtp, { props: { length: 2 }, attachTo: document.body });
+		try {
+			const inputs = wrapper.findAll('input:not([type="hidden"])');
+			(inputs[0]!.element as HTMLInputElement).focus();
+			await inputs[0]!.trigger('keydown', { key: 'ArrowLeft' });
+			expect(document.activeElement).toBe(inputs[1]!.element);
+			await inputs[1]!.trigger('keydown', { key: 'ArrowRight' });
+			expect(document.activeElement).toBe(inputs[0]!.element);
+		} finally {
+			wrapper.unmount();
+			document.body.style.direction = '';
+		}
+	});
 });

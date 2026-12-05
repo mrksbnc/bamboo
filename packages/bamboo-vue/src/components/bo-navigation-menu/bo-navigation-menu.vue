@@ -20,6 +20,7 @@ import { NAVIGATION_MENU_MANIFEST } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId } from '@workspace/bamboo-core';
 import { provide, ref, useTemplateRef } from 'vue';
 import { navigationMenuContextKey } from '#/components/bo-navigation-menu/keys.js';
+import { getArrowKeys } from '#/composables/internal/direction.js';
 import { useDismiss } from '#/composables/internal/use-dismiss.js';
 
 withDefaults(defineProps<BoNavigationMenuProps>(), {
@@ -50,7 +51,8 @@ function onKeydown(event: KeyboardEvent): void {
 		return;
 	}
 	// The content of a panel keeps its own keys, such as the arrow keys of a text field.
-	if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key) || !target.matches(TRIGGER)) {
+	const keys = getArrowKeys(target);
+	if (![keys.previous, keys.next, 'Home', 'End'].includes(event.key) || !target.matches(TRIGGER)) {
 		return;
 	}
 	const triggers = [
@@ -63,7 +65,7 @@ function onKeydown(event: KeyboardEvent): void {
 			? 0
 			: event.key === 'End'
 				? triggers.length - 1
-				: (current + (event.key === 'ArrowRight' ? 1 : -1) + triggers.length) % triggers.length;
+				: (current + (event.key === keys.next ? 1 : -1) + triggers.length) % triggers.length;
 	triggers[next]?.focus();
 }
 

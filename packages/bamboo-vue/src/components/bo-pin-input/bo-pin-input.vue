@@ -70,6 +70,7 @@ import { PIN_INPUT_MANIFEST } from '@workspace/bamboo-core';
 import { generateComponentId, generateDataTestId } from '@workspace/bamboo-core';
 import { computed, nextTick, onMounted, ref } from 'vue';
 import { BoLabel } from '#/components/bo-label/index.js';
+import { getArrowKeys } from '#/composables/internal/direction.js';
 
 const props = withDefaults(defineProps<BoPinInputProps>(), {
 	id: () => generateComponentId('pin-input'),
@@ -155,10 +156,11 @@ function onPaste(event: ClipboardEvent): void {
 	focusInput(value.length);
 }
 function onKeydown(index: number, event: KeyboardEvent): void {
-	if (event.key === 'ArrowLeft') {
+	const keys = getArrowKeys(event.currentTarget as Element);
+	if (event.key === keys.previous) {
 		event.preventDefault();
 		focusInput(index - 1);
-	} else if (event.key === 'ArrowRight') {
+	} else if (event.key === keys.next) {
 		event.preventDefault();
 		focusInput(index + 1);
 	} else if (event.key === 'Backspace' && !characterAt(index)) {
