@@ -36,31 +36,18 @@ jobs:
       - name: Build bamboo-vue
         run: pnpm --filter @mrksbnc/bamboo-vue... build
 
-      - name: Check dist folder
+      - name: Check package exports
         working-directory: packages/bamboo-vue
         run: |
-          echo "Checking build artifacts..."
-          ls -la dist/
-          test -f dist/index.es.js || (echo "Missing index.es.js" && exit 1)
-          test -f dist/index.umd.cjs || (echo "Missing index.umd.cjs" && exit 1)
-          test -f dist/index.d.ts || (echo "Missing index.d.ts" && exit 1)
-          test -f dist/lib.css || (echo "Missing lib.css" && exit 1)
-          test -f dist/slim.es.js || (echo "Missing slim.es.js" && exit 1)
-          test -f dist/slim.d.ts || (echo "Missing slim.d.ts" && exit 1)
-          test -f dist/icons.es.js || (echo "Missing icons.es.js" && exit 1)
-          test -f dist/components.css || (echo "Missing components.css" && exit 1)
-          test -f dist/theme.css || (echo "Missing theme.css" && exit 1)
-          echo "✓ All required files present"
-
-      - name: Test package.json exports
-        working-directory: packages/bamboo-vue
-        run: |
-          echo "Verifying package.json configuration..."
           node -e "
+            const fs = require('node:fs');
             const pkg = require('./package.json');
-            if (!pkg.exports) throw new Error('Missing exports field');
-            if (!pkg.exports['.']) throw new Error('Missing main export');
-            if (!pkg.exports['./lib.css']) throw new Error('Missing CSS export');
-            if (!pkg.exports['./theme.css']) throw new Error('Missing theme export');
-            console.log('✓ Package exports configured correctly');
+            const entries = ['.', './slim', './icons', './lib.css', './components.css', './theme.css'];
+            const missingEntries = entries.filter((entry) => !pkg.exports?.[entry]);
+            if (missingEntries.length) throw new Error('Missing exports: ' + missingEntries.join(', '));
+            const targets = (value) => typeof value === 'string' ? [value] : Object.values(value).flatMap(targets);
+            const files = [...new Set([pkg.types, ...targets(pkg.exports)])];
+            const missingFiles = files.filter((file) => !fs.existsSync(file));
+            if (missingFiles.length) throw new Error('Missing build output: ' + missingFiles.join(', '));
+            console.log('Every export resolves to a file:\\n' + files.join('\\n'));
           "
