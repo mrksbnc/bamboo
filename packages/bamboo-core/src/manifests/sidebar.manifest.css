@@ -267,7 +267,7 @@
 	}
 
 	.bo-sidebar__inset {
-		@apply px-6;
+		@apply min-w-0 flex-1 px-6;
 	}
 }
 

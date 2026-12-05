@@ -23,6 +23,7 @@
 import { TOOLTIP_MANIFEST } from '@workspace/bamboo-core';
 import { computed, inject, onUnmounted, ref, useTemplateRef, watch } from 'vue';
 import { sidebarPanelKey } from '#/components/bo-sidebar/keys.js';
+import { isRtl } from '#/composables/internal/direction.js';
 import { useDismiss } from '#/composables/internal/use-dismiss.js';
 import { useFloating } from '#/composables/internal/use-floating.js';
 
@@ -35,10 +36,10 @@ const props = defineProps<{ target: HTMLElement | null; text?: string }>();
 const panel = inject(sidebarPanelKey, undefined);
 const contentRef = useTemplateRef<HTMLElement>('contentRef');
 const isActive = ref(false);
-const isRtl = ref(false);
+const rightToLeft = ref(false);
 const isVisible = computed(() => isActive.value && !!panel?.iconOnly.value && !!props.text);
 const placement = computed(() =>
-	(panel?.side.value === 'right') === isRtl.value ? 'right' : 'left',
+	(panel?.side.value === 'right') === rightToLeft.value ? 'right' : 'left',
 );
 
 const { floatingStyle } = useFloating({
@@ -54,7 +55,7 @@ function show(event: Event): void {
 	if (event.type === 'focus' && !props.target?.matches(':focus-visible')) {
 		return;
 	}
-	isRtl.value = !!props.target && getComputedStyle(props.target).direction === 'rtl';
+	rightToLeft.value = isRtl(props.target);
 	isActive.value = true;
 }
 
