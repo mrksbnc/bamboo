@@ -1,74 +1,52 @@
 <script setup lang="ts">
 import { BoButton, BoCard, BoInput, BoSwitch } from '@mrksbnc/bamboo-vue';
-import { withBase } from 'vitepress';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
+import { useLocale } from '#/theme/messages/index.js';
+
+const { messages, localePath } = useLocale();
+const text = computed(() => messages.value.landing);
 
 const email = ref('');
 const weeklyDigest = ref(true);
-
-const sections = [
-	{
-		title: 'Components',
-		description:
-			'Forms, overlays, navigation, feedback, and data display. Each page has live examples, code, and an API reference.',
-		link: '/en/components/index',
-		linkText: 'Browse the components',
-	},
-	{
-		title: 'Theming',
-		description:
-			'Semantic tokens for color and radius, with a light and a dark value for every color.',
-		link: '/en/guide/color-and-theming',
-		linkText: 'Read the theming guide',
-	},
-	{
-		title: 'Accessibility',
-		description:
-			'What the components handle for you, and what your application still has to provide.',
-		link: '/en/guide/accessibility',
-		linkText: 'Read the accessibility guide',
-	},
-];
 </script>
 
 <template>
 	<main class="landing">
 		<section class="landing-hero">
-			<p class="landing-eyebrow">Vue 3 component library</p>
+			<p class="landing-eyebrow">{{ text.eyebrow }}</p>
 
 			<h1 class="landing-title">
-				<span>Build interfaces.</span>
-				<span>Keep control.</span>
+				<span>{{ text.title[0] }}</span>
+				<span>{{ text.title[1] }}</span>
 			</h1>
 
-			<p class="landing-lead">
-				Typed, manifest-driven components for Vue. Every color and radius comes from a token, so you
-				can change the look without rewriting component styles.
-			</p>
+			<p class="landing-lead">{{ text.lead }}</p>
 
 			<div class="landing-actions">
 				<a
 					class="landing-button landing-button-primary"
-					:href="withBase('/en/guide/getting-started')"
+					:href="localePath('guide/getting-started')"
 				>
-					Get started
+					{{ text.getStarted }}
 				</a>
-				<a class="landing-button" href="https://github.com/mrksbnc/bamboo">View on GitHub</a>
+				<a class="landing-button" href="https://github.com/mrksbnc/bamboo">{{
+					text.viewOnGitHub
+				}}</a>
 			</div>
 
 			<div class="landing-install vp-doc">
 				<slot name="install" />
-				<p class="landing-install-note">
-					Bamboo is published to GitHub Packages. Before you install,
-					<a :href="withBase('/en/guide/getting-started')">set up the registry</a>.
+				<p v-if="text.installNote" class="landing-install-note">
+					{{ text.installNote.text }}
+					<a :href="localePath('guide/getting-started')">{{ text.installNote.linkText }}</a>.
 				</p>
 			</div>
 		</section>
 
 		<section class="landing-section" aria-labelledby="landing-example-title">
 			<div class="landing-section-heading">
-				<h2 id="landing-example-title">Compose components in your template</h2>
-				<p>The preview is the code next to it, rendered with the published styles.</p>
+				<h2 id="landing-example-title">{{ text.exampleTitle }}</h2>
+				<p>{{ text.exampleDescription }}</p>
 			</div>
 
 			<div class="landing-example">
@@ -102,11 +80,8 @@ const sections = [
 		<section class="landing-section" aria-labelledby="landing-theming-title">
 			<div class="landing-theming">
 				<div class="landing-section-heading">
-					<h2 id="landing-theming-title">Change the theme with CSS variables</h2>
-					<p>
-						Override a token once and every component that uses it follows. You don't need a
-						configuration file or a build step.
-					</p>
+					<h2 id="landing-theming-title">{{ text.themingTitle }}</h2>
+					<p>{{ text.themingDescription }}</p>
 				</div>
 				<div class="landing-code vp-doc">
 					<slot name="theming" />
@@ -114,14 +89,18 @@ const sections = [
 			</div>
 		</section>
 
-		<section class="landing-index" aria-label="Documentation sections">
-			<article v-for="(section, index) in sections" :key="section.link" class="landing-index-item">
+		<section class="landing-index" :aria-label="text.sectionsLabel">
+			<article
+				v-for="(section, index) in text.sections"
+				:key="section.link"
+				class="landing-index-item"
+			>
 				<p class="landing-index-number" aria-hidden="true">
 					{{ String(index + 1).padStart(2, '0') }}
 				</p>
 				<h2>{{ section.title }}</h2>
 				<p class="landing-index-description">{{ section.description }}</p>
-				<a :href="withBase(section.link)">
+				<a :href="localePath(section.link)">
 					{{ section.linkText }}
 					<span aria-hidden="true">→</span>
 				</a>
@@ -129,7 +108,7 @@ const sections = [
 		</section>
 
 		<footer class="landing-footer">
-			<p>Released under the MIT License.</p>
+			<p>{{ text.license }}</p>
 			<a href="https://github.com/mrksbnc/bamboo">GitHub</a>
 		</footer>
 	</main>

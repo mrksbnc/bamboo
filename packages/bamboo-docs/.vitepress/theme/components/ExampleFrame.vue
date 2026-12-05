@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref, useId, useTemplateRef } from 'vue';
+import { useLocale } from '#/theme/messages/index.js';
 
 const props = withDefaults(
 	defineProps<{
@@ -12,6 +13,9 @@ const props = withDefaults(
 		lang: 'vue',
 	},
 );
+
+const { messages } = useLocale();
+const labels = computed(() => messages.value.example);
 
 // Shorter examples fit in the folded height, so they're always shown in full.
 const FOLDED_LINES = 5;
@@ -126,10 +130,10 @@ onBeforeUnmount(() => {
 				<button
 					type="button"
 					class="example-frame-copy-button"
-					:aria-label="isCopied ? 'Code copied' : 'Copy code'"
+					:aria-label="isCopied ? labels.copiedLabel : labels.copyLabel"
 					@click="copyCode"
 				>
-					{{ isCopied ? 'Copied' : 'Copy' }}
+					{{ isCopied ? labels.copied : labels.copy }}
 				</button>
 				<button
 					v-if="isFoldable"
@@ -140,7 +144,7 @@ onBeforeUnmount(() => {
 					aria-expanded="true"
 					@click="setExpanded(false)"
 				>
-					Hide code
+					{{ labels.hideCode }}
 				</button>
 			</div>
 			<div
@@ -148,7 +152,7 @@ onBeforeUnmount(() => {
 				:data-lang="lang"
 				class="example-frame-code-highlight"
 				role="region"
-				aria-label="Example code"
+				:aria-label="labels.codeLabel"
 				:tabindex="isCodeVisible ? 0 : -1"
 				v-html="highlightedCode"
 			></div>
@@ -161,7 +165,7 @@ onBeforeUnmount(() => {
 					aria-expanded="false"
 					@click="setExpanded(true)"
 				>
-					View code
+					{{ labels.viewCode }}
 				</button>
 			</div>
 		</div>
