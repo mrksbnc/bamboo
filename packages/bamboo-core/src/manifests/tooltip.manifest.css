@@ -8,55 +8,36 @@
 		@apply animate-in fade-in-0 zoom-in-95;
 	}
 
+	/*
+	 * The arrow sits 2 pixels inside the edge of the tooltip. The floating position sets
+	 * `--bo-floating-arrow-x` and `--bo-floating-arrow-y` to the middle of the trigger, so the arrow
+	 * points at the trigger.
+	 */
 	.bo-tooltip__arrow {
 		@apply absolute size-2.5 rotate-45 rounded-[2px] bg-bo-foreground;
 	}
 
-	.bo-tooltip__arrow--top {
-		@apply top-full left-1/2 -translate-x-1/2 -translate-y-1/2;
-	}
-
-	.bo-tooltip__arrow--top-start {
-		@apply start-4 top-full -translate-y-1/2;
-	}
-
+	.bo-tooltip__arrow--top,
+	.bo-tooltip__arrow--top-start,
 	.bo-tooltip__arrow--top-end {
-		@apply end-4 top-full -translate-y-1/2;
+		@apply top-full left-(--bo-floating-arrow-x,50%) -translate-x-1/2 -translate-y-[calc(50%+2px)];
 	}
 
-	.bo-tooltip__arrow--bottom {
-		@apply bottom-full left-1/2 -translate-x-1/2 translate-y-1/2;
-	}
-
-	.bo-tooltip__arrow--bottom-start {
-		@apply start-4 bottom-full translate-y-1/2;
-	}
-
+	.bo-tooltip__arrow--bottom,
+	.bo-tooltip__arrow--bottom-start,
 	.bo-tooltip__arrow--bottom-end {
-		@apply end-4 bottom-full translate-y-1/2;
+		@apply bottom-full left-(--bo-floating-arrow-x,50%) -translate-x-1/2 translate-y-[calc(50%+2px)];
 	}
 
-	.bo-tooltip__arrow--left {
-		@apply left-full top-1/2 -translate-y-1/2 -translate-x-1/2;
-	}
-
-	.bo-tooltip__arrow--left-start {
-		@apply left-full top-4 -translate-x-1/2;
-	}
-
+	.bo-tooltip__arrow--left,
+	.bo-tooltip__arrow--left-start,
 	.bo-tooltip__arrow--left-end {
-		@apply left-full bottom-4 -translate-x-1/2;
+		@apply top-(--bo-floating-arrow-y,50%) left-full -translate-x-[calc(50%+2px)] -translate-y-1/2;
 	}
 
-	.bo-tooltip__arrow--right {
-		@apply right-full top-1/2 -translate-y-1/2 translate-x-1/2;
-	}
-
-	.bo-tooltip__arrow--right-start {
-		@apply right-full top-4 translate-x-1/2;
-	}
-
+	.bo-tooltip__arrow--right,
+	.bo-tooltip__arrow--right-start,
 	.bo-tooltip__arrow--right-end {
-		@apply right-full bottom-4 translate-x-1/2;
+		@apply top-(--bo-floating-arrow-y,50%) right-full translate-x-[calc(50%+2px)] -translate-y-1/2;
 	}
 }
