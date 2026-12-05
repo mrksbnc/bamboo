@@ -22,8 +22,12 @@
 	},
 	"devDependencies": {
 		"@mrksbnc/bamboo-vue": "workspace:*",
+		"@tailwindcss/vite": "catalog:",
+		"@types/node": "catalog:",
 		"@workspace/bamboo-core": "workspace:*",
 		"@workspace/config": "workspace:*",
+		"tailwindcss": "catalog:",
+		"vite": "catalog:",
 		"vitepress": "2.0.0-alpha.21",
 		"vitepress-plugin-group-icons": "^1.8.2",
 		"vue": "catalog:"

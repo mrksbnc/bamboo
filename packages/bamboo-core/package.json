@@ -48,12 +48,16 @@
 		"type-check": "tsc --noEmit",
 		"purge": "rm -rf dist .turbo coverage"
 	},
-	"dependencies": {
-		"clsx": "^2.1.1",
-		"tailwind-merge": "^3.7.3"
-	},
 	"devDependencies": {
+		"@types/node": "catalog:",
+		"@vitest/coverage-v8": "catalog:",
 		"@workspace/config": "workspace:*",
+		"jsdom": "catalog:",
+		"tailwindcss": "catalog:",
+		"typescript": "catalog:",
+		"vite": "catalog:",
+		"vite-plugin-dts": "catalog:",
+		"vitest": "catalog:",
 		"vue": "catalog:"
 	},
 	"peerDependencies": {

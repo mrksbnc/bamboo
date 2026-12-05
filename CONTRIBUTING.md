@@ -26,14 +26,17 @@ system package manager; Corepack isn't bundled with Node.js 25 and later.
 
 ## Dependencies
 
-Declare a dependency where it's used:
+Each package declares every package it imports or runs, so it builds and tests
+without anything from another package or the root:
 
-- A tool that one package uses goes in the `devDependencies` of that package.
-- A tool that several packages use, such as Vite, Vitest, TypeScript, and
-  Tailwind CSS, goes in the root `package.json`, once.
-- A package that source files in several packages import, such as Vue, goes in
-  the `catalog` of `pnpm-workspace.yaml`. Each package that imports it refers
-  to it as `catalog:`.
+- A package that a package imports, or a tool whose command it runs, goes in
+  the `devDependencies` of that package. Vite, Vitest, TypeScript, and
+  Tailwind CSS are listed by each package that uses them.
+- When more than one package lists the same package, its version goes in the
+  `catalog` of `pnpm-workspace.yaml`, and each package refers to it as
+  `catalog:`. The packages then share one version.
+- The root `package.json` lists only the tools that run on the whole
+  repository: oxfmt, oxlint, cspell, Husky, Turborepo, and semantic-release.
 - `@mrksbnc/bamboo-vue` has no `dependencies`. Vue is its only peer
   dependency; everything else is bundled.
 
