@@ -58,7 +58,7 @@ const stateExample = `<bo-file-input label="Disabled input" disabled />
 />`;
 </script>
 
-# File input
+# File Input
 
 Use `bo-file-input` for compact file selection. It renders a native `<input type="file">` behind a dashed drop target, lists the selected files, checks accepted types and limits, and lets users remove files. For a larger drag-and-drop area, use [`Dropzone`](./dropzone).
 

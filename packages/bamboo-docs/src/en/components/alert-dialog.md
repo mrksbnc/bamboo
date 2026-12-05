@@ -1,5 +1,5 @@
 ---
-title: Alert dialog
+title: Alert Dialog
 description: Interrupt the user with an important decision that needs a response.
 category: overlay
 tags: [alert-dialog, dialog, confirmation, overlay]
@@ -19,7 +19,7 @@ const example = `<div class="flex items-center gap-3">
     title="Are you absolutely sure?"
     description="This action cannot be undone. This will permanently delete your account."
     @confirm="result = 'Confirmed'"
-    @cancel="result = 'Cancelled'"
+    @cancel="result = 'Canceled'"
   />
   <span>{{ result }}</span>
 </div>`;
@@ -52,7 +52,7 @@ const destructiveExample = `<bo-button variant="destructive" @click="destructive
 />`;
 </script>
 
-# Alert dialog
+# Alert Dialog
 
 `bo-alert-dialog` asks the user to confirm or cancel an important action, such as deleting data. Unlike [`bo-dialog`](./dialog), it doesn't close when the user clicks the backdrop, and by default it doesn't close on Escape, so the user must choose an action. While it's open, it locks the page scroll and keeps keyboard focus inside the panel. When it closes, focus returns to the element that opened it.
 
@@ -68,7 +68,7 @@ Control the alert dialog with `v-model:open`. The footer always shows a confirm 
       title="Are you absolutely sure?"
       description="This action cannot be undone. This will permanently delete your account."
       @confirm="result = 'Confirmed'"
-      @cancel="result = 'Cancelled'"
+      @cancel="result = 'Canceled'"
     />
     <span>{{ result }}</span>
   </div>
@@ -76,7 +76,7 @@ Control the alert dialog with `v-model:open`. The footer always shows a confirm 
 
 ## Destructive actions
 
-If the action destroys data, set `variant="destructive"`. The title and the confirm button use the destructive colour.
+If the action destroys data, set `variant="destructive"`. The title and the confirm button use the destructive color.
 
 <ExampleFrame :code="destructiveExample">
   <bo-button variant="destructive" @click="destructiveOpen = true">Delete project</bo-button>
@@ -91,7 +91,7 @@ If the action destroys data, set `variant="destructive"`. The title and the conf
 
 ## Small size
 
-For a short question, set `size="sm"`. The panel is narrower, the text is centred, and both buttons have the same width.
+For a short question, set `size="sm"`. The panel is narrower, the text is centered, and both buttons have the same width.
 
 <ExampleFrame :code="smallExample">
   <bo-button kind="outline" @click="smallOpen = true">Connect accessory</bo-button>
@@ -141,7 +141,7 @@ Use the `media` slot for an icon or an image. It appears beside the text, and ab
 | `cancelText`      | `string`                             | `Cancel`      | The label of the cancel button.                                                            |
 | `showCancel`      | `boolean`                            | `true`        | If `true`, the footer shows a cancel button.                                               |
 | `variant`         | `default \| destructive`             | `default`     | The visual emphasis of the title and the confirm button.                                   |
-| `size`            | `default \| sm`                      | `default`     | The size of the panel. `sm` is narrower and centres the text.                              |
+| `size`            | `default \| sm`                      | `default`     | The size of the panel. `sm` is narrower and centers the text.                              |
 | `closeOnEscape`   | `boolean`                            | `false`       | If `true`, pressing Escape cancels the alert dialog.                                       |
 | `showClose`       | `boolean`                            | `false`       | If `true`, the alert dialog shows a close button that cancels it.                          |
 | `closeAriaLabel`  | `string`                             | `Close`       | The accessible name of the close button.                                                   |

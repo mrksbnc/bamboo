@@ -142,7 +142,7 @@ Use `bo-dropdown` for a compact set of related commands that does not need persi
   </div>
 </ExampleFrame>
 
-## Icons Before Items
+## Icons before items
 
 There is no separate icon prop on `BoDropdownItem`. Put `bo-icon` and the item label in its default slot to render an icon before the content.
 
@@ -162,7 +162,7 @@ There is no separate icon prop on `BoDropdownItem`. Put `bo-icon` and the item l
   </div>
 </ExampleFrame>
 
-## Disabled and Destructive Items
+## Disabled and destructive items
 
 Set `disabled` when an action is temporarily unavailable. Disabled items are skipped by keyboard navigation. Set `destructive` on actions that remove data or otherwise have serious consequences.
 
@@ -175,7 +175,7 @@ Set `disabled` when an action is temporarily unavailable. Disabled items are ski
   </bo-dropdown>
 </ExampleFrame>
 
-## Groups and Separators
+## Groups and separators
 
 Use `bo-dropdown-label` for a non-interactive group label and `bo-dropdown-separator` between groups. Both are content primitives and do not emit events.
 
@@ -228,7 +228,7 @@ Use `bo-dropdown-checkbox-item` for a setting that is on or off, and `bo-dropdow
   </div>
 </ExampleFrame>
 
-## Variable Content
+## Variable content
 
 The default slot is ordinary Vue content, so items can be added, removed, or disabled reactively. Keep the menu usable when its content changes and avoid changing the meaning of an item while it has focus.
 
@@ -246,7 +246,7 @@ The default slot is ordinary Vue content, so items can be added, removed, or dis
   </div>
 </ExampleFrame>
 
-## Controlled Visibility
+## Controlled visibility
 
 Use `v-model:open` when another control needs to control menu visibility. The root still closes the menu after an item is selected, on outside pointer interaction, or from Escape.
 
@@ -299,7 +299,7 @@ The trigger and menu support keyboard navigation:
 
 ## API reference
 
-### `BoDropdown` Props
+### `BoDropdown` props
 
 | Prop         | Type      | Default       | Description                              |
 | ------------ | --------- | ------------- | ---------------------------------------- |
@@ -308,7 +308,7 @@ The trigger and menu support keyboard navigation:
 | `disabled`   | `boolean` | `false`       | Disables the root trigger.               |
 | `open`       | `boolean` | `false`       | Visibility state used by `v-model:open`. |
 
-### `BoDropdown` Events and Slots
+### `BoDropdown` events and slots
 
 | Name          | Type      | Description                                                     |
 | ------------- | --------- | --------------------------------------------------------------- |
@@ -316,7 +316,7 @@ The trigger and menu support keyboard navigation:
 | `trigger`     | slot      | Content of the trigger button that the root renders.            |
 | `default`     | slot      | Menu items, or a `BoDropdownTrigger` and a `BoDropdownContent`. |
 
-### `BoDropdownItem` Props and Events
+### `BoDropdownItem` props and events
 
 | Name          | Type                  | Default | Description                             |
 | ------------- | --------------------- | ------- | --------------------------------------- |
@@ -327,7 +327,7 @@ The trigger and menu support keyboard navigation:
 | `select`      | `(event: MouseEvent)` | -       | Emitted when the item is activated.     |
 | `default`     | slot                  | -       | Item content, including optional icons. |
 
-### `BoDropdownCheckboxItem` and `BoDropdownRadioItem` Props
+### `BoDropdownCheckboxItem` and `BoDropdownRadioItem` props
 
 Both accept the props of `BoDropdownItem` except `inset`, because they always reserve space for the indicator.
 
@@ -338,7 +338,7 @@ Both accept the props of `BoDropdownItem` except `inset`, because they always re
 | `BoDropdownRadioGroup`   | `ariaLabel` | `string`           | -       | The name of the group.                        |
 | `BoDropdownRadioItem`    | `value`     | `string \| number` | -       | Required. The value that the item stands for. |
 
-### `BoDropdownSub` Props and Slots
+### `BoDropdownSub` props and slots
 
 | Name         | Type      | Default       | Description                                     |
 | ------------ | --------- | ------------- | ----------------------------------------------- |
@@ -351,7 +351,7 @@ Both accept the props of `BoDropdownItem` except `inset`, because they always re
 | `trigger`    | slot      | -             | The content of the item that opens the submenu. |
 | `default`    | slot      | -             | The items of the submenu.                       |
 
-### Content Primitives
+### Content primitives
 
 | Component             | Props | Description                                             |
 | --------------------- | ----- | ------------------------------------------------------- |

@@ -24,13 +24,13 @@ const labeledExample = `<div class="flex items-center gap-4">
 
 `bo-separator` marks a boundary between content. It is decorative by default, so it is hidden from assistive technology unless you set `:decorative="false"`.
 
-## Horizontal Separator
+## Horizontal separator
 
 <ExampleFrame :code="basicExample">
   <div class="grid gap-3"><span>Section one</span><bo-separator /><span>Section two</span></div>
 </ExampleFrame>
 
-## Orientation and Label
+## Orientation and label
 
 `orientation` accepts `horizontal` and `vertical`. A `label` places visible text at the center of the separator.
 

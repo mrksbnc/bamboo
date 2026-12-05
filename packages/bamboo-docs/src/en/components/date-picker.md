@@ -45,7 +45,7 @@ const rangeCalendarExample = `<bo-range-calendar
 />`;
 </script>
 
-# Date picker
+# Date Picker
 
 Use `bo-date-picker` for one date and `bo-date-range-picker` for a date range in a compact field. Use `bo-range-calendar` when the range calendar should stay visible. Each component works with `Date` values, not formatted strings.
 

@@ -101,6 +101,8 @@ const itemExample = `<div class="flex flex-wrap items-center gap-3">
 </div>`;
 </script>
 
+# Button Group
+
 Use `bo-button-group` to join related buttons into one control, like a toolbar or a split button, or to build a compact selection control from `bo-button-group-item` children.
 
 ## Basic usage

@@ -96,7 +96,7 @@ const submenuExample = `<bo-context-menu>
   </div>
 </ExampleFrame>
 
-## Checkboxes and Radio Items
+## Checkboxes and radio items
 
 Items close the menu after selection. Checkbox items use `v-model:checked`; radio items must be inside `bo-context-menu-radio-group` and use `v-model:value` on that group.
 
@@ -166,4 +166,4 @@ Set `shortcut` to show the keyboard shortcut of an item. The menu only shows the
 | `BoContextMenuLabel`        | component                    | -         | Non-interactive label; supports `inset`.                                                           |
 | `BoContextMenuSeparator`    | component                    | -         | Menu separator.                                                                                    |
 
-The menu supports Arrow Up/Down, Home, End, and Escape. Its default role is `menu`.
+The `role` prop of `BoContextMenuContent` sets the role of the menu, which is `menu` by default.

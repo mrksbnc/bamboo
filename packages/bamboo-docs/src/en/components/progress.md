@@ -69,7 +69,7 @@ Use `sm`, `default`, or `lg` to choose the track height.
   </div>
 </ExampleFrame>
 
-## Max and Clamping
+## Max and clamping
 
 The percentage is calculated as `value / max * 100` and rounded to the nearest integer. Values below zero and above `max` are visually clamped to `0%` and `100%`; the ARIA value still receives the original `value` and `max` values.
 

@@ -126,7 +126,7 @@ In your own layouts, prefer logical utilities such as `ms-*`, `pe-*`, `start-*`,
 - Does the layout remain usable at `320px` wide?
 - Can text grow by 200% without clipping controls or hiding actions?
 - Do labels, errors, and helper text wrap without changing the meaning of adjacent fields?
-- Are scroll regions labelled and keyboard reachable?
+- Are scroll regions labeled and keyboard reachable?
 - Are fixed overlays inside the safe viewport edges?
 - Are interactive targets large enough without relying on a tiny icon?
 - Does the layout still read correctly with `dir="rtl"` on the root element?

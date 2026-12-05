@@ -96,7 +96,7 @@ const variantExample = `<div class="grid justify-items-start gap-3">
       <bo-button
         size="sm"
         variant="secondary"
-        @click="variantOpen = false; variantResult = 'Deletion cancelled'"
+        @click="variantOpen = false; variantResult = 'Deletion canceled'"
       >
         Cancel
       </bo-button>
@@ -134,7 +134,7 @@ Control the dialog with `v-model:open`. The `title` and `description` props rend
 
 ## Variants and confirmation
 
-The `default` variant is a neutral surface. The `info`, `warning` and `destructive` variants tint the border and add an icon before the title; `destructive` also colours the title. Variants don't add or trigger actions, so put the decision buttons in the `footer` slot. If the user must confirm or cancel a consequential action, set `role="alertdialog"`, or use [`bo-alert-dialog`](./alert-dialog).
+The `default` variant is a neutral surface. The `info`, `warning` and `destructive` variants tint the border and add an icon before the title; `destructive` also colors the title. Variants don't add or trigger actions, so put the decision buttons in the `footer` slot. If the user must confirm or cancel a consequential action, set `role="alertdialog"`, or use [`bo-alert-dialog`](./alert-dialog).
 
 <ExampleFrame :code="variantExample">
   <div class="grid justify-items-start gap-3">
@@ -158,7 +158,7 @@ The `default` variant is a neutral surface. The `info`, `warning` and `destructi
     >
       <p>The project and its data will be permanently removed.</p>
       <template #footer>
-        <bo-button size="sm" variant="secondary" @click="variantOpen = false; variantResult = 'Deletion cancelled'">Cancel</bo-button>
+        <bo-button size="sm" variant="secondary" @click="variantOpen = false; variantResult = 'Deletion canceled'">Cancel</bo-button>
         <bo-button size="sm" variant="destructive" @click="variantOpen = false; variantResult = 'Project deletion confirmed'">Delete project</bo-button>
       </template>
     </bo-dialog>
@@ -230,7 +230,7 @@ The close button, a click on the backdrop and the Escape key close the dialog by
 ## Usage guidance
 
 - Use a dialog for focused work that isn't a confirmation step. For confirmations, use [`bo-alert-dialog`](./alert-dialog).
-- Keep the primary action in the footer and make cancelling easy to find.
+- Keep the primary action in the footer and make canceling easy to find.
 - Don't turn off both backdrop and Escape dismissal unless the flow requires an explicit decision.
 - Keep the title short.
 

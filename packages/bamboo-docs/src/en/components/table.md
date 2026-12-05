@@ -325,7 +325,7 @@ The table fills its container. If the columns are wider than the container, the 
 | `label`     | `string`               | Required      | The button text, or the accessible name of an icon button.   |
 | `ariaLabel` | `string`               | -             | The accessible name, if it must differ from `label`.         |
 | `icon`      | `Icon`                 | -             | The icon. If you set it, the button shows only the icon.     |
-| `variant`   | `BoButtonVariant`      | `'secondary'` | The colour variant of the button.                            |
+| `variant`   | `BoButtonVariant`      | `'secondary'` | The color variant of the button.                             |
 | `kind`      | `BoButtonKind`         | `'ghost'`     | The kind of the button.                                      |
 | `disabled`  | `boolean`              | `false`       | If `true`, the button is disabled.                           |
 | `onClick`   | `(row, index) => void` | -             | The function that runs with the row and its index in `rows`. |

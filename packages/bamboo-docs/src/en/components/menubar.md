@@ -133,7 +133,7 @@ Put top-level menus inside `bo-menubar-trigger`. Each trigger owns its menu item
   <span class="text-sm text-bo-muted-foreground">{{ selected }}</span>
 </ExampleFrame>
 
-## Floating Placement
+## Floating placement
 
 The default `placement="top"` style fixes the bar four spacing units from the top of the viewport. Set `placement="bottom"` to float it above the bottom edge instead. The menu content follows the selected edge.
 
@@ -168,7 +168,7 @@ Use `start`, `main`, and `end` to divide the bar into brand, menu, and trailing-
   </div>
 </ExampleFrame>
 
-## Submenus, Labels, and Separators
+## Submenus, labels, and separators
 
 Use `bo-menubar-label` and `bo-menubar-separator` to organize a menu. `bo-menubar-sub-trigger` opens a nested menu; its default slot contains the nested items and its `trigger` slot controls the visible label.
 
@@ -190,7 +190,7 @@ Use `bo-menubar-label` and `bo-menubar-separator` to organize a menu. `bo-menuba
   </div>
 </ExampleFrame>
 
-## Item States and Presentation
+## Item states and presentation
 
 Items support icons, shortcuts, inset alignment, disabled state, and a default or destructive variant.
 
@@ -210,7 +210,7 @@ Items support icons, shortcuts, inset alignment, disabled state, and a default o
   </div>
 </ExampleFrame>
 
-## Responsive Behavior
+## Responsive behavior
 
 The floating bar is constrained to the viewport. Its `main` region scrolls horizontally when its triggers do not fit; start and end regions remain compact. Add your own class to set a wider bounded bar when required.
 
@@ -262,7 +262,7 @@ The floating bar is constrained to the viewport. Its `main` region scrolls horiz
 
 ## API reference
 
-### `BoMenubar` Props
+### `BoMenubar` props
 
 | Prop         | Type                 | Default       | Description                       |
 | ------------ | -------------------- | ------------- | --------------------------------- |
@@ -271,7 +271,7 @@ The floating bar is constrained to the viewport. Its `main` region scrolls horiz
 | `ariaLabel`  | `string`             | `Menu bar`    | Accessible name for the menubar.  |
 | `placement`  | `BoMenubarPlacement` | `top`         | Floating edge: `top` or `bottom`. |
 
-### `BoMenubar` Slots
+### `BoMenubar` slots
 
 | Name      | Description                              |
 | --------- | ---------------------------------------- |
@@ -282,7 +282,7 @@ The floating bar is constrained to the viewport. Its `main` region scrolls horiz
 | `end`     | Content at the end of the bar.           |
 | `right`   | Alias used when `end` is not provided.   |
 
-### `BoMenubarTrigger` Props and Model
+### `BoMenubarTrigger` props and model
 
 | Name         | Type      | Default       | Description                                     |
 | ------------ | --------- | ------------- | ----------------------------------------------- |
@@ -301,7 +301,7 @@ The floating bar is constrained to the viewport. Its `main` region scrolls horiz
 | `trigger` | Visible top-level trigger content. |
 | `default` | Menu items and menu primitives.    |
 
-### `BoMenubarItem` Props and Events
+### `BoMenubarItem` props and events
 
 | Prop         | Type                         | Default       | Description                                    |
 | ------------ | ---------------------------- | ------------- | ---------------------------------------------- |
@@ -318,7 +318,7 @@ The floating bar is constrained to the viewport. Its `main` region scrolls horiz
 | -------- | ------------------------------- | -------------------------------- |
 | `select` | `string \| number \| undefined` | Emitted when the item is chosen. |
 
-### Other Components
+### Other components
 
 | Component             | Props / model                       | Slots                | Description                         |
 | --------------------- | ----------------------------------- | -------------------- | ----------------------------------- |

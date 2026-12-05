@@ -1,5 +1,5 @@
 ---
-title: Navigation menu
+title: Navigation Menu
 description: Group site links, and show related links in a panel.
 category: navigation
 tags:
@@ -28,7 +28,7 @@ const panelExample = `<bo-navigation-menu aria-label="Products">
 </bo-navigation-menu>`;
 </script>
 
-# Navigation menu
+# Navigation Menu
 
 Use `bo-navigation-menu` for the main links of a site or a section. Add a trigger when a group of related links needs its own panel. For a menu of actions, use [Dropdown](./dropdown) or [Menubar](./menubar).
 

@@ -1,6 +1,6 @@
 ---
 title: Components
-description: The available components in bamboo
+description: The available components in Bamboo.
 category: components
 order: 2
 tags:
