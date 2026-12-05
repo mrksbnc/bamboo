@@ -11,8 +11,10 @@ interface ContrastCase {
 	readonly name: string;
 	readonly foreground: string;
 	readonly background: string;
-	/** The opacity of the background token over `--bo-background`, such as 0.6 for `bg-bo-destructive/60`. */
+	/** The opacity of the background token over the backdrop, such as 0.6 for `bg-bo-destructive/60`. */
 	readonly backgroundAlpha?: number;
+	/** The surface under a translucent background. Defaults to `background`, the page. */
+	readonly backdrop?: string;
 	readonly minimum: number;
 }
 
@@ -100,12 +102,6 @@ const sharedCases: ContrastCase[] = [
 		minimum: TEXT,
 	},
 	{
-		name: 'primary fill text',
-		foreground: 'primary-foreground',
-		background: 'primary',
-		minimum: TEXT,
-	},
-	{
 		name: 'secondary fill text',
 		foreground: 'secondary-foreground',
 		background: 'secondary',
@@ -115,12 +111,6 @@ const sharedCases: ContrastCase[] = [
 		name: 'accent fill text',
 		foreground: 'accent-foreground',
 		background: 'accent',
-		minimum: TEXT,
-	},
-	{
-		name: 'success fill text',
-		foreground: 'success-foreground',
-		background: 'success',
 		minimum: TEXT,
 	},
 	{
@@ -156,26 +146,36 @@ const sharedCases: ContrastCase[] = [
 	},
 ];
 
+/** The filled colors with a white label, and the opacity their fills use in dark mode. */
+const fills = [
+	{ name: 'primary', darkAlpha: 0.8 },
+	{ name: 'success', darkAlpha: 0.6 },
+	{ name: 'destructive', darkAlpha: 0.6 },
+] as const;
+
 const casesByMode: Record<Mode, ContrastCase[]> = {
 	light: [
 		...sharedCases,
-		{
-			name: 'destructive fill text',
-			foreground: 'destructive-foreground',
-			background: 'destructive',
+		...fills.map(({ name }) => ({
+			name: `${name} fill text`,
+			foreground: `${name}-foreground`,
+			background: name,
 			minimum: TEXT,
-		},
+		})),
 	],
 	dark: [
 		...sharedCases,
-		// Destructive fills use `dark:bg-bo-destructive/60` in dark mode.
-		{
-			name: 'destructive fill text',
-			foreground: 'destructive-foreground',
-			background: 'destructive',
-			backgroundAlpha: 0.6,
-			minimum: TEXT,
-		},
+		// Dark mode draws the fills translucent, such as `dark:bg-bo-primary/80`, over the page or a card.
+		...fills.flatMap(({ name, darkAlpha }) =>
+			['background', 'card'].map((backdrop) => ({
+				name: `${name} fill text over the ${backdrop === 'card' ? 'card' : 'page'}`,
+				foreground: `${name}-foreground`,
+				background: name,
+				backgroundAlpha: darkAlpha,
+				backdrop,
+				minimum: TEXT,
+			})),
+		),
 	],
 };
 
@@ -191,8 +191,8 @@ describe('theme contrast', () => {
 		describe(`${mode} mode`, () => {
 			it.each(casesByMode[mode])(
 				'$name reaches $minimum:1',
-				({ foreground, background, backgroundAlpha = 1, minimum }) => {
-					const surface = composite(token(background), backgroundAlpha, token('background'));
+				({ foreground, background, backgroundAlpha = 1, backdrop = 'background', minimum }) => {
+					const surface = composite(token(background), backgroundAlpha, token(backdrop));
 					expect(contrastRatio(token(foreground), surface)).toBeGreaterThanOrEqual(minimum);
 				},
 			);

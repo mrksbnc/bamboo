@@ -95,6 +95,6 @@
 	.bo-calendar__day--selected,
 	.bo-calendar__day--range-start,
 	.bo-calendar__day--range-end {
-		@apply bg-bo-primary text-bo-primary-foreground hover:bg-bo-primary hover:text-bo-primary-foreground;
+		@apply bg-bo-primary text-bo-primary-foreground hover:bg-bo-primary hover:text-bo-primary-foreground dark:bg-bo-primary/80 dark:hover:bg-bo-primary/80;
 	}
 }

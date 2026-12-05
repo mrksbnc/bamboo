@@ -130,7 +130,7 @@
 	 */
 
 	.bo-button--default-primary {
-		@apply bg-bo-primary text-bo-primary-foreground hover:not-aria-disabled:bg-bo-primary/90 [&.bo-button--pressed]:bg-bo-primary/90;
+		@apply bg-bo-primary text-bo-primary-foreground hover:not-aria-disabled:bg-bo-primary/90 [&.bo-button--pressed]:bg-bo-primary/90 dark:bg-bo-primary/80 dark:hover:not-aria-disabled:bg-bo-primary/70 dark:[&.bo-button--pressed]:bg-bo-primary/70;
 	}
 
 	.bo-button--default-secondary {
@@ -142,7 +142,7 @@
 	}
 
 	.bo-button--default-success {
-		@apply bg-bo-success text-bo-success-foreground hover:not-aria-disabled:bg-bo-success/90 [&.bo-button--pressed]:bg-bo-success/90;
+		@apply bg-bo-success text-bo-success-foreground hover:not-aria-disabled:bg-bo-success/90 [&.bo-button--pressed]:bg-bo-success/90 dark:bg-bo-success/60 dark:hover:not-aria-disabled:bg-bo-success/50 dark:[&.bo-button--pressed]:bg-bo-success/50;
 	}
 
 	.bo-button--default-warning {

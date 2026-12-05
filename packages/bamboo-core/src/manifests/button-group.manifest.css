@@ -62,7 +62,7 @@
 	/* The variant colors the selected item. */
 
 	.bo-button-group__item--primary.bo-button-group__item--selected {
-		@apply border-bo-primary bg-bo-primary text-bo-primary-foreground hover:bg-bo-primary/90;
+		@apply border-bo-primary bg-bo-primary text-bo-primary-foreground hover:bg-bo-primary/90 dark:border-transparent dark:bg-bo-primary/80 dark:hover:bg-bo-primary/70;
 	}
 
 	.bo-button-group__item--secondary.bo-button-group__item--selected {
@@ -74,7 +74,7 @@
 	}
 
 	.bo-button-group__item--success.bo-button-group__item--selected {
-		@apply border-bo-success bg-bo-success text-bo-success-foreground hover:bg-bo-success/90;
+		@apply border-bo-success bg-bo-success text-bo-success-foreground hover:bg-bo-success/90 dark:border-transparent dark:bg-bo-success/60 dark:hover:bg-bo-success/50;
 	}
 
 	.bo-button-group__item--warning.bo-button-group__item--selected {
