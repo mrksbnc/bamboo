@@ -115,11 +115,11 @@ const variantExample = `<div class="grid justify-items-start gap-3">
 
 # Dialog
 
-`bo-dialog` zeigt fokussierte Inhalte, ein Formular oder eine Entscheidung in einem Fenster über der Seite an. Die Komponente teleportiert das Panel nach `body` und dimmt die Seite dahinter ab. Solange der Dialog geöffnet ist, sperrt er das Scrollen der Seite, hält den Tastaturfokus im Panel und schließt sich, wenn Sie die Esc-Taste drücken. Beim Schließen kehrt der Fokus zu dem Element zurück, das den Dialog geöffnet hat.
+`bo-dialog` zeigt fokussierte Inhalte, ein Formular oder eine Entscheidung in einem Fenster über der Seite an. Die Komponente teleportiert das Panel nach `body` und dimmt die Seite dahinter ab. Solange der Dialog geöffnet ist, sperrt er das Scrollen der Seite, hält den Tastaturfokus im Panel und schließt sich, wenn du die Esc-Taste drückst. Beim Schließen kehrt der Fokus zu dem Element zurück, das den Dialog geöffnet hat.
 
 ## Grundlegende Verwendung {#basic-usage}
 
-Steuern Sie den Dialog mit `v-model:open`. Die Props `title` und `description` rendern den Standard-Header. Der Default-Slot ist der Inhaltsbereich, und der Slot `footer` enthält die Aktionen. Header, Inhaltsbereich und Footer sind durch einen Abstand von 16 px getrennt.
+Steuere den Dialog mit `v-model:open`. Die Props `title` und `description` rendern den Standard-Header. Der Default-Slot ist der Inhaltsbereich, und der Slot `footer` enthält die Aktionen. Header, Inhaltsbereich und Footer sind durch einen Abstand von 16 px getrennt.
 
 <ExampleFrame :code="basicExample">
   <bo-button size="sm" @click="open = true">Open dialog</bo-button>
@@ -134,7 +134,7 @@ Steuern Sie den Dialog mit `v-model:open`. Die Props `title` und `description` r
 
 ## Varianten und Bestätigung {#variants-and-confirmation}
 
-Die Variante `default` ist eine neutrale Fläche. Die Varianten `info`, `warning` und `destructive` färben den Rahmen ein und fügen vor dem Titel ein Symbol hinzu; `destructive` färbt zusätzlich den Titel. Varianten fügen keine Aktionen hinzu und lösen keine aus. Platzieren Sie die Entscheidungsschaltflächen daher im Slot `footer`. Wenn Nutzer eine folgenreiche Aktion bestätigen oder abbrechen müssen, setzen Sie `role="alertdialog"`, oder verwenden Sie [`bo-alert-dialog`](./alert-dialog).
+Die Variante `default` ist eine neutrale Fläche. Die Varianten `info`, `warning` und `destructive` färben den Rahmen ein und fügen vor dem Titel ein Symbol hinzu; `destructive` färbt zusätzlich den Titel. Varianten fügen keine Aktionen hinzu und lösen keine aus. Platziere die Entscheidungsschaltflächen daher im Slot `footer`. Wenn Nutzer eine folgenreiche Aktion bestätigen oder abbrechen müssen, setze `role="alertdialog"`, oder verwende [`bo-alert-dialog`](./alert-dialog).
 
 <ExampleFrame :code="variantExample">
   <div class="grid justify-items-start gap-3">
@@ -185,7 +185,7 @@ Die Prop `size` legt ab dem Breakpoint `sm` die maximale Breite des Panels fest:
 
 ## Header- und Footer-Slots {#header-and-footer-slots}
 
-Der Slot `header` ersetzt den generierten Titel und das Symbol. Wenn Sie zusätzlich `description` setzen, wird die Beschreibung weiterhin unter dem Slot-Inhalt gerendert. Der Dialog rendert den Footer nur, wenn Sie den Slot `footer` angeben. Wenn Sie die Schließen-Schaltfläche ausblenden, geben Sie Nutzern eine andere eindeutige Möglichkeit, den Dialog zu schließen.
+Der Slot `header` ersetzt den generierten Titel und das Symbol. Wenn du zusätzlich `description` setzt, wird die Beschreibung weiterhin unter dem Slot-Inhalt gerendert. Der Dialog rendert den Footer nur, wenn du den Slot `footer` angibst. Wenn du die Schließen-Schaltfläche ausblendest, gib Nutzern eine andere eindeutige Möglichkeit, den Dialog zu schließen.
 
 <ExampleFrame :code="slotsExample">
   <bo-button size="sm" kind="outline" @click="customOpen = true">Custom slots</bo-button>
@@ -202,7 +202,7 @@ Der Slot `header` ersetzt den generierten Titel und das Symbol. Wenn Sie zusätz
 
 ## Schließverhalten {#closing-behavior}
 
-Die Schließen-Schaltfläche, ein Klick auf den Hintergrund und die Esc-Taste schließen den Dialog standardmäßig. Wenn Nutzer einen expliziten Ablauf abschließen müssen, setzen Sie `closeOnBackdrop` oder `closeOnEscape` auf `false`. Die Schließen-Schaltfläche bleibt verfügbar, sofern Sie `showClose` nicht auf `false` setzen.
+Die Schließen-Schaltfläche, ein Klick auf den Hintergrund und die Esc-Taste schließen den Dialog standardmäßig. Wenn Nutzer einen expliziten Ablauf abschließen müssen, setze `closeOnBackdrop` oder `closeOnEscape` auf `false`. Die Schließen-Schaltfläche bleibt verfügbar, sofern du `showClose` nicht auf `false` setzt.
 
 <ExampleFrame :code="behaviorExample">
   <bo-button size="sm" kind="outline" @click="behaviorOpen = true">Review changes</bo-button>
@@ -221,18 +221,18 @@ Die Schließen-Schaltfläche, ein Klick auf den Hintergrund und die Esc-Taste sc
 
 ## Barrierefreiheit {#accessibility}
 
-- Das Panel hat `role="dialog"` und `aria-modal="true"`. Wenn Sie `title` oder `description` setzen, verweist das Panel mit `aria-labelledby` und `aria-describedby` darauf.
-- Wenn ein eigener Header den Titel ersetzt, setzen Sie `ariaLabel` oder `ariaLabelledBy`, damit der Dialog einen zugänglichen Namen behält.
+- Das Panel hat `role="dialog"` und `aria-modal="true"`. Wenn du `title` oder `description` setzt, verweist das Panel mit `aria-labelledby` und `aria-describedby` darauf.
+- Wenn ein eigener Header den Titel ersetzt, setze `ariaLabel` oder `ariaLabelledBy`, damit der Dialog einen zugänglichen Namen behält.
 - Wenn sich der Dialog öffnet, wechselt der Fokus zum Panel. Die Tabulatortaste und Umschalt+Tabulatortaste durchlaufen die fokussierbaren Elemente im Panel und erreichen nie die Seite dahinter.
 - Wenn sich der Dialog schließt, kehrt der Fokus zu dem Element zurück, das vor dem Öffnen den Fokus hatte.
-- Wenn Sie ein zweites Overlay über dem Dialog öffnen, verarbeitet nur das oberste Overlay die Esc-Taste und die Tabulatortaste, und die Seite bleibt gesperrt, bis beide geschlossen sind.
+- Wenn du ein zweites Overlay über dem Dialog öffnest, verarbeitet nur das oberste Overlay die Esc-Taste und die Tabulatortaste, und die Seite bleibt gesperrt, bis beide geschlossen sind.
 
 ## Hinweise zur Verwendung {#usage-guidance}
 
-- Verwenden Sie einen Dialog für fokussierte Arbeit, die kein Bestätigungsschritt ist. Für Bestätigungen verwenden Sie [`bo-alert-dialog`](./alert-dialog).
-- Platzieren Sie die primäre Aktion im Footer, und sorgen Sie dafür, dass das Abbrechen leicht zu finden ist.
-- Deaktivieren Sie das Schließen per Hintergrund und per Esc-Taste nicht gleichzeitig, es sei denn, der Ablauf erfordert eine explizite Entscheidung.
-- Halten Sie den Titel kurz.
+- Verwende einen Dialog für fokussierte Arbeit, die kein Bestätigungsschritt ist. Für Bestätigungen verwendest du [`bo-alert-dialog`](./alert-dialog).
+- Platziere die primäre Aktion im Footer, und sorge dafür, dass das Abbrechen leicht zu finden ist.
+- Deaktiviere das Schließen per Hintergrund und per Esc-Taste nicht gleichzeitig, es sei denn, der Ablauf erfordert eine explizite Entscheidung.
+- Halte den Titel kurz.
 
 ## API-Referenz {#api-reference}
 
@@ -242,7 +242,7 @@ Die Schließen-Schaltfläche, ein Klick auf den Hintergrund und die Esc-Taste sc
 | ----------------- | ------------------------------------ | ------------------- | ---------------------------------------------------------------------------------------------------- |
 | `id`              | `string`                             | Automatisch erzeugt | Die ID des Dialog-Panels.                                                                            |
 | `dataTestId`      | `string`                             | Automatisch erzeugt | Die `data-testid` des Dialog-Panels.                                                                 |
-| `open`            | `boolean`                            | `false`             | Bei `true` ist der Dialog geöffnet. Verwenden Sie die Prop mit `v-model:open`.                       |
+| `open`            | `boolean`                            | `false`             | Bei `true` ist der Dialog geöffnet. Verwende die Prop mit `v-model:open`.                            |
 | `title`           | `string`                             | -                   | Der Titel im generierten Header.                                                                     |
 | `description`     | `string`                             | -                   | Die Beschreibung unter dem Titel.                                                                    |
 | `size`            | `BoDialogSize`                       | `default`           | Die maximale Breite des Panels: `sm`, `default`, `lg`, `xl` oder `full`.                             |

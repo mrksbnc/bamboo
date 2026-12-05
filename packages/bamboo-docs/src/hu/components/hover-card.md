@@ -56,13 +56,13 @@ const controlledExample = `<bo-hover-card v-model:open="open">
 
 # Hover Card
 
-A `bo-hover-card` komponenssel előnézetet jeleníthet meg arról, ami egy hivatkozás mögött található, például egy profilról vagy egy fájlról. A tartalom késleltetéssel nyílik meg, amikor a felhasználó a kiváltó elemre mutat, vagy ráviszi a fókuszt.
+A `bo-hover-card` komponenssel előnézetet jeleníthetsz meg arról, ami egy hivatkozás mögött található, például egy profilról vagy egy fájlról. A tartalom késleltetéssel nyílik meg, amikor a felhasználó a kiváltó elemre mutat, vagy ráviszi a fókuszt.
 
-Ne helyezzen el az előnézeti kártyában olyan információt vagy műveletet, amely máshol nem érhető el. Az érintőképernyős eszközök felhasználói talán sosem látják. Kattintásra megnyíló tartalomhoz használja a [Popover](./popover) komponenst. Rövid szöveges címkéhez használja a [Tooltip](./tooltip) komponenst.
+Ne helyezz el az előnézeti kártyában olyan információt vagy műveletet, amely máshol nem érhető el. Az érintőképernyős eszközök felhasználói talán sosem látják. Kattintásra megnyíló tartalomhoz használd a [Popover](./popover) komponenst. Rövid szöveges címkéhez használd a [Tooltip](./tooltip) komponenst.
 
 ## Alapvető használat {#basic-usage}
 
-Foglalja a kiváltó elemet és a tartalmat egy `bo-hover-card` elembe. A kiváltó elembe fókuszálható elemet helyezzen, például hivatkozást vagy gombot.
+Foglald a kiváltó elemet és a tartalmat egy `bo-hover-card` elembe. A kiváltó elembe fókuszálható elemet helyezz, például hivatkozást vagy gombot.
 
 <ExampleFrame :code="basicExample">
   <bo-hover-card>
@@ -78,7 +78,7 @@ Foglalja a kiváltó elemet és a tartalmat egy `bo-hover-card` elembe. A kivál
 
 ## Elhelyezés {#placement}
 
-Az oldalt a `placement`, a távolságot képpontban az `offset` proppal állíthatja be. Az oldal görgetésekor vagy átméretezésekor a tartalom együtt mozog a kiváltó elemmel. Ha nincs elég hely, nem vált át a másik oldalra.
+Az oldalt a `placement`, a távolságot képpontban az `offset` proppal állíthatod be. Az oldal görgetésekor vagy átméretezésekor a tartalom együtt mozog a kiváltó elemmel. Ha nincs elég hely, nem vált át a másik oldalra.
 
 <ExampleFrame :code="placementExample">
   <div class="flex flex-wrap gap-3">
@@ -112,7 +112,7 @@ Az `openDelay` és a `closeDelay` értéke ezredmásodpercben értendő. A bezá
 
 ## A nyitott állapot vezérlése {#control-the-open-state}
 
-A nyitott állapot olvasásához vagy módosításához kösse a `v-model:open` direktívát.
+A nyitott állapot olvasásához vagy módosításához kösd a `v-model:open` direktívát.
 
 <ExampleFrame :code="controlledExample">
   <bo-hover-card v-model:open="open">
@@ -126,8 +126,8 @@ A nyitott állapot olvasásához vagy módosításához kösse a `v-model:open` 
 ## Akadálymentesség {#accessibility}
 
 - Ha a kiváltó elem fókuszba kerül, a tartalom megnyílik, ha pedig a fókusz elkerül róla, bezárul. Az <kbd>Escape</kbd> billentyű azonnal bezárja.
-- A fókusz nem kerül át a tartalomba. Ne helyezzen el benne hivatkozásokat és gombokat.
-- A tartalom alapértelmezés szerint `role="dialog"` attribútummal rendelkezik, és nincs akadálymentes neve. Ha egy másik szerepkör jobban leírja a tartalmat, állítson be más `role` értéket a `bo-hover-card-content` elemen.
+- A fókusz nem kerül át a tartalomba. Ne helyezz el benne hivatkozásokat és gombokat.
+- A tartalom alapértelmezés szerint `role="dialog"` attribútummal rendelkezik, és nincs akadálymentes neve. Ha egy másik szerepkör jobban leírja a tartalmat, állíts be más `role` értéket a `bo-hover-card-content` elemen.
 
 ## API-referencia {#api-reference}
 

@@ -1,6 +1,6 @@
 ---
 title: Kbd
-description: Zeigen Sie eine Taste oder ein Tastenkürzel an.
+description: Zeige eine Taste oder ein Tastenkürzel an.
 category: display
 tags:
   - kbd
@@ -26,7 +26,7 @@ const buttonExample = `<bo-button kind="outline">
 
 # Kbd
 
-Verwenden Sie `bo-kbd`, um die Taste anzuzeigen, die jemand drückt. Die Komponente zeigt die Taste nur an: Das Tastenkürzel verarbeitet Ihre Anwendung.
+Verwende `bo-kbd`, um die Taste anzuzeigen, die jemand drückt. Die Komponente zeigt die Taste nur an: Das Tastenkürzel verarbeitet deine Anwendung.
 
 ## Grundlegende Verwendung {#basic-usage}
 
@@ -36,7 +36,7 @@ Verwenden Sie `bo-kbd`, um die Taste anzuzeigen, die jemand drückt. Die Kompone
 
 ## Tastenkürzel {#shortcut}
 
-Umschließen Sie die Tasten eines Tastenkürzels mit `bo-kbd-group`.
+Umschließe die Tasten eines Tastenkürzels mit `bo-kbd-group`.
 
 <ExampleFrame :code="groupExample">
   <bo-kbd-group>
@@ -54,7 +54,7 @@ Umschließen Sie die Tasten eines Tastenkürzels mit `bo-kbd-group`.
 ## Barrierefreiheit {#accessibility}
 
 - Beide Komponenten rendern ein `kbd`-Element, sodass die Gruppe ein `kbd`-Element ist, das für jede Taste ein `kbd`-Element enthält.
-- Ein Symbol wie `⌘` wird nicht von jedem Screenreader gleich vorgelesen. Fügen Sie den Namen der Taste mit [`bo-visually-hidden`](./visually-hidden) als verborgenen Text hinzu, wenn das Tastenkürzel nicht an anderer Stelle erklärt wird.
+- Ein Symbol wie `⌘` wird nicht von jedem Screenreader gleich vorgelesen. Füge den Namen der Taste mit [`bo-visually-hidden`](./visually-hidden) als verborgenen Text hinzu, wenn das Tastenkürzel nicht an anderer Stelle erklärt wird.
 
 ## API-Referenz {#api-reference}
 

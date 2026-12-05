@@ -49,11 +49,11 @@ const textareaExample = `<bo-input-group>
 
 # Input Group
 
-A `bo-input-group` komponenssel ikonokat, szöveget és gombokat adhat egy `bo-input` vagy egy `bo-textarea` elemhez. A csoport rajzolja meg a szegélyt és a fókuszkeretet, így a vezérlő és a kiegészítő elemei egyetlen mezőnek látszanak.
+A `bo-input-group` komponenssel ikonokat, szöveget és gombokat adhatsz egy `bo-input` vagy egy `bo-textarea` elemhez. A csoport rajzolja meg a szegélyt és a fókuszkeretet, így a vezérlő és a kiegészítő elemei egyetlen mezőnek látszanak.
 
 ## Alapvető használat {#basic-usage}
 
-Helyezzen a csoportba egy vezérlőt és tetszőleges számú `bo-input-group-addon` elemet.
+Helyezz a csoportba egy vezérlőt és tetszőleges számú `bo-input-group-addon` elemet.
 
 <ExampleFrame :code="basicExample">
   <bo-input-group class="max-w-sm">
@@ -65,7 +65,7 @@ Helyezzen a csoportba egy vezérlőt és tetszőleges számú `bo-input-group-ad
 
 ## Gombok {#buttons}
 
-A kiegészítő elemben `xs` méretű gombot használjon.
+A kiegészítő elemben `xs` méretű gombot használj.
 
 <ExampleFrame :code="buttonExample">
   <bo-input-group class="max-w-sm">
@@ -79,7 +79,7 @@ A kiegészítő elemben `xs` méretű gombot használjon.
 
 ## Kiegészítő elemek felül és alul {#addons-above-and-below}
 
-Az `align` prop `block-start` vagy `block-end` értékre állításával a kiegészítő elemet a vezérlő fölé vagy alá helyezheti.
+Az `align` prop `block-start` vagy `block-end` értékre állításával a kiegészítő elemet a vezérlő fölé vagy alá helyezheted.
 
 <ExampleFrame :code="textareaExample">
   <bo-input-group class="max-w-sm">
@@ -93,9 +93,9 @@ Az `align` prop `block-start` vagy `block-end` értékre állításával a kieg�
 
 ## Akadálymentesség {#accessibility}
 
-- Adjon nevet a vezérlőnek az `aria-label` attribútummal, vagy helyezze a csoportot egy [`bo-field`](./field) elembe. A vezérlő `label`, `description` és `error` propja nem fér el a csoporton belül.
+- Adj nevet a vezérlőnek az `aria-label` attribútummal, vagy helyezd a csoportot egy [`bo-field`](./field) elembe. A vezérlő `label`, `description` és `error` propja nem fér el a csoporton belül.
 - A kiegészítő elemre kattintva a vezérlő fókuszba kerül. A kiegészítő elemben lévő gombra vagy hivatkozásra kattintva nem.
-- A kiegészítő elemek helyét a CSS `order` tulajdonsága határozza meg. Az olvasási sorrend megőrzéséhez a gombokat tartalmazó kiegészítő elemet a sablonban a vezérlő után helyezze el.
+- A kiegészítő elemek helyét a CSS `order` tulajdonsága határozza meg. Az olvasási sorrend megőrzéséhez a gombokat tartalmazó kiegészítő elemet a sablonban a vezérlő után helyezd el.
 - Az érvénytelen és a letiltott állapot a vezérlőtől származik. A csoport ezeket követi.
 
 ## API-referencia {#api-reference}

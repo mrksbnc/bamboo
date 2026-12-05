@@ -67,10 +67,10 @@ const customColorsExample = `<div class="flex items-center gap-4">
   <bo-badge label="CB" custom-color="#880808" />
   <bo-badge label="CB" custom-color="rgb(34, 197, 94)" custom-text-color="#FFFFFF" />
   <bo-badge label="CB" custom-color="oklch(84.5% 0.143 164.978)" custom-text-color="#000000" />
-  <bo-badge label="CB" kind="outline" custom-color="oklch(84.5% 0.143 164.978)" />
+  <bo-badge label="CB" kind="outline" custom-color="oklch(59.6% 0.145 163.225)" />
 </div>`;
 
-const cursorExample = `<div class="flex gap-4">
+const cursorExample = `<div class="flex flex-wrap gap-4">
   <bo-badge label="cursor-auto" cursor="cursor-auto" />
   <bo-badge label="cursor-pointer" cursor="cursor-pointer" />
   <bo-badge label="cursor-not-allowed" cursor="cursor-not-allowed" />
@@ -87,7 +87,7 @@ Ein Badge ist eine kleine Kennzeichnung, die einen Status, eine Kategorie oder a
   <bo-badge label="Badge" />
 </ExampleFrame>
 
-Sie können den Inhalt auch in den Standard-Slot setzen:
+Du kannst den Inhalt auch in den Standard-Slot setzen:
 
 <ExampleFrame :code="slotExample">
   <bo-badge>apple</bo-badge>
@@ -160,7 +160,7 @@ Die Größe `default` verwendet 12px große Schrift. Die Größe `lg` verwendet 
 Die verfügbaren Formen sind `default`, `pill`, `flat` und `circle`.
 
 :::warning
-Um ein kreisförmiges Badge zu rendern, setzen Sie `shape="circle"`, setzen Sie ein `prefixIcon` oder `suffixIcon` und lassen Sie `label` weg. Wenn Sie beide Icons setzen, zeigt der Kreis das Präfix-Icon.
+Um ein kreisförmiges Badge zu rendern, setze `shape="circle"`, setze ein `prefixIcon` oder `suffixIcon` und lass `label` weg. Wenn du beide Icons setzt, zeigt der Kreis das Präfix-Icon.
 :::
 
 <ExampleFrame :code="shapesExample">
@@ -175,7 +175,7 @@ Um ein kreisförmiges Badge zu rendern, setzen Sie `shape="circle"`, setzen Sie 
 
 ## Icons {#icons}
 
-Verwenden Sie `prefixIcon` und `suffixIcon`, um Icons vor oder nach der Beschriftung anzuzeigen. Icons sind 12px groß, in `lg`-Badges 14px. Ein Badge ohne Beschriftung zeigt das Icon, das Sie gesetzt haben. Geben Sie ihm mit `ariaLabel` einen zugänglichen Namen.
+Verwende `prefixIcon` und `suffixIcon`, um Icons vor oder nach der Beschriftung anzuzeigen. Icons sind 12px groß, in `lg`-Badges 14px. Ein Badge ohne Beschriftung zeigt das Icon, das du gesetzt hast. Gib ihm mit `ariaLabel` einen zugänglichen Namen.
 
 <ExampleFrame :code="iconsExample">
   <div class="flex items-center gap-4">
@@ -187,21 +187,21 @@ Verwenden Sie `prefixIcon` und `suffixIcon`, um Icons vor oder nach der Beschrif
 
 ## Eigene Farben {#custom-colors}
 
-Verwenden Sie `customColor` und `customTextColor`, um eine beliebige Farbe festzulegen. Sie akzeptieren Hex, RGB, RGBA, OKLCH und CSS-Variablen.
+Verwende `customColor` und `customTextColor`, um eine beliebige Farbe festzulegen. Sie akzeptieren Hex, RGB, RGBA, OKLCH und CSS-Variablen.
 
 <ExampleFrame :code="customColorsExample">
   <div class="flex items-center gap-4">
     <bo-badge label="CB" custom-color="#880808" />
     <bo-badge label="CB" custom-color="rgb(34, 197, 94)" custom-text-color="#FFFFFF" />
     <bo-badge label="CB" custom-color="oklch(84.5% 0.143 164.978)" custom-text-color="#000000" />
-    <bo-badge label="CB" kind="outline" custom-color="oklch(84.5% 0.143 164.978)" />
+    <bo-badge label="CB" kind="outline" custom-color="oklch(59.6% 0.145 163.225)" />
   </div>
 </ExampleFrame>
 
 ## Cursor {#cursor}
 
 <ExampleFrame :code="cursorExample">
-  <div class="flex gap-4">
+  <div class="flex flex-wrap gap-4">
     <bo-badge label="cursor-auto" cursor="cursor-auto" />
     <bo-badge label="cursor-pointer" cursor="cursor-pointer" />
     <bo-badge label="cursor-not-allowed" cursor="cursor-not-allowed" />
@@ -227,7 +227,7 @@ Verwenden Sie `customColor` und `customTextColor`, um eine beliebige Farbe festz
 | `prefixIcon`      | `Icon`                         | -                   | Das Icon vor der Beschriftung.                                                                                      |
 | `suffixIcon`      | `Icon`                         | -                   | Das Icon nach der Beschriftung.                                                                                     |
 | `role`            | `HTMLAttributes['role']`       | `status`            | Die ARIA-Rolle des Elements.                                                                                        |
-| `ariaLabel`       | `HTMLAttributes['aria-label']` | -                   | Der zugängliche Name. Setzen Sie ihn bei Badges, die nur ein Icon zeigen.                                           |
+| `ariaLabel`       | `HTMLAttributes['aria-label']` | -                   | Der zugängliche Name. Setze ihn bei Badges, die nur ein Icon zeigen.                                                |
 
 ### Slots {#slots}
 

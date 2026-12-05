@@ -28,7 +28,7 @@ const squareExample = `<bo-aspect-ratio :ratio="1">
 
 ## Grundlegende Verwendung {#basic-usage}
 
-Übergeben Sie ein numerisches `ratio`, zum Beispiel `16 / 9` oder `1`, und platzieren Sie den Inhalt im Default-Slot. Das Standardverhältnis ist ungefähr `16:9`.
+Übergib ein numerisches `ratio`, zum Beispiel `16 / 9` oder `1`, und platziere den Inhalt im Default-Slot. Das Standardverhältnis ist ungefähr `16:9`.
 
 <ExampleFrame :code="basicExample">
   <div class="w-full max-w-lg">
@@ -50,7 +50,7 @@ const squareExample = `<bo-aspect-ratio :ratio="1">
 
 ## Barrierefreiheit {#accessibility}
 
-Der Wrapper fügt selbst keinen zugänglichen Namen hinzu. Verwenden Sie `role`, wenn der Container einen bedeutungstragenden Bereich darstellt, und beschriften Sie diesen Bereich über den umgebenden Inhalt oder über passende ARIA-Attribute am enthaltenen Inhalt.
+Der Wrapper fügt selbst keinen zugänglichen Namen hinzu. Verwende `role`, wenn der Container einen bedeutungstragenden Bereich darstellt, und beschrifte diesen Bereich über den umgebenden Inhalt oder über passende ARIA-Attribute am enthaltenen Inhalt.
 
 ## API-Referenz {#api-reference}
 

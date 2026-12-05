@@ -25,7 +25,7 @@ import {
 const selected = ref('No item selected');
 
 const basicExample = `<bo-menubar aria-label="Workspace menu">
-  <template #start><strong>Bamboo</strong></template>
+  <template #start><strong class="px-2 text-sm">Bamboo</strong></template>
   <template #main>
     <bo-menubar-trigger label="Workspace">
       <bo-menubar-item value="overview" @select="selected = 'Overview'">Overview</bo-menubar-item>
@@ -39,14 +39,14 @@ const basicExample = `<bo-menubar aria-label="Workspace menu">
 </bo-menubar>`;
 
 const slotsExample = `<bo-menubar aria-label="Workspace">
-  <template #start>Workspace</template>
+  <template #start><span class="px-2 text-sm">Workspace</span></template>
   <template #main>
     <bo-menubar-trigger>
       <template #trigger>Projects</template>
       <bo-menubar-item value="all">All projects</bo-menubar-item>
     </bo-menubar-trigger>
   </template>
-  <template #end><span>Online</span></template>
+  <template #end><span class="px-2 text-sm">Online</span></template>
 </bo-menubar>`;
 
 const submenuExample = `<bo-menubar aria-label="View menu">
@@ -84,12 +84,24 @@ const placementExample = `<bo-menubar placement="bottom" aria-label="Bottom menu
 </bo-menubar>`;
 
 const responsiveExample = `<bo-menubar class="w-[calc(100vw-2rem)]" aria-label="Responsive menu">
-  <template #start><strong>Brand</strong></template>
+  <template #start><strong class="px-2 text-sm">Brand</strong></template>
   <template #main>
-    <bo-menubar-trigger label="Overview" />
-    <bo-menubar-trigger label="Projects" />
-    <bo-menubar-trigger label="Reports" />
-    <bo-menubar-trigger label="Settings" />
+    <bo-menubar-trigger label="Overview">
+      <bo-menubar-item value="dashboard">Dashboard</bo-menubar-item>
+      <bo-menubar-item value="activity">Activity</bo-menubar-item>
+    </bo-menubar-trigger>
+    <bo-menubar-trigger label="Projects">
+      <bo-menubar-item value="all-projects">All projects</bo-menubar-item>
+      <bo-menubar-item value="new-project">New project</bo-menubar-item>
+    </bo-menubar-trigger>
+    <bo-menubar-trigger label="Reports">
+      <bo-menubar-item value="monthly">Monthly</bo-menubar-item>
+      <bo-menubar-item value="yearly">Yearly</bo-menubar-item>
+    </bo-menubar-trigger>
+    <bo-menubar-trigger label="Settings">
+      <bo-menubar-item value="profile">Profile</bo-menubar-item>
+      <bo-menubar-item value="billing">Billing</bo-menubar-item>
+    </bo-menubar-trigger>
   </template>
 </bo-menubar>`;
 
@@ -108,16 +120,16 @@ const keyboardExample = `<bo-menubar aria-label="Keyboard menu">
 
 # Menubar
 
-A `bo-menubar` az alkalmazásszintű menü megvalósítása. Alapértelmezés szerint lebegő, középre igazított felső sávként jelenik meg, és a menük az egyes felső szintű kiváltó elemek alatt nyílnak meg. Szerkesztői, munkaterületi vagy termékszintű navigációs parancsokhoz használja, ne hagyományos oldalhivatkozásokhoz.
+A `bo-menubar` az alkalmazásszintű menü megvalósítása. Alapértelmezés szerint lebegő, középre igazított felső sávként jelenik meg, és a menük az egyes felső szintű kiváltó elemek alatt nyílnak meg. Szerkesztői, munkaterületi vagy termékszintű navigációs parancsokhoz használd, ne hagyományos oldalhivatkozásokhoz.
 
 ## Alapvető használat {#basic-usage}
 
-A felső szintű menüket helyezze `bo-menubar-trigger` elemekbe. Minden kiváltó elem a saját menüelemeit tartalmazza, és az egyik kiváltó elem megnyitása bezárja a másikat.
+A felső szintű menüket helyezd `bo-menubar-trigger` elemekbe. Minden kiváltó elem a saját menüelemeit tartalmazza, és az egyik kiváltó elem megnyitása bezárja a másikat.
 
 <ExampleFrame :code="basicExample">
-  <div class="min-h-24 w-full">
+  <div class="flex min-h-24 w-full flex-col gap-4">
     <bo-menubar aria-label="Workspace menu">
-      <template #start><strong>Bamboo</strong></template>
+      <template #start><strong class="px-2 text-sm">Bamboo</strong></template>
       <template #main>
         <bo-menubar-trigger label="Workspace">
           <bo-menubar-item value="overview" @select="selected = 'Overview'">Overview</bo-menubar-item>
@@ -129,13 +141,13 @@ A felső szintű menüket helyezze `bo-menubar-trigger` elemekbe. Minden kivált
       </template>
       <template #end><bo-button size="sm" kind="outline">Account</bo-button></template>
     </bo-menubar>
+    <span class="text-sm text-bo-muted-foreground">{{ selected }}</span>
   </div>
-  <span class="text-sm text-bo-muted-foreground">{{ selected }}</span>
 </ExampleFrame>
 
 ## Lebegő elhelyezés {#floating-placement}
 
-Az alapértelmezett `placement="top"` stílus a nézetablak tetejétől négy térközegységre rögzíti a sávot. Ha inkább az alsó szél fölött szeretné lebegtetni, állítsa be a `placement="bottom"` attribútumot. A menü tartalma a kiválasztott szélhez igazodik.
+Az alapértelmezett `placement="top"` stílus a nézetablak tetejétől négy térközegységre rögzíti a sávot. Ha inkább az alsó szél fölött szeretnéd lebegtetni, állítsd be a `placement="bottom"` attribútumot. A menü tartalma a kiválasztott szélhez igazodik.
 
 <ExampleFrame :code="placementExample">
   <div class="min-h-24 w-full">
@@ -151,26 +163,26 @@ Az alapértelmezett `placement="top"` stílus a nézetablak tetejétől négy t�
 
 ## Slotok {#slots}
 
-A `start`, a `main` és az `end` slottal a sávot márka-, menü- és záró műveleti területre oszthatja. A `left` és a `right` a `start` és az `end` aliasa; az alapértelmezett slot a `main` tartalékja. A kiváltó elemnek egyéni tartalomhoz `trigger` slotja is van.
+A `start`, a `main` és az `end` slottal a sávot márka-, menü- és záró műveleti területre oszthatod. A `left` és a `right` a `start` és az `end` aliasa; az alapértelmezett slot a `main` tartalékja. A kiváltó elemnek egyéni tartalomhoz `trigger` slotja is van.
 
 <ExampleFrame :code="slotsExample">
   <div class="min-h-24 w-full">
     <bo-menubar aria-label="Workspace">
-      <template #start>Workspace</template>
+      <template #start><span class="px-2 text-sm">Workspace</span></template>
       <template #main>
         <bo-menubar-trigger>
           <template #trigger>Projects</template>
           <bo-menubar-item value="all">All projects</bo-menubar-item>
         </bo-menubar-trigger>
       </template>
-      <template #end><span>Online</span></template>
+      <template #end><span class="px-2 text-sm">Online</span></template>
     </bo-menubar>
   </div>
 </ExampleFrame>
 
 ## Almenük, címkék és elválasztók {#submenus-labels-and-separators}
 
-A menü rendezéséhez használja a `bo-menubar-label` és a `bo-menubar-separator` komponenst. A `bo-menubar-sub-trigger` beágyazott menüt nyit meg; az alapértelmezett slotja a beágyazott elemeket tartalmazza, a `trigger` slotja pedig a látható címkét szabályozza.
+A menü rendezéséhez használd a `bo-menubar-label` és a `bo-menubar-separator` komponenst. A `bo-menubar-sub-trigger` beágyazott menüt nyit meg; az alapértelmezett slotja a beágyazott elemeket tartalmazza, a `trigger` slotja pedig a látható címkét szabályozd.
 
 <ExampleFrame :code="submenuExample">
   <div class="min-h-32 w-full">
@@ -212,17 +224,29 @@ Az elemek támogatják az ikonokat, a billentyűparancsokat, a behúzott igazít
 
 ## Reszponzív viselkedés {#responsive-behavior}
 
-A lebegő sáv a nézetablakon belül marad. A `main` területe vízszintesen görgethető, ha a kiváltó elemek nem férnek el benne; a kezdő és a záró terület kompakt marad. Ha szükséges, saját osztállyal szélesebb, korlátozott szélességű sávot állíthat be.
+A lebegő sáv a nézetablakon belül marad. A `main` területe vízszintesen görgethető, ha a kiváltó elemek nem férnek el benne; a kezdő és a záró terület kompakt marad. Ha szükséges, saját osztállyal szélesebb, korlátozott szélességű sávot állíthatsz be.
 
 <ExampleFrame :code="responsiveExample">
   <div class="min-h-24 w-full">
     <bo-menubar class="w-[calc(100vw-2rem)]" aria-label="Responsive menu">
-      <template #start><strong>Brand</strong></template>
+      <template #start><strong class="px-2 text-sm">Brand</strong></template>
       <template #main>
-        <bo-menubar-trigger label="Overview" />
-        <bo-menubar-trigger label="Projects" />
-        <bo-menubar-trigger label="Reports" />
-        <bo-menubar-trigger label="Settings" />
+        <bo-menubar-trigger label="Overview">
+          <bo-menubar-item value="dashboard">Dashboard</bo-menubar-item>
+          <bo-menubar-item value="activity">Activity</bo-menubar-item>
+        </bo-menubar-trigger>
+        <bo-menubar-trigger label="Projects">
+          <bo-menubar-item value="all-projects">All projects</bo-menubar-item>
+          <bo-menubar-item value="new-project">New project</bo-menubar-item>
+        </bo-menubar-trigger>
+        <bo-menubar-trigger label="Reports">
+          <bo-menubar-item value="monthly">Monthly</bo-menubar-item>
+          <bo-menubar-item value="yearly">Yearly</bo-menubar-item>
+        </bo-menubar-trigger>
+        <bo-menubar-trigger label="Settings">
+          <bo-menubar-item value="profile">Profile</bo-menubar-item>
+          <bo-menubar-item value="billing">Billing</bo-menubar-item>
+        </bo-menubar-trigger>
       </template>
     </bo-menubar>
   </div>
@@ -255,10 +279,10 @@ A lebegő sáv a nézetablakon belül marad. A `main` területe vízszintesen g�
 
 ## Használati irányelvek {#usage-guidance}
 
-- Adjon a menüsornak beszédes `aria-label` értéket, ha az oldalon más navigációs landmarkok is vannak.
-- Parancsokhoz menüelemeket, egymáshoz kapcsolódó parancscsoportokhoz almenüket használjon.
+- Adj a menüsornak beszédes `aria-label` értéket, ha az oldalon más navigációs landmarkok is vannak.
+- Parancsokhoz menüelemeket, egymáshoz kapcsolódó parancscsoportokhoz almenüket használj.
 - A címkék legyenek rövidek, hogy a lebegő sáv keskeny szélességen is használható maradjon.
-- Ne használja a menüsort a reszponzív oldalnavigációs keret helyett.
+- Ne használd a menüsort a reszponzív oldalnavigációs keret helyett.
 
 ## API-referencia {#api-reference}
 

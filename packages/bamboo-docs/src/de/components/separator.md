@@ -22,7 +22,7 @@ const labeledExample = `<div class="flex items-center gap-4">
 
 # Separator
 
-`bo-separator` markiert eine Grenze zwischen Inhalten. Die Komponente ist standardmäßig dekorativ und daher für assistive Technologien ausgeblendet, sofern Sie nicht `:decorative="false"` setzen.
+`bo-separator` markiert eine Grenze zwischen Inhalten. Die Komponente ist standardmäßig dekorativ und daher für assistive Technologien ausgeblendet, sofern du nicht `:decorative="false"` setzt.
 
 ## Horizontale Trennlinie {#horizontal-separator}
 
@@ -40,8 +40,8 @@ const labeledExample = `<div class="flex items-center gap-4">
 
 ## Barrierefreiheit {#accessibility}
 
-- Eine dekorative Trennlinie hat `role="none"`. Setzen Sie `:decorative="false"`, wenn die Grenze eine Bedeutung hat. Dadurch werden `role="separator"` und `aria-orientation` gesetzt.
-- Das `label` ist auch der zugängliche Name einer nicht dekorativen Trennlinie. Setzen Sie `aria-label`, um ihn zu überschreiben.
+- Eine dekorative Trennlinie hat `role="none"`. Setze `:decorative="false"`, wenn die Grenze eine Bedeutung hat. Dadurch werden `role="separator"` und `aria-orientation` gesetzt.
+- Das `label` ist auch der zugängliche Name einer nicht dekorativen Trennlinie. Setze `aria-label`, um ihn zu überschreiben.
 
 ## API-Referenz {#api-reference}
 

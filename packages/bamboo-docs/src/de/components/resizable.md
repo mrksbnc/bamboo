@@ -40,7 +40,7 @@ const gripExample = `<bo-resizable class="min-h-40 w-full rounded-lg border bord
 
 # Resizable
 
-`bo-resizable` ordnet Panels an, mit einem Griff zwischen je zwei benachbarten Panels. Ziehen Sie den Griff, oder setzen Sie den Fokus darauf und verwenden Sie die Pfeiltasten, Pos1 und Ende. Panel-Größen sind Prozentwerte.
+`bo-resizable` ordnet Panels an, mit einem Griff zwischen je zwei benachbarten Panels. Ziehe den Griff, oder setze den Fokus darauf und verwende die Pfeiltasten, Pos1 und Ende. Panel-Größen sind Prozentwerte.
 
 ## Horizontale Panels {#horizontal-panels}
 
@@ -56,7 +56,7 @@ const gripExample = `<bo-resizable class="min-h-40 w-full rounded-lg border bord
 
 ## Griffmarkierung {#grip}
 
-Setzen Sie `withHandle`, um eine Griffmarkierung auf dem Griff anzuzeigen.
+Setze `withHandle`, um eine Griffmarkierung auf dem Griff anzuzeigen.
 
 <ExampleFrame :code="gripExample">
   <bo-resizable class="min-h-40 w-full rounded-lg border border-bo-border">
@@ -72,7 +72,7 @@ Setzen Sie `withHandle`, um eine Griffmarkierung auf dem Griff anzuzeigen.
 
 ## Barrierefreiheit {#accessibility}
 
-- Der Griff hat `role="separator"` und ist fokussierbar. Geben Sie ihm mit `aria-label` einen Namen.
+- Der Griff hat `role="separator"` und ist fokussierbar. Gib ihm mit `aria-label` einen Namen.
 - Die Pfeiltasten ändern die Größe um einen festen Schritt, und <kbd>Home</kbd> und <kbd>End</kbd> springen zu den Grenzen. In einem Layout von rechts nach links sind die linke und die rechte Pfeiltaste vertauscht.
 - Ein Griff ändert die Größe des Panels davor und des Panels danach. Die übrigen Panels behalten ihre Größe.
 

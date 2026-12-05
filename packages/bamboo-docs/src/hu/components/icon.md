@@ -72,7 +72,7 @@ const customColorsExample = `<div class="flex gap-4">
 
 # Icon
 
-A `bo-icon` komponenssel SVG-ikont jeleníthet meg a Bamboo ikonkészletéből. Alapértelmezés szerint az ikon a szülőelem szövegszínét veszi át, és rejtve marad a kisegítő technológiák elől.
+A `bo-icon` komponenssel SVG-ikont jeleníthetsz meg a Bamboo ikonkészletéből. Alapértelmezés szerint az ikon a szülőelem szövegszínét veszi át, és rejtve marad a kisegítő technológiák elől.
 
 ## Alapvető használat {#basic-usage}
 
@@ -86,7 +86,7 @@ A `bo-icon` komponenssel SVG-ikont jeleníthet meg a Bamboo ikonkészletéből. 
 
 ## Változatok {#variants}
 
-Az ikon színét a `variant` proppal állíthatja be. Az elérhető értékek: `current`, `inherit`, `primary`, `secondary`, `success`, `warning`, `destructive`, `white` és `black`.
+Az ikon színét a `variant` proppal állíthatod be. Az elérhető értékek: `current`, `inherit`, `primary`, `secondary`, `success`, `warning`, `destructive`, `white` és `black`.
 
 <ExampleFrame :code="variantsExample">
   <div class="flex gap-4 items-center" style="padding: 0.5rem;">
@@ -107,7 +107,7 @@ Az ikon színét a `variant` proppal állíthatja be. Az elérhető értékek: `
 
 ## Méretek {#sizes}
 
-Az ikon méretét a `size` proppal állíthatja be. Adja meg az `xs`, `sm`, `default`, `lg` és `xl` értékek egyikét, vagy egy képpontszámot.
+Az ikon méretét a `size` proppal állíthatod be. Add meg az `xs`, `sm`, `default`, `lg` és `xl` értékek egyikét, vagy egy képpontszámot.
 
 <ExampleFrame :code="sizesExample">
   <div class="flex items-center gap-4">
@@ -122,9 +122,9 @@ Az ikon méretét a `size` proppal állíthatja be. Adja meg az `xs`, `sm`, `def
 
 ## Akadálymentesség {#accessibility}
 
-Az ikonok alapértelmezés szerint dekoratívak, ezért a Bamboo elrejti őket a kisegítő technológiák elől. Ha egy ikon olyan információt közvetít, amelyet a környező szöveg nem, állítsa be az `ariaLabel` propot. A Bamboo ekkor `img` szerepkört ad az ikonnak, és a címkét használja akadálymentes névként.
+Az ikonok alapértelmezés szerint dekoratívak, ezért a Bamboo elrejti őket a kisegítő technológiák elől. Ha egy ikon olyan információt közvetít, amelyet a környező szöveg nem, állítsd be az `ariaLabel` propot. A Bamboo ekkor `img` szerepkört ad az ikonnak, és a címkét használja akadálymentes névként.
 
-Ha beállítja a `title` propot, a böngésző elemleírásként jeleníti meg. Ha az `ariaLabel` propot nem állítja be mellé, a cím lesz az akadálymentes név. Ha egy címmel rendelkező ikont rejtve szeretne tartani a kisegítő technológiák elől, állítsa a `decorative` propot `true` értékre.
+Ha beállítod a `title` propot, a böngésző elemleírásként jeleníti meg. Ha az `ariaLabel` propot nem állítod be mellé, a cím lesz az akadálymentes név. Ha egy címmel rendelkező ikont rejtve szeretnél tartani a kisegítő technológiák elől, állítsd a `decorative` propot `true` értékre.
 
 <ExampleFrame :code="accessibilityExample">
   <div class="flex gap-4">
@@ -135,7 +135,7 @@ Ha beállítja a `title` propot, a böngésző elemleírásként jeleníti meg. 
 
 ## Kurzor {#cursor}
 
-Az ikon fölött megjelenő kurzort a `cursor` proppal állíthatja be. Az érték egy Tailwind kurzorosztály, például `cursor-pointer`. Ha nem állítja be, az ikon a szülőelem kurzorát használja.
+Az ikon fölött megjelenő kurzort a `cursor` proppal állíthatod be. Az érték egy Tailwind kurzorosztály, például `cursor-pointer`. Ha nem állítod be, az ikon a szülőelem kurzorát használja.
 
 <ExampleFrame :code="cursorExample">
   <div class="flex gap-4">
@@ -147,7 +147,7 @@ Az ikon fölött megjelenő kurzort a `cursor` proppal állíthatja be. Az ért�
 
 ## Egyéni színek {#custom-colors}
 
-Olyan színhez, amely nem tartozik a változatok közé, használja a `customColor` propot. Megadhat színnevet, hexadecimális értéket, `rgb()`, `rgba()` vagy `oklch()` értéket, illetve CSS-változót.
+Olyan színhez, amely nem tartozik a változatok közé, használd a `customColor` propot. Megadhatsz színnevet, hexadecimális értéket, `rgb()`, `rgba()` vagy `oklch()` értéket, illetve CSS-változót.
 
 <ExampleFrame :code="customColorsExample">
   <div class="flex gap-4">
@@ -160,7 +160,7 @@ Olyan színhez, amely nem tartozik a változatok közé, használja a `customCol
 
 ## Ikon regisztrálása {#register-an-icon}
 
-A `registerIcons` függvénnyel lecserélhet egy ikont, vagy elérhetővé tehet egy ikont, amikor a [`slim` belépési pontból](/hu/guide/getting-started#ship-only-the-icons-you-use) importál. Az ikon mindenhol megváltozik, ahol egy komponens megjeleníti.
+A `registerIcons` függvénnyel lecserélhetsz egy ikont, vagy elérhetővé tehetsz egy ikont, amikor a [`slim` belépési pontból](/hu/guide/getting-started#ship-only-the-icons-you-use) importál. Az ikon mindenhol megváltozik, ahol egy komponens megjeleníti.
 
 ```ts
 import { registerIcons } from '@mrksbnc/bamboo-vue';
@@ -171,7 +171,7 @@ registerIcons({
 });
 ```
 
-A komponensek a forrást HTML-ként jelenítik meg, ezért csak megbízható SVG-t regisztráljon.
+A komponensek a forrást HTML-ként jelenítik meg, ezért csak megbízható SVG-t regisztrálj.
 
 ## API-referencia {#api-reference}
 
@@ -185,11 +185,11 @@ A komponensek a forrást HTML-ként jelenítik meg, ezért csak megbízható SVG
 | `size`        | `BoIconSize`             | `default`              | Az ikon mérete méretnévként vagy képpontszámként.                                                                                                     |
 | `variant`     | `BoIconVariant`          | `current`              | Az ikon színe.                                                                                                                                        |
 | `customColor` | `string`                 | -                      | CSS-szín, amely felülírja a `variant` értékét.                                                                                                        |
-| `cursor`      | `BoCursor`               | -                      | Az ikon fölött megjelenő kurzor. Ha nem állítja be, az ikon a szülőelem kurzorát használja.                                                           |
+| `cursor`      | `BoCursor`               | -                      | Az ikon fölött megjelenő kurzor. Ha nem állítod be, az ikon a szülőelem kurzorát használja.                                                           |
 | `title`       | `string`                 | -                      | Az ikon elemleírásának szövege. Ha az `ariaLabel` nincs beállítva, a cím egyben az akadálymentes név is.                                              |
-| `ariaLabel`   | `string`                 | -                      | Az ikon akadálymentes neve. Ha beállítja, az ikon nem dekoratív.                                                                                      |
+| `ariaLabel`   | `string`                 | -                      | Az ikon akadálymentes neve. Ha beállítod, az ikon nem dekoratív.                                                                                      |
 | `role`        | `HTMLAttributes['role']` | `img`                  | A nem dekoratív ikon szerepköre.                                                                                                                      |
-| `decorative`  | `boolean`                | -                      | Ha `true`, elrejti az ikont a kisegítő technológiák elől. Az alapértelmezett érték `true`, kivéve, ha beállítja a `title` vagy az `ariaLabel` propot. |
+| `decorative`  | `boolean`                | -                      | Ha `true`, elrejti az ikont a kisegítő technológiák elől. Az alapértelmezett érték `true`, kivéve, ha beállítod a `title` vagy az `ariaLabel` propot. |
 
 ## Elérhető ikonok {#available-icons}
 

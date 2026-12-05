@@ -65,11 +65,11 @@ const nestedExample = `<bo-popover v-model:open="parentOpen">
 
 # Popover
 
-A `bo-popover` komponenst olyan rövid, interaktív tartalomhoz használja, amelynek a kiváltó elemhez kapcsolódva kell maradnia. A párbeszédablakkal ellentétben a kiváltó elem mellett jelenik meg, és nem zárolja az oldal görgetését. A legördülő menüvel ellentétben a tartalma tetszőleges elrendezést és vezérlőket tartalmazhat.
+A `bo-popover` komponenst olyan rövid, interaktív tartalomhoz használd, amelynek a kiváltó elemhez kapcsolódva kell maradnia. A párbeszédablakkal ellentétben a kiváltó elem mellett jelenik meg, és nem zárolja az oldal görgetését. A legördülő menüvel ellentétben a tartalma tetszőleges elrendezést és vezérlőket tartalmazhat.
 
 ## Alapvető használat {#basic-usage}
 
-A gyökérkomponens `trigger` slotjában a `bo-popover-trigger`, az alapértelmezett slotban pedig a `bo-popover-content` komponenst használja. A nyitott állapotot és a pozicionálási kontextust a gyökérkomponens kezeli. A `bo-popover-trigger` saját stílus nélküli gombot renderel, ezért adjon neki olyan osztályokat vagy tartalmat, amelyből látszik, hogy kattintható.
+A gyökérkomponens `trigger` slotjában a `bo-popover-trigger`, az alapértelmezett slotban pedig a `bo-popover-content` komponenst használd. A nyitott állapotot és a pozicionálási kontextust a gyökérkomponens kezeli. A `bo-popover-trigger` saját stílus nélküli gombot renderel, ezért adj neki olyan osztályokat vagy tartalmat, amelyből látszik, hogy kattintható.
 
 <ExampleFrame :code="basicExample">
   <bo-popover v-model:open="open">
@@ -84,7 +84,7 @@ A gyökérkomponens `trigger` slotjában a `bo-popover-trigger`, az alapértelme
 
 ## Kiváltó elem és tartalom {#trigger-and-content}
 
-A `bo-popover-trigger` egy gombot renderel, és váltja a gyökérkomponens állapotát. A `bo-popover-content` a felületét a `body` elembe teleportálja, hozzáadja a beállított szerepkört, és egy dekoratív nyilat is tartalmaz. Szükség szerint helyezzen űrlapokat, hivatkozásokat vagy más interaktív tartalmat a tartalom slotjába.
+A `bo-popover-trigger` egy gombot renderel, és váltja a gyökérkomponens állapotát. A `bo-popover-content` a felületét a `body` elembe teleportálja, hozzáadja a beállított szerepkört, és egy dekoratív nyilat is tartalmaz. Szükség szerint helyezz űrlapokat, hivatkozásokat vagy más interaktív tartalmat a tartalom slotjába.
 
 ## Elhelyezés és eltolás {#placement-and-offset}
 
@@ -130,7 +130,7 @@ A felugró panel tartalma a kiváltó elemhez viszonyítva helyezkedik el, és a
 
 ## Beágyazott tartalom {#nested-content}
 
-Egy felugró panel egy másik felugró panelt is tartalmazhat. Ha az alapértelmezett pozíció átfedné a szülőfelületet, adjon meg explicit elhelyezést a beágyazott tartalomnak, a beágyazott műveleteket pedig tartsa röviden.
+Egy felugró panel egy másik felugró panelt is tartalmazhat. Ha az alapértelmezett pozíció átfedné a szülőfelületet, adj meg explicit elhelyezést a beágyazott tartalomnak, a beágyazott műveleteket pedig tartsd röviden.
 
 <ExampleFrame :code="nestedExample">
   <bo-popover v-model:open="parentOpen">
@@ -151,20 +151,20 @@ Egy felugró panel egy másik felugró panelt is tartalmazhat. Ha az alapértelm
 
 ## Bezárási viselkedés {#closing-behavior}
 
-Alapértelmezés szerint a felugró panel bezárul, ha a felhasználó mutatóval a panelen kívül végez műveletet, vagy megnyomja az Esc billentyűt. Ha a környező interakció megköveteli, hogy a felület nyitva maradjon, állítsa a `closeOnOutside` vagy a `closeOnEscape` propot `false` értékre. A gyökérkomponens a `v-model:open` kötésen keresztül bocsátja ki az `update:open` eseményt.
+Alapértelmezés szerint a felugró panel bezárul, ha a felhasználó mutatóval a panelen kívül végez műveletet, vagy megnyomja az Esc billentyűt. Ha a környező interakció megköveteli, hogy a felület nyitva maradjon, állítsd a `closeOnOutside` vagy a `closeOnEscape` propot `false` értékre. A gyökérkomponens a `v-model:open` kötésen keresztül bocsátja ki az `update:open` eseményt.
 
 ## Használati útmutató {#usage-guidance}
 
 - A felugró panel tartalma legyen elég rövid ahhoz, hogy az aktuális kontextus elhagyása nélkül átfutható legyen.
-- Blokkoló munkafolyamathoz párbeszédablakot, parancslistához legördülő menüt használjon.
-- Adjon egyértelmű címkét a kiváltó elemnek, és gondoskodjon arról, hogy az interaktív tartalom billentyűzettel is elérhető maradjon.
-- Általános tartalomhoz a `role="dialog"` értéket használja, és csak akkor válasszon specifikusabb szerepkört, ha a tartalom szemantikája ezt megköveteli.
+- Blokkoló munkafolyamathoz párbeszédablakot, parancslistához legördülő menüt használj.
+- Adj egyértelmű címkét a kiváltó elemnek, és gondoskodj arról, hogy az interaktív tartalom billentyűzettel is elérhető maradjon.
+- Általános tartalomhoz a `role="dialog"` értéket használd, és csak akkor válassz specifikusabb szerepkört, ha a tartalom szemantikája ezt megköveteli.
 
 ## Akadálymentesség {#accessibility}
 
 - Az <kbd>Esc</kbd> billentyű és a panelen kívüli mutatóművelet bezárja a felugró panelt.
 - Amikor a felugró panel megnyílik, a fókusz a tartalom első fókuszálható elemére vagy magára a tartalomra kerül. Ha a panel úgy zárul be, hogy a fókusz benne van, a fókusz visszakerül a kiváltó elemre.
-- A tartalom nevét a kiváltó elem adja. Ha más nevet szeretne használni, állítsa be az `aria-label` vagy az `aria-labelledby` attribútumot a `bo-popover-content` komponensen.
+- A tartalom nevét a kiváltó elem adja. Ha más nevet szeretnél használni, állítsd be az `aria-label` vagy az `aria-labelledby` attribútumot a `bo-popover-content` komponensen.
 
 ## API-referencia {#api-reference}
 

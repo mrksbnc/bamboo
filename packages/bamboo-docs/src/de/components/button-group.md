@@ -1,6 +1,6 @@
 ---
 title: Button Group
-description: Gruppieren Sie zusammengehörige Buttons mit gemeinsamem Stil und gemeinsamer Auswahl.
+description: Gruppiere zusammengehörige Buttons mit gemeinsamem Stil und gemeinsamer Auswahl.
 category: form
 tags:
   - button-group
@@ -97,17 +97,17 @@ const itemExample = `<div class="flex flex-wrap items-center gap-3">
     </bo-button-group-item>
     <bo-button-group-item value="disabled" disabled>Unavailable</bo-button-group-item>
   </bo-button-group>
-  <span class="text-sm text-bo-muted-foreground">{{ view }}</span>
+  <span class="w-12 text-sm text-bo-muted-foreground">{{ view }}</span>
 </div>`;
 </script>
 
 # Button Group
 
-Verwenden Sie `bo-button-group`, um zusammengehörige Buttons zu einem Bedienelement zu verbinden, etwa zu einer Toolbar oder einem Split-Button, oder um aus `bo-button-group-item`-Kindelementen ein kompaktes Auswahlelement zu erstellen.
+Verwende `bo-button-group`, um zusammengehörige Buttons zu einem Bedienelement zu verbinden, etwa zu einer Toolbar oder einem Split-Button, oder um aus `bo-button-group-item`-Kindelementen ein kompaktes Auswahlelement zu erstellen.
 
 ## Grundlegende Verwendung {#basic-usage}
 
-Platzieren Sie `bo-button`-Kindelemente in einer Gruppe, um sie zu verbinden: Sie teilen sich die Rahmen, und nur die äußeren Ecken sind abgerundet. Die Buttons verwenden `size` und `variant` der Gruppe, sofern Sie keine eigenen Werte setzen.
+Platziere `bo-button`-Kindelemente in einer Gruppe, um sie zu verbinden: Sie teilen sich die Rahmen, und nur die äußeren Ecken sind abgerundet. Die Buttons verwenden `size` und `variant` der Gruppe, sofern du keine eigenen Werte setzt.
 
 <ExampleFrame :code="basicExample">
   <bo-button-group>
@@ -119,7 +119,7 @@ Platzieren Sie `bo-button`-Kindelemente in einer Gruppe, um sie zu verbinden: Si
 
 ## Einfachauswahl {#single-selection}
 
-Verwenden Sie `bo-button-group-item`-Kindelemente und `v-model` für ein Auswahlelement. Standardmäßig enthält `v-model` einen ausgewählten String oder eine ausgewählte Zahl. Wenn Sie das aktuelle Element erneut auswählen, wird die Auswahl aufgehoben, sofern Sie nicht `required` setzen.
+Verwende `bo-button-group-item`-Kindelemente und `v-model` für ein Auswahlelement. Standardmäßig enthält `v-model` einen ausgewählten String oder eine ausgewählte Zahl. Wenn du das aktuelle Element erneut auswählst, wird die Auswahl aufgehoben, sofern du nicht `required` setzt.
 
 <ExampleFrame :code="singleExample">
   <div class="grid gap-2">
@@ -134,7 +134,7 @@ Verwenden Sie `bo-button-group-item`-Kindelemente und `v-model` für ein Auswahl
 
 ## Mehrfachauswahl {#multiple-selection}
 
-Wenn Sie `multiple` setzen, enthält `v-model` ein Array. Setzen Sie `required`, wenn mindestens ein Element ausgewählt bleiben muss.
+Wenn du `multiple` setzt, enthält `v-model` ein Array. Setze `required`, wenn mindestens ein Element ausgewählt bleiben muss.
 
 <ExampleFrame :code="multipleExample">
   <div class="grid gap-2">
@@ -149,7 +149,7 @@ Wenn Sie `multiple` setzen, enthält `v-model` ein Array. Setzen Sie `required`,
 
 ## Layout und Verbindung {#layout-and-attachment}
 
-Verbundene Gruppen teilen sich die Rahmen, und nur die äußeren Ecken bleiben abgerundet. Setzen Sie `:attached="false"` für getrennte Buttons mit Abstand. Verwenden Sie `orientation="vertical"` und `fullWidth` für gestapelte Bedienelemente.
+Verbundene Gruppen teilen sich die Rahmen, und nur die äußeren Ecken bleiben abgerundet. Setze `:attached="false"` für getrennte Buttons mit Abstand. Verwende `orientation="vertical"` und `fullWidth` für gestapelte Bedienelemente.
 
 <ExampleFrame :code="layoutExample">
   <div class="grid w-full max-w-sm gap-4">
@@ -204,7 +204,7 @@ Jedes Element verwendet die Größe der Gruppe, sofern es keine eigene `size` fe
 
 ## Icons und deaktivierte Elemente {#icons-and-disabled-items}
 
-Ein Element, das nur ein Icon enthält, ist quadratisch. Geben Sie ihm mit `ariaLabel` einen zugänglichen Namen. Deaktivierte Elemente können keinen Fokus erhalten und das Model nicht ändern.
+Ein Element, das nur ein Icon enthält, ist quadratisch. Gib ihm mit `ariaLabel` einen zugänglichen Namen. Deaktivierte Elemente können keinen Fokus erhalten und das Model nicht ändern.
 
 <ExampleFrame :code="itemExample">
   <div class="flex flex-wrap items-center gap-3">
@@ -217,7 +217,7 @@ Ein Element, das nur ein Icon enthält, ist quadratisch. Geben Sie ihm mit `aria
       </bo-button-group-item>
       <bo-button-group-item value="disabled" disabled>Unavailable</bo-button-group-item>
     </bo-button-group>
-    <span class="text-sm text-bo-muted-foreground">{{ view }}</span>
+    <span class="w-12 text-sm text-bo-muted-foreground">{{ view }}</span>
   </div>
 </ExampleFrame>
 
@@ -240,14 +240,14 @@ Ein Element, das nur ein Icon enthält, ist quadratisch. Geben Sie ihm mit `aria
 
 ### Props von `BoButtonGroupItem` {#bobuttongroupitem-props}
 
-| Prop                | Typ                | Standardwert        | Beschreibung                                                                    |
-| ------------------- | ------------------ | ------------------- | ------------------------------------------------------------------------------- |
-| `id` / `dataTestId` | `string`           | Automatisch erzeugt | Die ID und die Test-ID des Elements.                                            |
-| `value`             | `string \| number` | Erforderlich        | Der Wert, den das Element darstellt.                                            |
-| `disabled`          | `boolean`          | `false`             | Bei `true` kann das Element weder den Fokus erhalten noch ausgewählt werden.    |
-| `variant`           | `BoButtonVariant`  | Geerbt              | Die Farbe des Elements, wenn es ausgewählt ist.                                 |
-| `size`              | `BoButtonSize`     | Geerbt              | Die Größe des Elements.                                                         |
-| `ariaLabel`         | `string`           | -                   | Der zugängliche Name. Setzen Sie ihn bei Elementen, die nur ein Icon enthalten. |
+| Prop                | Typ                | Standardwert        | Beschreibung                                                                 |
+| ------------------- | ------------------ | ------------------- | ---------------------------------------------------------------------------- |
+| `id` / `dataTestId` | `string`           | Automatisch erzeugt | Die ID und die Test-ID des Elements.                                         |
+| `value`             | `string \| number` | Erforderlich        | Der Wert, den das Element darstellt.                                         |
+| `disabled`          | `boolean`          | `false`             | Bei `true` kann das Element weder den Fokus erhalten noch ausgewählt werden. |
+| `variant`           | `BoButtonVariant`  | Geerbt              | Die Farbe des Elements, wenn es ausgewählt ist.                              |
+| `size`              | `BoButtonSize`     | Geerbt              | Die Größe des Elements.                                                      |
+| `ariaLabel`         | `string`           | -                   | Der zugängliche Name. Setze ihn bei Elementen, die nur ein Icon enthalten.   |
 
 ### Events und Slots {#events-and-slots}
 

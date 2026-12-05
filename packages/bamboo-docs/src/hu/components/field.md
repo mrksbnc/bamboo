@@ -73,13 +73,13 @@ const setExample = `<bo-field-set
 
 # Field
 
-A `bo-field` komponenssel egy vezérlőt rendezhet el a címkéjével, leírásával és hibáival együtt. A mezőket a `bo-field-group`, a `bo-field-set` és a `bo-field-separator` komponenssel kombinálhatja.
+A `bo-field` komponenssel egy vezérlőt rendezhetsz el a címkéjével, leírásával és hibáival együtt. A mezőket a `bo-field-group`, a `bo-field-set` és a `bo-field-separator` komponenssel kombinálhatod.
 
-A [`bo-form-field`](./form) az egymás alatti, függőleges mezők rövidebb megoldása. Vízszintes és reszponzív elrendezésekhez, több hibához és csoportcímmel (legend) ellátott csoportokhoz használja a `bo-field` komponenst.
+A [`bo-form-field`](./form) az egymás alatti, függőleges mezők rövidebb megoldása. Vízszintes és reszponzív elrendezésekhez, több hibához és csoportcímmel (legend) ellátott csoportokhoz használd a `bo-field` komponenst.
 
 ## Alapvető használat {#basic-usage}
 
-Az alapértelmezett slot megkapja az `id`, `ariaDescribedBy`, `ariaInvalid` és `disabled` értéket. Kösse ezeket a vezérlőhöz a `v-bind` segítségével, hogy a címke rá mutasson, a kisegítő technológiák pedig bejelentsék a leírását és a hibáit.
+Az alapértelmezett slot megkapja az `id`, `ariaDescribedBy`, `ariaInvalid` és `disabled` értéket. Kösd ezeket a vezérlőhöz a `v-bind` segítségével, hogy a címke rá mutasson, a kisegítő technológiák pedig bejelentsék a leírását és a hibáit.
 
 <ExampleFrame :code="basicExample">
   <bo-field v-slot="field" class="max-w-sm" label="Display name" description="Other members see this name.">
@@ -89,7 +89,7 @@ Az alapértelmezett slot megkapja az `id`, `ariaDescribedBy`, `ariaInvalid` és 
 
 ## Hibák {#errors}
 
-Az `error` propnak egy üzenetet vagy üzenetek listáját adhatja meg. Több üzenet listaként jelenik meg. A komponens figyelmen kívül hagyja az üres és az ismétlődő üzeneteket.
+Az `error` propnak egy üzenetet vagy üzenetek listáját adhatod meg. Több üzenet listaként jelenik meg. A komponens figyelmen kívül hagyja az üres és az ismétlődő üzeneteket.
 
 <ExampleFrame :code="errorExample">
   <bo-field v-slot="field" class="max-w-sm" label="Password" :error="errors">
@@ -114,7 +114,7 @@ Az `orientation="horizontal"` beállítással a vezérlő a címkéje mellé ker
 
 ## Mezőcsoport {#field-set}
 
-Az összetartozó vezérlőkhöz, például egy postai címhez vagy jelölőnégyzetek listájához használja a `bo-field-set` komponenst. A csoportot a csoportcíme (legend) nevezi meg. Kisebb csoporthoz állítsa be a `legend-variant="label"` értéket.
+Az összetartozó vezérlőkhöz, például egy postai címhez vagy jelölőnégyzetek listájához használd a `bo-field-set` komponenst. A csoportot a csoportcíme (legend) nevezi meg. Kisebb csoporthoz állítsd be a `legend-variant="label"` értéket.
 
 <ExampleFrame :code="setExample">
   <bo-field-set class="max-w-sm" legend="Delivery address" description="Where the order goes.">
@@ -135,7 +135,7 @@ Az összetartozó vezérlőkhöz, például egy postai címhez vagy jelölőnég
 - A címke a `for` attribútummal mutat a vezérlőre, a vezérlő pedig a `<id>-control` azonosítót kapja.
 - A leírás és a hibák a dokumentumban a vezérlő előtt helyezkednek el, és az `aria-describedby` attribútumon keresztül írják le a vezérlőt.
 - A hibák `alert` szerepkörűek, így a kisegítő technológiák bejelentik a megjelenő hibát.
-- A `bo-field-set` egy `legend` elemmel ellátott `fieldset` elemet renderel. Ha rajta beállítja a `disabled` propot, a benne lévő összes vezérlő letiltott lesz.
+- A `bo-field-set` egy `legend` elemmel ellátott `fieldset` elemet renderel. Ha rajta beállítod a `disabled` propot, a benne lévő összes vezérlő letiltott lesz.
 - A `bo-field` komponensen beállított `disabled` elhalványítja a címkét, és a slot propjain keresztül jut el a vezérlőhöz. Azt a vezérlőt, amely nem köti ezeket, nem tiltja le.
 
 ## API-referencia {#api-reference}

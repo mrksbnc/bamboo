@@ -26,7 +26,7 @@ const sizingExample = `<div class="grid w-full max-w-md gap-3">
 
 # Textarea
 
-A `bo-textarea` komponenst többsoros értékekhez használja. Legalább 64 px magas, 12 px-es vízszintes és 8 px-es függőleges belső margóval, 8 px-es lekerekítéssel és 2 px-es fókuszkerettel.
+A `bo-textarea` komponenst többsoros értékekhez használd. Legalább 64 px magas, 12 px-es vízszintes és 8 px-es függőleges belső margóval, 8 px-es lekerekítéssel és 2 px-es fókuszkerettel.
 
 ## Használat {#usage}
 
@@ -38,7 +38,7 @@ A `bo-textarea` komponenst többsoros értékekhez használja. Legalább 64 px m
 
 ## Üzenetek és validálás {#messages-and-validation}
 
-A `description`, az `error` és a `hint` szövege a szövegmező alatt jelenik meg. Ha beállítja az `error` propot, a szövegmező az érvénytelen állapot szegélyével jelenik meg, és beállítja az `aria-invalid="true"` attribútumot akkor is, ha a `state` értéke nem `invalid`.
+A `description`, az `error` és a `hint` szövege a szövegmező alatt jelenik meg. Ha beállítod az `error` propot, a szövegmező az érvénytelen állapot szegélyével jelenik meg, és beállítja az `aria-invalid="true"` attribútumot akkor is, ha a `state` értéke nem `invalid`.
 
 <ExampleFrame :code="stateExample">
   <div class="grid w-full max-w-md gap-3">
@@ -49,7 +49,7 @@ A `description`, az `error` és a `hint` szövege a szövegmező alatt jelenik m
 
 ## Méretezés {#sizing}
 
-Ha beállítja a `rows` propot, a szövegmező pontosan annyi sor magas; ellenkező esetben legalább 64 px magas. Ha az `auto-resize` propot állítja be, a szövegmező ehelyett a tartalmával együtt nő. A `resizable` proppal lehetővé teheti, hogy a felhasználó húzással állítsa be a magasságot; rögzített elrendezésekhez használja a `height`, a `max-height` vagy az `expand` propot.
+Ha beállítod a `rows` propot, a szövegmező pontosan annyi sor magas; ellenkező esetben legalább 64 px magas. Ha az `auto-resize` propot állítod be, a szövegmező ehelyett a tartalmával együtt nő. A `resizable` proppal lehetővé teheti, hogy a felhasználó húzással állítsa be a magasságot; rögzített elrendezésekhez használd a `height`, a `max-height` vagy az `expand` propot.
 
 <ExampleFrame :code="sizingExample">
   <div class="grid w-full max-w-md gap-3">
@@ -68,7 +68,7 @@ Ha beállítja a `rows` propot, a szövegmező pontosan annyi sor magas; ellenke
 | `modelValue`                             | `string`                      | `''`                   | A `v-model` direktívával kötött szöveg.                                                                              |
 | `label`                                  | `string`                      | -                      | A látható címke.                                                                                                     |
 | `description` / `hint`                   | `string`                      | -                      | A szövegmező alatti kiegészítő szöveg.                                                                               |
-| `error`                                  | `string`                      | -                      | A hibaüzenet. Ha beállítja, a szövegmező érvénytelen lesz, és az üzenet felváltja a `hint` szövegét.                 |
+| `error`                                  | `string`                      | -                      | A hibaüzenet. Ha beállítod, a szövegmező érvénytelen lesz, és az üzenet felváltja a `hint` szövegét.                 |
 | `state`                                  | `default \| valid \| invalid` | `'default'`            | A validálási állapot megjelenése.                                                                                    |
 | `variant`                                | `default \| filled`           | `'default'`            | A felület: átlátszó vagy visszafogott kitöltésű.                                                                     |
 | `placeholder` / `name`                   | `string`                      | -                      | A natív helykitöltő szöveg és az űrlapmező neve.                                                                     |

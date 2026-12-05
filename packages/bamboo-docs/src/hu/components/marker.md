@@ -32,7 +32,7 @@ const labelExample = `<span class="flex items-center gap-2 text-sm">
 
 # Marker
 
-A `bo-marker` komponenssel állapotjelző pontot adhat egy címkéhez, egy listasorhoz vagy egy gombhoz. A markernek nincs saját szövege, ezért olyan szöveg mellett használja, amely ugyanazt fejezi ki.
+A `bo-marker` komponenssel állapotjelző pontot adhatsz egy címkéhez, egy listasorhoz vagy egy gombhoz. A markernek nincs saját szövege, ezért olyan szöveg mellett használd, amely ugyanazt fejezi ki.
 
 ## Alapvető használat {#basic-usage}
 
@@ -45,7 +45,7 @@ A `bo-marker` komponenssel állapotjelző pontot adhat egy címkéhez, egy lista
 
 ## Változatok {#variants}
 
-A `variant` propot az állapot jelentése szerint állítsa be, ne a kívánt szín szerint.
+A `variant` propot az állapot jelentése szerint állítsd be, ne a kívánt szín szerint.
 
 <ExampleFrame :code="variantsExample">
   <div class="flex flex-wrap gap-6">
@@ -58,7 +58,7 @@ A `variant` propot az állapot jelentése szerint állítsa be, ne a kívánt sz
 
 ## Akadálymentesség {#accessibility}
 
-A szín önmagában nem mindenki számára jelzi az állapotot. Ha a marker melletti szöveg nem nevezi meg az állapotot, állítsa be a `role="img"` és az `aria-label` attribútumot:
+A szín önmagában nem mindenki számára jelzi az állapotot. Ha a marker melletti szöveg nem nevezi meg az állapotot, állítsd be a `role="img"` és az `aria-label` attribútumot:
 
 <ExampleFrame :code="labelExample">
   <span class="flex items-center gap-2 text-sm">
@@ -78,7 +78,7 @@ Ha nincs `role` attribútum, a kisegítő technológiák figyelmen kívül hagyj
 | `id`         | `string`                       | Automatikusan generált | Az elem azonosítója.                                                               |
 | `dataTestId` | `string`                       | Automatikusan generált | Teszt azonosító attribútum.                                                        |
 | `variant`    | `BoMarkerVariant`              | `default`              | `default`, `primary`, `secondary`, `success`, `warning` vagy `destructive`.        |
-| `role`       | `HTMLAttributes['role']`       | -                      | A pont szerepköre. Állítsa `img` értékre, ha a pont önmagában is jelentést hordoz. |
-| `ariaLabel`  | `HTMLAttributes['aria-label']` | -                      | Akadálymentes név. A `role` attribútummal együtt használja.                        |
+| `role`       | `HTMLAttributes['role']`       | -                      | A pont szerepköre. Állítsd `img` értékre, ha a pont önmagában is jelentést hordoz. |
+| `ariaLabel`  | `HTMLAttributes['aria-label']` | -                      | Akadálymentes név. A `role` attribútummal együtt használd.                         |
 
 A markernek nincsenek slotjai, és nem bocsát ki eseményeket.

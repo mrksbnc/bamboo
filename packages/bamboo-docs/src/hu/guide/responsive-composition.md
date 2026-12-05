@@ -6,7 +6,7 @@ order: 5
 
 # Reszponzív kompozíció
 
-A reszponzív tervezés a tartalomra vonatkozó szabály, nem pedig egy lekicsinyített asztali elrendezés. A komponenseket úgy állítsa össze, hogy a vezérlők tördelődjenek, a sorhosszak kényelmesen olvashatók maradjanak, a másodlagos tartalom pedig a feladatok sorrendjének megváltoztatása nélkül áthelyezhető legyen.
+A reszponzív tervezés a tartalomra vonatkozó szabály, nem pedig egy lekicsinyített asztali elrendezés. A komponenseket úgy állítsd össze, hogy a vezérlők tördelődjenek, a sorhosszak kényelmesen olvashatók maradjanak, a másodlagos tartalom pedig a feladatok sorrendjének megváltoztatása nélkül áthelyezhető legyen.
 
 ## Alkalmazáskeret-minta {#shell-pattern}
 
@@ -43,20 +43,20 @@ A fő oszlopon lévő `min-w-0` fontos. Nélküle a hosszú táblázatok, a kód
 </div>
 ```
 
-Ne kényszerítse a műveletsorokat egyetlen sorba. A tördelés jobb megoldás, mint a levágott címkék, a vízszintes oldalgörgetés vagy az akadálymentes nevüket elvesztő, csak ikont tartalmazó helyettesítők.
+Ne kényszerítsd a műveletsorokat egyetlen sorba. A tördelés jobb megoldás, mint a levágott címkék, a vízszintes oldalgörgetés vagy az akadálymentes nevüket elvesztő, csak ikont tartalmazó helyettesítők.
 
 ## Mobilos alternatívák {#mobile-alternatives}
 
-Ha egy asztali oldalsáv vagy táblázat mobilon nem hasznos, biztosítson valódi alternatívát:
+Ha egy asztali oldalsáv vagy táblázat mobilon nem hasznos, biztosíts valódi alternatívát:
 
-- Helyezze át a navigációt egy címkézett kiváltó elemmel nyitható fiókpanelbe.
-- Sűrű táblázatos adatokhoz használjon kártya- vagy listanézetet, ha az oszlopok közötti kapcsolatok nem lényegesek.
-- Ha a kapcsolatok lényegesek, tartsa a táblázatot egy egyértelműen címkézett, vízszintesen görgethető területen.
-- A másodlagos szűrőket helyezze át egy kinyitható területre vagy felugró panelbe, de az aktív szűrők összegzése maradjon látható.
+- Helyezd át a navigációt egy címkézett kiváltó elemmel nyitható fiókpanelbe.
+- Sűrű táblázatos adatokhoz használj kártya- vagy listanézetet, ha az oszlopok közötti kapcsolatok nem lényegesek.
+- Ha a kapcsolatok lényegesek, tartsd a táblázatot egy egyértelműen címkézett, vízszintesen görgethető területen.
+- A másodlagos szűrőket helyezd át egy kinyitható területre vagy felugró panelbe, de az aktív szűrők összegzése maradjon látható.
 
 ## Teleportált felületek {#teleported-surfaces}
 
-A párbeszédablakok, a fiókpanelek, a felugró panelek és a toast értesítések nézetablakai a dokumentum törzsében is megjelenhetnek. Vizuális pozíciójuk ezért független a helyi rétegzési környezettől (stacking context). Csatolja őket az alkalmazáskeret közelébe, lássa el őket címkével, és kerülje, hogy `overflow-hidden` tárolókon belül levágódjanak.
+A párbeszédablakok, a fiókpanelek, a felugró panelek és a toast értesítések nézetablakai a dokumentum törzsében is megjelenhetnek. Vizuális pozíciójuk ezért független a helyi rétegzési környezettől (stacking context). Csatold őket az alkalmazáskeret közelébe, lássa el őket címkével, és kerüld, hogy `overflow-hidden` tárolókon belül levágódjanak.
 
 ## Reszponzív ellenőrzőlista {#responsive-review-checklist}
 

@@ -1,6 +1,6 @@
 ---
 title: Command
-description: Durchsuchen Sie eine Liste von Befehlen, und führen Sie einen davon mit der Tastatur aus.
+description: Durchsuche eine Liste von Befehlen, und führe einen davon mit der Tastatur aus.
 category: overlay
 tags:
   - command
@@ -75,7 +75,7 @@ const dialogExample = `<bo-button kind="outline" @click="open = true">Open</bo-b
 
 # Command
 
-Verwenden Sie `bo-command` für eine Liste von Aktionen, die Benutzer durchsuchen, zum Beispiel eine Befehlspalette. Um einen Formularwert aus einer durchsuchbaren Liste auszuwählen, verwenden Sie [`bo-combobox`](./combobox).
+Verwende `bo-command` für eine Liste von Aktionen, die Benutzer durchsuchen, zum Beispiel eine Befehlspalette. Um einen Formularwert aus einer durchsuchbaren Liste auszuwählen, verwende [`bo-combobox`](./combobox).
 
 ## Grundlegende Verwendung {#basic-usage}
 
@@ -98,7 +98,7 @@ Verwenden Sie `bo-command` für eine Liste von Aktionen, die Benutzer durchsuche
 
 ## Dialog {#dialog}
 
-Verwenden Sie `bo-command-dialog`, um das Menü über der Seite anzuzeigen. Setzen Sie `autofocus` auf das Suchfeld, damit Benutzer sofort tippen können. Ihre Anwendung öffnet den Dialog, zum Beispiel über ein Tastenkürzel.
+Verwende `bo-command-dialog`, um das Menü über der Seite anzuzeigen. Setze `autofocus` auf das Suchfeld, damit Benutzer sofort tippen können. Deine Anwendung öffnet den Dialog, zum Beispiel über ein Tastenkürzel.
 
 <ExampleFrame :code="dialogExample">
   <bo-button kind="outline" @click="open = true">Open</bo-button>
@@ -119,13 +119,13 @@ Verwenden Sie `bo-command-dialog`, um das Menü über der Seite anzuzeigen. Setz
 
 Ein Element passt, wenn sein `value` und seine `keywords` jedes Wort des Suchtexts enthalten. Groß-/Kleinschreibung und Akzente spielen keine Rolle. Gruppen ohne Treffer werden ausgeblendet, ebenso Trennlinien während einer Suche.
 
-Um zu ändern, wie Elemente abgeglichen werden, setzen Sie `filter`. Um auf einem Server zu suchen, setzen Sie `:should-filter="false"`, binden Sie `v-model:search`, und rendern Sie die Elemente, die Ihr Server zurückgibt.
+Um zu ändern, wie Elemente abgeglichen werden, setze `filter`. Um auf einem Server zu suchen, setze `:should-filter="false"`, binde `v-model:search`, und rendere die Elemente, die dein Server zurückgibt.
 
 ## Barrierefreiheit {#accessibility}
 
 - Das Suchfeld hat die Rolle `combobox` und behält den Fokus. `aria-activedescendant` verweist auf das hervorgehobene Element.
 - Die Nach-oben- und die Nach-unten-Taste wechseln zwischen den Elementen, Pos1 und Ende springen zum ersten und zum letzten Element, und die Eingabetaste führt das Element aus.
-- Setzen Sie `aria-label`, um das Suchfeld und die Liste zu benennen.
+- Setze `aria-label`, um das Suchfeld und die Liste zu benennen.
 - Der Dialog hält den Fokus fest, schließt sich mit der Esc-Taste und setzt den Fokus zurück auf das Element, das ihn geöffnet hat.
 
 ## API-Referenz {#api-reference}

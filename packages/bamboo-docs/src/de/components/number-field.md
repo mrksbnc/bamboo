@@ -34,7 +34,7 @@ const statesExample = `<div class="grid w-full max-w-xs gap-4">
 
 # Number Field
 
-`bo-number-field` kombiniert ein natives Zahleneingabefeld mit Buttons zum Verringern und Erhöhen. Sein Model ist `number | undefined`, und ein leeres Eingabefeld ergibt `undefined`. Buchstaben, einschließlich der Exponentialschreibweise, werden abgelehnt, sofern Sie nicht `allow-exponent` setzen.
+`bo-number-field` kombiniert ein natives Zahleneingabefeld mit Buttons zum Verringern und Erhöhen. Sein Model ist `number | undefined`, und ein leeres Eingabefeld ergibt `undefined`. Buchstaben, einschließlich der Exponentialschreibweise, werden abgelehnt, sofern du nicht `allow-exponent` setzt.
 
 ## Verwendung {#usage}
 
@@ -47,7 +47,7 @@ const statesExample = `<div class="grid w-full max-w-xs gap-4">
 
 ## Grenzen und Zustände {#bounds-and-states}
 
-`min`, `max` und `step` beschränken die Buttons, und ein Button ist deaktiviert, wenn der nächste Schritt den Bereich verlassen würde. Wenn Sie `error` setzen, rendert das Feld den Rahmen für ungültige Werte und setzt `aria-invalid="true"`.
+`min`, `max` und `step` beschränken die Buttons, und ein Button ist deaktiviert, wenn der nächste Schritt den Bereich verlassen würde. Wenn du `error` setzt, rendert das Feld den Rahmen für ungültige Werte und setzt `aria-invalid="true"`.
 
 <ExampleFrame :code="statesExample">
   <div class="grid w-full max-w-xs gap-4">
@@ -72,7 +72,7 @@ const statesExample = `<div class="grid w-full max-w-xs gap-4">
 | `inputMode`                                        | nativer Eingabemodus  | `'decimal'`         | Der Hinweis für die virtuelle Tastatur.                                                                    |
 | `label`                                            | `string`              | -                   | Die sichtbare Beschriftung.                                                                                |
 | `description` / `hint`                             | `string`              | -                   | Der ergänzende Text unter dem Feld.                                                                        |
-| `error`                                            | `string`              | -                   | Die Fehlermeldung. Wenn Sie sie setzen, ist das Feld ungültig, und die Meldung ersetzt anderen Text.       |
+| `error`                                            | `string`              | -                   | Die Fehlermeldung. Wenn du sie setzt, ist das Feld ungültig, und die Meldung ersetzt anderen Text.         |
 | `required`                                         | `boolean`             | `false`             | Bei `true` ist das Eingabefeld erforderlich, und die Beschriftung zeigt eine Markierung.                   |
 | `disabled`                                         | `boolean`             | `false`             | Bei `true` sind das Eingabefeld und die Buttons deaktiviert, und das Feld wird abgeblendet.                |
 | `readOnly`                                         | `boolean`             | `false`             | Bei `true` kann der Benutzer den Wert weder bearbeiten noch schrittweise ändern.                           |

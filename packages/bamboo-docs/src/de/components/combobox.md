@@ -1,6 +1,6 @@
 ---
 title: Combobox
-description: Wählen Sie eine oder mehrere Optionen aus einer durchsuchbaren Liste.
+description: Wähle eine oder mehrere Optionen aus einer durchsuchbaren Liste.
 category: form
 tags:
   - combobox
@@ -74,11 +74,11 @@ const groupExample = `<bo-field v-slot="field" label="Time zone">
 
 # Combobox
 
-Verwenden Sie `bo-combobox` für eine Auswahl aus einer Liste, die lang genug ist, um sie zu durchsuchen. Für eine kurze Liste verwenden Sie [`bo-select`](./select). Für Aktionen verwenden Sie [`bo-command`](./command).
+Verwende `bo-combobox` für eine Auswahl aus einer Liste, die lang genug ist, um sie zu durchsuchen. Für eine kurze Liste verwendest du [`bo-select`](./select). Für Aktionen verwendest du [`bo-command`](./command).
 
 ## Grundlegende Verwendung {#basic-usage}
 
-Setzen Sie `clearable`, damit Benutzer ihre Auswahl entfernen können.
+Setze `clearable`, damit Benutzer ihre Auswahl entfernen können.
 
 <ExampleFrame :code="basicExample">
   <bo-combobox
@@ -101,7 +101,7 @@ Mit `multiple` ist der Wert eine Liste, und das Panel bleibt nach jeder Auswahl 
 
 ## Gruppen in einem Feld {#groups-in-a-field}
 
-Optionen mit derselben `group` werden unter einer Überschrift aufgelistet. Platzieren Sie die Combobox in einem [`bo-field`](./field), um eine Beschriftung, eine Beschreibung oder einen Fehler hinzuzufügen.
+Optionen mit derselben `group` werden unter einer Überschrift aufgelistet. Platziere die Combobox in einem [`bo-field`](./field), um eine Beschriftung, eine Beschreibung oder einen Fehler hinzuzufügen.
 
 <ExampleFrame :code="groupExample">
   <bo-field v-slot="field" class="max-w-xs" label="Time zone">
@@ -111,13 +111,13 @@ Optionen mit derselben `group` werden unter einer Überschrift aufgelistet. Plat
 
 ## Suche auf einem Server {#search-on-a-server}
 
-Setzen Sie `:should-filter="false"`, binden Sie `v-model:search` und ersetzen Sie `options` durch das Ergebnis jeder Anfrage.
+Setze `:should-filter="false"`, binde `v-model:search` und ersetze `options` durch das Ergebnis jeder Anfrage.
 
 ## Barrierefreiheit {#accessibility}
 
 - Der Auslöser hat die Rolle `combobox` und öffnet ein Panel mit einem Suchfeld und einer Liste. Der Fokus wechselt in das Suchfeld und kehrt zum Auslöser zurück, wenn sich das Panel schließt.
 - Die Nach-oben- und die Nach-unten-Taste öffnen das Panel und wechseln zwischen den Optionen, die Eingabetaste wählt eine Option, und die Esc-Taste schließt das Panel.
-- Geben Sie dem Auslöser mit einer Beschriftung oder mit `aria-label` einen Namen.
+- Gib dem Auslöser mit einer Beschriftung oder mit `aria-label` einen Namen.
 
 ## API-Referenz {#api-reference}
 

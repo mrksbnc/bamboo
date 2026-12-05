@@ -1,6 +1,6 @@
 ---
 title: Input OTP
-description: Egyszer használatos jelszó megadása szegmentált mezőkben.
+description: Egyszer használatos jelszó megadása külön mezőkben.
 category: form
 tags: [input-otp, otp, verification]
 ---
@@ -36,11 +36,11 @@ const passwordExample = `<bo-input-otp
 
 # Input OTP
 
-A `bo-input-otp` komponenst rövid ellenőrző kódokhoz használja. Karakterenként egy cellát jelenít meg, amelyek egyetlen vezérlővé kapcsolódnak össze, és támogatja a gépelést, a nyílbillentyűs navigációt, a Backspace billentyűt, a beillesztést és az egyszeri kódok automatikus kitöltését.
+A `bo-input-otp` komponenst rövid ellenőrző kódokhoz használd. Karakterenként egy külön mezőt jelenít meg, és támogatja a gépelést, a nyílbillentyűs navigációt, a Backspace billentyűt, a beillesztést és az egyszeri kódok automatikus kitöltését.
 
 ## Használat {#usage}
 
-Amikor az utolsó cella is kitöltődik, a komponens a teljes kóddal kibocsátja a `complete` eseményt, akár használja a `v-model` direktívát, akár nem.
+Amikor az utolsó cella is kitöltődik, a komponens a teljes kóddal kibocsátja a `complete` eseményt, akár használod a `v-model` direktívát, akár nem.
 
 <ExampleFrame :code="example">
   <div class="grid gap-2">
@@ -56,7 +56,7 @@ Amikor az utolsó cella is kitöltődik, a komponens a teljes kóddal kibocsátj
 
 ## Csoportok {#groups}
 
-Ha beállítja a `group-size` propot, a cellák csoportokra oszlanak, köztük elválasztóval.
+Ha beállítod a `group-size` propot, a cellák csoportokra oszlanak, köztük elválasztóval.
 
 <ExampleFrame :code="groupExample">
   <bo-input-otp v-model="grouped" :group-size="3" label="Sign-in code" />
@@ -64,7 +64,7 @@ Ha beállítja a `group-size` propot, a cellák csoportokra oszlanak, köztük e
 
 ## Jelszó mód és hibák {#password-mode-and-errors}
 
-A karakterek elrejtéséhez állítsa be a `type="password"` attribútumot. Ha beállítja az `error` propot, minden cella érvénytelen szegéllyel és `aria-invalid="true"` attribútummal jelenik meg.
+A karakterek elrejtéséhez állítsd be a `type="password"` attribútumot. Ha beállítod az `error` propot, minden cella érvénytelen szegéllyel és `aria-invalid="true"` attribútummal jelenik meg.
 
 <ExampleFrame :code="passwordExample">
   <bo-input-otp v-model="recovery" type="password" :length="4" label="Recovery code" error="The code is incorrect." />
@@ -72,7 +72,7 @@ A karakterek elrejtéséhez állítsa be a `type="password"` attribútumot. Ha b
 
 ## Használat űrlapmezővel {#use-with-a-form-field}
 
-Az első cella kapja az `id` értéket, a többi cella pedig az `<id>-2`, `<id>-3` stb. azonosítót. Ha az `id` értékét egy `bo-form-field` slotjából adja át, a mező címkéje az első cellára mutat.
+Az első cella kapja az `id` értéket, a többi cella pedig az `<id>-2`, `<id>-3` stb. azonosítót. Ha az `id` értékét egy `bo-form-field` slotjából adod át, a mező címkéje az első cellára mutat.
 
 ## API {#api}
 
@@ -83,14 +83,15 @@ Az első cella kapja az `id` értéket, a többi cella pedig az `<id>-2`, `<id>-
 | `id` / `dataTestId`                                | `string`                      | Automatikusan generált  | Az első cella azonosítója és a gyökérelem teszt azonosítója.                                                |
 | `modelValue`                                       | `string`                      | `''`                    | A `v-model` direktívával kötött kód.                                                                        |
 | `length`                                           | `number`                      | `6`                     | A cellák száma.                                                                                             |
-| `groupSize`                                        | `number`                      | -                       | A cellák száma csoportonként. Ha nem állítja be, a cellák egyetlen csoportot alkotnak.                      |
+| `groupSize`                                        | `number`                      | -                       | A cellák száma csoportonként. Ha nem állítod be, a cellák egyetlen csoportot alkotnak.                      |
 | `type`                                             | `text \| password`            | `'text'`                | Az egyes cellák beviteli típusa. A `password` elrejti a karaktereket.                                       |
 | `pattern` / `inputMode`                            | `string` / natív beviteli mód | `'[0-9]'` / `'numeric'` | A minta, amelynek minden karakternek meg kell felelnie, valamint a virtuális billentyűzetre vonatkozó tipp. |
 | `name`                                             | `string`                      | -                       | A teljes kódot tartalmazó rejtett beviteli mező űrlapbeli neve.                                             |
 | `autocomplete`                                     | `string`                      | `'one-time-code'`       | Az első cella automatikus kitöltésre vonatkozó tippje.                                                      |
+| `placeholder`                                      | `string`                      | -                       | Az egyes üres cellákban megjelenő karakter, például `○`.                                                    |
 | `label`                                            | `string`                      | -                       | A látható címke.                                                                                            |
 | `description` / `hint`                             | `string`                      | -                       | A cellák alatti kiegészítő szöveg.                                                                          |
-| `error`                                            | `string`                      | -                       | A hibaüzenet. Ha beállítja, a cellák érvénytelenek.                                                         |
+| `error`                                            | `string`                      | -                       | A hibaüzenet. Ha beállítod, a cellák érvénytelenek.                                                         |
 | `required` / `disabled` / `readOnly`               | `boolean`                     | `false`                 | Ha `true`, a cellák kötelezők, letiltottak vagy csak olvashatók.                                            |
 | `autofocus`                                        | `boolean`                     | `false`                 | Ha `true`, az első cella a csatoláskor fókuszba kerül.                                                      |
 | `role`                                             | `string`                      | `'group'`               | A cellákat körülvevő elem ARIA-szerepköre.                                                                  |

@@ -1,6 +1,6 @@
 ---
 title: Date Picker
-description: Wählen Sie ein Datum oder einen Datumsbereich in einem kompakten Popover aus.
+description: Wähle ein Datum oder einen Datumsbereich in einem kompakten Popover aus.
 category: form
 tags:
   - date-picker
@@ -28,7 +28,7 @@ maxDate.setDate(today.getDate() + 30);
 
 const basicExample = `<bo-date-picker v-model="date" placeholder="Pick a date" />`;
 
-const openExample = `<bo-button kind="outline" @click="pickerOpen = !pickerOpen">
+const openExample = `<bo-button kind="outline" class="min-w-44" @click="pickerOpen = !pickerOpen">
   {{ pickerOpen ? 'Close' : 'Open' }} the calendar
 </bo-button>
 <bo-date-picker v-model="controlledDate" v-model:open="pickerOpen" />`;
@@ -47,7 +47,7 @@ const rangeCalendarExample = `<bo-range-calendar
 
 # Date Picker
 
-Verwenden Sie `bo-date-picker` für ein einzelnes Datum und `bo-date-range-picker` für einen Datumsbereich in einem kompakten Feld. Verwenden Sie `bo-range-calendar`, wenn der Bereichskalender sichtbar bleiben soll. Jede Komponente arbeitet mit `Date`-Werten, nicht mit formatierten Strings.
+Verwende `bo-date-picker` für ein einzelnes Datum und `bo-date-range-picker` für einen Datumsbereich in einem kompakten Feld. Verwende `bo-range-calendar`, wenn der Bereichskalender sichtbar bleiben soll. Jede Komponente arbeitet mit `Date`-Werten, nicht mit formatierten Strings.
 
 ## Verwendung {#usage}
 
@@ -59,11 +59,11 @@ Verwenden Sie `bo-date-picker` für ein einzelnes Datum und `bo-date-range-picke
 
 ## Geöffneter Zustand {#open-state}
 
-Binden Sie `v-model:open`, um den Kalender aus Ihrem eigenen Code zu öffnen oder zu schließen oder um darauf zu reagieren, wenn Nutzer ihn öffnen.
+Binde `v-model:open`, um den Kalender aus deinem eigenen Code zu öffnen oder zu schließen oder um darauf zu reagieren, wenn Nutzer ihn öffnen.
 
 <ExampleFrame :code="openExample">
   <div class="flex flex-wrap items-center gap-3">
-    <bo-button kind="outline" @click="pickerOpen = !pickerOpen">
+    <bo-button kind="outline" class="min-w-44" @click="pickerOpen = !pickerOpen">
       {{ pickerOpen ? 'Close' : 'Open' }} the calendar
     </bo-button>
     <bo-date-picker v-model="controlledDate" v-model:open="pickerOpen" />
@@ -72,7 +72,7 @@ Binden Sie `v-model:open`, um den Kalender aus Ihrem eigenen Code zu öffnen ode
 
 ## Deaktiviert und Gebietsschema {#disabled-and-locale}
 
-Wenn Sie `disabled` setzen, lässt sich der Picker nicht öffnen. `locale` legt die Namen der Wochentage, die Monatsüberschriften und das Format des Werts im Auslöser fest.
+Wenn du `disabled` setzt, lässt sich der Picker nicht öffnen. `locale` legt die Namen der Wochentage, die Monatsüberschriften und das Format des Werts im Auslöser fest.
 
 <ExampleFrame :code="stateExample">
   <div class="flex flex-wrap items-center gap-3">
@@ -102,14 +102,14 @@ Wenn Sie `disabled` setzen, lässt sich der Picker nicht öffnen. `locale` legt 
 </ExampleFrame>
 
 :::warning
-`bo-date-picker` und `bo-date-range-picker` unterstützen weder `minDate` noch `maxDate`. Wenn Sie Grenzen benötigen, verwenden Sie `bo-range-calendar` oder [`Calendar`](./calendar) in einem [`Popover`](./popover).
+`bo-date-picker` und `bo-date-range-picker` unterstützen weder `minDate` noch `maxDate`. Wenn du Grenzen benötigst, verwende `bo-range-calendar` oder [`Calendar`](./calendar) in einem [`Popover`](./popover).
 :::
 
 ## Hinweise zur Verwendung {#usage-guidance}
 
-- Belassen Sie das Model als `Date`-Werte, und formatieren Sie es erst, wenn Sie es anzeigen oder absenden.
-- Setzen Sie `locale`, wenn das Gebietsschema der Anwendung nicht `en-US` ist.
-- Verwenden Sie [`Calendar`](./calendar), wenn ein einzelnes Datum in einem dauerhaft sichtbaren Kalender ausgewählt werden soll.
+- Belasse das Model als `Date`-Werte, und formatiere es erst, wenn du es anzeigst oder absenden.
+- Setze `locale`, wenn das Gebietsschema der Anwendung nicht `en-US` ist.
+- Verwende [`Calendar`](./calendar), wenn ein einzelnes Datum in einem dauerhaft sichtbaren Kalender ausgewählt werden soll.
 
 ## API-Referenz {#api-reference}
 
@@ -119,8 +119,8 @@ Wenn Sie `disabled` setzen, lässt sich der Picker nicht öffnen. `locale` legt 
 | ------------- | --------- | ------------------- | -------------------------------------------------------------------------------- |
 | `id`          | `string`  | Automatisch erzeugt | Die ID des Wurzelelements.                                                       |
 | `dataTestId`  | `string`  | Automatisch erzeugt | Die Test-ID des Wurzelelements.                                                  |
-| `modelValue`  | `Date`    | `undefined`         | Das ausgewählte Datum. Binden Sie es mit `v-model`.                              |
-| `open`        | `boolean` | `false`             | Bei `true` ist das Kalender-Popover geöffnet. Binden Sie es mit `v-model:open`.  |
+| `modelValue`  | `Date`    | `undefined`         | Das ausgewählte Datum. Binde es mit `v-model`.                                   |
+| `open`        | `boolean` | `false`             | Bei `true` ist das Kalender-Popover geöffnet. Binde es mit `v-model:open`.       |
 | `placeholder` | `string`  | `Select date`       | Der Text im Auslöser, wenn kein Datum ausgewählt ist.                            |
 | `disabled`    | `boolean` | `false`             | Bei `true` lässt sich der Picker nicht öffnen.                                   |
 | `locale`      | `string`  | `en-US`             | Das Gebietsschema für den Wert im Auslöser und die Beschriftungen des Kalenders. |
@@ -138,8 +138,8 @@ Wenn Sie `disabled` setzen, lässt sich der Picker nicht öffnen. `locale` legt 
 | ------------- | ------------------------------ | ------------------- | -------------------------------------------------------------------------------- |
 | `id`          | `string`                       | Automatisch erzeugt | Die ID des Wurzelelements.                                                       |
 | `dataTestId`  | `string`                       | Automatisch erzeugt | Die Test-ID des Wurzelelements.                                                  |
-| `modelValue`  | `{ start?: Date; end?: Date }` | `{}`                | Der ausgewählte Bereich. Binden Sie ihn mit `v-model`.                           |
-| `open`        | `boolean`                      | `false`             | Bei `true` ist das Kalender-Popover geöffnet. Binden Sie es mit `v-model:open`.  |
+| `modelValue`  | `{ start?: Date; end?: Date }` | `{}`                | Der ausgewählte Bereich. Binde ihn mit `v-model`.                                |
+| `open`        | `boolean`                      | `false`             | Bei `true` ist das Kalender-Popover geöffnet. Binde es mit `v-model:open`.       |
 | `placeholder` | `string`                       | `Select date range` | Der Text im Auslöser, wenn kein vollständiger Bereich ausgewählt ist.            |
 | `disabled`    | `boolean`                      | `false`             | Bei `true` lässt sich der Picker nicht öffnen.                                   |
 | `locale`      | `string`                       | `en-US`             | Das Gebietsschema für den Wert im Auslöser und die Beschriftungen des Kalenders. |
@@ -157,7 +157,7 @@ Wenn Sie `disabled` setzen, lässt sich der Picker nicht öffnen. `locale` legt 
 | ---------------- | ------------------------------ | ------------------- | -------------------------------------------------------------------------------------------------------- |
 | `id`             | `string`                       | Automatisch erzeugt | Die ID des Wurzelelements. Die Tagesschaltflächen verwenden sie als ID-Präfix.                           |
 | `dataTestId`     | `string`                       | Automatisch erzeugt | Die Test-ID des Wurzelelements.                                                                          |
-| `modelValue`     | `{ start?: Date; end?: Date }` | `{}`                | Der ausgewählte Bereich. Binden Sie ihn mit `v-model`.                                                   |
+| `modelValue`     | `{ start?: Date; end?: Date }` | `{}`                | Der ausgewählte Bereich. Binde ihn mit `v-model`.                                                        |
 | `numberOfMonths` | `number`                       | `2`                 | Die Anzahl der nebeneinander angezeigten Monate.                                                         |
 | `minDate`        | `Date`                         | -                   | Das früheste auswählbare Datum.                                                                          |
 | `maxDate`        | `Date`                         | -                   | Das späteste auswählbare Datum.                                                                          |

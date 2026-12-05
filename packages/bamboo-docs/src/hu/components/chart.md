@@ -54,7 +54,7 @@ A `bo-chart` gyakori vonal-, terület-, oszlop-, kör- és fánkdiagramokat rend
 
 ## Vonal- és területdiagram {#line-and-area}
 
-A kategórianeveket a `labels`, az egy vagy több elnevezett adatsort a `series` propban adja át. A területdiagramok ugyanazt az adatmodellt használják, mint a vonaldiagramok.
+A kategórianeveket a `labels`, az egy vagy több elnevezett adatsort a `series` propban add át. A területdiagramok ugyanazt az adatmodellt használják, mint a vonaldiagramok.
 
 <ExampleFrame :code="lineExample">
   <BoChart
@@ -67,7 +67,7 @@ A kategórianeveket a `labels`, az egy vagy több elnevezett adatsort a `series`
 
 ## Oszlopok {#bars}
 
-Egy kategória oszlopai egymás mellett állnak. Halmozásukhoz állítsa be a `stacked` propot. A tengely ekkor a legmagasabb halom fölött ér véget.
+Egy kategória oszlopai egymás mellett állnak. Halmozásukhoz állítsd be a `stacked` propot. A tengely ekkor a legmagasabb halom fölött ér véget.
 
 <ExampleFrame :code="comparisonExample">
   <BoChart
@@ -83,7 +83,7 @@ Egy kategória oszlopai egymás mellett állnak. Halmozásukhoz állítsa be a `
 
 ## Kör- és fánkdiagram {#pie-and-donut}
 
-A kör- és fánkdiagramok az első adatsort használják, és minden értéket a megfelelő címkéhez rendelnek. Rész–egész viszonyok ábrázolására használja őket, kevés kategória esetén.
+A kör- és fánkdiagramok az első adatsort használják, és minden értéket a megfelelő címkéhez rendelnek. Rész–egész viszonyok ábrázolására használd őket, kevés kategória esetén.
 
 <ExampleFrame :code="shareExample">
   <BoChart
@@ -96,9 +96,9 @@ A kör- és fánkdiagramok az első adatsort használják, és minden értéket 
 
 ## Elemleírás {#tooltip}
 
-Egy kategória értékeinek leolvasásához vigye a mutatót a diagram fölé. A vonal- és területdiagramok a legközelebbi kategóriát jelölik meg, így nem kell pontosan a vonalra mutatnia. Az elemleírás kikapcsolásához állítsa a `show-tooltip` propot `false` értékre.
+Egy kategória értékeinek leolvasásához vigye a mutatót a diagram fölé. A vonal- és területdiagramok a legközelebbi kategóriát jelölik meg, így nem kell pontosan a vonalra mutatnod. Az elemleírás kikapcsolásához állítsd a `show-tooltip` propot `false` értékre.
 
-A `format-value` proppal mértékegységet adhat az értékekhez, vagy rövidítheti a nagy számokat. A beállítás a tengelyre, az elemleírásra és a képernyőolvasóknak szóló táblázatra is vonatkozik.
+A `format-value` proppal mértékegységet adhatsz az értékekhez, vagy rövidítheted a nagy számokat. A beállítás a tengelyre, az elemleírásra és a képernyőolvasóknak szóló táblázatra is vonatkozik.
 
 <ExampleFrame :code="formatExample">
   <BoChart
@@ -118,7 +118,7 @@ A `format-value` proppal mértékegységet adhat az értékekhez, vagy rövidít
 - A diagram egy ábra (figure). A neve az `aria-label` értéke, ennek hiányában a cím, ha pedig az sincs, a diagram típusa.
 - Egy vizuálisan rejtett táblázat minden értéket tartalmaz, így a képernyőolvasóknak nincs szükségük az elemleírásra.
 - Ha van elemleírás, a rajzterület fókuszba kerülhet. A nyílbillentyűkkel, valamint a <kbd>Home</kbd> és az <kbd>End</kbd> billentyűvel a kategóriák között lehet mozogni, és a képernyőolvasó bejelenti az értékeket. Az <kbd>Esc</kbd> billentyű bezárja az elemleírást.
-- A jelmagyarázat csak színnel különbözteti meg az adatsorokat. Azokat az értékeket, amelyeket az olvasóknak semmiképp sem szabad elmulasztaniuk, a közeli szövegben is adja meg.
+- A jelmagyarázat csak színnel különbözteti meg az adatsorokat. Azokat az értékeket, amelyeket az olvasóknak semmiképp sem szabad elmulasztaniuk, a közeli szövegben is add meg.
 
 ## API-referencia {#api-reference}
 

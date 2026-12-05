@@ -1,6 +1,6 @@
 ---
 title: Loading Spinner
-description: Zeigen Sie laufende Vorgänge mit einem rotierenden Spinner an.
+description: Zeige laufende Vorgänge mit einem rotierenden Spinner an.
 category: feedback
 tags: [loading, spinner, feedback]
 ---
@@ -19,7 +19,7 @@ const sizesExample = `<div class="flex items-center gap-3">
 
 # Loading Spinner
 
-Verwenden Sie `bo-loading-spinner` als kompakten, rotierenden Indikator für laufende Vorgänge.
+Verwende `bo-loading-spinner` als kompakten, rotierenden Indikator für laufende Vorgänge.
 
 ## Grundlegende Verwendung {#basic-usage}
 
@@ -43,8 +43,8 @@ Verwenden Sie `bo-loading-spinner` als kompakten, rotierenden Indikator für lau
 
 ## Barrierefreiheit {#accessibility}
 
-- Der Loader ist eine `status`-Region. Setzen Sie `aria-label`, wenn kein sichtbarer Text vorhanden ist.
-- Setzen Sie `aria-busy="true"` auf den Bereich, der geladen wird, nicht nur auf den Loader.
+- Der Loader ist eine `status`-Region. Setze `aria-label`, wenn kein sichtbarer Text vorhanden ist.
+- Setze `aria-busy="true"` auf den Bereich, der geladen wird, nicht nur auf den Loader.
 
 ## API-Referenz {#api-reference}
 

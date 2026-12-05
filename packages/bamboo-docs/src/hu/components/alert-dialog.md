@@ -54,11 +54,11 @@ const destructiveExample = `<bo-button variant="destructive" @click="destructive
 
 # Alert Dialog
 
-A `bo-alert-dialog` arra kéri a felhasználót, hogy erősítsen meg vagy szakítson meg egy fontos műveletet, például adatok törlését. A [`bo-dialog`](./dialog) komponenssel ellentétben nem zárul be, ha a felhasználó a háttérre kattint, és alapértelmezés szerint az Esc billentyűre sem, így a felhasználónak választania kell egy műveletet. Amíg nyitva van, zárolja az oldal görgetését, és a billentyűzetfókuszt a panelen belül tartja. Bezáráskor a fókusz visszakerül az őt megnyitó elemre.
+A `bo-alert-dialog` arra kéri a felhasználót, hogy erősíts meg vagy szakíts meg egy fontos műveletet, például adatok törlését. A [`bo-dialog`](./dialog) komponenssel ellentétben nem zárul be, ha a felhasználó a háttérre kattint, és alapértelmezés szerint az Esc billentyűre sem, így a felhasználónak választania kell egy műveletet. Amíg nyitva van, zárolja az oldal görgetését, és a billentyűzetfókuszt a panelen belül tartja. Bezáráskor a fókusz visszakerül az őt megnyitó elemre.
 
 ## Használat {#usage}
 
-A figyelmeztető párbeszédablakot a `v-model:open` kötéssel vezérelheti. A lábléc mindig megjelenít egy megerősítő gombot, és – hacsak nem állítja a `showCancel` propot `false` értékre – egy mégse gombot is. Mindkét gomb bezárja a párbeszédablakot; a választásra a `confirm` és a `cancel` esemény figyelésével reagálhat.
+A figyelmeztető párbeszédablakot a `v-model:open` kötéssel vezérelheted. A lábléc mindig megjelenít egy megerősítő gombot, és – hacsak nem állítja a `showCancel` propot `false` értékre – egy mégse gombot is. Mindkét gomb bezárja a párbeszédablakot; a választásra a `confirm` és a `cancel` esemény figyelésével reagálhatsz.
 
 <ExampleFrame :code="example">
   <div class="flex items-center gap-3">
@@ -76,7 +76,7 @@ A figyelmeztető párbeszédablakot a `v-model:open` kötéssel vezérelheti. A 
 
 ## Destruktív műveletek {#destructive-actions}
 
-Ha a művelet adatokat semmisít meg, állítsa be a `variant="destructive"` értéket. A cím és a megerősítő gomb ekkor a destruktív színt használja.
+Ha a művelet adatokat semmisít meg, állítsd be a `variant="destructive"` értéket. A cím és a megerősítő gomb ekkor a destruktív színt használja.
 
 <ExampleFrame :code="destructiveExample">
   <bo-button variant="destructive" @click="destructiveOpen = true">Delete project</bo-button>
@@ -91,7 +91,7 @@ Ha a művelet adatokat semmisít meg, állítsa be a `variant="destructive"` ér
 
 ## Kis méret {#small-size}
 
-Rövid kérdéshez állítsa be a `size="sm"` értéket. A panel ekkor keskenyebb, a szöveg középre igazított, és mindkét gomb azonos szélességű.
+Rövid kérdéshez állítsd be a `size="sm"` értéket. A panel ekkor keskenyebb, a szöveg középre igazított, és mindkét gomb azonos szélességű.
 
 <ExampleFrame :code="smallExample">
   <bo-button kind="outline" @click="smallOpen = true">Connect accessory</bo-button>
@@ -106,7 +106,7 @@ Rövid kérdéshez állítsa be a `size="sm"` értéket. A panel ekkor keskenyeb
 
 ## Média {#media}
 
-Ikonhoz vagy képhez használja a `media` slotot. A tartalma a szöveg mellett jelenik meg, keskeny képernyőn és kis méretben pedig a szöveg fölött.
+Ikonhoz vagy képhez használd a `media` slotot. A tartalma a szöveg mellett jelenik meg, keskeny képernyőn és kis méretben pedig a szöveg fölött.
 
 <ExampleFrame :code="mediaExample">
   <bo-button kind="outline" @click="mediaOpen = true">Share project</bo-button>
@@ -124,7 +124,7 @@ Ikonhoz vagy képhez használja a `media` slotot. A tartalma a szöveg mellett j
 
 - A panel `role="alertdialog"` és `aria-modal="true"` attribútummal rendelkezik. A panelt a cím címkézi, és a leírás írja le.
 - A Tab és a Shift+Tab körkörösen végighalad a panelen belüli gombokon.
-- Ha a `closeOnEscape` propot `true` értékre állítja, az Esc megszakítja a párbeszédablakot. Ha a `showClose` propot `true` értékre állítja, a bezárás gomb is megszakítja.
+- Ha a `closeOnEscape` propot `true` értékre állítod, az Esc megszakítja a párbeszédablakot. Ha a `showClose` propot `true` értékre állítod, a bezárás gomb is megszakítja.
 
 ## API {#api}
 
@@ -134,7 +134,7 @@ Ikonhoz vagy képhez használja a `media` slotot. A tartalma a szöveg mellett j
 | ----------------- | ------------------------------------ | ---------------------- | -------------------------------------------------------------------------------------------- |
 | `id`              | `string`                             | Automatikusan generált | A figyelmeztető párbeszédablak paneljének azonosítója.                                       |
 | `dataTestId`      | `string`                             | Automatikusan generált | A figyelmeztető párbeszédablak paneljének `data-testid` attribútuma.                         |
-| `open`            | `boolean`                            | `false`                | Ha `true`, a figyelmeztető párbeszédablak nyitva van. A `v-model:open` kötéssel használja.   |
+| `open`            | `boolean`                            | `false`                | Ha `true`, a figyelmeztető párbeszédablak nyitva van. A `v-model:open` kötéssel használd.    |
 | `title`           | `string`                             | -                      | A kérdés vagy állítás, amelyre a felhasználó válaszol.                                       |
 | `description`     | `string`                             | -                      | A művelet következményei.                                                                    |
 | `confirmText`     | `string`                             | `Continue`             | A megerősítő gomb címkéje.                                                                   |

@@ -1,6 +1,6 @@
 ---
 title: Dropzone
-description: Wählen Sie Dateien per Klick oder per Drag-and-drop aus.
+description: Wähle Dateien per Klick oder per Drag-and-drop aus.
 category: form
 tags: [dropzone, upload, files]
 ---
@@ -35,11 +35,11 @@ const validationExample = `<bo-dropzone
 
 # Dropzone
 
-Verwenden Sie `bo-dropzone`, wenn Nutzer Dateien in einen großen Zielbereich ziehen oder darauf klicken, um Dateien zu durchsuchen. Für ein kompaktes Bedienelement verwenden Sie [`Input`](./input) mit `type="file"`.
+Verwende `bo-dropzone`, wenn Nutzer Dateien in einen großen Zielbereich ziehen oder ihn anklicken, um Dateien auszuwählen. Für ein kompaktes Bedienelement verwende [`Input`](./input) mit `type="file"`.
 
 ## Verwendung {#usage}
 
-Binden Sie `v-model`, um die ausgewählten Dateien zu lesen. Wenn `multiple` deaktiviert ist, ist das Model `File | null`. Wenn `multiple` aktiviert ist, ist es `File[]`. Die ausgewählten Dateien werden unter dem Ablagebereich aufgelistet, jede mit einer Schaltfläche zum Entfernen.
+Binde `v-model`, um die ausgewählten Dateien zu lesen. Wenn `multiple` deaktiviert ist, ist das Model `File | null`. Wenn `multiple` aktiviert ist, ist es `File[]`. Die ausgewählten Dateien werden unter dem Ablagebereich aufgelistet, jede mit einer Schaltfläche zum Entfernen.
 
 <ExampleFrame :code="example">
   <div class="w-full max-w-xl">
@@ -56,9 +56,9 @@ Binden Sie `v-model`, um die ausgewählten Dateien zu lesen. Wenn `multiple` dea
 
 ## Vorausgewählte Dateien {#preset-files}
 
-Dateien, die Sie in das Model eintragen, werden sofort aufgelistet. Wenn sich das Model später ändert, folgt die Liste ihm.
+Dateien, die du in das Model einträgst, werden sofort aufgelistet. Wenn sich das Model später ändert, folgt die Liste ihm.
 
-<ExampleFrame :code="presetExample">
+<ExampleFrame align="start" :code="presetExample">
   <div class="w-full max-w-xl">
     <bo-dropzone v-model="presetFiles" label="Attachments" multiple />
   </div>
@@ -66,7 +66,7 @@ Dateien, die Sie in das Model eintragen, werden sofort aufgelistet. Wenn sich da
 
 ## Hinweis und Validierung {#hint-and-validation}
 
-`hint` zeigt einen ergänzenden Text unter dem Ablagebereich an. Verwenden Sie `accept`, `max-files` und `max-size` für frühes clientseitiges Feedback; `max-size` wird in Byte gemessen. Wenn eine Auswahl die Validierung nicht besteht oder wenn Sie `error` setzen, ersetzt die Meldung den Hinweis, und der Ablagebereich wird als ungültig markiert.
+`hint` zeigt einen ergänzenden Text unter dem Ablagebereich an. Verwende `accept`, `max-files` und `max-size` für frühes clientseitiges Feedback; `max-size` wird in Byte gemessen. Wenn eine Auswahl die Validierung nicht besteht oder wenn du `error` setzt, ersetzt die Meldung den Hinweis, und der Ablagebereich wird als ungültig markiert.
 
 <ExampleFrame :code="validationExample">
   <div class="w-full max-w-xl">
@@ -88,7 +88,7 @@ Dateien, die Sie in das Model eintragen, werden sofort aufgelistet. Wenn sich da
 | ------------- | ------------------------ | ------------------------------------ | -------------------------------------------------------------------------------------------- |
 | `id`          | `string`                 | Automatisch erzeugt                  | Die ID des Wurzelelements.                                                                   |
 | `dataTestId`  | `string`                 | Automatisch erzeugt                  | Die Test-ID des Wurzelelements.                                                              |
-| `modelValue`  | `File \| File[] \| null` | `null`                               | Die ausgewählten Dateien. Binden Sie sie mit `v-model`.                                      |
+| `modelValue`  | `File \| File[] \| null` | `null`                               | Die ausgewählten Dateien. Binde sie mit `v-model`.                                           |
 | `name`        | `string`                 | -                                    | Der Name des nativen Eingabefelds, der beim Absenden des Formulars verwendet wird.           |
 | `accept`      | `string`                 | -                                    | Die akzeptierten MIME-Typen oder Dateiendungen.                                              |
 | `multiple`    | `boolean`                | `false`                              | Bei `true` können mehrere Dateien ausgewählt werden, und das Model ist ein Array.            |

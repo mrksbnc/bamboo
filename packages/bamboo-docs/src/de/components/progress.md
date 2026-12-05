@@ -33,11 +33,11 @@ const maxExample = `<bo-progress :value="75" :max="150" label="Processing record
 
 # Progress
 
-`bo-progress` zeigt einen determinierten Wert als Prozentsatz von `max` an. Die Komponente ist kein unbestimmter Lade-Spinner: Geben Sie einen Wert an, der messbaren Fortschritt darstellt.
+`bo-progress` zeigt einen determinierten Wert als Prozentsatz von `max` an. Die Komponente ist kein unbestimmter Lade-Spinner: Gib einen Wert an, der messbaren Fortschritt darstellt.
 
 ## Grundlegende Verwendung {#basic-usage}
 
-Der Standardwert von `max` ist `100`. Fügen Sie `label` für sichtbaren Kontext hinzu und `showValue`, wenn der Prozentsatz für den Benutzer nützlich ist.
+Der Standardwert von `max` ist `100`. Füge `label` für sichtbaren Kontext hinzu und `showValue`, wenn der Prozentsatz für den Benutzer nützlich ist.
 
 <ExampleFrame :code="basicExample">
   <bo-progress :value="65" label="Uploading" show-value />
@@ -59,7 +59,7 @@ Der Indikator unterstützt alle fünf Werte von `BoProgressVariant`.
 
 ## Größen {#sizes}
 
-Verwenden Sie `sm`, `default` oder `lg`, um die Höhe der Spur zu wählen.
+Verwende `sm`, `default` oder `lg`, um die Höhe der Spur zu wählen.
 
 <ExampleFrame :code="sizesExample">
   <div class="grid w-full max-w-xl gap-4">
@@ -83,14 +83,14 @@ Der Prozentsatz wird als `value / max * 100` berechnet und auf die nächste ganz
 
 ## Barrierefreiheit {#accessibility}
 
-Die Spur verwendet `role="progressbar"`, `aria-valuenow`, `aria-valuemin="0"` und `aria-valuemax`. Das sichtbare `label` dient als zugänglicher Name, sofern `ariaLabel` es nicht überschreibt. Wenn keines von beiden angegeben ist, setzen Sie in der Produktion `ariaLabel`. Ein `value` außerhalb des Bereichs von `0` bis `max` wird begrenzt.
+Die Spur verwendet `role="progressbar"`, `aria-valuenow`, `aria-valuemin="0"` und `aria-valuemax`. Das sichtbare `label` dient als zugänglicher Name, sofern `ariaLabel` es nicht überschreibt. Wenn keines von beiden angegeben ist, setze in der Produktion `ariaLabel`. Ein `value` außerhalb des Bereichs von `0` bis `max` wird begrenzt.
 
 ## Hinweise zur Verwendung {#usage-guidance}
 
-- Aktualisieren Sie `value`, während die Arbeit voranschreitet, und halten Sie `max` für den Vorgang konstant.
-- Verwenden Sie `showValue`, wenn Benutzer von einem genauen Prozentsatz profitieren und nicht nur von einer visuellen Anzeige.
-- Verwenden Sie `variant="destructive"` für fehlgeschlagene oder gefährliche Fortschrittszustände nur dann, wenn die umgebende Benutzeroberfläche die Bedeutung erklärt.
-- Verwenden Sie einen Lade-Spinner für Arbeit ohne aussagekräftigen Prozentsatz.
+- Aktualisiere `value`, während die Arbeit voranschreitet, und halte `max` für den Vorgang konstant.
+- Verwende `showValue`, wenn Benutzer von einem genauen Prozentsatz profitieren und nicht nur von einer visuellen Anzeige.
+- Verwende `variant="destructive"` für fehlgeschlagene oder gefährliche Fortschrittszustände nur dann, wenn die umgebende Benutzeroberfläche die Bedeutung erklärt.
+- Verwende einen Lade-Spinner für Arbeit ohne aussagekräftigen Prozentsatz.
 
 ## API-Referenz {#api-reference}
 

@@ -1,6 +1,6 @@
 ---
 title: Alert Dialog
-description: Unterbrechen Sie den Benutzer mit einer wichtigen Entscheidung, die eine Antwort erfordert.
+description: Unterbrich den Benutzer mit einer wichtigen Entscheidung, die eine Antwort erfordert.
 category: overlay
 tags: [alert-dialog, dialog, confirmation, overlay]
 ---
@@ -58,7 +58,7 @@ const destructiveExample = `<bo-button variant="destructive" @click="destructive
 
 ## Verwendung {#usage}
 
-Steuern Sie den Alert-Dialog mit `v-model:open`. Die Fußzeile zeigt immer eine Bestätigen-Schaltfläche und, sofern Sie `showCancel` nicht auf `false` setzen, eine Abbrechen-Schaltfläche. Beide Schaltflächen schließen den Dialog. Reagieren Sie auf `confirm` und `cancel`, um die Auswahl zu verarbeiten.
+Steuere den Alert-Dialog mit `v-model:open`. Die Fußzeile zeigt immer eine Bestätigen-Schaltfläche und, sofern du `showCancel` nicht auf `false` setzt, eine Abbrechen-Schaltfläche. Beide Schaltflächen schließen den Dialog. Reagiere auf `confirm` und `cancel`, um die Auswahl zu verarbeiten.
 
 <ExampleFrame :code="example">
   <div class="flex items-center gap-3">
@@ -76,7 +76,7 @@ Steuern Sie den Alert-Dialog mit `v-model:open`. Die Fußzeile zeigt immer eine 
 
 ## Destruktive Aktionen {#destructive-actions}
 
-Wenn die Aktion Daten zerstört, setzen Sie `variant="destructive"`. Der Titel und die Bestätigen-Schaltfläche verwenden dann die destruktive Farbe.
+Wenn die Aktion Daten zerstört, setze `variant="destructive"`. Der Titel und die Bestätigen-Schaltfläche verwenden dann die destruktive Farbe.
 
 <ExampleFrame :code="destructiveExample">
   <bo-button variant="destructive" @click="destructiveOpen = true">Delete project</bo-button>
@@ -91,7 +91,7 @@ Wenn die Aktion Daten zerstört, setzen Sie `variant="destructive"`. Der Titel u
 
 ## Kleine Größe {#small-size}
 
-Setzen Sie für eine kurze Frage `size="sm"`. Das Panel ist schmaler, der Text ist zentriert, und beide Schaltflächen haben dieselbe Breite.
+Setze für eine kurze Frage `size="sm"`. Das Panel ist schmaler, der Text ist zentriert, und beide Schaltflächen haben dieselbe Breite.
 
 <ExampleFrame :code="smallExample">
   <bo-button kind="outline" @click="smallOpen = true">Connect accessory</bo-button>
@@ -106,7 +106,7 @@ Setzen Sie für eine kurze Frage `size="sm"`. Das Panel ist schmaler, der Text i
 
 ## Medien {#media}
 
-Verwenden Sie den Slot `media` für ein Icon oder ein Bild. Es erscheint neben dem Text, auf einem schmalen Bildschirm und in der kleinen Größe über dem Text.
+Verwende den Slot `media` für ein Icon oder ein Bild. Es erscheint neben dem Text, auf einem schmalen Bildschirm und in der kleinen Größe über dem Text.
 
 <ExampleFrame :code="mediaExample">
   <bo-button kind="outline" @click="mediaOpen = true">Share project</bo-button>
@@ -123,8 +123,8 @@ Verwenden Sie den Slot `media` für ein Icon oder ein Bild. Es erscheint neben d
 ## Barrierefreiheit {#accessibility}
 
 - Das Panel hat `role="alertdialog"` und `aria-modal="true"`. Der Titel beschriftet das Panel, und die Beschreibung beschreibt es.
-- Mit der Tabulatortaste und Umschalt+Tabulatortaste wechseln Sie reihum zwischen den Schaltflächen im Panel.
-- Wenn Sie `closeOnEscape` auf `true` setzen, bricht die Esc-Taste den Dialog ab. Wenn Sie `showClose` auf `true` setzen, bricht ihn auch die Schließen-Schaltfläche ab.
+- Mit der Tabulatortaste und Umschalt+Tabulatortaste wechselst du reihum zwischen den Schaltflächen im Panel.
+- Wenn du `closeOnEscape` auf `true` setzt, bricht die Esc-Taste den Dialog ab. Wenn du `showClose` auf `true` setzt, bricht ihn auch die Schließen-Schaltfläche ab.
 
 ## API {#api}
 
@@ -134,7 +134,7 @@ Verwenden Sie den Slot `media` für ein Icon oder ein Bild. Es erscheint neben d
 | ----------------- | ------------------------------------ | ------------------- | ---------------------------------------------------------------------------------------------- |
 | `id`              | `string`                             | Automatisch erzeugt | Die ID des Alert-Dialog-Panels.                                                                |
 | `dataTestId`      | `string`                             | Automatisch erzeugt | Das `data-testid` des Alert-Dialog-Panels.                                                     |
-| `open`            | `boolean`                            | `false`             | Bei `true` ist der Alert-Dialog geöffnet. Verwenden Sie die Prop mit `v-model:open`.           |
+| `open`            | `boolean`                            | `false`             | Bei `true` ist der Alert-Dialog geöffnet. Verwende die Prop mit `v-model:open`.                |
 | `title`           | `string`                             | -                   | Die Frage oder Aussage, auf die der Benutzer antwortet.                                        |
 | `description`     | `string`                             | -                   | Die Folgen der Aktion.                                                                         |
 | `confirmText`     | `string`                             | `Continue`          | Die Beschriftung der Bestätigen-Schaltfläche.                                                  |

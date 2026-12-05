@@ -30,7 +30,7 @@ const customExample = `<bo-empty>
 
 # Empty
 
-A `bo-empty` komponenst olyan gyűjteményhez, kereséshez vagy nézethez használja, amelyben jelenleg nincs tartalom.
+A `bo-empty` komponenst olyan gyűjteményhez, kereséshez vagy nézethez használd, amelyben jelenleg nincs tartalom.
 
 ## Alapvető használat {#basic-usage}
 
@@ -43,7 +43,7 @@ A `bo-empty` komponenst olyan gyűjteményhez, kereséshez vagy nézethez haszn�
 
 ## Ikoncsempe {#icon-tile}
 
-Állítsa a `mediaVariant` propot `icon` értékre, hogy az ikon egy kis, halvány csempén jelenjen meg.
+Állítsd a `mediaVariant` propot `icon` értékre, hogy az ikon egy kis, halvány csempén jelenjen meg.
 
 <ExampleFrame :code="iconExample">
   <bo-empty
@@ -71,9 +71,9 @@ Az alapértelmezett slot lecseréli a generált címet és leírást.
 
 ## Akadálymentesség {#accessibility}
 
-- A cím szövegként jelenik meg, nem címsorként. Ha az oldal szerkezetében címsorra van szükség, használja az alapértelmezett slotot.
-- Ha az üres állapot egy keresés után a találatok helyén jelenik meg, állítsa be a `role="status"` értéket, hogy a kisegítő technológiák bejelentsék.
-- A `media` slotban lévő dekoratív ikont rejtse el az `aria-hidden="true"` attribútummal.
+- A cím szövegként jelenik meg, nem címsorként. Ha az oldal szerkezetében címsorra van szükség, használd az alapértelmezett slotot.
+- Ha az üres állapot egy keresés után a találatok helyén jelenik meg, állítsd be a `role="status"` értéket, hogy a kisegítő technológiák bejelentsék.
+- A `media` slotban lévő dekoratív ikont rejtsd el az `aria-hidden="true"` attribútummal.
 
 ## API-referencia {#api-reference}
 

@@ -1,6 +1,6 @@
 ---
 title: Scroll Area
-description: Begrenzen Sie überlaufende Inhalte auf einen scrollbaren Bereich.
+description: Begrenze überlaufende Inhalte auf einen scrollbaren Bereich.
 category: layout
 tags: [scroll-area, scrolling, layout]
 ---
@@ -21,7 +21,7 @@ const horizontalExample = `<bo-scroll-area :max-height="120" masked class="w-ful
 
 # Scroll Area
 
-Verwenden Sie `bo-scroll-area`, wenn Inhalte einen begrenzten Viewport mit benutzerdefinierten Scrollleisten benötigen.
+Verwende `bo-scroll-area`, wenn Inhalte einen begrenzten Viewport mit benutzerdefinierten Scrollleisten benötigen.
 
 ## Grundlegende Verwendung {#basic-usage}
 
@@ -35,7 +35,7 @@ Verwenden Sie `bo-scroll-area`, wenn Inhalte einen begrenzten Viewport mit benut
 
 ## Horizontaler Inhalt {#horizontal-content}
 
-Setzen Sie `masked` für den maskierten Stil. Der Viewport unterstützt sowohl vertikalen als auch horizontalen Überlauf.
+Setze `masked` für den maskierten Stil. Der Viewport unterstützt sowohl vertikalen als auch horizontalen Überlauf.
 
 <ExampleFrame :code="horizontalExample">
   <bo-scroll-area :max-height="120" masked class="w-full max-w-md rounded-md border border-bo-border" aria-label="Wide content">
@@ -46,7 +46,7 @@ Setzen Sie `masked` für den maskierten Stil. Der Viewport unterstützt sowohl v
 ## Barrierefreiheit {#accessibility}
 
 - Der Viewport ist fokussierbar, sodass Benutzer ihn mit der Tastatur scrollen können.
-- Setzen Sie `aria-label`, um dem Bereich einen Namen zu geben. Dadurch wird auch `role="region"` gesetzt.
+- Setze `aria-label`, um dem Bereich einen Namen zu geben. Dadurch wird auch `role="region"` gesetzt.
 - Die Scrollleisten sind nur für Zeigergeräte gedacht. Beim Scrollen mit der Tastatur wird der native Viewport verwendet.
 
 ## API-Referenz {#api-reference}

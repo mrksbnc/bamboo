@@ -6,7 +6,7 @@ order: 6
 
 # Tesztelés és minőség
 
-Helyben és a CI-ban ugyanazokat az ellenőrzéseket futtassa. A sikeres egységteszt-futtatás szükséges, de nem elégséges: a könyvtár változásaihoz típusellenőrzés, éles build, a dokumentáció renderelése, lint, helyesírás-ellenőrzés, formázás és akadálymentességi felülvizsgálat is szükséges.
+Helyben és a CI-ban ugyanazokat az ellenőrzéseket futtasd. A sikeres egységteszt-futtatás szükséges, de nem elégséges: a könyvtár változásaihoz típusellenőrzés, éles build, a dokumentáció renderelése, lint, helyesírás-ellenőrzés, formázás és akadálymentességi felülvizsgálat is szükséges.
 
 ## Helyi ellenőrzési sorrend {#local-verification-sequence}
 
@@ -21,15 +21,15 @@ pnpm build
 pnpm size
 ```
 
-A `pnpm size` a `packages/bamboo-vue/dist` mappában lévő fájlokat méri, ezért előbb buildelje a csomagot. Emellett néhány példaimportot is bundle-be csomagol, például egy komponenst a `slim` belépési pontból, hogy ellenőrizze: az alkalmazások csak az általuk importált kódot kapják meg. A korlátok a `packages/bamboo-vue/.size-limit.json` fájlban találhatók. Ha egy változtatásnak több helyre van szüksége, ugyanabban a pull requestben emelje meg a korlátot, és indokolja meg a változtatást.
+A `pnpm size` a `packages/bamboo-vue/dist` mappában lévő fájlokat méri, ezért előbb buildeld a csomagot. Emellett néhány példaimportot is bundle-be csomagol, például egy komponenst a `slim` belépési pontból, hogy ellenőrizd: az alkalmazások csak az általuk importált kódot kapják meg. A korlátok a `packages/bamboo-vue/.size-limit.json` fájlban találhatók. Ha egy változtatásnak több helyre van szüksége, ugyanabban a pull requestben emeld meg a korlátot, és indokold meg a változtatást.
 
-A komponensek tényleges megjelenésének ellenőrzéséhez futtassa a képernyőkép-teszteket. Ezekhez Docker szükséges:
+A komponensek tényleges megjelenésének ellenőrzéséhez futtasd a képernyőkép-teszteket. Ezekhez Docker szükséges:
 
 ```bash
 pnpm --filter @mrksbnc/bamboo-vue test:visual
 ```
 
-Fejlesztés közben futtassa a célzott csomagszintű ellenőrzéseket:
+Fejlesztés közben futtasd a célzott csomagszintű ellenőrzéseket:
 
 ```bash
 pnpm --filter @mrksbnc/bamboo-vue type-check
@@ -77,4 +77,4 @@ A példák valódi címkéket, akadálymentes neveket és reszponzív burkoló e
 
 ## Auditmegjegyzések {#audit-notes}
 
-A tesztekben megjelenő figyelmeztetések átvizsgálandó megállapítások, nem automatikus hibák. A hiányzó providerre vonatkozó figyelmeztetés általában azt jelenti, hogy egy viewport-tesztnek telepítenie kell a saját állapot-providerét. A hiányzó kötelező propra vonatkozó figyelmeztetés általában azt jelenti, hogy egy SSR-fixture-nek a legkisebb érvényes propokat kell használnia. A csak böngészőben előforduló figyelmeztetéseket különítse el a komponensek valódi regresszióitól.
+A tesztekben megjelenő figyelmeztetések átvizsgálandó megállapítások, nem automatikus hibák. A hiányzó providerre vonatkozó figyelmeztetés általában azt jelenti, hogy egy viewport-tesztnek telepítenie kell a saját állapot-providerét. A hiányzó kötelező propra vonatkozó figyelmeztetés általában azt jelenti, hogy egy SSR-fixture-nek a legkisebb érvényes propokat kell használnia. A csak böngészőben előforduló figyelmeztetéseket különítsd el a komponensek valódi regresszióitól.

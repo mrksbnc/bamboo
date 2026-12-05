@@ -33,11 +33,11 @@ const maxExample = `<bo-progress :value="75" :max="150" label="Processing record
 
 # Progress
 
-A `bo-progress` egy meghatározott értéket jelenít meg a `max` százalékában. Nem határozatlan ideig forgó betöltésjelző: olyan értéket adjon meg, amely mérhető előrehaladást fejez ki.
+A `bo-progress` egy meghatározott értéket jelenít meg a `max` százalékában. Nem határozatlan ideig forgó betöltésjelző: olyan értéket adj meg, amely mérhető előrehaladást fejez ki.
 
 ## Alapvető használat {#basic-usage}
 
-A `max` alapértelmezett értéke `100`. Látható kontextushoz adja meg a `label` propot, és ha a százalékérték hasznos a felhasználónak, a `showValue` propot is.
+A `max` alapértelmezett értéke `100`. Látható kontextushoz add meg a `label` propot, és ha a százalékérték hasznos a felhasználónak, a `showValue` propot is.
 
 <ExampleFrame :code="basicExample">
   <bo-progress :value="65" label="Uploading" show-value />
@@ -59,7 +59,7 @@ A jelző mind az öt `BoProgressVariant` értéket támogatja.
 
 ## Méretek {#sizes}
 
-A sáv magasságát az `sm`, a `default` vagy az `lg` értékkel választhatja ki.
+A sáv magasságát az `sm`, a `default` vagy az `lg` értékkel választhatod ki.
 
 <ExampleFrame :code="sizesExample">
   <div class="grid w-full max-w-xl gap-4">
@@ -83,14 +83,14 @@ A százalékérték számítása a `value / max * 100` képlettel történik, a 
 
 ## Akadálymentesség {#accessibility}
 
-A sáv a `role="progressbar"`, `aria-valuenow`, `aria-valuemin="0"` és `aria-valuemax` attribútumokat használja. Akadálymentes címkeként a látható `label` szolgál, hacsak az `ariaLabel` felül nem írja. Ha egyik sincs megadva, éles környezetben adja meg az `ariaLabel` propot. A `0` és `max` közötti tartományon kívül eső `value` értéket a komponens a tartomány határára korlátozza.
+A sáv a `role="progressbar"`, `aria-valuenow`, `aria-valuemin="0"` és `aria-valuemax` attribútumokat használja. Akadálymentes címkeként a látható `label` szolgál, hacsak az `ariaLabel` felül nem írja. Ha egyik sincs megadva, éles környezetben add meg az `ariaLabel` propot. A `0` és `max` közötti tartományon kívül eső `value` értéket a komponens a tartomány határára korlátozza.
 
 ## Használati útmutató {#usage-guidance}
 
-- A munka előrehaladtával frissítse a `value` értékét, a `max` értéke pedig a művelet alatt maradjon állandó.
-- Használja a `showValue` propot, ha a felhasználóknak hasznos a pontos százalékérték, nem csak a vizuális jelzés.
-- A `variant="destructive"` beállítást sikertelen vagy veszélyes állapotokhoz csak akkor használja, ha a környező felület elmagyarázza a jelentését.
-- Ha a munkához nem tartozik értelmezhető százalékérték, használjon forgó betöltésjelzőt.
+- A munka előrehaladtával frissítsd a `value` értékét, a `max` értéke pedig a művelet alatt maradjon állandó.
+- Használd a `showValue` propot, ha a felhasználóknak hasznos a pontos százalékérték, nem csak a vizuális jelzés.
+- A `variant="destructive"` beállítást sikertelen vagy veszélyes állapotokhoz csak akkor használd, ha a környező felület elmagyarázza a jelentését.
+- Ha a munkához nem tartozik értelmezhető százalékérték, használj forgó betöltésjelzőt.
 
 ## API-referencia {#api-reference}
 

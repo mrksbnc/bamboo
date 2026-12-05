@@ -6,13 +6,13 @@ order: 3
 
 # Színek és témázás
 
-A Bamboo komponensek nem használnak nyers palettaszíneket. Szemantikus design tokenek egy kis készletét olvassák, amelyek a `lib.css` által világos és sötét módhoz definiált CSS-változók. Ha minden komponens megjelenését módosítani szeretné, ezeket a változókat írja felül. Egyetlen komponens stílusát sem kell módosítania.
+A Bamboo komponensek nem használnak nyers palettaszíneket. Szemantikus design tokenek egy kis készletét olvassák, amelyek a `lib.css` által világos és sötét módhoz definiált CSS-változók. Ha minden komponens megjelenését módosítani szeretnéd, ezeket a változókat írd felül. Egyetlen komponens stílusát sem kell módosítanod.
 
 ## A tokenek működése {#how-tokens-work}
 
 Minden token egy szerepet ír le, nem egy színt. A `--bo-primary` például a fő művelet színe, a `--bo-muted-foreground` pedig a másodlagos szövegé. A felületként használt tokeneknek van egy hozzájuk tartozó `-foreground` tokenjük a felületen megjelenő szöveghez.
 
-Ha az alkalmazás a Tailwind CSS v4-et használja, a `theme.css` fájlt a Tailwind után importálja. Ez minden tokent egy `bo-` előtagú Tailwind-témaszínre vagy -lekerekítésre képez le, így ugyanezeket a tokeneket a saját markupjában is használhatja:
+Ha az alkalmazás a Tailwind CSS v4-et használja, a `theme.css` fájlt a Tailwind után importáld. Ez minden tokent egy `bo-` előtagú Tailwind-témaszínre vagy -lekerekítésre képez le, így ugyanezeket a tokeneket a saját markupodban is használhatod:
 
 ```css [app.css]
 @import 'tailwindcss';
@@ -25,7 +25,7 @@ Ha az alkalmazás a Tailwind CSS v4-et használja, a `theme.css` fájlt a Tailwi
 </div>
 ```
 
-Tailwind nélkül közvetlenül a változókat használja, például: `background: var(--bo-card)`.
+Tailwind nélkül közvetlenül a változókat használd, például: `background: var(--bo-card)`.
 
 ## Színtokenek {#color-tokens}
 
@@ -48,9 +48,9 @@ Tailwind nélkül közvetlenül a változókat használja, például: `backgroun
 | `--bo-chart-1` to `--bo-chart-5`                  | `bo-chart-1` to `bo-chart-5`                  | A diagram adatsorainak színei, sorrendben.                               |
 | `--bo-sidebar`                                    | `bo-sidebar`                                  | Az oldalsáv felülete.                                                    |
 
-Minden foreground token legalább 4,5:1 arányú WCAG-kontrasztot ér el a saját felületén, világos és sötét módban egyaránt. Sötét módban az elsődleges szín világosabb kék, ezért ott a `--bo-primary-foreground` közel fekete. Ha felülír egy tokent, a párjával alkotott kontrasztarány maradjon legalább 4,5:1.
+Minden foreground token legalább 4,5:1 arányú WCAG-kontrasztot ér el a saját felületén, világos és sötét módban egyaránt. Sötét módban a `--bo-primary`, a `--bo-success` és a `--bo-destructive` világosabb, így az ilyen színű szöveg sötét felületen is olvasható marad. A kitöltött komponensek, például a gombok és a badge-ek, ott a `--bo-primary` színt 80%-os, a másik kettőt 60%-os átlátszatlansággal rajzolják, így a fehér feliratuk megtartja ezt az arányt. Ha felülírsz egy tokent, a párjával alkotott kontrasztarány maradjon legalább 4,5:1.
 
-Az oldalsáv a `--bo-sidebar-foreground`, a `--bo-sidebar-primary`, a `--bo-sidebar-primary-foreground`, a `--bo-sidebar-accent`, a `--bo-sidebar-accent-foreground`, a `--bo-sidebar-border` és a `--bo-sidebar-ring` tokent is olvassa. A Bamboo ezeket nem állítja be: mindegyik arra a tokenre esik vissza, amelynek a nevében nem szerepel a `sidebar`. Csak akkor állítsa be valamelyiket, ha az oldalsávnak el kell térnie az oldal többi részétől.
+Az oldalsáv a `--bo-sidebar-foreground`, a `--bo-sidebar-primary`, a `--bo-sidebar-primary-foreground`, a `--bo-sidebar-accent`, a `--bo-sidebar-accent-foreground`, a `--bo-sidebar-border` és a `--bo-sidebar-ring` tokent is olvasd. A Bamboo ezeket nem állítja be: mindegyik arra a tokenre esik vissza, amelynek a nevében nem szerepel a `sidebar`. Csak akkor állítsd be valamelyiket, ha az oldalsávnak el kell térnie az oldal többi részétől.
 
 ## Lekerekítés {#radius}
 
@@ -63,7 +63,7 @@ A `--bo-radius` adja meg az alapvető sarokkerekítést. Az alapértelmezett ér
 | `rounded-bo-lg`      | `var(--bo-radius)`             | 10 px           |
 | `rounded-bo-xl`      | `calc(var(--bo-radius) + 4px)` | 14 px           |
 
-Ha minden komponenst szögletessé szeretne tenni, állítsa be a `--bo-radius: 0.25rem` értéket. Kerekebb sarkokhoz adjon meg nagyobb értéket.
+Ha minden komponenst szögletessé szeretnél tenni, állítsd be a `--bo-radius: 0.25rem` értéket. Kerekebb sarkokhoz adj meg nagyobb értéket.
 
 ## Sötét mód {#dark-mode}
 
@@ -73,7 +73,7 @@ A Bamboo akkor vált sötét értékekre, ha egy szülőelemen, általában a `<
 document.documentElement.classList.toggle('dark', isDark);
 ```
 
-Ha az operációs rendszer beállítását szeretné követni, olvassa ki a `prefers-color-scheme` értékét, és változáskor váltsa az osztályt:
+Ha az operációs rendszer beállítását szeretnéd követni, olvasd ki a `prefers-color-scheme` értékét, és változáskor váltsd az osztályt:
 
 ```ts
 const query = window.matchMedia('(prefers-color-scheme: dark)');
@@ -84,7 +84,7 @@ query.addEventListener('change', apply);
 
 ## Tokenek felülírása egy márkához {#override-tokens-for-a-brand}
 
-Először a Bamboo-t importálja, majd a változókat egy utána betöltődő stíluslapban írja felül. A világos értékeket a `:root`, a sötét értékeket a `.dark` szabályban írja felül.
+Először a Bamboo-t importáld, majd a változókat egy utána betöltődő stíluslapban írd felül. A világos értékeket a `:root`, a sötét értékeket a `.dark` szabályban írd felül.
 
 ```css [app.css]
 @import '@mrksbnc/bamboo-vue/lib.css';
@@ -101,7 +101,7 @@ Először a Bamboo-t importálja, majd a változókat egy utána betöltődő st
 }
 ```
 
-Ha egy alkalmazás több témát is használ, a felülírásokat korlátozza egy attribútumra:
+Ha egy alkalmazás több témát is használ, a felülírásokat korlátozd egy attribútumra:
 
 ```css
 [data-theme='forest'] {
@@ -116,11 +116,11 @@ Ha egy alkalmazás több témát is használ, a felülírásokat korlátozza egy
 </div>
 ```
 
-Minden felülírás után ellenőrizze a kontrasztot. Törzsszöveg esetén minden felületi tokennek és a hozzá tartozó `-foreground` tokennek legalább 4,5:1 arányú kontrasztot kell elérnie.
+Minden felülírás után ellenőrizd a kontrasztot. Törzsszöveg esetén minden felületi tokennek és a hozzá tartozó `-foreground` tokennek legalább 4,5:1 arányú kontrasztot kell elérnie.
 
 ## Egyéni komponensszínek {#custom-component-colors}
 
-A `customColor` proppal rendelkező komponensek bármilyen CSS-színt elfogadnak, változót is. Adatvizualizációhoz, felhasználó által megadott címkékhez vagy egyetlen termékspecifikus kiemelőszínhez használja.
+A `customColor` proppal rendelkező komponensek bármilyen CSS-színt elfogadnak, változót is. Adatvizualizációhoz, felhasználó által megadott címkékhez vagy egyetlen termékspecifikus kiemelőszínhez használd.
 
 ```vue
 <bo-text custom-color="var(--bo-primary)">Custom accent</bo-text>
@@ -128,17 +128,17 @@ A `customColor` proppal rendelkező komponensek bármilyen CSS-színt elfogadnak
 <bo-loading-spinner custom-color="rgb(14 116 144)" aria-label="Loading" />
 ```
 
-Ne használjon egyéni színt olyan állapot jelzésére, amelyhez már létezik változat, például hibához. A változatok követik a témát, és könnyebb őket ellenőrizni.
+Ne használj egyéni színt olyan állapot jelzésére, amelyhez már létezik változat, például hibához. A változatok követik a témát, és könnyebb őket ellenőrizni.
 
 ## Kontraszt és nem színalapú jelzések {#contrast-and-non-color-cues}
 
-- Ne a szín legyen az egyetlen eszköz egy hiba, egy sikeres művelet vagy egy kijelölés jelzésére. Adjon hozzá szöveget, ikont vagy szegélyt.
+- Ne a szín legyen az egyetlen eszköz egy hiba, egy sikeres művelet vagy egy kijelölés jelzésére. Adj hozzá szöveget, ikont vagy szegélyt.
 - A fókuszkeretek minden felületen, mindkét témában maradjanak láthatók.
-- A letiltott vezérlőket külön tesztelje. A csökkentett opacitás miatt a kontraszt elégtelen lehet akkor is, ha az alapszín megfelel.
+- A letiltott vezérlőket külön teszteld. A csökkentett opacitás miatt a kontraszt elégtelen lehet akkor is, ha az alapszín megfelel.
 
 ## Ellenőrzőlista a sötét módhoz {#dark-mode-checklist}
 
-- Tesztelje a szöveget, a felületeket, a szegélyeket, a fókuszkereteket, a helykitöltő szövegeket és a súgószövegeket.
-- Ne csak a szöveget, hanem a képeket, a diagramokat és az egyéni SVG-színeket is ellenőrizze.
-- Ne kódolja be fixen a `white` vagy a `black` értéket. Helyettük a `bo-background` és a `bo-foreground` tokent használja.
-- Alapértelmezés szerint kövesse a rendszerbeállítást, és tegye lehetővé, hogy a felhasználók kifejezetten kiválaszthassanak egy témát.
+- Teszteld a szöveget, a felületeket, a szegélyeket, a fókuszkereteket, a helykitöltő szövegeket és a súgószövegeket.
+- Ne csak a szöveget, hanem a képeket, a diagramokat és az egyéni SVG-színeket is ellenőrizd.
+- Ne kódold be fixen a `white` vagy a `black` értéket. Helyettük a `bo-background` és a `bo-foreground` tokent használd.
+- Alapértelmezés szerint kövesd a rendszerbeállítást, és tedd lehetővé, hogy a felhasználók kifejezetten kiválaszthassanak egy témát.

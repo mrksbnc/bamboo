@@ -1,6 +1,6 @@
 ---
 title: Input OTP
-description: Geben Sie ein Einmalpasswort in segmentierten Feldern ein.
+description: Gib ein Einmalpasswort in separaten Feldern ein.
 category: form
 tags: [input-otp, otp, verification]
 ---
@@ -36,7 +36,7 @@ const passwordExample = `<bo-input-otp
 
 # Input OTP
 
-Verwenden Sie `bo-input-otp` für kurze Bestätigungscodes. Die Komponente rendert eine Zelle pro Zeichen, fügt die Zellen zu einem Bedienelement zusammen und unterstützt Tippen, Navigation mit den Pfeiltasten, die Rücktaste, Einfügen und das automatische Ausfüllen von Einmalcodes.
+Verwende `bo-input-otp` für kurze Bestätigungscodes. Die Komponente rendert ein Feld pro Zeichen und unterstützt Tippen, Navigation mit den Pfeiltasten, die Rücktaste, Einfügen und das automatische Ausfüllen von Einmalcodes.
 
 ## Verwendung {#usage}
 
@@ -56,7 +56,7 @@ Die Komponente löst `complete` mit dem vollständigen Code aus, wenn die letzte
 
 ## Gruppen {#groups}
 
-Wenn Sie `group-size` setzen, werden die Zellen in Gruppen mit einem Trennzeichen dazwischen aufgeteilt.
+Wenn du `group-size` setzt, werden die Zellen in Gruppen mit einem Trennzeichen dazwischen aufgeteilt.
 
 <ExampleFrame :code="groupExample">
   <bo-input-otp v-model="grouped" :group-size="3" label="Sign-in code" />
@@ -64,7 +64,7 @@ Wenn Sie `group-size` setzen, werden die Zellen in Gruppen mit einem Trennzeiche
 
 ## Passwortmodus und Fehler {#password-mode-and-errors}
 
-Setzen Sie `type="password"`, um die Zeichen zu maskieren. Wenn Sie `error` setzen, rendert jede Zelle den Rahmen für ungültige Eingaben und `aria-invalid="true"`.
+Setze `type="password"`, um die Zeichen zu maskieren. Wenn du `error` setzt, rendert jede Zelle den Rahmen für ungültige Eingaben und `aria-invalid="true"`.
 
 <ExampleFrame :code="passwordExample">
   <bo-input-otp v-model="recovery" type="password" :length="4" label="Recovery code" error="The code is incorrect." />
@@ -72,30 +72,31 @@ Setzen Sie `type="password"`, um die Zeichen zu maskieren. Wenn Sie `error` setz
 
 ## Verwendung mit einem Formularfeld {#use-with-a-form-field}
 
-Die erste Zelle trägt `id`, und die anderen Zellen erhalten `<id>-2`, `<id>-3` und so weiter. Wenn Sie die `id` aus einem Slot von `bo-form-field` übergeben, verweist die Beschriftung des Felds auf die erste Zelle.
+Die erste Zelle trägt `id`, und die anderen Zellen erhalten `<id>-2`, `<id>-3` und so weiter. Wenn du die `id` aus einem Slot von `bo-form-field` übergibst, verweist die Beschriftung des Felds auf die erste Zelle.
 
 ## API {#api}
 
 ### Props {#props}
 
-| Prop                                               | Typ                             | Standardwert            | Beschreibung                                                                                             |
-| -------------------------------------------------- | ------------------------------- | ----------------------- | -------------------------------------------------------------------------------------------------------- |
-| `id` / `dataTestId`                                | `string`                        | Automatisch erzeugt     | Die ID der ersten Zelle und die Test-ID des Wurzelelements.                                              |
-| `modelValue`                                       | `string`                        | `''`                    | Der mit `v-model` gebundene Code.                                                                        |
-| `length`                                           | `number`                        | `6`                     | Die Anzahl der Zellen.                                                                                   |
-| `groupSize`                                        | `number`                        | -                       | Die Anzahl der Zellen pro Gruppe. Wenn Sie die Prop nicht setzen, bilden die Zellen eine einzige Gruppe. |
-| `type`                                             | `text \| password`              | `'text'`                | Der Eingabetyp jeder Zelle. `password` maskiert die Zeichen.                                             |
-| `pattern` / `inputMode`                            | `string` / nativer Eingabemodus | `'[0-9]'` / `'numeric'` | Das Muster, dem jedes Zeichen entsprechen muss, und der Hinweis für die virtuelle Tastatur.              |
-| `name`                                             | `string`                        | -                       | Der Formularname eines versteckten Eingabefelds, das den gesamten Code enthält.                          |
-| `autocomplete`                                     | `string`                        | `'one-time-code'`       | Der Hinweis zum automatischen Ausfüllen für die erste Zelle.                                             |
-| `label`                                            | `string`                        | -                       | Die sichtbare Beschriftung.                                                                              |
-| `description` / `hint`                             | `string`                        | -                       | Der ergänzende Text unter den Zellen.                                                                    |
-| `error`                                            | `string`                        | -                       | Die Fehlermeldung. Wenn Sie sie setzen, sind die Zellen ungültig.                                        |
-| `required` / `disabled` / `readOnly`               | `boolean`                       | `false`                 | Bei `true` sind die Zellen erforderlich, deaktiviert oder schreibgeschützt.                              |
-| `autofocus`                                        | `boolean`                       | `false`                 | Bei `true` erhält die erste Zelle beim Mounten den Fokus.                                                |
-| `role`                                             | `string`                        | `'group'`               | Die ARIA-Rolle des Elements um die Zellen.                                                               |
-| `ariaLabel` / `ariaLabelledBy` / `ariaDescribedBy` | `string`                        | -                       | Der zugängliche Name und die Beschreibung.                                                               |
-| `ariaInvalid`                                      | `boolean \| string`             | -                       | Der ungültige Zustand. Bei `true` oder `'true'` rendern die Zellen den Rahmen für ungültige Eingaben.    |
+| Prop                                               | Typ                             | Standardwert            | Beschreibung                                                                                           |
+| -------------------------------------------------- | ------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------ |
+| `id` / `dataTestId`                                | `string`                        | Automatisch erzeugt     | Die ID der ersten Zelle und die Test-ID des Wurzelelements.                                            |
+| `modelValue`                                       | `string`                        | `''`                    | Der mit `v-model` gebundene Code.                                                                      |
+| `length`                                           | `number`                        | `6`                     | Die Anzahl der Zellen.                                                                                 |
+| `groupSize`                                        | `number`                        | -                       | Die Anzahl der Zellen pro Gruppe. Wenn du die Prop nicht setzt, bilden die Zellen eine einzige Gruppe. |
+| `type`                                             | `text \| password`              | `'text'`                | Der Eingabetyp jeder Zelle. `password` maskiert die Zeichen.                                           |
+| `pattern` / `inputMode`                            | `string` / nativer Eingabemodus | `'[0-9]'` / `'numeric'` | Das Muster, dem jedes Zeichen entsprechen muss, und der Hinweis für die virtuelle Tastatur.            |
+| `name`                                             | `string`                        | -                       | Der Formularname eines versteckten Eingabefelds, das den gesamten Code enthält.                        |
+| `autocomplete`                                     | `string`                        | `'one-time-code'`       | Der Hinweis zum automatischen Ausfüllen für die erste Zelle.                                           |
+| `placeholder`                                      | `string`                        | -                       | Das Zeichen, das in jeder leeren Zelle steht, zum Beispiel `○`.                                        |
+| `label`                                            | `string`                        | -                       | Die sichtbare Beschriftung.                                                                            |
+| `description` / `hint`                             | `string`                        | -                       | Der ergänzende Text unter den Zellen.                                                                  |
+| `error`                                            | `string`                        | -                       | Die Fehlermeldung. Wenn du sie setzt, sind die Zellen ungültig.                                        |
+| `required` / `disabled` / `readOnly`               | `boolean`                       | `false`                 | Bei `true` sind die Zellen erforderlich, deaktiviert oder schreibgeschützt.                            |
+| `autofocus`                                        | `boolean`                       | `false`                 | Bei `true` erhält die erste Zelle beim Mounten den Fokus.                                              |
+| `role`                                             | `string`                        | `'group'`               | Die ARIA-Rolle des Elements um die Zellen.                                                             |
+| `ariaLabel` / `ariaLabelledBy` / `ariaDescribedBy` | `string`                        | -                       | Der zugängliche Name und die Beschreibung.                                                             |
+| `ariaInvalid`                                      | `boolean \| string`             | -                       | Der ungültige Zustand. Bei `true` oder `'true'` rendern die Zellen den Rahmen für ungültige Eingaben.  |
 
 ### Events und Methoden {#events-and-methods}
 

@@ -18,4 +18,4 @@ Az útmutató a komponensek körüli döntésekkel foglalkozik: a telepítéssel
 
 ## Tervezési alapelv {#design-principle}
 
-A Bamboo viselkedési és vizuális primitíveket biztosít, nem a termék szerkezetét helyettesíti. A szemantikus HTML-t, a tartalmi hierarchiát és a felhasználói szándékot tartsa az alkalmazásban; a komponensek propjait és slotjait arra használja, hogy ezeket a döntéseket következetesen fejezze ki.
+A Bamboo viselkedési és vizuális primitíveket biztosít, nem a termék szerkezetét helyettesíti. A szemantikus HTML-t, a tartalmi hierarchiát és a felhasználói szándékot tartsd az alkalmazásban; a komponensek propjait és slotjait arra használd, hogy ezeket a döntéseket következetesen fejezd ki.

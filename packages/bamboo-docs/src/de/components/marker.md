@@ -32,7 +32,7 @@ const labelExample = `<span class="flex items-center gap-2 text-sm">
 
 # Marker
 
-Verwenden Sie `bo-marker`, um einer Beschriftung, einer Listenzeile oder einem Button einen Statuspunkt hinzuzufügen. Der Marker hat keinen eigenen Text. Verwenden Sie ihn daher neben Text, der dasselbe aussagt.
+Verwende `bo-marker`, um einer Beschriftung, einer Listenzeile oder einem Button einen Statuspunkt hinzuzufügen. Der Marker hat keinen eigenen Text. Verwende ihn daher neben Text, der dasselbe aussagt.
 
 ## Grundlegende Verwendung {#basic-usage}
 
@@ -45,7 +45,7 @@ Verwenden Sie `bo-marker`, um einer Beschriftung, einer Listenzeile oder einem B
 
 ## Varianten {#variants}
 
-Setzen Sie `variant` auf die Bedeutung des Status, nicht auf eine gewünschte Farbe.
+Setze `variant` auf die Bedeutung des Status, nicht auf eine gewünschte Farbe.
 
 <ExampleFrame :code="variantsExample">
   <div class="flex flex-wrap gap-6">
@@ -58,7 +58,7 @@ Setzen Sie `variant` auf die Bedeutung des Status, nicht auf eine gewünschte Fa
 
 ## Barrierefreiheit {#accessibility}
 
-Farbe allein vermittelt nicht jedem, was der Status ist. Wenn der Text neben dem Marker den Status nicht nennt, setzen Sie `role="img"` und `aria-label`:
+Farbe allein vermittelt nicht jedem, was der Status ist. Wenn der Text neben dem Marker den Status nicht nennt, setze `role="img"` und `aria-label`:
 
 <ExampleFrame :code="labelExample">
   <span class="flex items-center gap-2 text-sm">
@@ -73,12 +73,12 @@ Ohne `role` ignorieren assistive Technologien den Marker.
 
 ### Props {#props}
 
-| Prop         | Typ                            | Standardwert        | Beschreibung                                                                      |
-| ------------ | ------------------------------ | ------------------- | --------------------------------------------------------------------------------- |
-| `id`         | `string`                       | Automatisch erzeugt | Element-ID.                                                                       |
-| `dataTestId` | `string`                       | Automatisch erzeugt | Test-ID-Attribut.                                                                 |
-| `variant`    | `BoMarkerVariant`              | `default`           | `default`, `primary`, `secondary`, `success`, `warning` oder `destructive`.       |
-| `role`       | `HTMLAttributes['role']`       | -                   | Rolle des Punkts. Setzen Sie `img`, wenn er für sich allein eine Bedeutung trägt. |
-| `ariaLabel`  | `HTMLAttributes['aria-label']` | -                   | Zugänglicher Name. Verwenden Sie ihn zusammen mit `role`.                         |
+| Prop         | Typ                            | Standardwert        | Beschreibung                                                                 |
+| ------------ | ------------------------------ | ------------------- | ---------------------------------------------------------------------------- |
+| `id`         | `string`                       | Automatisch erzeugt | Element-ID.                                                                  |
+| `dataTestId` | `string`                       | Automatisch erzeugt | Test-ID-Attribut.                                                            |
+| `variant`    | `BoMarkerVariant`              | `default`           | `default`, `primary`, `secondary`, `success`, `warning` oder `destructive`.  |
+| `role`       | `HTMLAttributes['role']`       | -                   | Rolle des Punkts. Setze `img`, wenn er für sich allein eine Bedeutung trägt. |
+| `ariaLabel`  | `HTMLAttributes['aria-label']` | -                   | Zugänglicher Name. Verwende ihn zusammen mit `role`.                         |
 
 Der Marker hat keine Slots und löst keine Events aus.

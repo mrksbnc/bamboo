@@ -28,7 +28,7 @@ A `bo-aspect-ratio` a megfelelő képarány alkalmazásával már a tartalom meg
 
 ## Alapvető használat {#basic-usage}
 
-Adjon meg egy numerikus `ratio` értéket, például `16 / 9` vagy `1`, és helyezze a tartalmat az alapértelmezett slotba. Az alapértelmezett arány körülbelül `16:9`.
+Adj meg egy numerikus `ratio` értéket, például `16 / 9` vagy `1`, és helyezd a tartalmat az alapértelmezett slotba. Az alapértelmezett arány körülbelül `16:9`.
 
 <ExampleFrame :code="basicExample">
   <div class="w-full max-w-lg">
@@ -50,7 +50,7 @@ Adjon meg egy numerikus `ratio` értéket, például `16 / 9` vagy `1`, és hely
 
 ## Akadálymentesség {#accessibility}
 
-A burkoló elem önmagában nem ad hozzá akadálymentes nevet. Ha az aránytartó tároló jelentéssel bíró régiót képvisel, használja a `role` propot, és a régiót a környező tartalommal vagy a benne lévő tartalom megfelelő ARIA-attribútumaival nevezze meg.
+A burkoló elem önmagában nem ad hozzá akadálymentes nevet. Ha az aránytartó tároló jelentéssel bíró régiót képvisel, használd a `role` propot, és a régiót a környező tartalommal vagy a benne lévő tartalom megfelelő ARIA-attribútumaival nevezd meg.
 
 ## API-referencia {#api-reference}
 

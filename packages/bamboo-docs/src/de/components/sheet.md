@@ -1,6 +1,6 @@
 ---
 title: Sheet
-description: Zeigen Sie ergänzende Inhalte in einem Panel an, das an einem Bildschirmrand angedockt ist.
+description: Zeige ergänzende Inhalte in einem Panel an, das an einem Bildschirmrand angedockt ist.
 category: overlay
 tags: [sheet, drawer, overlay]
 ---
@@ -41,11 +41,11 @@ const sideExample = `<div class="flex flex-wrap gap-2">
 
 # Sheet
 
-`bo-sheet` zeigt Inhalte, die die Seite ergänzen, zum Beispiel ein Einstellungsformular oder einen Filterbereich, in einem Panel an, das an einem Bildschirmrand angedockt ist. Solange das Sheet geöffnet ist, sperrt es das Scrollen der Seite, hält den Tastaturfokus im Panel und schließt sich, wenn Sie die Esc-Taste drücken. Beim Schließen kehrt der Fokus zu dem Element zurück, das das Sheet geöffnet hat.
+`bo-sheet` zeigt Inhalte, die die Seite ergänzen, zum Beispiel ein Einstellungsformular oder einen Filterbereich, in einem Panel an, das an einem Bildschirmrand angedockt ist. Solange das Sheet geöffnet ist, sperrt es das Scrollen der Seite, hält den Tastaturfokus im Panel und schließt sich, wenn du die Esc-Taste drückst. Beim Schließen kehrt der Fokus zu dem Element zurück, das das Sheet geöffnet hat.
 
 ## Verwendung {#usage}
 
-Steuern Sie das Sheet mit `v-model:open`. Die Props `title` und `description` rendern den Header, der Default-Slot ist der Inhaltsbereich, und der Slot `footer` enthält die Aktionen. Header, Inhaltsbereich und Footer haben jeweils einen Innenabstand von 16 px.
+Steuere das Sheet mit `v-model:open`. Die Props `title` und `description` rendern den Header, der Default-Slot ist der Inhaltsbereich, und der Slot `footer` enthält die Aktionen. Header, Inhaltsbereich und Footer haben jeweils einen Innenabstand von 16 px.
 
 <ExampleFrame :code="example">
   <bo-button kind="outline" @click="open = true">Edit profile</bo-button>
@@ -64,7 +64,7 @@ Steuern Sie das Sheet mit `v-model:open`. Die Props `title` und `description` re
 
 ## Seite {#side}
 
-Setzen Sie `side` auf `top`, `right`, `bottom` oder `left`. Sheets oben und unten erstrecken sich über die gesamte Bildschirmbreite und wachsen mit ihrem Inhalt. Sheets links und rechts füllen die Bildschirmhöhe aus und nehmen auf kleinen Bildschirmen drei Viertel der Breite ein.
+Setze `side` auf `top`, `right`, `bottom` oder `left`. Sheets oben und unten erstrecken sich über die gesamte Bildschirmbreite und wachsen mit ihrem Inhalt. Sheets links und rechts füllen die Bildschirmhöhe aus und nehmen auf kleinen Bildschirmen drei Viertel der Breite ein.
 
 <ExampleFrame :code="sideExample">
   <div class="flex flex-wrap gap-2">
@@ -82,8 +82,8 @@ Die Prop `size` legt ab dem Breakpoint `sm` die maximale Breite eines Sheets lin
 
 ## Barrierefreiheit {#accessibility}
 
-- Das Panel hat `role="dialog"` und `aria-modal="true"`. Wenn Sie `title` oder `description` setzen, verweist das Panel mit `aria-labelledby` und `aria-describedby` darauf.
-- Wenn Sie den Titel mit dem Slot `header` ersetzen, setzen Sie `ariaLabel`, damit das Sheet einen zugänglichen Namen behält.
+- Das Panel hat `role="dialog"` und `aria-modal="true"`. Wenn du `title` oder `description` setzt, verweist das Panel mit `aria-labelledby` und `aria-describedby` darauf.
+- Wenn du den Titel mit dem Slot `header` ersetzt, setze `ariaLabel`, damit das Sheet einen zugänglichen Namen behält.
 - Die Tabulatortaste und Umschalt+Tabulatortaste durchlaufen die fokussierbaren Elemente im Panel.
 
 ## API {#api}
@@ -94,7 +94,7 @@ Die Prop `size` legt ab dem Breakpoint `sm` die maximale Breite eines Sheets lin
 | ----------------- | ------------------------------------ | ------------------- | ---------------------------------------------------------------------------------------------------- |
 | `id`              | `string`                             | Automatisch erzeugt | Die ID des Sheet-Panels.                                                                             |
 | `dataTestId`      | `string`                             | Automatisch erzeugt | Die `data-testid` des Sheet-Panels.                                                                  |
-| `open`            | `boolean`                            | `false`             | Bei `true` ist das Sheet geöffnet. Verwenden Sie die Prop mit `v-model:open`.                        |
+| `open`            | `boolean`                            | `false`             | Bei `true` ist das Sheet geöffnet. Verwende die Prop mit `v-model:open`.                             |
 | `title`           | `string`                             | -                   | Der Titel im generierten Header.                                                                     |
 | `description`     | `string`                             | -                   | Die Beschreibung unter dem Titel.                                                                    |
 | `side`            | `top \| right \| bottom \| left`     | `right`             | Der Bildschirmrand, von dem aus das Sheet hereingleitet.                                             |

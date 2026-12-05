@@ -20,7 +20,7 @@ Bamboo-Komponenten bieten barrierefreie Standardeinstellungen, doch keine Kompon
 
 ## Namen und Beschreibungen {#names-and-descriptions}
 
-Verwenden Sie bevorzugt sichtbaren Inhalt als zugänglichen Namen. Verwenden Sie `ariaLabel` nur für reine Icon-Steuerelemente oder wenn der sichtbare Text als Name nicht ausreicht.
+Verwende bevorzugt sichtbaren Inhalt als zugänglichen Namen. Verwende `ariaLabel` nur für reine Icon-Steuerelemente oder wenn der sichtbare Text als Name nicht ausreicht.
 
 ```vue
 <bo-button prefix-icon="download" aria-label="Download report" />
@@ -31,11 +31,11 @@ Verwenden Sie bevorzugt sichtbaren Inhalt als zugänglichen Namen. Verwenden Sie
 />
 ```
 
-Fügen Sie kein `aria-label` hinzu, das dem sichtbaren Text widerspricht. Wenn ein Steuerelement eine sichtbare Beschriftung außerhalb der Komponente hat, verbinden Sie sie mit `ariaLabelledBy` oder über eine native `for`/`id`-Beziehung.
+Füge kein `aria-label` hinzu, das dem sichtbaren Text widerspricht. Wenn ein Steuerelement eine sichtbare Beschriftung außerhalb der Komponente hat, verbinde sie mit `ariaLabelledBy` oder über eine native `for`/`id`-Beziehung.
 
 ## Formularfehler {#form-errors}
 
-Behalten Sie den Wert nach der Validierung im Feld, kennzeichnen Sie das fehlerhafte Feld und kündigen Sie den Fehler über die Beschreibungsbeziehung an.
+Behalte den Wert nach der Validierung im Feld, kennzeichne das fehlerhafte Feld und kündige den Fehler über die Beschreibungsbeziehung an.
 
 ```vue
 <bo-input
@@ -52,7 +52,7 @@ Behalten Sie den Wert nach der Validierung im Feld, kennzeichnen Sie das fehlerh
 </p>
 ```
 
-Verwenden Sie `aria-invalid` nur, wenn der Wert aktuell ungültig ist. Markieren Sie ein unberührtes Feld nicht allein deshalb als ungültig, weil es leer ist, wenn der Benutzer die Aktion noch nicht versucht hat.
+Verwende `aria-invalid` nur, wenn der Wert aktuell ungültig ist. Markiere ein unberührtes Feld nicht allein deshalb als ungültig, weil es leer ist, wenn der Benutzer die Aktion noch nicht versucht hat.
 
 ## Tastaturverhalten {#keyboard-behavior}
 
@@ -66,21 +66,21 @@ Verwenden Sie `aria-invalid` nur, wenn der Wert aktuell ungültig ist. Markieren
 | Accordion und Collapsible | `Enter`/`Space` schalten den Auslöser um                                                                |
 | Scrollbereich             | Hat einen zugänglichen Namen und kann den Fokus erhalten, wenn Scrollen per Tastatur nötig ist          |
 
-Verwenden Sie für eigene Anwendungssteuerelemente nach Möglichkeit native Elemente. Wenn eine Komponente ein Tastaturmodell bereitstellt, umschließen Sie sie nicht mit einem anderen Element, das dieselben Tasten abfängt.
+Verwende für eigene Anwendungssteuerelemente nach Möglichkeit native Elemente. Wenn eine Komponente ein Tastaturmodell bereitstellt, umschließe sie nicht mit einem anderen Element, das dieselben Tasten abfängt.
 
 ## Fokusverwaltung {#focus-management}
 
 Der Fokus sollte dem Benutzer zeigen, wo die nächste Aktion stattfindet.
 
-- Behalten Sie den Standard-Fokusrahmen bei, es sei denn, der Ersatz ist mindestens genauso gut sichtbar.
-- Entfernen Sie Fokusrahmen nicht mit `outline-none`, ohne einen Ersatz-Fokusstil bereitzustellen.
-- Geben Sie den Fokus an den Auslöser zurück, nachdem sich ein Modal, Drawer, Menü oder Popover geschlossen hat.
-- Wenn nach einer Aktion Inhalt hinzugefügt wird, kündigen Sie ihn an oder verschieben Sie den Fokus nur, wenn der Benutzer sofort handeln muss.
-- Verwenden Sie `bo-visually-hidden` für ergänzenden Screenreader-Text, nicht für erforderliche visuelle Anweisungen.
+- Behalte den Standard-Fokusrahmen bei, es sei denn, der Ersatz ist mindestens genauso gut sichtbar.
+- Entferne Fokusrahmen nicht mit `outline-none`, ohne einen Ersatz-Fokusstil bereitzustellen.
+- Gib den Fokus an den Auslöser zurück, nachdem sich ein Modal, Drawer, Menü oder Popover geschlossen hat.
+- Wenn nach einer Aktion Inhalt hinzugefügt wird, kündige ihn an oder verschiebe den Fokus nur, wenn der Benutzer sofort handeln muss.
+- Verwende `bo-visually-hidden` für ergänzenden Screenreader-Text, nicht für erforderliche visuelle Anweisungen.
 
 ## Dialoge, Drawer, Menüs und Popover {#dialogs-drawers-menus-and-popovers}
 
-Geben Sie jedem Overlay einen Namen. Ein sichtbarer Titel ist vorzuziehen; andernfalls geben Sie `ariaLabel` oder `ariaLabelledBy` an. Gestalten Sie destruktive Aktionen eindeutig und verlassen Sie sich nicht allein auf Farbe.
+Gib jedem Overlay einen Namen. Ein sichtbarer Titel ist vorzuziehen; andernfalls gibst du `ariaLabel` oder `ariaLabelledBy` an. Gestalte destruktive Aktionen eindeutig und verlass dich nicht allein auf Farbe.
 
 ```vue
 <bo-dialog
@@ -95,11 +95,11 @@ Geben Sie jedem Overlay einen Namen. Ein sichtbarer Titel ist vorzuziehen; ander
 </bo-dialog>
 ```
 
-Menüs enthalten Aktionen. Wenn der Inhalt erklärend ist oder einem Formular ähnelt, verwenden Sie einen Dialog, ein Popover oder einen Drawer, statt ihn in eine Menüsemantik zu zwängen.
+Menüs enthalten Aktionen. Wenn der Inhalt erklärend ist oder einem Formular ähnelt, verwende einen Dialog, ein Popover oder einen Drawer, statt ihn in eine Menüsemantik zu zwängen.
 
 ## Live-Regionen und Status {#live-regions-and-status}
 
-Verwenden Sie einen Toast oder einen Alert für ein Ergebnis, das nicht die nächste erforderliche Aktion ist. Verwenden Sie einen Inline-Fehler oder einen Dialog, wenn der Benutzer etwas korrigieren muss, bevor er fortfahren kann.
+Verwende einen Toast oder einen Alert für ein Ergebnis, das nicht die nächste erforderliche Aktion ist. Verwende einen Inline-Fehler oder einen Dialog, wenn der Benutzer etwas korrigieren muss, bevor er fortfahren kann.
 
 ```vue
 <bo-alert variant="success" title="Profile saved">
@@ -107,7 +107,7 @@ Verwenden Sie einen Toast oder einen Alert für ein Ergebnis, das nicht die näc
 </bo-alert>
 ```
 
-Halten Sie Statusmeldungen knapp. Vermeiden Sie es, einen Fortschritt wiederholt anzukündigen, der sich viele Male pro Sekunde ändert. Stellen Sie bei langen Vorgängen einen Fortschrittswert und eine stabile Beschriftung bereit.
+Halte Statusmeldungen knapp. Vermeide es, einen Fortschritt wiederholt anzukündigen, der sich viele Male pro Sekunde ändert. Stelle bei langen Vorgängen einen Fortschrittswert und eine stabile Beschriftung bereit.
 
 ## Bilder, Icons und Diagramme {#images-icons-and-charts}
 
@@ -115,7 +115,7 @@ Halten Sie Statusmeldungen knapp. Vermeiden Sie es, einen Fortschritt wiederholt
 - Informative Icons benötigen eine sichtbare Beschriftung oder einen zugänglichen Namen.
 - Bilder benötigen einen hilfreichen Alternativtext, es sei denn, benachbarter Text liefert bereits dieselbe Information.
 - Diagramme benötigen eine knappe zugängliche Beschriftung und eine Textzusammenfassung der wichtigen Werte in der Nähe.
-- Legen Sie wesentliche Bedeutung nicht allein in eine SVG-Farbe oder eine visuelle Legende.
+- Lege wesentliche Bedeutung nicht allein in eine SVG-Farbe oder eine visuelle Legende.
 
 ## Bewegung und reduzierte Bewegung {#motion-and-reduced-motion}
 
@@ -131,12 +131,12 @@ Der CSS-Einstiegspunkt von Bamboo verkürzt die Dauer von Animationen und Überg
 
 ## Ablauf für Barrierefreiheitsprüfungen {#accessibility-audit-workflow}
 
-1. Führen Sie die vollständige Testsuite und die Typprüfung aus.
-2. Wenden Sie automatisierte Regeln wie axe auf repräsentative Zustände an, nicht nur auf die anfängliche Seite.
-3. Navigieren Sie ausschließlich mit der Tastatur durch die Seite.
-4. Testen Sie bei 200 % Zoom und mit einem schmalen Viewport.
-5. Testen Sie das helle und das dunkle Theme, reduzierte Bewegung und, sofern verfügbar, einen Screenreader.
-6. Prüfen Sie dynamische Zustände: Validierung, Laden, leer, deaktiviert, geöffnet, aufgeklappt, ausgewählt und Fehler.
+1. Führe die vollständige Testsuite und die Typprüfung aus.
+2. Wende automatisierte Regeln wie axe auf repräsentative Zustände an, nicht nur auf die anfängliche Seite.
+3. Navigiere ausschließlich mit der Tastatur durch die Seite.
+4. Teste bei 200 % Zoom und mit einem schmalen Viewport.
+5. Teste das helle und das dunkle Theme, reduzierte Bewegung und, sofern verfügbar, einen Screenreader.
+6. Prüfe dynamische Zustände: Validierung, Laden, leer, deaktiviert, geöffnet, aufgeklappt, ausgewählt und Fehler.
 
 Automatisierte Prüfungen finden strukturelle Probleme; sie prüfen nicht, ob Beschriftungen, Anweisungen und Fokusbewegungen für einen Menschen sinnvoll sind.
 

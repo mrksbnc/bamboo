@@ -1,6 +1,6 @@
 ---
 title: Dropdown
-description: Zeigen Sie ein kompaktes Menü mit Aktionen an.
+description: Zeige ein kompaktes Menü mit Aktionen an.
 category: navigation
 tags:
   - dropdown
@@ -122,7 +122,7 @@ const controlledExample = `<bo-button @click="controlledOpen = !controlledOpen">
 
 # Dropdown
 
-Verwenden Sie `bo-dropdown` für eine kompakte Gruppe zusammengehöriger Befehle, die keinen dauerhaften Platz auf der Seite benötigt. Die Wurzelkomponente verwaltet den Auslöser und die Menüfläche. Verwenden Sie den Slot `trigger` für den Inhalt des Auslösers und den Standard-Slot für die Menüelemente.
+Verwende `bo-dropdown` für eine kompakte Gruppe zusammengehöriger Befehle, die keinen dauerhaften Platz auf der Seite benötigt. Die Wurzelkomponente verwaltet den Auslöser und die Menüfläche. Verwende den Slot `trigger` für den Inhalt des Auslösers und den Standard-Slot für die Menüelemente.
 
 ## Grundlegende Verwendung {#basic-usage}
 
@@ -144,7 +144,7 @@ Verwenden Sie `bo-dropdown` für eine kompakte Gruppe zusammengehöriger Befehle
 
 ## Icons vor Elementen {#icons-before-items}
 
-`BoDropdownItem` hat keine eigene Icon-Prop. Platzieren Sie `bo-icon` und die Beschriftung des Elements im Standard-Slot, um ein Icon vor dem Inhalt anzuzeigen.
+`BoDropdownItem` hat keine eigene Icon-Prop. Platziere `bo-icon` und die Beschriftung des Elements im Standard-Slot, um ein Icon vor dem Inhalt anzuzeigen.
 
 <ExampleFrame :code="iconsExample">
   <div class="grid justify-items-start gap-3">
@@ -164,7 +164,7 @@ Verwenden Sie `bo-dropdown` für eine kompakte Gruppe zusammengehöriger Befehle
 
 ## Deaktivierte und destruktive Elemente {#disabled-and-destructive-items}
 
-Setzen Sie `disabled`, wenn eine Aktion vorübergehend nicht verfügbar ist. Die Tastaturnavigation überspringt deaktivierte Elemente. Setzen Sie `destructive` für Aktionen, die Daten entfernen oder andere schwerwiegende Folgen haben.
+Setze `disabled`, wenn eine Aktion vorübergehend nicht verfügbar ist. Die Tastaturnavigation überspringt deaktivierte Elemente. Setze `destructive` für Aktionen, die Daten entfernen oder andere schwerwiegende Folgen haben.
 
 <ExampleFrame :code="statesExample">
   <bo-dropdown>
@@ -177,7 +177,7 @@ Setzen Sie `disabled`, wenn eine Aktion vorübergehend nicht verfügbar ist. Die
 
 ## Gruppen und Trennlinien {#groups-and-separators}
 
-Verwenden Sie `bo-dropdown-label` für eine nicht interaktive Gruppenbeschriftung und `bo-dropdown-separator` zwischen Gruppen. Beide sind Inhaltsbausteine und lösen keine Events aus.
+Verwende `bo-dropdown-label` für eine nicht interaktive Gruppenbeschriftung und `bo-dropdown-separator` zwischen Gruppen. Beide sind Inhaltsbausteine und lösen keine Events aus.
 
 <ExampleFrame :code="groupsExample">
   <bo-dropdown>
@@ -193,7 +193,7 @@ Verwenden Sie `bo-dropdown-label` für eine nicht interaktive Gruppenbeschriftun
 
 ## Tastenkürzel und Untermenüs {#shortcuts-and-submenus}
 
-Setzen Sie `shortcut`, um das Tastenkürzel eines Elements anzuzeigen. Das Menü zeigt nur den Text an: Ihre Anwendung reagiert auf die Tasten. Fassen Sie zusammengehörige Elemente in einem `bo-dropdown-sub` zusammen, damit das erste Menü kurz bleibt. Verwenden Sie höchstens eine Ebene von Untermenüs.
+Setze `shortcut`, um das Tastenkürzel eines Elements anzuzeigen. Das Menü zeigt nur den Text an: Deine Anwendung reagiert auf die Tasten. Fasse zusammengehörige Elemente in einem `bo-dropdown-sub` zusammen, damit das erste Menü kurz bleibt. Verwende höchstens eine Ebene von Untermenüs.
 
 <ExampleFrame :code="submenuExample">
   <bo-dropdown>
@@ -208,7 +208,7 @@ Setzen Sie `shortcut`, um das Tastenkürzel eines Elements anzuzeigen. Das Menü
 
 ## Checkbox- und Radio-Elemente {#checkbox-and-radio-items}
 
-Verwenden Sie `bo-dropdown-checkbox-item` für eine Einstellung, die ein- oder ausgeschaltet ist, und `bo-dropdown-radio-group` für eine Auswahl aus wenigen Optionen. Das Menü schließt sich nach jeder Auswahl.
+Verwende `bo-dropdown-checkbox-item` für eine Einstellung, die ein- oder ausgeschaltet ist, und `bo-dropdown-radio-group` für eine Auswahl aus wenigen Optionen. Das Menü schließt sich nach jeder Auswahl.
 
 <ExampleFrame :code="choicesExample">
   <div class="grid justify-items-start gap-3">
@@ -230,7 +230,7 @@ Verwenden Sie `bo-dropdown-checkbox-item` für eine Einstellung, die ein- oder a
 
 ## Veränderlicher Inhalt {#variable-content}
 
-Der Standard-Slot enthält gewöhnlichen Vue-Inhalt. Sie können Elemente daher reaktiv hinzufügen, entfernen oder deaktivieren. Halten Sie das Menü bedienbar, wenn sich sein Inhalt ändert, und ändern Sie nicht die Bedeutung eines Elements, während es den Fokus hat.
+Der Standard-Slot enthält gewöhnlichen Vue-Inhalt. Du kannst Elemente daher reaktiv hinzufügen, entfernen oder deaktivieren. Halte das Menü bedienbar, wenn sich sein Inhalt ändert, und ändere nicht die Bedeutung eines Elements, während es den Fokus hat.
 
 <ExampleFrame :code="variableExample">
   <div class="grid justify-items-start gap-3">
@@ -248,7 +248,7 @@ Der Standard-Slot enthält gewöhnlichen Vue-Inhalt. Sie können Elemente daher 
 
 ## Gesteuerte Sichtbarkeit {#controlled-visibility}
 
-Verwenden Sie `v-model:open`, wenn ein anderes Steuerelement die Sichtbarkeit des Menüs steuern soll. Die Wurzelkomponente schließt das Menü weiterhin, nachdem ein Element ausgewählt wurde, bei einer Zeigerinteraktion außerhalb oder mit der Esc-Taste.
+Verwende `v-model:open`, wenn ein anderes Steuerelement die Sichtbarkeit des Menüs steuern soll. Die Wurzelkomponente schließt das Menü weiterhin, nachdem ein Element ausgewählt wurde, bei einer Zeigerinteraktion außerhalb oder mit der Esc-Taste.
 
 <ExampleFrame :code="controlledExample">
   <div class="flex flex-wrap items-center gap-2">
@@ -285,17 +285,17 @@ Der Auslöser und das Menü unterstützen die Tastaturnavigation:
 
 ## Hinweise zur Verwendung {#usage-guidance}
 
-- Verwenden Sie eine sichtbare Beschriftung für den Auslöser, die die verfügbaren Befehle beschreibt.
-- Verwenden Sie `destructive` nur für Aktionen, die eine starke visuelle Hervorhebung benötigen.
-- Behalten Sie deaktivierte Elemente nur dann im Menü, wenn es hilfreich ist, den Kontext ihrer Nichtverfügbarkeit zu zeigen.
-- Verwenden Sie ein Menü für Befehle, nicht für längere Inhalte oder eine dauerhafte Navigationsliste.
+- Verwende eine sichtbare Beschriftung für den Auslöser, die die verfügbaren Befehle beschreibt.
+- Verwende `destructive` nur für Aktionen, die eine starke visuelle Hervorhebung benötigen.
+- Behalte deaktivierte Elemente nur dann im Menü, wenn es hilfreich ist, den Kontext ihrer Nichtverfügbarkeit zu zeigen.
+- Verwende ein Menü für Befehle, nicht für längere Inhalte oder eine dauerhafte Navigationsliste.
 
 ## Barrierefreiheit {#accessibility}
 
-- Der Inhalt ist ein Menü. Verwenden Sie es für Aktionen, nicht für die Navigation oder für Formularfelder.
+- Der Inhalt ist ein Menü. Verwende es für Aktionen, nicht für die Navigation oder für Formularfelder.
 - Das Menü ist ein einziger Tabstopp. Die <kbd>Tab</kbd>-Taste schließt es und verschiebt den Fokus vom Auslöser weiter.
 - Der Auslöser hat `aria-haspopup`, `aria-expanded` und `aria-controls` und benennt das Menü.
-- Geben Sie einem Auslöser, der nur aus einem Icon besteht, ein `aria-label`.
+- Gib einem Auslöser, der nur aus einem Icon besteht, ein `aria-label`.
 
 ## API-Referenz {#api-reference}
 

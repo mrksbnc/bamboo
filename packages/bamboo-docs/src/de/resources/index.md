@@ -6,7 +6,7 @@ description: Projektreferenzen, Release-Informationen und Links zum Mitwirken.
 
 # Ressourcen
 
-Verwenden Sie diese Referenzen, wenn Sie Informationen außerhalb einer einzelnen Komponentenseite benötigen.
+Verwende diese Referenzen, wenn du Informationen außerhalb einer einzelnen Komponentenseite benötigst.
 
 ## Referenzübersicht {#reference-map}
 
@@ -26,4 +26,4 @@ Verwenden Sie diese Referenzen, wenn Sie Informationen außerhalb einer einzelne
 
 ## Lizenz {#license}
 
-Bamboo steht unter der MIT-Lizenz. Weitere Informationen finden Sie in der Datei [LICENSE](https://github.com/mrksbnc/bamboo/blob/main/LICENSE).
+Bamboo steht unter der MIT-Lizenz. Weitere Informationen findest du in der Datei [LICENSE](https://github.com/mrksbnc/bamboo/blob/main/LICENSE).

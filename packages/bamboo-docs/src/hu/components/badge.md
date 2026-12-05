@@ -67,10 +67,10 @@ const customColorsExample = `<div class="flex items-center gap-4">
   <bo-badge label="CB" custom-color="#880808" />
   <bo-badge label="CB" custom-color="rgb(34, 197, 94)" custom-text-color="#FFFFFF" />
   <bo-badge label="CB" custom-color="oklch(84.5% 0.143 164.978)" custom-text-color="#000000" />
-  <bo-badge label="CB" kind="outline" custom-color="oklch(84.5% 0.143 164.978)" />
+  <bo-badge label="CB" kind="outline" custom-color="oklch(59.6% 0.145 163.225)" />
 </div>`;
 
-const cursorExample = `<div class="flex gap-4">
+const cursorExample = `<div class="flex flex-wrap gap-4">
   <bo-badge label="cursor-auto" cursor="cursor-auto" />
   <bo-badge label="cursor-pointer" cursor="cursor-pointer" />
   <bo-badge label="cursor-not-allowed" cursor="cursor-not-allowed" />
@@ -87,7 +87,7 @@ A jelvény (badge) kis címke, amely állapotot, kategóriát vagy egyéb metaad
   <bo-badge label="Badge" />
 </ExampleFrame>
 
-A tartalmat az alapértelmezett slotba is elhelyezheti:
+A tartalmat az alapértelmezett slotba is elhelyezheted:
 
 <ExampleFrame :code="slotExample">
   <bo-badge>apple</bo-badge>
@@ -160,7 +160,7 @@ A `default` méret 12 px-es szöveget használ. Az `lg` méret 14 px-es szövege
 Az elérhető alakzatok: `default`, `pill`, `flat` és `circle`.
 
 :::warning
-Kör alakú jelvény rendereléséhez állítsa be a `shape="circle"` értéket, adjon meg egy `prefixIcon` vagy `suffixIcon` értéket, és hagyja el a `label` propot. Ha mindkét ikont beállítja, a kör az előtagikont jeleníti meg.
+Kör alakú jelvény rendereléséhez állítsd be a `shape="circle"` értéket, adj meg egy `prefixIcon` vagy `suffixIcon` értéket, és hagyd el a `label` propot. Ha mindkét ikont beállítod, a kör az előtagikont jeleníti meg.
 :::
 
 <ExampleFrame :code="shapesExample">
@@ -175,7 +175,7 @@ Kör alakú jelvény rendereléséhez állítsa be a `shape="circle"` értéket,
 
 ## Ikonok {#icons}
 
-A `prefixIcon` és a `suffixIcon` proppal ikonokat jeleníthet meg a címke előtt vagy után. Az ikonok 12 px-esek, az `lg` méretű jelvényekben 14 px-esek. A címke nélküli jelvény azt az ikont jeleníti meg, amelyet beállított. Adjon neki akadálymentes nevet az `ariaLabel` proppal.
+A `prefixIcon` és a `suffixIcon` proppal ikonokat jeleníthetsz meg a címke előtt vagy után. Az ikonok 12 px-esek, az `lg` méretű jelvényekben 14 px-esek. A címke nélküli jelvény azt az ikont jeleníti meg, amelyet beállított. Adj neki akadálymentes nevet az `ariaLabel` proppal.
 
 <ExampleFrame :code="iconsExample">
   <div class="flex items-center gap-4">
@@ -187,21 +187,21 @@ A `prefixIcon` és a `suffixIcon` proppal ikonokat jeleníthet meg a címke elő
 
 ## Egyéni színek {#custom-colors}
 
-A `customColor` és a `customTextColor` proppal bármilyen színt beállíthat. Hexadecimális, RGB, RGBA és OKLCH értékeket, valamint CSS-változókat fogadnak el.
+A `customColor` és a `customTextColor` proppal bármilyen színt beállíthatsz. Hexadecimális, RGB, RGBA és OKLCH értékeket, valamint CSS-változókat fogadnak el.
 
 <ExampleFrame :code="customColorsExample">
   <div class="flex items-center gap-4">
     <bo-badge label="CB" custom-color="#880808" />
     <bo-badge label="CB" custom-color="rgb(34, 197, 94)" custom-text-color="#FFFFFF" />
     <bo-badge label="CB" custom-color="oklch(84.5% 0.143 164.978)" custom-text-color="#000000" />
-    <bo-badge label="CB" kind="outline" custom-color="oklch(84.5% 0.143 164.978)" />
+    <bo-badge label="CB" kind="outline" custom-color="oklch(59.6% 0.145 163.225)" />
   </div>
 </ExampleFrame>
 
 ## Kurzor {#cursor}
 
 <ExampleFrame :code="cursorExample">
-  <div class="flex gap-4">
+  <div class="flex flex-wrap gap-4">
     <bo-badge label="cursor-auto" cursor="cursor-auto" />
     <bo-badge label="cursor-pointer" cursor="cursor-pointer" />
     <bo-badge label="cursor-not-allowed" cursor="cursor-not-allowed" />
@@ -227,7 +227,7 @@ A `customColor` és a `customTextColor` proppal bármilyen színt beállíthat. 
 | `prefixIcon`      | `Icon`                         | -                      | A címke előtti ikon.                                                                                                 |
 | `suffixIcon`      | `Icon`                         | -                      | A címke utáni ikon.                                                                                                  |
 | `role`            | `HTMLAttributes['role']`       | `status`               | Az elem ARIA-szerepköre.                                                                                             |
-| `ariaLabel`       | `HTMLAttributes['aria-label']` | -                      | Az akadálymentes név. Állítsa be a csak ikont megjelenítő jelvényeken.                                               |
+| `ariaLabel`       | `HTMLAttributes['aria-label']` | -                      | Az akadálymentes név. Állítsd be a csak ikont megjelenítő jelvényeken.                                               |
 
 ### Slotok {#slots}
 

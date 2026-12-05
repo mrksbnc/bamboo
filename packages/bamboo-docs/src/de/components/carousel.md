@@ -28,7 +28,7 @@ const loopExample = `<bo-carousel v-model="compactSlide" loop aria-label="Releas
 
 # Carousel
 
-`bo-carousel` zeigt eine Abfolge benannter `item-N`-Slots mit Bedienelementen für vorherige und nächste Folie und einem gesteuerten aktiven Index an. Verwenden Sie die Komponente für zusammengehörige Inhalte, nicht für wichtige Navigation oder Inhalte, die Nutzer gleichzeitig vergleichen müssen.
+`bo-carousel` zeigt eine Abfolge benannter `item-N`-Slots mit Bedienelementen für vorherige und nächste Folie und einem gesteuerten aktiven Index an. Verwende die Komponente für zusammengehörige Inhalte, nicht für wichtige Navigation oder Inhalte, die Nutzer gleichzeitig vergleichen müssen.
 
 ## Grundlegende Verwendung {#basic-usage}
 
@@ -54,7 +54,7 @@ const loopExample = `<bo-carousel v-model="compactSlide" loop aria-label="Releas
 
 ## Umfangreiche Folieninhalte {#rich-slide-content}
 
-Folien können Cards, Bilder und Aktionen enthalten. Geben Sie jeder Folie eine eindeutige Überschrift, und fügen Sie eine sichtbare Beschreibung hinzu. Wenn Sie Bedienelemente über Slots bereitstellen, verwenden Sie echte Schaltflächen mit zugänglichen Namen.
+Folien können Cards, Bilder und Aktionen enthalten. Gib jeder Folie eine eindeutige Überschrift, und füge eine sichtbare Beschreibung hinzu. Wenn du Bedienelemente über Slots bereitstellst, verwende echte Schaltflächen mit zugänglichen Namen.
 
 ```vue
 <bo-carousel v-model="slide" aria-label="Release highlights">
@@ -66,13 +66,13 @@ Folien können Cards, Bilder und Aktionen enthalten. Geben Sie jeder Folie eine 
 ## Zustände und Verhalten {#states-and-behavior}
 
 - `v-model` bestimmt die aktive Folie, nullbasiert gezählt, und kann von externen Bedienelementen aktualisiert werden.
-- Deaktivieren oder verbergen Sie die Navigation, wenn es kein vorheriges oder nächstes Element gibt.
-- Vermeiden Sie automatische Wiedergabe bei wesentlichen Inhalten. Wenn Sie automatische Wiedergabe hinzufügen, pausieren Sie sie bei Hover und Fokus, und stellen Sie ein Bedienelement zum Pausieren bereit.
-- Halten Sie die Folienhöhe stabil, um Layoutverschiebungen zu vermeiden.
+- Deaktivieren oder verbirg die Navigation, wenn es kein vorheriges oder nächstes Element gibt.
+- Vermeide automatische Wiedergabe bei wesentlichen Inhalten. Wenn du automatische Wiedergabe hinzufügst, pausiere sie bei Hover und Fokus, und stelle ein Bedienelement zum Pausieren bereit.
+- Halte die Folienhöhe stabil, um Layoutverschiebungen zu vermeiden.
 
 ## Hinweise zu Barrierefreiheit und responsivem Design {#accessibility-and-responsive-guidance}
 
-Geben Sie `aria-label` an, wenn der Kontext des Karussells nicht offensichtlich ist. Die Pfeiltasten der jeweiligen Ausrichtung wechseln zwischen den Folien, außer in einem Textfeld. Ausgeblendete Folien sind inert. Die automatische Wiedergabe pausiert, solange sich der Zeiger oder der Fokus darin befindet. Verwenden Sie auf schmalen Bildschirmen eine einzelne Folie; lassen Sie den Folieninhalt `w-full` verwenden, und begrenzen Sie den Container, statt eine feste Breite zu erzwingen.
+Gib `aria-label` an, wenn der Kontext des Karussells nicht offensichtlich ist. Die Pfeiltasten der jeweiligen Ausrichtung wechseln zwischen den Folien, außer in einem Textfeld. Ausgeblendete Folien sind inert. Die automatische Wiedergabe pausiert, solange sich der Zeiger oder der Fokus darin befindet. Verwende auf schmalen Bildschirmen eine einzelne Folie; lässt du den Folieninhalt `w-full` verwenden, und begrenze den Container, statt eine feste Breite zu erzwingen.
 
 ## API-Referenz {#api-reference}
 

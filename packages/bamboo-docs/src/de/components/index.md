@@ -45,7 +45,7 @@ Die folgenden Komponentenfamilien werden derzeit von `@mrksbnc/bamboo-vue` expor
 | [`bo-icon`](./icon)                       | SVG-Icon mit Unterstützung für Größe und Farbe.                                   |
 | [`bo-input`](./input)                     | Text, Passwort, E-Mail und andere native Eingabetypen.                            |
 | [`bo-input-group`](./input-group)         | Icons, Text und Schaltflächen in einem Eingabefeld.                               |
-| [`bo-input-otp`](./input-otp)             | Segmentierte Eingabe für Einmalpasswörter.                                        |
+| [`bo-input-otp`](./input-otp)             | Eingabe für Einmalpasswörter in separaten Feldern.                                |
 | [`bo-item`](./item)                       | Zeile mit Titel, Beschreibung, Medien und Aktionen.                               |
 | [`bo-kbd`](./kbd)                         | Eine Taste oder ein Tastenkürzel.                                                 |
 | [`bo-label`](./label)                     | Zugängliche Beschriftung für ein Formularsteuerelement.                           |

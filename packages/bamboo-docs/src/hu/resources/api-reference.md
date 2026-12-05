@@ -14,7 +14,7 @@ A Bamboo nyilvános Vue belépési pontja komponenseket, alkalmazásbővítmény
 import { BambooVue, BoButton, BoInput, BoToastViewport, useToast } from '@mrksbnc/bamboo-vue';
 ```
 
-A csomag a komponensgyűjtő modulján (barrel) keresztül a komponensek típusait is exportálja. A komponenst és a nyilvános típusait lehetőleg ugyanabból a csomagból importálja, ahelyett hogy közvetlenül `src` útvonalakra hivatkozna.
+A csomag a komponensgyűjtő modulján (barrel) keresztül a komponensek típusait is exportálja. A komponenst és a nyilvános típusait lehetőleg ugyanabból a csomagból importáld, ahelyett hogy közvetlenül `src` útvonalakra hivatkozna.
 
 ## Komponensek {#components}
 
@@ -58,11 +58,11 @@ A globális regisztráció kényelmes egy termék alkalmazáskeretében. A közv
 | `useFormField`     | Mezőszintű leírások és hibák                        | Űrlapmező-példány                                              |
 | `useFileSelection` | A dropzone-ban kijelölt fájlok normalizálása        | Kijelöléspéldány                                               |
 
-A `create*State` függvények akkor hasznosak, ha egy alkalmazás több Vue-alkalmazásból áll, vagy ha tesztekben elkülönített állapottárolót kell biztosítania.
+A `create*State` függvények akkor hasznosak, ha egy alkalmazás több Vue-alkalmazásból áll, vagy ha tesztekben elkülönített állapottárolót kell biztosítanod.
 
 ## Azonosító és akadálymentességi propok {#identity-and-accessibility-props}
 
-Az érdemi DOM-azonosítót renderelő komponensek fogadják az `id` és a `dataTestId` propot. Ha nincs megadva explicit azonosító, a komponensek stabil példányazonosítót generálnak. Adjon meg explicit azonosítót, ha egy másik elemnek hivatkoznia kell rá, például egy egyéni címkének vagy leírásnak.
+Az érdemi DOM-azonosítót renderelő komponensek fogadják az `id` és a `dataTestId` propot. Ha nincs megadva explicit azonosító, a komponensek stabil példányazonosítót generálnak. Adj meg explicit azonosítót, ha egy másik elemnek hivatkoznia kell rá, például egy egyéni címkének vagy leírásnak.
 
 A gyakori akadálymentességi propok Vue-barát, camelCase nevet használnak:
 
@@ -75,7 +75,7 @@ A gyakori akadálymentességi propok Vue-barát, camelCase nevet használnak:
 />
 ```
 
-A renderelt attribútumok a natív kebab-case nevüket használják. Az elnevezési és kapcsolati szabályokról az [Akadálymentesség](../guide/accessibility) oldalon olvashat.
+A renderelt attribútumok a natív kebab-case nevüket használják. Az elnevezési és kapcsolati szabályokról az [Akadálymentesség](../guide/accessibility) oldalon olvashatsz.
 
 ## CSS belépési pont {#css-entry-point}
 
@@ -83,14 +83,14 @@ A renderelt attribútumok a natív kebab-case nevüket használják. Az elnevez�
 import '@mrksbnc/bamboo-vue/lib.css';
 ```
 
-A stíluslap tartalmazza a komponensek stílusait, a világos és sötét módhoz tartozó `--bo-*` design tokeneket, valamint a csökkentett mozgásra vonatkozó szabályokat. Egyszer importálja, az alkalmazás belépési pontjában.
+A stíluslap tartalmazza a komponensek stílusait, a világos és sötét módhoz tartozó `--bo-*` design tokeneket, valamint a csökkentett mozgásra vonatkozó szabályokat. Egyszer importáld, az alkalmazás belépési pontjában.
 
-Ha az alkalmazás Tailwind CSS v4-et használ, a Tailwind után importálja a `@mrksbnc/bamboo-vue/theme.css` fájlt is, hogy a tokeneket utility osztályként, például `bg-bo-primary` formában használhassa. További információ: [Színek és témázás](../guide/color-and-theming).
+Ha az alkalmazás Tailwind CSS v4-et használ, a Tailwind után importáld a `@mrksbnc/bamboo-vue/theme.css` fájlt is, hogy a tokeneket utility osztályként, például `bg-bo-primary` formában használhassa. További információ: [Színek és témázás](../guide/color-and-theming).
 
 ## Alapcsomag {#core-package}
 
-A `@workspace/bamboo-core` egy belső workspace-csomag, amelyet a Bamboo Vue-implementációja használ. Definíciókat és manifeszteket tartalmaz, nem pedig egy második, alkalmazások számára készült komponens-API-t. Ha komponenssel járul hozzá a projekthez, egyszerre frissítse a definícióját, a manifesztjét, a Vue-implementációját, a tesztjeit és a dokumentációját.
+A `@workspace/bamboo-core` egy belső workspace-csomag, amelyet a Bamboo Vue-implementációja használ. Definíciókat és manifeszteket tartalmaz, nem pedig egy második, alkalmazások számára készült komponens-API-t. Ha komponenssel járul hozzá a projekthez, egyszerre frissítsd a definícióját, a manifesztjét, a Vue-implementációját, a tesztjeit és a dokumentációját.
 
 ## Verziókezelési elvárások {#versioning-expectations}
 
-A propok és események változásait kezelje API-változásként. Új támogatott viselkedéshez adjon hozzá dokumentációs példát, az ellenőrizhető viselkedéshez regressziós tesztet, a felhasználók számára látható változáshoz pedig kiadási megjegyzést. A helyi ellenőrzési sorrendet a [Tesztelés és minőség](../guide/testing-and-quality) oldal ismerteti.
+A propok és események változásait kezeld API-változásként. Új támogatott viselkedéshez adj hozzá dokumentációs példát, az ellenőrizhető viselkedéshez regressziós tesztet, a felhasználók számára látható változáshoz pedig kiadási megjegyzést. A helyi ellenőrzési sorrendet a [Tesztelés és minőség](../guide/testing-and-quality) oldal ismerteti.

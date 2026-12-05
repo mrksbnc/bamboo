@@ -40,7 +40,7 @@ const gripExample = `<bo-resizable class="min-h-40 w-full rounded-lg border bord
 
 # Resizable
 
-A `bo-resizable` paneleket rendez el, és minden két szomszédos panel közé egy fogantyút helyez. Húzza el a fogantyút, vagy vigye rá a fókuszt, és használja a nyílbillentyűket, illetve a Home és az End billentyűt. A panelek mérete százalékban értendő.
+A `bo-resizable` paneleket rendez el, és minden két szomszédos panel közé egy fogantyút helyez. Húzd el a fogantyút, vagy vigye rá a fókuszt, és használd a nyílbillentyűket, illetve a Home és az End billentyűt. A panelek mérete százalékban értendő.
 
 ## Vízszintes panelek {#horizontal-panels}
 
@@ -56,7 +56,7 @@ A `bo-resizable` paneleket rendez el, és minden két szomszédos panel közé e
 
 ## Fogórész {#grip}
 
-A `withHandle` prop beállításával fogórészt jeleníthet meg a fogantyún.
+A `withHandle` prop beállításával fogórészt jeleníthetsz meg a fogantyún.
 
 <ExampleFrame :code="gripExample">
   <bo-resizable class="min-h-40 w-full rounded-lg border border-bo-border">
@@ -72,7 +72,7 @@ A `withHandle` prop beállításával fogórészt jeleníthet meg a fogantyún.
 
 ## Akadálymentesség {#accessibility}
 
-- A fogantyú `role="separator"` attribútummal rendelkezik, és fókuszálható. Adjon neki nevet az `aria-label` attribútummal.
+- A fogantyú `role="separator"` attribútummal rendelkezik, és fókuszálható. Adj neki nevet az `aria-label` attribútummal.
 - A nyílbillentyűk rögzített lépésközzel méreteznek át, a <kbd>Home</kbd> és az <kbd>End</kbd> billentyű pedig a határértékekre ugrik. Jobbról balra író elrendezésben a bal és a jobb nyílbillentyű szerepe felcserélődik.
 - Egy fogantyú az előtte és az utána lévő panelt méretezi át. A többi panel megtartja a méretét.
 
@@ -89,4 +89,4 @@ A `withHandle` prop beállításával fogórészt jeleníthet meg a fogantyún.
 | `BoResizableHandle` | komponens                    | -               | Elválasztó fogantyú a panelek között.           |
 | `withHandle`        | `boolean`                    | `false`         | Ha `true`, a fogantyún fogórész jelenik meg.    |
 
-A fogantyú mindkét panel méretét legalább a saját `minSize` értékükön tartja, és az előtte lévő panel méretét, valamint a határértékeket az elválasztó értékeiként adja meg.
+A fogantyú mindkét panel méretét legalább a saját `minSize` értékükön tartja, és az előtte lévő panel méretét, valamint a határértékeket az elválasztó értékeiként add meg.

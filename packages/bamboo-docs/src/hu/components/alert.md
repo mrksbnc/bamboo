@@ -62,7 +62,7 @@ A `bo-alert` komponens kompakt elrendezésben jelenít meg környezetfüggő vis
 
 ## Változatok {#variants}
 
-Az üzenet súlyosságát a `variant` proppal jelezheti:
+Az üzenet súlyosságát a `variant` proppal jelezheted:
 
 <ExampleFrame :code="variantsExample">
   <div class="flex w-full flex-col gap-2">
@@ -75,7 +75,7 @@ Az üzenet súlyosságát a `variant` proppal jelezheti:
 
 ## Ikonok és slotok {#icons-and-slots}
 
-Ha egy változathoz tartozik ikon, az alapértelmezés szerint megjelenik. Az ikon elrejtéséhez állítsa be a `:show-icon="false"` attribútumot, a felülírásához pedig adja meg az `icon` propot. Az alapértelmezett slot a generált címet és leírást egyéni markuppal helyettesíti.
+Ha egy változathoz tartozik ikon, az alapértelmezés szerint megjelenik. Az ikon elrejtéséhez állítsd be a `:show-icon="false"` attribútumot, a felülírásához pedig add meg az `icon` propot. Az alapértelmezett slot a generált címet és leírást egyéni markuppal helyettesíti.
 
 <ExampleFrame :code="slotsExample">
   <bo-alert variant="primary">
@@ -95,7 +95,7 @@ Ha egy változathoz tartozik ikon, az alapértelmezés szerint megjelenik. Az ik
 
 ## Értesítések küldése {#dispatching-notifications}
 
-Minden támogatni kívánt pozícióhoz csatoljon egy `BoAlertContainer` komponenst, és ideiglenes értesítés küldéséhez bármely komponensből használja a `useAlert()` függvényt. Az egyes értesítések célpozíciója lehet `top-left`, `top-center`, `top-right`, `bottom-left`, `bottom-center` vagy `bottom-right`:
+Minden támogatni kívánt pozícióhoz csatolj egy `BoAlertContainer` komponenst, és ideiglenes értesítés küldéséhez bármely komponensből használd a `useAlert()` függvényt. Az egyes értesítések célpozíciója lehet `top-left`, `top-center`, `top-right`, `bottom-left`, `bottom-center` vagy `bottom-right`:
 
 <ExampleFrame :code="dispatchExample">
   <div class="grid w-full gap-2 sm:grid-cols-2">
@@ -113,9 +113,9 @@ Minden támogatni kívánt pozícióhoz csatoljon egy `BoAlertContainer` kompone
 
 ## Akadálymentesség {#accessibility}
 
-- Az alapértelmezett szerepkör `alert`, amely megszakítja a kisegítő technológiák aktuális felolvasását. A várakozni tudó üzenetekhez állítsa be a `role="status"` attribútumot.
+- Az alapértelmezett szerepkör `alert`, amely megszakítja a kisegítő technológiák aktuális felolvasását. A várakozni tudó üzenetekhez állítsd be a `role="status"` attribútumot.
 - A `BoAlertContainer` egy udvarias (polite) élő régió, amelynek neve „Notifications”.
-- A változat ikonja dekoratív. A súlyosságot a címben vagy a leírásban nevezze meg, mert a szín és az ikon önmagában nem jut el mindenkihez.
+- A változat ikonja dekoratív. A súlyosságot a címben vagy a leírásban nevezd meg, mert a szín és az ikon önmagában nem jut el mindenkihez.
 
 ## API-referencia {#api-reference}
 

@@ -16,7 +16,7 @@ const largeExample = `<bo-pagination v-model:page="page" :total="240" :page-size
 
 # Pagination
 
-A `bo-pagination` komponenst akkor használja, ha egy gyűjtemény különálló oldalakra van osztva. Az oldalak számát a `total` és a `page-size` értékéből számítja ki.
+A `bo-pagination` komponenst akkor használd, ha egy gyűjtemény különálló oldalakra van osztva. Az oldalak számát a `total` és a `page-size` értékéből számítja ki.
 
 ## Alapvető használat {#basic-usage}
 
@@ -29,7 +29,7 @@ A `bo-pagination` komponenst akkor használja, ha egy gyűjtemény különálló
 
 ## Szomszédos oldalak {#siblings}
 
-Ha az aktuális oldal körül több oldalt szeretne megjeleníteni, növelje a `sibling-count` értékét.
+Ha az aktuális oldal körül több oldalt szeretnél megjeleníteni, növeld a `sibling-count` értékét.
 
 <ExampleFrame :code="largeExample">
   <div class="grid gap-2">
@@ -40,13 +40,13 @@ Ha az aktuális oldal körül több oldalt szeretne megjeleníteni, növelje a `
 
 ## Előző és következő gomb {#previous-and-next-buttons}
 
-A két gomb ikonjának és szövegének lecseréléséhez, például a fordításukhoz, használja a `previous` és a `next` slotot.
+A két gomb ikonjának és szövegének lecseréléséhez, például a fordításukhoz, használd a `previous` és a `next` slotot.
 
 ## Akadálymentesség {#accessibility}
 
-- A komponens egy „Pagination” nevű `nav` landmarkot jelenít meg. Ha egy oldalon több lapozóvezérlő is van, adjon mindegyiknek eltérő `aria-label` attribútumot.
+- A komponens egy „Pagination” nevű `nav` landmarkot jelenít meg. Ha egy oldalon több lapozóvezérlő is van, adj mindegyiknek eltérő `aria-label` attribútumot.
 - Az aktuális oldal `aria-current="page"` attribútummal rendelkezik.
-- A gombok neve alapértelmezés szerint angol. A fordításukhoz állítsa be a `labels` propot.
+- A gombok neve alapértelmezés szerint angol. A fordításukhoz állítsd be a `labels` propot.
 
 ## API-referencia {#api-reference}
 

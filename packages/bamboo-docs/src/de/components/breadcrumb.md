@@ -1,6 +1,6 @@
 ---
 title: Breadcrumb
-description: Zeigen Sie die aktuelle Position in einer Hierarchie an.
+description: Zeige die aktuelle Position in einer Hierarchie an.
 category: navigation
 tags:
   - breadcrumb
@@ -50,11 +50,11 @@ function selectBreadcrumb(event: MouseEvent): void {
 
 # Breadcrumb
 
-Verwenden Sie `bo-breadcrumb` für einen kurzen Navigationspfad, der die aktuelle Position in einer Hierarchie anzeigt. Elemente vor dem letzten Element werden zu Links, wenn sie ein `href` haben. Das letzte Element wird immer als aktuelle Seite gerendert.
+Verwende `bo-breadcrumb` für einen kurzen Navigationspfad, der die aktuelle Position in einer Hierarchie anzeigt. Elemente vor dem letzten Element werden zu Links, wenn sie ein `href` haben. Das letzte Element wird immer als aktuelle Seite gerendert.
 
 ## Grundlegende Verwendung {#basic-usage}
 
-Übergeben Sie ein geordnetes Array `items`. `label` ist für jedes Element erforderlich, `href` ist optional.
+Übergib ein geordnetes Array `items`. `label` ist für jedes Element erforderlich, `href` ist optional.
 
 <ExampleFrame :code="basicExample">
   <div class="grid gap-3">
@@ -65,7 +65,7 @@ Verwenden Sie `bo-breadcrumb` für einen kurzen Navigationspfad, der die aktuell
 
 ## Icons vor Elementen {#icons-before-items}
 
-Setzen Sie `icon` für ein Element, um vor seiner Beschriftung ein Icon anzuzeigen. Das Icon ist in der Breadcrumb dekorativ, da die Beschriftung der Text des Elements bleibt.
+Setze `icon` für ein Element, um vor seiner Beschriftung ein Icon anzuzeigen. Das Icon ist in der Breadcrumb dekorativ, da die Beschriftung der Text des Elements bleibt.
 
 <ExampleFrame :code="iconsExample">
   <bo-breadcrumb :items="items" />
@@ -73,7 +73,7 @@ Setzen Sie `icon` für ein Element, um vor seiner Beschriftung ein Icon anzuzeig
 
 ## Trennzeichen {#separator}
 
-Verwenden Sie `separator`, um das Standard-Chevron zwischen den Elementen durch Ihren eigenen Text zu ersetzen. Das Trennzeichen ist für assistive Technologien ausgeblendet, da es eine visuelle Dekoration ist.
+Verwende `separator`, um das Standard-Chevron zwischen den Elementen durch deinen eigenen Text zu ersetzen. Das Trennzeichen ist für assistive Technologien ausgeblendet, da es eine visuelle Dekoration ist.
 
 <ExampleFrame :code="separatorExample">
   <bo-breadcrumb :items="items" separator="/" />
@@ -81,23 +81,25 @@ Verwenden Sie `separator`, um das Standard-Chevron zwischen den Elementen durch 
 
 ## Eingeklappte Elemente {#collapsed-items}
 
-Setzen Sie `maxItems`, um einen langen Pfad zu verkürzen. Die Breadcrumb behält das erste Element und die letzten Elemente bei, und eine Auslassungsschaltfläche ersetzt die übrigen. Die Schaltfläche zeigt alle Elemente an. Um die ausgeblendeten Elemente auf andere Weise anzuzeigen, zum Beispiel in einem Dropdown, verwenden Sie den Slot `ellipsis`.
+Setze `maxItems`, um einen langen Pfad zu verkürzen. Die Breadcrumb behält das erste Element und die letzten Elemente bei, und eine Auslassungsschaltfläche ersetzt die übrigen. Die Schaltfläche zeigt alle Elemente an. Um die ausgeblendeten Elemente auf andere Weise anzuzeigen, zum Beispiel in einem Dropdown, verwende den Slot `ellipsis`.
 
 <ExampleFrame :code="collapsedExample">
-  <bo-breadcrumb :items="longItems" :max-items="3" />
+  <div class="w-full max-w-md">
+    <bo-breadcrumb :items="longItems" :max-items="3" />
+  </div>
 </ExampleFrame>
 
 ## Hinweise zur Verwendung {#usage-guidance}
 
-- Halten Sie den Pfad kurz, und verwenden Sie das letzte Element für die aktuelle Seite.
-- Geben Sie Links für navigierbare übergeordnete Ebenen an, aber verlassen Sie sich nicht auf ein `href` beim letzten Element, da es als aktuelle Position gerendert wird.
-- Verwenden Sie ein aussagekräftiges `aria-label`, wenn eine Seite mehr als eine Navigations-Landmark hat.
+- Halte den Pfad kurz, und verwende das letzte Element für die aktuelle Seite.
+- Gib Links für navigierbare übergeordnete Ebenen an, aber verlass dich nicht auf ein `href` beim letzten Element, da es als aktuelle Position gerendert wird.
+- Verwende ein aussagekräftiges `aria-label`, wenn eine Seite mehr als eine Navigations-Landmark hat.
 
 ## Barrierefreiheit {#accessibility}
 
 - Die Komponente rendert eine `nav`-Landmark mit dem Namen „Breadcrumb“ und einer geordneten Liste.
-- Das letzte Element ist Text, kein Link. Verwenden Sie es für die aktuelle Seite.
-- Die Auslassung ist eine Schaltfläche. Nachdem sie die ausgeblendeten Elemente angezeigt hat, wird der Fokus auf den ersten Link verschoben, den sie eingeblendet hat. Übersetzen Sie ihren Namen mit `ellipsisAriaLabel`.
+- Das letzte Element ist Text, kein Link. Verwende es für die aktuelle Seite.
+- Die Auslassung ist eine Schaltfläche. Nachdem sie die ausgeblendeten Elemente angezeigt hat, wird der Fokus auf den ersten Link verschoben, den sie eingeblendet hat. Übersetze ihren Namen mit `ellipsisAriaLabel`.
 
 ## API-Referenz {#api-reference}
 

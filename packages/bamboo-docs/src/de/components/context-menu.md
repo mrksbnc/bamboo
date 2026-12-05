@@ -119,7 +119,7 @@ Elemente schließen das Menü nach der Auswahl. Checkbox-Elemente verwenden `v-m
 
 ## Tastenkürzel und Untermenüs {#shortcuts-and-submenus}
 
-Setzen Sie `shortcut`, um das Tastenkürzel eines Elements anzuzeigen. Das Menü zeigt nur den Text an: Ihre Anwendung reagiert auf die Tasten. Fassen Sie zusammengehörige Elemente in einem `bo-context-menu-sub` zusammen. Verwenden Sie höchstens eine Ebene von Untermenüs.
+Setze `shortcut`, um das Tastenkürzel eines Elements anzuzeigen. Das Menü zeigt nur den Text an: Deine Anwendung reagiert auf die Tasten. Fasse zusammengehörige Elemente in einem `bo-context-menu-sub` zusammen. Verwende höchstens eine Ebene von Untermenüs.
 
 <ExampleFrame :code="submenuExample">
   <bo-context-menu>
@@ -142,7 +142,7 @@ Setzen Sie `shortcut`, um das Tastenkürzel eines Elements anzuzeigen. Das Menü
 - <kbd>Pfeiltaste rechts</kbd> öffnet ein Untermenü und fokussiert dessen erstes Element. <kbd>Pfeiltaste links</kbd> oder <kbd>Esc-Taste</kbd> schließt es. Bei Text von rechts nach links sind die Pfeiltasten vertauscht.
 - Der Fokus wechselt beim Öffnen in das Menü. Beim Schließen kehrt der Fokus zu dem Element zurück, das ihn vorher hatte.
 - Das Menü wird wieder in den sichtbaren Bereich verschoben, wenn es über einen Rand des Viewports hinausragen würde.
-- Bieten Sie jede Aktion zusätzlich an anderer Stelle an, weil ein Kontextmenü erst sichtbar ist, wenn jemand es öffnet.
+- Biete jede Aktion zusätzlich an anderer Stelle an, weil ein Kontextmenü erst sichtbar ist, wenn jemand es öffnet.
 
 ## API-Referenz {#api-reference}
 
@@ -160,7 +160,7 @@ Setzen Sie `shortcut`, um das Tastenkürzel eines Elements anzuzeigen. Das Menü
 | `variant`                   | `'default' \| 'destructive'` | `default`    | Visuelle Variante des Elements.                                                                             |
 | `shortcut`                  | `string`                     | -            | Das Tastenkürzel, das ein Element anzeigt.                                                                  |
 | `BoContextMenuCheckboxItem` | Komponente                   | -            | Umschaltbares Element mit `v-model:checked`.                                                                |
-| `BoContextMenuRadioGroup`   | Komponente                   | -            | Stellt Radio-Elementen einen String- oder Zahlenwert bereit. Benennen Sie die Gruppe mit `ariaLabel`.       |
+| `BoContextMenuRadioGroup`   | Komponente                   | -            | Stellt Radio-Elementen einen String- oder Zahlenwert bereit. Benenne die Gruppe mit `ariaLabel`.            |
 | `BoContextMenuRadioItem`    | Komponente                   | -            | Radio-Element mit erforderlichem `value`.                                                                   |
 | `BoContextMenuSub`          | Komponente                   | -            | Untermenü mit der Prop `label` oder dem Slot `trigger`; unterstützt `disabled`, `inset` und `v-model:open`. |
 | `BoContextMenuLabel`        | Komponente                   | -            | Nicht interaktive Beschriftung; unterstützt `inset`.                                                        |

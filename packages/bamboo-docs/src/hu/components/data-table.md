@@ -17,10 +17,10 @@ import { BoBadge, BoDataTable } from '@mrksbnc/bamboo-vue';
 const selected = ref<(string | number)[]>(['INV002']);
 
 const columns = [
-  { key: 'invoice', label: 'Invoice', hideable: false },
-  { key: 'status', label: 'Status' },
-  { key: 'method', label: 'Method', sortable: true },
-  { key: 'amount', label: 'Amount', align: 'end' as const, sortable: true },
+  { key: 'invoice', label: 'Invoice', hideable: false, width: 1 },
+  { key: 'status', label: 'Status', width: 1 },
+  { key: 'method', label: 'Method', sortable: true, width: 1.5 },
+  { key: 'amount', label: 'Amount', align: 'end' as const, sortable: true, width: 1 },
 ];
 const rows: Record<string, unknown>[] = [
   { invoice: 'INV001', status: 'Paid', method: 'Credit Card', amount: 250 },
@@ -39,10 +39,10 @@ function statusVariant(status: string) {
 const basicExample = `<bo-data-table
   v-model:selected="selected"
   :columns="[
-    { key: 'invoice', label: 'Invoice', hideable: false },
-    { key: 'status', label: 'Status' },
-    { key: 'method', label: 'Method', sortable: true },
-    { key: 'amount', label: 'Amount', align: 'end', sortable: true },
+    { key: 'invoice', label: 'Invoice', hideable: false, width: 1 },
+    { key: 'status', label: 'Status', width: 1 },
+    { key: 'method', label: 'Method', sortable: true, width: 1.5 },
+    { key: 'amount', label: 'Amount', align: 'end', sortable: true, width: 1 },
   ]"
   :rows="rows"
   row-key="invoice"
@@ -69,7 +69,7 @@ const cellExample = `<bo-data-table
 
 # Data Table
 
-A `bo-data-table` komponenst olyan rekordlistákhoz használja, amelyekben a felhasználók keresnek, rendeznek, kijelölnek vagy lapoznak. Egy [`bo-table`](./table) köré eszköztárat és lapozógombokat helyez. Ha csak néhány sort szeretne megjeleníteni ezek nélkül, használja a `bo-table` komponenst.
+A `bo-data-table` komponenst olyan rekordlistákhoz használd, amelyekben a felhasználók keresnek, rendeznek, kijelölnek vagy lapoznak. Egy [`bo-table`](./table) köré eszköztárat és lapozógombokat helyez. Ha csak néhány sort szeretnél megjeleníteni ezek nélkül, használd a `bo-table` komponenst.
 
 ## Alapvető használat {#basic-usage}
 
@@ -86,6 +86,8 @@ A `bo-data-table` komponenst olyan rekordlistákhoz használja, amelyekben a fel
   />
 </ExampleFrame>
 
+Lapozáskor az adattábla megtartja a magasságát, így a lapozógombok a kevesebb sort tartalmazó oldalon is a helyükön maradnak. Ha az oszlopokat is a helyükön szeretnéd tartani, adj meg minden oszlopnak egy `width` értéket.
+
 ## Cellák és műveletek {#cells-and-actions}
 
 A `cell-{key}`, a `footer-{key}`, az `actions`, az `empty` és a `loading` slot, valamint az `actions` prop ugyanúgy működik, mint a `bo-table` esetében. A keresés a sorok értékeit hasonlítja össze, nem a slotok tartalmát.
@@ -99,7 +101,7 @@ A `cell-{key}`, a `footer-{key}`, az `actions`, az `empty` és a `loading` slot,
 
 ## Adatok szerverről {#data-from-a-server}
 
-Ha az adatok keresését, rendezését és lapozását egy szerver végzi, állítsa be a `manual` propot. Az aktuális oldal sorait a `rows`, az összes sor számát a `total` propban adja át, és töltsön be új sorokat, amikor a `search`, a `sort` vagy a `page` értéke megváltozik.
+Ha az adatok keresését, rendezését és lapozását egy szerver végzi, állítsd be a `manual` propot. Az aktuális oldal sorait a `rows`, az összes sor számát a `total` propban add át, és töltsön be új sorokat, amikor a `search`, a `sort` vagy a `page` értéke megváltozik.
 
 ```vue
 <bo-data-table
@@ -117,10 +119,10 @@ Ha az adatok keresését, rendezését és lapozását egy szerver végzi, áll�
 
 ## Akadálymentesség {#accessibility}
 
-- Adjon nevet a táblázatnak a `caption` proppal vagy az `aria-label` attribútummal.
+- Adj nevet a táblázatnak a `caption` proppal vagy az `aria-label` attribútummal.
 - A keresőmező nevét a `search` címke adja. Az oldal és a kijelölt sorok számának változását a képernyőolvasók bejelentik.
 - Az oszlopmenü jelölőnégyzet-elemekből álló menü. Az utolsó látható oszlop nem rejthető el.
-- Magáról a táblázatról a [Table](./table#accessibility) oldalon olvashat.
+- Magáról a táblázatról a [Table](./table#accessibility) oldalon olvashatsz.
 
 ## API-referencia {#api-reference}
 

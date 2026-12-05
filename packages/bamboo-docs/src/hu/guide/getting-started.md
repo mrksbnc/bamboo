@@ -6,7 +6,7 @@ description: A Bamboo telepítése, a stílusainak hozzáadása és az első kom
 
 # Első lépések
 
-A Bamboo típusos, akadálymentes Vue 3-komponensek könyvtára. Ez az oldal bemutatja, hogyan telepítheti a csomagot, hogyan adhatja hozzá a stílusait, és hogyan renderelheti az első komponenseit.
+A Bamboo típusos, akadálymentes Vue 3-komponensek könyvtára. Ez az oldal bemutatja, hogyan telepítheted a csomagot, hogyan adhatod hozzá a stílusait, és hogyan renderelheted az első komponenseidet.
 
 ## Követelmények {#requirements}
 
@@ -32,11 +32,11 @@ yarn add @mrksbnc/bamboo-vue
 
 :::
 
-Csak a `@mrksbnc/bamboo-vue` csomagot telepítse. Ez mindent tartalmaz, amire a komponenseknek szükségük van.
+Csak a `@mrksbnc/bamboo-vue` csomagot telepítsd. Ez mindent tartalmaz, amire a komponenseknek szükségük van.
 
 ## A stílusok hozzáadása {#add-the-styles}
 
-Importálja a stíluslapot egyszer, az alkalmazás belépési pontjában:
+Importáld a stíluslapot egyszer, az alkalmazás belépési pontjában:
 
 ```ts [main.ts]
 import { createApp } from 'vue';
@@ -46,23 +46,23 @@ import '@mrksbnc/bamboo-vue/lib.css';
 createApp(App).mount('#app');
 ```
 
-A `lib.css` tartalmazza a komponensek stílusait, valamint a világos és sötét mód design tokenjeit. Ha nem importálja, a komponensek stílusok nélkül jelennek meg.
+A `lib.css` tartalmazza a komponensek stílusait, valamint a világos és sötét mód design tokenjeit. Ha nem importálod, a komponensek stílusok nélkül jelennek meg.
 
 ### Saját alapstílusok megtartása {#keep-your-own-base-styles}
 
 A `lib.css` tartalmazza a Tailwind CSS resetet, amely az egész oldalon eltávolítja a címsorok, listák és gombok alapértelmezett stílusait. Előtag nélküli utility osztályokat is tartalmaz, és az oldal minden animációját lerövidíti, ha a felhasználó a csökkentett mozgást részesíti előnyben.
 
-Ha az alkalmazásnak saját alapstílusai vannak, helyette a `components.css` fájlt importálja. Ez ugyanazokat a tokeneket és komponensstílusokat tartalmazza, de a reset és a csökkentett mozgásra vonatkozó szabályok csak a Bamboo által renderelt elemekre vonatkoznak:
+Ha az alkalmazásnak saját alapstílusai vannak, helyette a `components.css` fájlt importáld. Ez ugyanazokat a tokeneket és komponensstílusokat tartalmazza, de a reset és a csökkentett mozgásra vonatkozó szabályok csak a Bamboo által renderelt elemekre vonatkoznak:
 
 ```ts [main.ts]
 import '@mrksbnc/bamboo-vue/components.css';
 ```
 
-A slotokban átadott tartalom megtartja a saját stílusait. A betűtípust és a sormagasságot a `body` elemen állítsa be, mert a komponensek ezeket öröklik.
+A slotokban átadott tartalom megtartja a saját stílusait. A betűtípust és a sormagasságot a `body` elemen állítsd be, mert a komponensek ezeket öröklik.
 
 ### A Bamboo használata Tailwind CSS-sel {#use-bamboo-with-tailwind-css}
 
-Ha az alkalmazás Tailwind CSS v4-et használ, a Tailwind után importálja a `theme.css` fájlt is. Ezzel a Bamboo tokenjeit utility osztályként, például `bg-bo-card` és `rounded-bo-lg` formában használhatja a saját markupjában:
+Ha az alkalmazás Tailwind CSS v4-et használ, a Tailwind után importáld a `theme.css` fájlt is. Ezzel a Bamboo tokenjeit utility osztályként, például `bg-bo-card` és `rounded-bo-lg` formában használhatod a saját markupodban:
 
 ```css [app.css]
 @import 'tailwindcss';
@@ -73,7 +73,7 @@ A tokenek listáját a [Színek és témázás](./color-and-theming) oldalon tal
 
 ## A komponensek használata {#use-the-components}
 
-Minden komponenst ott importáljon, ahol használja. A közvetlen importok láthatóvá teszik a függőségeket, és lehetővé teszik, hogy a bundler eltávolítsa a nem használt komponenseket.
+Minden komponenst ott importálj, ahol használod. A közvetlen importok láthatóvá teszik a függőségeket, és lehetővé teszik, hogy a bundler eltávolítsa a nem használt komponenseket.
 
 ```vue [App.vue]
 <template>
@@ -90,7 +90,7 @@ const count = ref(0);
 
 ### Az összes komponens globális regisztrálása {#register-all-components-globally}
 
-Ha minden komponenst importálás nélkül szeretne használni, telepítse a `BambooVue` plugint:
+Ha minden komponenst importálás nélkül szeretnél használni, telepítsd a `BambooVue` plugint:
 
 ```ts [main.ts]
 import { BambooVue } from '@mrksbnc/bamboo-vue';
@@ -101,11 +101,11 @@ import '@mrksbnc/bamboo-vue/lib.css';
 createApp(App).use(BambooVue).mount('#app');
 ```
 
-A plugin regisztrál minden `Bo*` komponenst, és biztosítja a `useToast` és a `useDrawer` által használt közös állapotot. Nem ad hozzá routert, és nem módosítja az alkalmazás stílusait.
+A plugin regisztrál minden `Bo*` komponenst, és biztosítja a `useToast` és a `useDrawer` által használt közös állapotot. Nem ad hozzá routert, és nem módosítja az alkalmazásod stílusait.
 
 ### Csak a használt ikonok szállítása {#ship-only-the-icons-you-use}
 
-A fő belépési pont minden ikont tartalmaz, így bármely ikonnév beállítás nélkül működik. A méretének nagy részét az ikonok teszik ki. Ha csak néhányat használ közülük, a komponenseket inkább a `slim` belépési pontból importálja, és regisztrálja a szükséges ikonokat:
+A fő belépési pont minden ikont tartalmaz, így bármely ikonnév beállítás nélkül működik. A méretének nagy részét az ikonok teszik ki. Ha csak néhányat használsz közülük, a komponenseket inkább a `slim` belépési pontból importáld, és regisztráld a szükséges ikonokat:
 
 ```ts [main.ts]
 import { iconDownload, iconSettings } from '@mrksbnc/bamboo-vue/icons';
@@ -116,11 +116,11 @@ registerIcons({ download: iconDownload, settings: iconSettings });
 
 A `slim` belépési pont ugyanazokat az exportokat tartalmazza, mint a fő belépési pont. A komponensek által renderelt saját ikonok, például a választómező nyila, mindig elérhetők. A nem regisztrált ikon semmit sem renderel.
 
-Csak egy belépési pontból importáljon. Minden belépési pontnak saját pluginállapota és ikonkészlete van, így az egyikből származó komponens nem látja, amit a másikban regisztrált.
+Csak egy belépési pontból importálj. Minden belépési pontnak saját pluginállapota és ikonkészlete van, így az egyikből származó komponens nem látja, amit a másikban regisztrált.
 
 ## Az első űrlap elkészítése {#build-a-first-form}
 
-Használjon címkéket, `form` elemet és explicit beküldés gombot. Ha beállítja a `label` és az `error` propot, a Bamboo a kisegítő technológiák számára összekapcsolja őket a natív vezérlővel.
+Használj címkéket, `form` elemet és explicit beküldés gombot. Ha beállítod a `label` és az `error` propot, a Bamboo a kisegítő technológiák számára összekapcsolja őket a natív vezérlővel.
 
 ```vue [ProfileForm.vue]
 <template>
@@ -165,7 +165,7 @@ async function save(): Promise<void> {
 
 ## Értesítések megjelenítése {#show-notifications}
 
-A `useToast` segítségével az alkalmazás bármely pontjáról megjeleníthet értesítést. Minden használt pozícióhoz csatoljon egy `bo-toast-viewport` komponenst, általában az alkalmazáskeretben:
+A `useToast` segítségével az alkalmazás bármely pontjáról megjeleníthetsz értesítést. Minden használt pozícióhoz csatolj egy `bo-toast-viewport` komponenst, általában az alkalmazáskeretben:
 
 ```vue [AppShell.vue]
 <template>
@@ -198,22 +198,22 @@ A Bamboo a sötét tokenekre vált, ha egy szülőelem rendelkezik a `dark` oszt
 document.documentElement.classList.toggle('dark', prefersDarkMode);
 ```
 
-A rossz téma felvillanásának elkerülése érdekében az osztályt az első kirajzolás előtt állítsa be, például az `index.html` fájl egy beágyazott szkriptjében. További információ: [Színek és témázás](./color-and-theming).
+A rossz téma felvillanásának elkerülése érdekében az osztályt az első kirajzolás előtt állítsd be, például az `index.html` fájl egy beágyazott szkriptjében. További információ: [Színek és témázás](./color-and-theming).
 
 ## Hibaelhárítás {#troubleshooting}
 
 ### A komponensek stílusok nélkül jelennek meg {#components-render-without-styles}
 
-Ellenőrizze, hogy egyszer, az alkalmazás csatolása előtt importálja-e a `@mrksbnc/bamboo-vue/lib.css` fájlt.
+Ellenőrizd, hogy egyszer, az alkalmazás csatolása előtt importálod-e a `@mrksbnc/bamboo-vue/lib.css` fájlt.
 
 ### Egy komponens nincs regisztrálva {#a-component-isn-t-registered}
 
-Importálja közvetlenül a komponenst, vagy telepítse a `BambooVue` plugint az alkalmazás csatolása előtt.
+Importáld közvetlenül a komponenst, vagy telepítsd a `BambooVue` plugint az alkalmazás csatolása előtt.
 
 ### Az azonosítók eltérnek a szerveren és a kliensen {#ids-differ-between-the-server-and-the-client}
 
-A Bamboo a Vue `useId` függvényével generál azonosítókat. Ha külön renderelt fákban lévő tartalomnak ugyanarra az elemre kell hivatkoznia, adjon meg explicit `id` értéket.
+A Bamboo a Vue `useId` függvényével generál azonosítókat. Ha külön renderelt fákban lévő tartalomnak ugyanarra az elemre kell hivatkoznia, adj meg explicit `id` értéket.
 
 ### Egy értesítés kétszer jelenik meg {#a-notification-appears-twice}
 
-Minden `position` értékhez csak egy toast nézetablakot csatoljon. Minden egyező pozíciójú nézetablak megjeleníti a toast értesítést.
+Minden `position` értékhez csak egy toast nézetablakot csatolj. Minden egyező pozíciójú nézetablak megjeleníti a toast értesítést.

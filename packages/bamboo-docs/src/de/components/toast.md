@@ -1,6 +1,6 @@
 ---
 title: Toast
-description: Zeigen Sie nach einer Aktion eine kurze Rückmeldung an.
+description: Zeige nach einer Aktion eine kurze Rückmeldung an.
 category: feedback
 tags:
   - toast
@@ -20,10 +20,15 @@ const primaryToastOpen = ref(true);
 const successToastOpen = ref(true);
 const warningToastOpen = ref(true);
 const destructiveToastOpen = ref(true);
-const closeMessage = ref('The toast is open.');
+const closeMessage = ref('The toast is closed.');
 const lastToastId = ref('');
 
 const { show, dismiss, clear } = useToast();
+
+function openDismissibleToast(): void {
+  open.value = true;
+  closeMessage.value = 'The toast is open.';
+}
 
 function showBasicToast(): void {
   show({
@@ -83,7 +88,7 @@ const closeExample = `<bo-toast
   title="Dismissible toast"
   description="Close it with the button or programmatically."
   :duration="0"
-  @close="closeMessage = 'Toast closed'"
+  @close="closeMessage = 'The toast is closed.'"
 />`;
 
 const stackingExample = `<bo-button @click="addManagedToast">Add queued toast</bo-button>
@@ -94,11 +99,11 @@ const stackingExample = `<bo-button @click="addManagedToast">Add queued toast</b
 
 # Toast
 
-Verwenden Sie `bo-toast` für kurze Rückmeldungen, die die aktuelle Aufgabe nicht unterbrechen. Verwenden Sie `useToast` mit einer oder mehreren `bo-toast-viewport`-Komponenten, wenn Benachrichtigungen aus verschiedenen Teilen der Anwendung stammen oder eine gemeinsame Warteschlange benötigen.
+Verwende `bo-toast` für kurze Rückmeldungen, die die aktuelle Aufgabe nicht unterbrechen. Verwende `useToast` mit einer oder mehreren `bo-toast-viewport`-Komponenten, wenn Benachrichtigungen aus verschiedenen Teilen der Anwendung stammen oder eine gemeinsame Warteschlange benötigen.
 
 ## Grundlegende Verwendung {#basic-usage}
 
-`bo-toast` ist eine einzelne Benachrichtigung. Verwenden Sie `v-model:open`, wenn Sie die Komponente direkt rendern. Verwenden Sie für Anwendungsbenachrichtigungen `useToast` mit einem Viewport. Die Standarddauer beträgt zehn Sekunden. Mit `duration="0"` bleibt ein Demo-Toast geöffnet, bis er geschlossen wird.
+`bo-toast` ist eine einzelne Benachrichtigung. Verwende `v-model:open`, wenn du die Komponente direkt renderst. Verwende für Anwendungsbenachrichtigungen `useToast` mit einem Viewport. Die Standarddauer beträgt zehn Sekunden. Mit `duration="0"` bleibt ein Demo-Toast geöffnet, bis er geschlossen wird.
 
 <ExampleFrame :code="basicExample">
   <div class="flex w-full justify-start">
@@ -109,7 +114,7 @@ Verwenden Sie `bo-toast` für kurze Rückmeldungen, die die aktuelle Aufgabe nic
 
 ## Titel und Beschreibung {#title-and-description}
 
-Verwenden Sie `title` für das kurze Ergebnis und `description` für optionale ergänzende Details. Wenn Sie den Standard-Slot angeben, ersetzt er beide erzeugten Textblöcke.
+Verwende `title` für das kurze Ergebnis und `description` für optionale ergänzende Details. Wenn du den Standard-Slot angibst, ersetzt er beide erzeugten Textblöcke.
 
 ## Varianten {#variants}
 
@@ -129,7 +134,7 @@ Die unterstützten Varianten sind `default`, `primary`, `success`, `warning` und
 
 `bo-toast-viewport` ist der Container für Benachrichtigungen in der Warteschlange. Er teleportiert einen fixierten Bereich, der auf Zeigerinteraktionen reagiert, in `body`, kündigt ihn als höfliche Live-Region an und filtert die Toasts in der Warteschlange nach `position`. Die Standardposition ist `top-right`. Unterstützte Positionen sind `top-left`, `top-center`, `top-right`, `bottom-left`, `bottom-center` und `bottom-right`.
 
-Binden Sie für jede Position, die die Anwendung verwendet, einen Viewport ein. Einen Toast, den Sie mit `useToast` anzeigen, rendert nur der Viewport mit der passenden Position.
+Binde für jede Position, die die Anwendung verwendet, einen Viewport ein. Einen Toast, den du mit `useToast` anzeigst, rendert nur der Viewport mit der passenden Position.
 
 <ExampleFrame :code="positionsExample">
   <div class="flex max-w-xl flex-wrap gap-2">
@@ -148,25 +153,25 @@ Binden Sie für jede Position, die die Anwendung verwendet, einen Viewport ein. 
 
 ## Schließen und Verwerfen {#close-and-dismiss}
 
-Toasts lassen sich standardmäßig schließen. Die Schließen-Schaltfläche setzt `open` auf `false` und löst `close` aus. Setzen Sie `closable` auf `false`, wenn ein Toast nur durch eine automatische Dauer oder programmatisch geschlossen werden soll. `useToast().dismiss(id)` entfernt einen Toast aus der Warteschlange, `clear()` entfernt alle Toasts aus der Warteschlange.
+Toasts lassen sich standardmäßig schließen. Die Schließen-Schaltfläche setzt `open` auf `false` und löst `close` aus. Setze `closable` auf `false`, wenn ein Toast nur durch eine automatische Dauer oder programmatisch geschlossen werden soll. `useToast().dismiss(id)` entfernt einen Toast aus der Warteschlange, `clear()` entfernt alle Toasts aus der Warteschlange.
 
-<ExampleFrame :code="closeExample">
-  <div class="grid max-w-xl gap-2">
-    <bo-button @click="open = true">Open dismissible toast</bo-button>
+<ExampleFrame align="start" :code="closeExample">
+  <div class="grid w-full max-w-sm justify-items-start gap-2">
+    <bo-button @click="openDismissibleToast">Open dismissible toast</bo-button>
     <bo-toast
       v-model:open="open"
       title="Dismissible toast"
       description="Close it with the button or programmatically."
       :duration="0"
-      @close="closeMessage = 'Toast closed'"
+      @close="closeMessage = 'The toast is closed.'"
     />
-    <span class="text-sm text-bo-muted-foreground">{{ closeMessage }}</span>
+    <span class="min-h-5 text-sm text-bo-muted-foreground">{{ closeMessage }}</span>
   </div>
 </ExampleFrame>
 
 ## Stapeln und die `useToast`-API {#stacking-and-the-usetoast-api}
 
-Jeder Aufruf von `show` hängt einen Toast an die gemeinsame Warteschlange an und gibt dessen ID zurück. Viewports stapeln ihre passenden Toasts mit einer kleinen Überlappung. Bewegen Sie den Zeiger über den Stapel oder fokussieren Sie ihn, um ihn aufzufächern. Die einzelnen Schließen-Schaltflächen bleiben in beiden Zuständen verfügbar. Die Timer pausieren, solange sich der Zeiger über dem Stapel befindet, und laufen weiter, wenn er ihn verlässt. Ein Toast schließt sich also weiterhin automatisch, wenn seine verbleibende Dauer abgelaufen ist.
+Jeder Aufruf von `show` hängt einen Toast an die gemeinsame Warteschlange an und gibt dessen ID zurück. Viewports stapeln ihre passenden Toasts mit einer kleinen Überlappung. Bewege den Zeiger über den Stapel oder fokussiere ihn, um ihn aufzufächern. Die einzelnen Schließen-Schaltflächen bleiben in beiden Zuständen verfügbar. Die Timer pausieren, solange sich der Zeiger über dem Stapel befindet, und laufen weiter, wenn er ihn verlässt. Ein Toast schließt sich also weiterhin automatisch, wenn seine verbleibende Dauer abgelaufen ist.
 
 <ExampleFrame :code="stackingExample">
   <div class="flex flex-wrap gap-2">
@@ -177,20 +182,20 @@ Jeder Aufruf von `show` hängt einen Toast an die gemeinsame Warteschlange an un
   <bo-toast-viewport position="bottom-right" />
 </ExampleFrame>
 
-`useToast` ist ein gemeinsam genutztes Composable. Rufen Sie es in einer beliebigen Komponente auf, und binden Sie den zugehörigen Viewport einmal in der Anwendungshülle ein.
+`useToast` ist ein gemeinsam genutztes Composable. Rufe es in einer beliebigen Komponente auf, und binde den zugehörigen Viewport einmal in der Anwendungshülle ein.
 
 ## Hinweise zur Verwendung {#usage-guidance}
 
-- Halten Sie einen Toast kurz und nützlich. Platzieren Sie keine erforderlichen Entscheidungen darin.
-- Verwenden Sie `success` für abgeschlossene Vorgänge, `warning` für Hinweise, die Aufmerksamkeit erfordern, und `destructive` für fehlgeschlagene oder gefährliche Ergebnisse.
-- Verwenden Sie pro Anwendungsbereich eine feste Position, und binden Sie für dieselbe Position keine doppelten Viewports ein.
-- Geben Sie langlebigen oder dauerhaften Benachrichtigungen eine ausdrückliche Möglichkeit zum Schließen.
+- Halte einen Toast kurz und nützlich. Platziere keine erforderlichen Entscheidungen darin.
+- Verwende `success` für abgeschlossene Vorgänge, `warning` für Hinweise, die Aufmerksamkeit erfordern, und `destructive` für fehlgeschlagene oder gefährliche Ergebnisse.
+- Verwende pro Anwendungsbereich eine feste Position, und binde für dieselbe Position keine doppelten Viewports ein.
+- Gib langlebigen oder dauerhaften Benachrichtigungen eine ausdrückliche Möglichkeit zum Schließen.
 
 ## Barrierefreiheit {#accessibility}
 
 - Ein Toast hat `role="status"`. Der Viewport ist eine höfliche Live-Region.
-- Platzieren Sie nicht die einzige Möglichkeit für eine Aktion in einem Toast, denn er verschwindet wieder.
-- Setzen Sie `closeAriaLabel`, wenn die Seite nicht auf Englisch ist.
+- Platziere nicht die einzige Möglichkeit für eine Aktion in einem Toast, denn er verschwindet wieder.
+- Setze `closeAriaLabel`, wenn die Seite nicht auf Englisch ist.
 
 ## API-Referenz {#api-reference}
 

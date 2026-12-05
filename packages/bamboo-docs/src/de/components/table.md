@@ -1,6 +1,6 @@
 ---
 title: Table
-description: Zeigen Sie Datenzeilen in ausgerichteten Spalten an, mit Sortierung, Auswahl, Zeilenaktionen sowie Leer- und Ladezuständen.
+description: Zeige Datenzeilen in ausgerichteten Spalten an, mit Sortierung, Auswahl, Zeilenaktionen sowie Leer- und Ladezuständen.
 category: display
 tags:
   - table
@@ -71,7 +71,7 @@ const sort = ref<{ key: string; direction: 'asc' | 'desc' } | null>({
   direction: 'desc',
 });
 const selected = ref<(string | number)[]>(['INV002']);
-const loading = ref(true);
+const loading = ref(false);
 
 function statusVariant(status: string) {
   return status === 'Paid' ? 'success' : status === 'Pending' ? 'warning' : 'destructive';
@@ -127,15 +127,15 @@ const overflowExample = `<div style="max-width: 320px">
 
 # Table
 
-Verwenden Sie `bo-table`, um Datenzeilen in Spalten anzuzeigen. Sie beschreiben die Spalten und übergeben die Zeilen; die Tabelle rendert die Kopfzeile, den Tabellenkörper und eine optionale Fußzeile. Sie hat 40px hohe Kopfzeilen, 8px Innenabstand in den Zellen, einen Rahmen unter jeder Zeile und beim Darüberfahren einen gedämpften Hintergrund.
+Verwende `bo-table`, um Datenzeilen in Spalten anzuzeigen. Du beschreibst die Spalten und übergibst die Zeilen; die Tabelle rendert die Kopfzeile, den Tabellenkörper und eine optionale Fußzeile. Sie hat 40px hohe Kopfzeilen, 8px Innenabstand in den Zellen, einen Rahmen unter jeder Zeile und beim Darüberfahren einen gedämpften Hintergrund.
 
-Für eine Tabelle mit Suchfeld, Seiten und einem Spaltenmenü verwenden Sie [`bo-data-table`](./data-table).
+Für eine Tabelle mit Suchfeld, Seiten und einem Spaltenmenü verwendest du [`bo-data-table`](./data-table).
 
 Die Tabelle besteht aus `div`-Elementen mit ARIA-Tabellenrollen (`table`, `rowgroup`, `row`, `columnheader` und `cell`). Sie ist ein einziges CSS-Grid: Die Tabelle legt die Spalten-Tracks fest, und jede Zeile verwendet ein Subgrid, sodass Spaltenköpfe, Zellen und Fußzeilenzellen immer bündig sind.
 
 ## Grundlegende Verwendung {#basic-usage}
 
-Übergeben Sie `columns` und `rows`. Der `key` jeder Spalte benennt die Zeileneigenschaft, die die Spalte anzeigt. Fügen Sie eine `caption` hinzu, um die Tabelle zu beschreiben. Die Tabellenbeschriftung wird unter der Tabelle angezeigt und gibt ihr ihren zugänglichen Namen. Wenn Sie keine sichtbare Tabellenbeschriftung möchten, setzen Sie stattdessen `aria-label`.
+Übergib `columns` und `rows`. Der `key` jeder Spalte benennt die Zeileneigenschaft, die die Spalte anzeigt. Füge eine `caption` hinzu, um die Tabelle zu beschreiben. Die Tabellenbeschriftung wird unter der Tabelle angezeigt und gibt ihr ihren zugänglichen Namen. Wenn du keine sichtbare Tabellenbeschriftung möchtest, setze stattdessen `aria-label`.
 
 <ExampleFrame :code="basicExample">
 <bo-table
@@ -149,8 +149,8 @@ Die Tabelle besteht aus `div`-Elementen mit ARIA-Tabellenrollen (`table`, `rowgr
 
 Jede Spalte nimmt einen `key`, ein `label` und diese optionalen Felder an:
 
-- `align`: richtet den Spaltenkopf und die Zellen an `start`, `center` oder `end` aus. Verwenden Sie `end` für Zahlen.
-- `width`: legt die Spaltenbreite fest. Ein String ist ein CSS-Grid-Track, etwa `'100px'`, `'auto'`, `'minmax(8rem, 1fr)'` oder `'2fr'`. Eine Zahl ist ein relativer Anteil am freien Platz, sodass Spalten mit `20` und `80` ihn im Verhältnis eins zu vier aufteilen. Wenn Sie keine Breite festlegen, passt sich die Spalte ihrem Inhalt an und teilt den verbleibenden Platz mit den anderen `auto`-Spalten.
+- `align`: richtet den Spaltenkopf und die Zellen an `start`, `center` oder `end` aus. Verwende `end` für Zahlen.
+- `width`: legt die Spaltenbreite fest. Ein String ist ein CSS-Grid-Track, etwa `'100px'`, `'auto'`, `'minmax(8rem, 1fr)'` oder `'2fr'`. Eine Zahl ist ein relativer Anteil am freien Platz, sodass Spalten mit `20` und `80` ihn im Verhältnis eins zu vier aufteilen. Wenn du keine Breite festlegst, passt sich die Spalte ihrem Inhalt an und teilt den verbleibenden Platz mit den anderen `auto`-Spalten.
 - `sortable`, `compare` und `truncate`: siehe [Sortierung und Auswahl](#sorting-and-selection) und [Langer Inhalt](#long-content).
 
 Die Spalten der Beispiele auf dieser Seite sehen so aus:
@@ -168,7 +168,7 @@ Zellen brechen nicht um. Wenn die Spalten nicht passen, scrollt die Tabelle seit
 
 ## Zellen-Slots {#cell-slots}
 
-Um eigenen Inhalt in einer Spalte zu rendern, verwenden Sie den Slot `cell-{key}`. Er erhält den Zellenwert `value`, die Zeile `row` und den `index` der Zeile in `rows`.
+Um eigenen Inhalt in einer Spalte zu rendern, verwende den Slot `cell-{key}`. Er erhält den Zellenwert `value`, die Zeile `row` und den `index` der Zeile in `rows`.
 
 <ExampleFrame :code="cellsExample">
 <bo-table :columns="columns" :rows="rows" aria-label="Invoices">
@@ -180,7 +180,7 @@ Um eigenen Inhalt in einer Spalte zu rendern, verwenden Sie den Slot `cell-{key}
 
 ## Fußzeile {#footer}
 
-Um eine Fußzeile hinzuzufügen, übergeben Sie `footer` mit Werten, die nach Spaltenschlüssel zugeordnet sind, zum Beispiel eine Summe. Spalten ohne Wert bleiben leer. Um eigenen Fußzeileninhalt zu rendern, verwenden Sie den Slot `footer-{key}`.
+Um eine Fußzeile hinzuzufügen, übergib `footer` mit Werten, die nach Spaltenschlüssel zugeordnet sind, zum Beispiel eine Summe. Spalten ohne Wert bleiben leer. Um eigenen Fußzeileninhalt zu rendern, verwende den Slot `footer-{key}`.
 
 <ExampleFrame :code="footerExample">
 <bo-table
@@ -193,7 +193,7 @@ Um eine Fußzeile hinzuzufügen, übergeben Sie `footer` mit Werten, die nach Sp
 
 ## Zeilenaktionen {#row-actions}
 
-Übergeben Sie `actions`, um am Ende jeder Zeile eine Aktionsspalte hinzuzufügen. Jede Aktion wird als Button gerendert. Standardmäßig ist das ein kleiner Ghost-Button. Wenn die Aktion ein `icon` hat, zeigt der Button nur das Icon und verwendet `label` als zugänglichen Namen. Setzen Sie `variant: 'destructive'` für Aktionen, die Daten löschen, und `kind` für einen anderen Button-Stil. Wenn jemand auf den Button klickt, erhält `onClick` die Zeile und ihren Index in `rows`.
+Übergib `actions`, um am Ende jeder Zeile eine Aktionsspalte hinzuzufügen. Jede Aktion wird als Button gerendert. Standardmäßig ist das ein kleiner Ghost-Button. Wenn die Aktion ein `icon` hat, zeigt der Button nur das Icon und verwendet `label` als zugänglichen Namen. Setze `variant: 'destructive'` für Aktionen, die Daten löschen, und `kind` für einen anderen Button-Stil. Wenn jemand auf den Button klickt, erhält `onClick` die Zeile und ihren Index in `rows`.
 
 <ExampleFrame :code="actionsExample">
   <div class="grid w-full justify-items-start gap-3">
@@ -202,15 +202,15 @@ Um eine Fußzeile hinzuzufügen, übergeben Sie `footer` mit Werten, die nach Sp
   </div>
 </ExampleFrame>
 
-Um eigenen Inhalt in der Aktionsspalte zu rendern, verwenden Sie den Slot `actions`. Er erhält `actions`, `row` und `index`. Wenn Sie den Slot verwenden, rendert die Tabelle die Aktionsspalte auch dann, wenn `actions` leer ist.
+Um eigenen Inhalt in der Aktionsspalte zu rendern, verwende den Slot `actions`. Er erhält `actions`, `row` und `index`. Wenn du den Slot verwendest, rendert die Tabelle die Aktionsspalte auch dann, wenn `actions` leer ist.
 
 ## Sortierung und Auswahl {#sorting-and-selection}
 
-Setzen Sie `sortable: true` für eine Spalte, um ihren Spaltenkopf zu einem Sortier-Button zu machen. Klicks darauf sortieren die Zeilen erst aufsteigend, dann absteigend und stellen dann die ursprüngliche Reihenfolge wieder her. Binden Sie den Sortierzustand mit `v-model:sort`; sein Wert ist `{ key, direction }` oder `null`. Die Tabelle vergleicht Zahlen nach ihrem Wert und andere Werte als Text. Um eine Spalte anders zu sortieren, geben Sie ihr eine `compare`-Funktion. Wenn Sie die Daten selbst sortieren, zum Beispiel auf einem Server, setzen Sie `manualSort`, damit die Tabelle die Reihenfolge von `rows` beibehält.
+Setze `sortable: true` für eine Spalte, um ihren Spaltenkopf zu einem Sortier-Button zu machen. Klicks darauf sortieren die Zeilen erst aufsteigend, dann absteigend und stellen dann die ursprüngliche Reihenfolge wieder her. Binde den Sortierzustand mit `v-model:sort`; sein Wert ist `{ key, direction }` oder `null`. Die Tabelle vergleicht Zahlen nach ihrem Wert und andere Werte als Text. Um eine Spalte anders zu sortieren, gib ihr eine `compare`-Funktion. Wenn du die Daten selbst sortierst, zum Beispiel auf einem Server, setze `manualSort`, damit die Tabelle die Reihenfolge von `rows` beibehält.
 
-Setzen Sie `selectable`, um eine Checkbox-Spalte hinzuzufügen. Die Checkbox im Spaltenkopf wählt alle Zeilen aus oder hebt die Auswahl auf. Binden Sie die Schlüssel der ausgewählten Zeilen mit `v-model:selected`. Setzen Sie `rowKey` auf die Zeileneigenschaft, die eine Zeile identifiziert; andernfalls verwendet die Tabelle den Index der Zeile in `rows`. Ausgewählte Zeilen haben einen gedämpften Hintergrund.
+Setze `selectable`, um eine Checkbox-Spalte hinzuzufügen. Die Checkbox im Spaltenkopf wählt alle Zeilen aus oder hebt die Auswahl auf. Binde die Schlüssel der ausgewählten Zeilen mit `v-model:selected`. Setze `rowKey` auf die Zeileneigenschaft, die eine Zeile identifiziert; andernfalls verwendet die Tabelle den Index der Zeile in `rows`. Ausgewählte Zeilen haben einen gedämpften Hintergrund.
 
-Setzen Sie `outlined`, um einen abgerundeten Rahmen um die Tabelle zu zeichnen.
+Setze `outlined`, um einen abgerundeten Rahmen um die Tabelle zu zeichnen.
 
 <ExampleFrame :code="dataTableExample">
   <div class="grid w-full justify-items-start gap-3">
@@ -230,7 +230,7 @@ Setzen Sie `outlined`, um einen abgerundeten Rahmen um die Tabelle zu zeichnen.
 
 ## Langer Inhalt {#long-content}
 
-Wenn Sie `truncate: true` für eine Spalte setzen, enden lange Werte mit einem Auslassungszeichen, statt die Spalte zu verbreitern, und der vollständige Wert wird als Tooltip angezeigt. Geben Sie der Spalte eine Breite, die schrumpfen kann, etwa `'minmax(0, 1fr)'`.
+Wenn du `truncate: true` für eine Spalte setzt, enden lange Werte mit einem Auslassungszeichen, statt die Spalte zu verbreitern, und der vollständige Wert wird als Tooltip angezeigt. Gib der Spalte eine Breite, die schrumpfen kann, etwa `'minmax(0, 1fr)'`.
 
 <ExampleFrame :code="truncateExample">
 <bo-table :columns="truncateColumns" :rows="longRows" aria-label="Customers" />
@@ -238,7 +238,7 @@ Wenn Sie `truncate: true` für eine Spalte setzen, enden lange Werte mit einem A
 
 ## Leerer Zustand {#empty-state}
 
-Wenn `rows` leer ist, zeigt die Tabelle eine Zeile mit `No results.` über alle Spalten. Um eine andere Meldung anzuzeigen, verwenden Sie den Slot `empty`.
+Wenn `rows` leer ist, zeigt die Tabelle eine Zeile mit `No results.` über alle Spalten. Um eine andere Meldung anzuzeigen, verwende den Slot `empty`.
 
 <ExampleFrame :code="emptyExample">
 <bo-table :columns="columns" :rows="emptyRows" aria-label="Invoices">
@@ -248,7 +248,7 @@ Wenn `rows` leer ist, zeigt die Tabelle eine Zeile mit `No results.` über alle 
 
 ## Ladezustand {#loading-state}
 
-Wenn Sie `loading` setzen, zeigt die Tabelle statt der Zeilen des Tabellenkörpers eine Ladezeile an und setzt `aria-busy="true"`. Um den Text `Loading…` zu ändern, verwenden Sie den Slot `loading`.
+Wenn du `loading` setzt, zeigt die Tabelle statt der Zeilen des Tabellenkörpers eine Ladezeile an und setzt `aria-busy="true"`. Der Tabellenkörper behält die Höhe der Zeilen, die er ersetzt, und die Spalten behalten ihre Breite, sodass sich weder die Spaltenköpfe noch der Inhalt unter der Tabelle verschieben. Um den Text `Loading…` zu ändern, verwende den Slot `loading`.
 
 <ExampleFrame :code="loadingExample">
   <div class="grid w-full justify-items-start gap-3">
@@ -269,10 +269,10 @@ Die Tabelle füllt ihren Container. Wenn die Spalten breiter als der Container s
 
 ## Barrierefreiheit {#accessibility}
 
-- Geben Sie jeder Tabelle mit `caption` oder `aria-label` einen Namen.
+- Gib jeder Tabelle mit `caption` oder `aria-label` einen Namen.
 - Sortier-Buttons sind echte Buttons, und der Kopf der sortierten Spalte hat `aria-sort`.
 - Die Auswahl-Checkboxen heißen `Select all rows` sowie `Select row 1`, `Select row 2` und so weiter.
-- Aktions-Buttons, die nur ein Icon zeigen, verwenden das `label` oder `ariaLabel` der Aktion als Namen. Wenn mehrere Zeilen dieselbe Aktion haben, nehmen Sie die Zeile in `ariaLabel` auf, damit jeder Button einen eindeutigen Namen hat.
+- Aktions-Buttons, die nur ein Icon zeigen, verwenden das `label` oder `ariaLabel` der Aktion als Namen. Wenn mehrere Zeilen dieselbe Aktion haben, nimm die Zeile in `ariaLabel` auf, damit jeder Button einen eindeutigen Namen hat.
 
 ## API-Referenz {#api-reference}
 
@@ -292,8 +292,8 @@ Die Tabelle füllt ihren Container. Wenn die Spalten breiter als der Container s
 | `loading`      | `boolean`                       | `false`             | Bei `true` zeigt die Tabelle eine Ladezeile an und setzt `aria-busy`.                                                                                      |
 | `selectable`   | `boolean`                       | `false`             | Bei `true` beginnt jede Zeile mit einer Auswahl-Checkbox.                                                                                                  |
 | `rowKey`       | `string \| (row, index) => key` | -                   | Die Zeileneigenschaft, die eine Zeile in `selected` identifiziert, oder eine Funktion, die den Schlüssel zurückgibt. Standardmäßig ist es der Zeilenindex. |
-| `selected`     | `(string \| number)[]`          | `[]`                | Die Schlüssel der ausgewählten Zeilen. Binden Sie sie mit `v-model:selected`.                                                                              |
-| `sort`         | `BoTableSort \| null`           | `null`              | Die sortierte Spalte und die Richtung. Binden Sie sie mit `v-model:sort`.                                                                                  |
+| `selected`     | `(string \| number)[]`          | `[]`                | Die Schlüssel der ausgewählten Zeilen. Binde sie mit `v-model:selected`.                                                                                   |
+| `sort`         | `BoTableSort \| null`           | `null`              | Die sortierte Spalte und die Richtung. Binde sie mit `v-model:sort`.                                                                                       |
 | `manualSort`   | `boolean`                       | `false`             | Bei `true` ordnet die Tabelle `rows` nicht neu, wenn sich die Sortierung ändert.                                                                           |
 | `ariaLabel`    | `HTMLAttributes['aria-label']`  | -                   | Der zugängliche Name der Tabelle.                                                                                                                          |
 | `actions`      | `BoTableAction[]`               | `[]`                | Die Buttons in der Aktionsspalte jeder Zeile.                                                                                                              |
@@ -324,7 +324,7 @@ Die Tabelle füllt ihren Container. Wenn die Spalten breiter als der Container s
 | ----------- | ---------------------- | ------------- | -------------------------------------------------------------------------- |
 | `label`     | `string`               | Erforderlich  | Der Button-Text oder der zugängliche Name eines Icon-Buttons.              |
 | `ariaLabel` | `string`               | -             | Der zugängliche Name, falls er von `label` abweichen muss.                 |
-| `icon`      | `Icon`                 | -             | Das Icon. Wenn Sie es setzen, zeigt der Button nur das Icon.               |
+| `icon`      | `Icon`                 | -             | Das Icon. Wenn du es setzt, zeigt der Button nur das Icon.                 |
 | `variant`   | `BoButtonVariant`      | `'secondary'` | Die Farbvariante des Buttons.                                              |
 | `kind`      | `BoButtonKind`         | `'ghost'`     | Die Art des Buttons.                                                       |
 | `disabled`  | `boolean`              | `false`       | Bei `true` ist der Button deaktiviert.                                     |

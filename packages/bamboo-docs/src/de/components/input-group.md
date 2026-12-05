@@ -1,6 +1,6 @@
 ---
 title: Input Group
-description: Ergänzen Sie ein Eingabefeld oder eine Textarea um Icons, Text und Buttons.
+description: Ergänze ein Eingabefeld oder eine Textarea um Icons, Text und Buttons.
 category: form
 tags:
   - input
@@ -49,11 +49,11 @@ const textareaExample = `<bo-input-group>
 
 # Input Group
 
-Verwenden Sie `bo-input-group`, um einem `bo-input` oder einer `bo-textarea` Icons, Text und Buttons hinzuzufügen. Die Gruppe zeichnet den Rahmen und den Fokusrahmen, sodass das Steuerelement und seine Addons wie ein einziges Feld aussehen.
+Verwende `bo-input-group`, um einem `bo-input` oder einer `bo-textarea` Icons, Text und Buttons hinzuzufügen. Die Gruppe zeichnet den Rahmen und den Fokusrahmen, sodass das Steuerelement und seine Addons wie ein einziges Feld aussehen.
 
 ## Grundlegende Verwendung {#basic-usage}
 
-Platzieren Sie ein Steuerelement und beliebig viele `bo-input-group-addon`-Elemente in der Gruppe.
+Platziere ein Steuerelement und beliebig viele `bo-input-group-addon`-Elemente in der Gruppe.
 
 <ExampleFrame :code="basicExample">
   <bo-input-group class="max-w-sm">
@@ -65,7 +65,7 @@ Platzieren Sie ein Steuerelement und beliebig viele `bo-input-group-addon`-Eleme
 
 ## Buttons {#buttons}
 
-Verwenden Sie in einem Addon einen Button der Größe `xs`.
+Verwende in einem Addon einen Button der Größe `xs`.
 
 <ExampleFrame :code="buttonExample">
   <bo-input-group class="max-w-sm">
@@ -79,7 +79,7 @@ Verwenden Sie in einem Addon einen Button der Größe `xs`.
 
 ## Addons oberhalb und unterhalb {#addons-above-and-below}
 
-Setzen Sie `align` auf `block-start` oder `block-end`, um ein Addon oberhalb oder unterhalb des Steuerelements zu platzieren.
+Setze `align` auf `block-start` oder `block-end`, um ein Addon oberhalb oder unterhalb des Steuerelements zu platzieren.
 
 <ExampleFrame :code="textareaExample">
   <bo-input-group class="max-w-sm">
@@ -93,9 +93,9 @@ Setzen Sie `align` auf `block-start` oder `block-end`, um ein Addon oberhalb ode
 
 ## Barrierefreiheit {#accessibility}
 
-- Geben Sie dem Steuerelement mit `aria-label` einen Namen, oder platzieren Sie die Gruppe in einem [`bo-field`](./field). Die Props `label`, `description` und `error` des Steuerelements passen nicht in die Gruppe.
+- Gib dem Steuerelement mit `aria-label` einen Namen, oder platziere die Gruppe in einem [`bo-field`](./field). Die Props `label`, `description` und `error` des Steuerelements passen nicht in die Gruppe.
 - Ein Klick auf ein Addon setzt den Fokus auf das Steuerelement. Ein Klick auf einen Button oder einen Link im Addon tut das nicht.
-- Addons werden mit CSS `order` verschoben. Um die Lesereihenfolge beizubehalten, platzieren Sie ein Addon mit Buttons in Ihrem Template nach dem Steuerelement.
+- Addons werden mit CSS `order` verschoben. Um die Lesereihenfolge beizubehalten, platziere ein Addon mit Buttons in deinem Template nach dem Steuerelement.
 - Der ungültige und der deaktivierte Zustand stammen vom Steuerelement. Die Gruppe übernimmt sie.
 
 ## API-Referenz {#api-reference}

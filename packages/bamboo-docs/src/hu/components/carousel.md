@@ -28,7 +28,7 @@ const loopExample = `<bo-carousel v-model="compactSlide" loop aria-label="Releas
 
 # Carousel
 
-A `bo-carousel` elnevezett `item-N` slotok sorozatát jeleníti meg előző/következő vezérlőkkel és vezérelt aktív indexszel. Egymáshoz kapcsolódó tartalmakhoz használja, ne kritikus navigációhoz vagy olyan tartalomhoz, amelyet a felhasználóknak egyszerre kell összehasonlítaniuk.
+A `bo-carousel` elnevezett `item-N` slotok sorozatát jeleníti meg előző/következő vezérlőkkel és vezérelt aktív indexszel. Egymáshoz kapcsolódó tartalmakhoz használd, ne kritikus navigációhoz vagy olyan tartalomhoz, amelyet a felhasználóknak egyszerre kell összehasonlítaniuk.
 
 ## Alapvető használat {#basic-usage}
 
@@ -54,7 +54,7 @@ A `bo-carousel` elnevezett `item-N` slotok sorozatát jeleníti meg előző/köv
 
 ## Gazdag diatartalom {#rich-slide-content}
 
-A diák kártyákat, képeket és műveleteket is tartalmazhatnak. Minden dia címsora legyen egyedi, és tartalmazzon látható leírást. Ha a vezérlőket slotokon keresztül adja meg, használjon valódi gombokat akadálymentes nevekkel.
+A diák kártyákat, képeket és műveleteket is tartalmazhatnak. Minden dia címsora legyen egyedi, és tartalmazzon látható leírást. Ha a vezérlőket slotokon keresztül adod meg, használj valódi gombokat akadálymentes nevekkel.
 
 ```vue
 <bo-carousel v-model="slide" aria-label="Release highlights">
@@ -66,13 +66,13 @@ A diák kártyákat, képeket és műveleteket is tartalmazhatnak. Minden dia c�
 ## Állapotok és viselkedés {#states-and-behavior}
 
 - A `v-model` a nulla alapú indexszel azonosítja az aktív diát, és külső vezérlőkkel is frissíthető.
-- Tiltsa le vagy rejtse el a navigációt, ha nincs előző/következő elem.
-- Alapvető fontosságú tartalomhoz kerülje az automatikus lejátszást. Ha automatikus lejátszást ad hozzá, rámutatáskor/fókuszáláskor szüneteltesse, és biztosítson szüneteltető vezérlőt.
-- A dia magassága maradjon állandó, hogy elkerülje az elrendezés elcsúszását.
+- Tiltsd le vagy rejtsd el a navigációt, ha nincs előző/következő elem.
+- Alapvető fontosságú tartalomhoz kerüld az automatikus lejátszást. Ha automatikus lejátszást adsz hozzá, rámutatáskor/fókuszáláskor szüneteltesd, és biztosíts szüneteltető vezérlőt.
+- A dia magassága maradjon állandó, hogy elkerüld az elrendezés elcsúszását.
 
 ## Akadálymentességi és reszponzív irányelvek {#accessibility-and-responsive-guidance}
 
-Adja meg az `aria-label` attribútumot, ha a körhinta kontextusa nem egyértelmű. A tájolásnak megfelelő nyílbillentyűk a diák között lépkednek, kivéve szövegmezőben. A rejtett diák inertek. Az automatikus lejátszás szünetel, amíg a mutató vagy a fókusz a körhintán belül van. Keskeny képernyőn egy diát használjon; a diatartalom használja a `w-full` osztályt, a tárolónak pedig maximális szélességet adjon, ahelyett, hogy rögzített szélességet kényszerítene rá.
+Add meg az `aria-label` attribútumot, ha a körhinta kontextusa nem egyértelmű. A tájolásnak megfelelő nyílbillentyűk a diák között lépkednek, kivéve szövegmezőben. A rejtett diák inertek. Az automatikus lejátszás szünetel, amíg a mutató vagy a fókusz a körhintán belül van. Keskeny képernyőn egy diát használj; a diatartalom használja a `w-full` osztályt, a tárolónak pedig maximális szélességet adj, ahelyett, hogy rögzített szélességet kényszerítene rá.
 
 ## API-referencia {#api-reference}
 

@@ -24,7 +24,7 @@ const shapesExample = `<div class="flex items-center gap-4">
 
 # Skeleton
 
-`bo-skeleton` ist ein Ladeplatzhalter mit den Formen Text, Kreis und Rechteck. Für assistive Technologien ist sie ausgeblendet, solange Sie kein `aria-label` setzen. Mit `aria-label` wird sie zu einer `status`-Region mit `aria-busy="true"`.
+`bo-skeleton` ist ein Ladeplatzhalter mit den Formen Text, Kreis und Rechteck. Für assistive Technologien ist sie ausgeblendet, solange du kein `aria-label` setzt. Mit `aria-label` wird sie zu einer `status`-Region mit `aria-busy="true"`.
 
 ## Platzhalterinhalt {#placeholder-content}
 
@@ -34,7 +34,7 @@ const shapesExample = `<div class="flex items-center gap-4">
 
 ## Formen und Animation {#shapes-and-animation}
 
-Setzen Sie `:animated="false"`, wenn ein statischer Platzhalter vorzuziehen ist. `width` und `height` akzeptieren jeden CSS-Größenstring.
+Setze `:animated="false"`, wenn ein statischer Platzhalter vorzuziehen ist. `width` und `height` akzeptieren jeden CSS-Größenstring.
 
 <ExampleFrame :code="shapesExample">
   <div class="flex items-center gap-4"><bo-skeleton variant="circle" width="3rem" height="3rem" /><bo-skeleton variant="rect" width="8rem" height="3rem" :animated="false" /></div>
@@ -42,8 +42,8 @@ Setzen Sie `:animated="false"`, wenn ein statischer Platzhalter vorzuziehen ist.
 
 ## Barrierefreiheit {#accessibility}
 
-- Ein Skeleton ist standardmäßig vor assistiven Technologien verborgen. Setzen Sie `aria-label` für ein Skeleton der Gruppe, um es zu einer `status`-Region zu machen, die die Beschriftung ankündigt.
-- Kündigen Sie den geladenen Inhalt in Ihrer eigenen Live-Region an, wenn Benutzer wissen müssen, dass er da ist.
+- Ein Skeleton ist standardmäßig vor assistiven Technologien verborgen. Setze `aria-label` für ein Skeleton der Gruppe, um es zu einer `status`-Region zu machen, die die Beschriftung ankündigt.
+- Kündige den geladenen Inhalt in deiner eigenen Live-Region an, wenn Benutzer wissen müssen, dass er da ist.
 
 ## API-Referenz {#api-reference}
 

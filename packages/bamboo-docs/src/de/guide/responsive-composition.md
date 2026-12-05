@@ -1,12 +1,12 @@
 ---
 title: Responsive Komposition
-description: Setzen Sie Bamboo-Bausteine zu robusten Oberflächen für Desktop, Tablet und Mobilgeräte zusammen.
+description: Setze Bamboo-Bausteine zu robusten Oberflächen für Desktop, Tablet und Mobilgeräte zusammen.
 order: 5
 ---
 
 # Responsive Komposition
 
-Responsives Design ist eine Regel für Inhalte, kein verkleinertes Desktop-Layout. Setzen Sie Komponenten so zusammen, dass Steuerelemente umbrechen, Lesebreiten angenehm bleiben und sekundäre Inhalte sich verschieben können, ohne die Reihenfolge der Aufgabe zu ändern.
+Responsives Design ist eine Regel für Inhalte, kein verkleinertes Desktop-Layout. Setze Komponenten so zusammen, dass Steuerelemente umbrechen, Lesebreiten angenehm bleiben und sekundäre Inhalte sich verschieben können, ohne die Reihenfolge der Aufgabe zu ändern.
 
 ## Muster für die Anwendungshülle {#shell-pattern}
 
@@ -43,20 +43,20 @@ Das `min-w-0` auf der Hauptspalte ist wichtig. Ohne diese Klasse können lange T
 </div>
 ```
 
-Zwingen Sie Aktionszeilen nicht, in einer Zeile zu bleiben. Ein Umbruch ist besser als abgeschnittene Beschriftungen, horizontales Scrollen der Seite oder Ersatz durch reine Icons, bei dem zugängliche Namen verloren gehen.
+Zwinge Aktionszeilen nicht, in einer Zeile zu bleiben. Ein Umbruch ist besser als abgeschnittene Beschriftungen, horizontales Scrollen der Seite oder Ersatz durch reine Icons, bei dem zugängliche Namen verloren gehen.
 
 ## Mobile Alternativen {#mobile-alternatives}
 
-Wenn eine Desktop-Seitenleiste oder -Tabelle auf Mobilgeräten nicht nützlich ist, bieten Sie eine echte Alternative an:
+Wenn eine Desktop-Seitenleiste oder -Tabelle auf Mobilgeräten nicht nützlich ist, biete eine echte Alternative an:
 
-- Verschieben Sie die Navigation in einen Drawer mit einem beschrifteten Auslöser.
-- Verwenden Sie für dichte Tabellendaten eine Darstellung als Karten oder Liste, wenn die Beziehungen zwischen den Spalten nicht wesentlich sind.
-- Behalten Sie die Tabelle in einem ausdrücklich beschrifteten horizontalen Scrollbereich, wenn die Beziehungen wesentlich sind.
-- Verschieben Sie sekundäre Filter in ein aufklappbares Element oder einen Popover, aber lassen Sie die Zusammenfassung der aktiven Filter sichtbar.
+- Verschiebe die Navigation in einen Drawer mit einem beschrifteten Auslöser.
+- Verwende für dichte Tabellendaten eine Darstellung als Karten oder Liste, wenn die Beziehungen zwischen den Spalten nicht wesentlich sind.
+- Behalte die Tabelle in einem ausdrücklich beschrifteten horizontalen Scrollbereich, wenn die Beziehungen wesentlich sind.
+- Verschiebe sekundäre Filter in ein aufklappbares Element oder einen Popover, aber lass die Zusammenfassung der aktiven Filter sichtbar.
 
 ## Teleportierte Flächen {#teleported-surfaces}
 
-Dialoge, Drawer, Popover und Toast-Viewports können im Body des Dokuments gerendert werden. Ihre visuelle Position ist daher unabhängig vom lokalen Stapelkontext. Binden Sie sie in der Nähe der Anwendungshülle ein, beschriften Sie sie, und vermeiden Sie, dass sie in `overflow-hidden`-Containern abgeschnitten werden.
+Dialoge, Drawer, Popover und Toast-Viewports können im Body des Dokuments gerendert werden. Ihre visuelle Position ist daher unabhängig vom lokalen Stapelkontext. Binde sie in der Nähe der Anwendungshülle ein, beschrifte sie, und vermeide, dass sie in `overflow-hidden`-Containern abgeschnitten werden.
 
 ## Checkliste für die responsive Überprüfung {#responsive-review-checklist}
 

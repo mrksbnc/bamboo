@@ -1,6 +1,6 @@
 ---
 title: Navbar
-description: Erstellen Sie eine vertikale Navigationshülle mit responsiven Bereichen.
+description: Erstelle eine vertikale Navigationshülle mit responsiven Bereichen.
 category: navigation
 tags: [navbar, navigation, responsive]
 ---
@@ -49,7 +49,7 @@ const regionsExample = `<bo-navbar class="h-full shrink-0">
 
 # Navbar
 
-Verwenden Sie `bo-navbar` als vertikale Hülle für die Produktidentität, Navigationslinks und Kontoaktionen. Der Menüschalter bildet den responsiven Öffnungszustand ab.
+Verwende `bo-navbar` als vertikale Hülle für die Produktidentität, Navigationslinks und Kontoaktionen. Der Menüschalter bildet den responsiven Öffnungszustand ab.
 
 ## Grundlegende Verwendung {#basic-usage}
 
@@ -77,7 +77,7 @@ Verwenden Sie `bo-navbar` als vertikale Hülle für die Produktidentität, Navig
 
 ## Bereiche {#regions}
 
-Verwenden Sie `top`, `middle` und `bottom` für Inhalte rund um den primären Bereich `content`.
+Verwende `top`, `middle` und `bottom` für Inhalte rund um den primären Bereich `content`.
 
 <ExampleFrame :code="regionsExample">
   <div class="flex h-[32rem] w-full max-w-3xl overflow-hidden rounded-lg border border-bo-border bg-bo-background">
@@ -96,7 +96,7 @@ Verwenden Sie `top`, `middle` und `bottom` für Inhalte rund um den primären Be
 
 ## Barrierefreiheit {#accessibility}
 
-- Die Komponente rendert eine `nav`-Landmark. Setzen Sie für jede Landmark auf einer Seite ein eindeutiges `aria-label`.
+- Die Komponente rendert eine `nav`-Landmark. Setze für jede Landmark auf einer Seite ein eindeutiges `aria-label`.
 - Die Menüschaltfläche hat `aria-expanded` und `aria-controls`. Die <kbd>Escape</kbd>-Taste schließt das geöffnete Menü.
 
 ## API-Referenz {#api-reference}

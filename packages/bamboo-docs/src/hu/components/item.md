@@ -55,7 +55,7 @@ const groupExample = `<bo-item-group aria-label="Members">
 
 # Item
 
-A `bo-item` komponenst egy lista sorához, egy beállításhoz vagy egy értesítéshez használja. Fejléccel és törzzsel rendelkező tartalomblokkhoz a [`bo-card`](./card) komponenst használja.
+A `bo-item` komponenst egy lista sorához, egy beállításhoz vagy egy értesítéshez használd. Fejléccel és törzzsel rendelkező tartalomblokkhoz a [`bo-card`](./card) komponenst használd.
 
 ## Alapvető használat {#basic-usage}
 
@@ -70,11 +70,11 @@ A `bo-item` komponenst egy lista sorához, egy beállításhoz vagy egy értesí
   </bo-item>
 </ExampleFrame>
 
-Látható felülethez állítsa a `variant` propot `outline` vagy `muted` értékre, sűrűbb sorhoz pedig állítsa be a `size="sm"` attribútumot.
+Látható felülethez állítsd a `variant` propot `outline` vagy `muted` értékre, sűrűbb sorhoz pedig állítsd be a `size="sm"` attribútumot.
 
 ## Média {#media}
 
-Ha egy ikon köré négyzetet szeretne rajzolni, állítsa be a `media-variant="icon"` attribútumot, ha pedig egy képet négyzetre szeretne vágni, a `media-variant="image"` attribútumot. Avatarhoz nincs szükség médiaváltozatra.
+Ha egy ikon köré négyzetet szeretnél rajzolni, állítsd be a `media-variant="icon"` attribútumot, ha pedig egy képet négyzetre szeretnél vágni, a `media-variant="image"` attribútumot. Avatarhoz nincs szükség médiaváltozatra.
 
 <ExampleFrame :code="mediaExample">
   <bo-item
@@ -90,7 +90,7 @@ Ha egy ikon köré négyzetet szeretne rajzolni, állítsa be a `media-variant="
 
 ## Hivatkozás {#link}
 
-Ha a teljes elemet hivatkozássá szeretné tenni, állítsa be a `href` propot. A cím a hivatkozás szövege, ezért a `href` használatához cím szükséges. Az `actions` slotban lévő gombok elkülönülnek a hivatkozástól.
+Ha a teljes elemet hivatkozássá szeretnéd tenni, állítsd be a `href` propot. A cím a hivatkozás szövege, ezért a `href` használatához cím szükséges. Az `actions` slotban lévő gombok elkülönülnek a hivatkozástól.
 
 <ExampleFrame :code="linkExample">
   <bo-item class="max-w-md" variant="outline" size="sm" title="Visit the documentation" href="#link">
@@ -100,7 +100,7 @@ Ha a teljes elemet hivatkozássá szeretné tenni, állítsa be a `href` propot.
 
 ## Csoport {#group}
 
-Ha az elemekből listát szeretne készíteni, foglalja őket egy `bo-item-group` elembe.
+Ha az elemekből listát szeretnél készíteni, foglald őket egy `bo-item-group` elembe.
 
 <ExampleFrame :code="groupExample">
   <bo-item-group class="max-w-md" aria-label="Members">
@@ -116,10 +116,10 @@ Ha az elemekből listát szeretne készíteni, foglalja őket egy `bo-item-group
 
 ## Akadálymentesség {#accessibility}
 
-- A `bo-item-group` szerepköre `list`, a benne lévő elemek szerepköre pedig `listitem`. A lista megnevezéséhez állítsa be az `aria-label` attribútumot.
-- A cím szövegként jelenik meg, nem címsorként. Ha az oldal szerkezetéhez címsor szükséges, használja a `title` slotot.
-- Két elem közötti elválasztón állítsa be a `decorative` propot, hogy a lista csak listaelemeket tartalmazzon.
-- Az `actions` slotban lévő gombnak olyan nevet adjon, amely azonosítja az elemet, például: „Ada szerkesztése”.
+- A `bo-item-group` szerepköre `list`, a benne lévő elemek szerepköre pedig `listitem`. A lista megnevezéséhez állítsd be az `aria-label` attribútumot.
+- A cím szövegként jelenik meg, nem címsorként. Ha az oldal szerkezetéhez címsor szükséges, használd a `title` slotot.
+- Két elem közötti elválasztón állítsd be a `decorative` propot, hogy a lista csak listaelemeket tartalmazzon.
+- Az `actions` slotban lévő gombnak olyan nevet adj, amely azonosítja az elemet, például: „Ada szerkesztése”.
 
 ## API-referencia {#api-reference}
 

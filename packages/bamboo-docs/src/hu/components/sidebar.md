@@ -128,11 +128,11 @@ const sideExample = `<bo-sidebar-inset class="p-4">Page content</bo-sidebar-inse
 
 # Sidebar
 
-A `bo-sidebar` komponenst egy alkalmazás fő navigációjához használja. Egymással kombinálható részekből áll: egy fejlécből, csoportokat és menüket tartalmazó görgethető tartalomból, egy láblécből, valamint egy inset területből a mellette megjelenő oldal számára.
+A `bo-sidebar` komponenst egy alkalmazás fő navigációjához használd. Egymással kombinálható részekből áll: egy fejlécből, csoportokat és menüket tartalmazó görgethető tartalomból, egy láblécből, valamint egy inset területből a mellette megjelenő oldal számára.
 
 ## Alapvető használat {#basic-usage}
 
-Helyezze az oldalsávot és az inset területet egymás mellé egy olyan flex tárolóban, amely meghatározza a magasságot.
+Helyezd az oldalsávot és az inset területet egymás mellé egy olyan flex tárolóban, amely meghatározza a magasságot.
 
 <ExampleFrame :code="basicExample">
   <div class="flex h-96 w-full overflow-hidden rounded-lg border border-bo-border">
@@ -162,11 +162,11 @@ Helyezze az oldalsávot és az inset területet egymás mellé egy olyan flex t�
   </div>
 </ExampleFrame>
 
-Hivatkozáshoz a `bo-sidebar-menu-item`, művelethez a `bo-sidebar-menu-button` komponenst használja.
+Hivatkozáshoz a `bo-sidebar-menu-item`, művelethez a `bo-sidebar-menu-button` komponenst használd.
 
 ## Csoportok és almenük {#groups-and-sub-menus}
 
-Egy csoportnak van címkéje és saját menüje. Állítsa be a `collapsible` propot, hogy a felhasználók bezárhassák a csoportot, az állapotot pedig a `v-model:open` kötéssel vezérelheti. Második szinthez ágyazzon egy `bo-sidebar-menu-sub` elemet a menübe.
+Egy csoportnak van címkéje és saját menüje. Állítsd be a `collapsible` propot, hogy a felhasználók bezárhassák a csoportot, az állapotot pedig a `v-model:open` kötéssel vezérelheted. Második szinthez ágyazz egy `bo-sidebar-menu-sub` elemet a menübe.
 
 <ExampleFrame :code="groupExample">
   <div class="flex h-80 w-full overflow-hidden rounded-lg border border-bo-border">
@@ -193,7 +193,7 @@ Egy csoportnak van címkéje és saját menüje. Állítsa be a `collapsible` pr
 
 ## Menüműveletek {#menu-actions}
 
-Ha ugyanabban a sorban egy második vezérlőre is szükség van, használja a `bo-sidebar-menu-item` vagy a `bo-sidebar-menu-button` komponens `action` slotját. A slot a hivatkozás vagy a gomb mellett jelenik meg, nem azon belül. Állítsa be a `show-on-hover` propot, ha a műveletnek csak akkor kell megjelennie, amikor a sor fölé viszik az egeret, vagy a sor fókuszba kerül. Érintőképernyőn a művelet mindig látható.
+Ha ugyanabban a sorban egy második vezérlőre is szükség van, használd a `bo-sidebar-menu-item` vagy a `bo-sidebar-menu-button` komponens `action` slotját. A slot a hivatkozás vagy a gomb mellett jelenik meg, nem azon belül. Állítsd be a `show-on-hover` propot, ha a műveletnek csak akkor kell megjelennie, amikor a sor fölé viszik az egeret, vagy a sor fókuszba kerül. Érintőképernyőn a művelet mindig látható.
 
 <ExampleFrame :code="actionExample">
   <div class="flex h-32 w-64 overflow-hidden rounded-lg border border-bo-border p-2">
@@ -209,7 +209,7 @@ Ha ugyanabban a sorban egy második vezérlőre is szükség van, használja a `
 
 ## Az oldalsáv összecsukása {#collapse-the-sidebar}
 
-Helyezze az oldalsávot és az oldalt egy `bo-sidebar-provider` komponensbe, és állítsa be a `collapsible` propot az oldalsávon. Az állapotot a provider tárolja, így a `bo-sidebar-trigger` és a `useSidebar()` bárhol működik azon belül. Az állapot olvasásához vagy beállításához kösse hozzá a `v-model:collapsed` direktívát a providerhez.
+Helyezd az oldalsávot és az oldalt egy `bo-sidebar-provider` komponensbe, és állítsd be a `collapsible` propot az oldalsávon. Az állapotot a provider tárolja, így a `bo-sidebar-trigger` és a `useSidebar()` bárhol működik azon belül. Az állapot olvasásához vagy beállításához kösd hozzá a `v-model:collapsed` direktívát a providerhez.
 
 <ExampleFrame :code="collapseExample">
   <bo-sidebar-provider v-model:collapsed="collapsed" class="h-64 overflow-hidden rounded-lg border border-bo-border">
@@ -226,13 +226,13 @@ Helyezze az oldalsávot és az oldalt egy `bo-sidebar-provider` komponensbe, és
   </bo-sidebar-provider>
 </ExampleFrame>
 
-A kiváltó elemet az oldalsávon kívül helyezze el. Az összecsukott oldalsáv mindent elrejt, ami benne van, kivéve a `bo-sidebar-rail` elemet: ez egy keskeny sáv a szélén, amely kattintásra kinyitja és összecsukja az oldalsávot. A sávnak a `bo-sidebar` közvetlen gyermekének kell lennie. Kis képernyőn és `top` oldalsávban nem jelenik meg.
+A kiváltó elemet az oldalsávon kívül helyezd el. Az összecsukott oldalsáv mindent elrejt, ami benne van, kivéve a `bo-sidebar-rail` elemet: ez egy keskeny sáv a szélén, amely kattintásra kinyitja és összecsukja az oldalsávot. A sávnak a `bo-sidebar` közvetlen gyermekének kell lennie. Kis képernyőn és `top` oldalsávban nem jelenik meg.
 
-Provider nélkül magára a `bo-sidebar` komponensre kösse a `v-model:collapsed` direktívát, és az értéket egy saját vezérlővel váltsa. Provideren belül a `bo-sidebar` `collapsed` propjának nincs hatása.
+Provider nélkül magára a `bo-sidebar` komponensre kösd a `v-model:collapsed` direktívát, és az értéket egy saját vezérlővel váltsd. Provideren belül a `bo-sidebar` `collapsed` propjának nincs hatása.
 
 ### Összecsukás ikonokra {#collapse-to-icons}
 
-Állítsa be a `collapse-mode="icon"` attribútumot, ha a menü ikonjait egy sávban meg szeretné tartani. A sávban a csoportcímkék, a jelvények, a műveletek és az almenük rejtve maradnak. Minden elem egy elemleírásban mutatja a címkéjét, amikor fölé viszik az egeret, vagy billentyűzettel fókuszba kerül. Más szöveg megjelenítéséhez állítsa be az elem `tooltip` propját. Minden elemnek adjon ikont.
+Állítsd be a `collapse-mode="icon"` attribútumot, ha a menü ikonjait egy sávban meg szeretnéd tartani. A sávban a csoportcímkék, a jelvények, a műveletek és az almenük rejtve maradnak. Minden elem egy elemleírásban mutatja a címkéjét, amikor fölé viszik az egeret, vagy billentyűzettel fókuszba kerül. Más szöveg megjelenítéséhez állítsd be az elem `tooltip` propját. Minden elemnek adj ikont.
 
 <ExampleFrame :code="iconExample">
   <bo-sidebar-provider v-model:collapsed="iconCollapsed" class="h-64 overflow-hidden rounded-lg border border-bo-border">
@@ -256,13 +256,13 @@ A `top` oldalsávnak nincs ikonsávja, és összecsukott állapotban rejtve van.
 
 ### Kis képernyők {#small-screens}
 
-Provideren belül az összecsukható oldalsáv kicsúszó panelként nyílik meg az oldal fölött, ha a nézetablak 768 képpontnál keskenyebb. A panelt a kiváltó elem nyitja meg. Az Esc billentyű, a panelen kívüli kattintás és a panelen lévő hivatkozások bezárják. Más szélességhez állítsa be a provider `mobile-breakpoint` propját, vagy adja meg a `0` értéket, ha az oldalsávnak az oldal mellett kell maradnia. A panel szélességének módosításához állítsa be az oldalsáv `mobile-width` propját.
+Provideren belül az összecsukható oldalsáv kicsúszó panelként nyílik meg az oldal fölött, ha a nézetablak 768 képpontnál keskenyebb. A panelt a kiváltó elem nyitja meg. Az Esc billentyű, a panelen kívüli kattintás és a panelen lévő hivatkozások bezárják. Más szélességhez állítsd be a provider `mobile-breakpoint` propját, vagy add meg a `0` értéket, ha az oldalsávnak az oldal mellett kell maradnia. A panel szélességének módosításához állítsd be az oldalsáv `mobile-width` propját.
 
 A panelnek saját állapota van, ezért a bezárása nem módosítja a `collapsed` értékét.
 
 ### Billentyűparancs {#keyboard-shortcut}
 
-Állítsa a provider `shortcut` propját egy billentyűre, például a `b` billentyűre. Ezt követően a Control vagy a Command billentyű ezzel a billentyűvel együtt kinyitja vagy összecsukja az oldalsávot. A provider figyelmen kívül hagyja a billentyűt, amíg valaki formázott szöveget szerkeszt, és alapértelmezés szerint egyetlen billentyűt sem figyel.
+Állítsd a provider `shortcut` propját egy billentyűre, például a `b` billentyűre. Ezt követően a Control vagy a Command billentyű ezzel a billentyűvel együtt kinyitja vagy összecsukja az oldalsávot. A provider figyelmen kívül hagyja a billentyűt, amíg valaki formázott szöveget szerkeszt, és alapértelmezés szerint egyetlen billentyűt sem figyel.
 
 ## Oldal és szélesség {#side-and-width}
 
@@ -284,16 +284,16 @@ A `side` értéke lehet `left`, `right` vagy `top`, a `width` értéke pedig bá
 
 ## Akadálymentesség {#accessibility}
 
-- A `bo-sidebar` egy `aside`, a `bo-sidebar-menu` egy `nav` elemet jelenít meg. Minden oldalsávnak adjon egyedi `aria-label` értéket.
-- A `bo-sidebar-inset` a `main` landmarkot jeleníti meg. Egy oldalon egyet használjon.
-- Az aktív hivatkozás `aria-current="page"` attribútumot kap. Az aktív `bo-sidebar-menu-button` csak megjelenésében aktív, ezért az `aria-pressed` vagy az `aria-current` attribútumot saját kezűleg állítsa be rajta.
-- A látható szöveg nélküli vezérlők alapértelmezés szerint angol nyelvű akadálymentes nevet kapnak. Ennek lecseréléséhez állítsa be a `label` propot a `bo-sidebar-menu-action`, a `bo-sidebar-group-action`, a `bo-sidebar-trigger` és a `bo-sidebar-rail` komponensen.
-- Az összecsukható csoport gombja a csoport címkéjéből kapja a nevét. Más név használatához állítsa be a `toggle-label` propot. A gomb `aria-expanded` és `aria-controls` attribútummal rendelkezik.
+- A `bo-sidebar` egy `aside`, a `bo-sidebar-menu` egy `nav` elemet jelenít meg. Minden oldalsávnak adj egyedi `aria-label` értéket.
+- A `bo-sidebar-inset` a `main` landmarkot jeleníti meg. Egy oldalon egyet használj.
+- Az aktív hivatkozás `aria-current="page"` attribútumot kap. Az aktív `bo-sidebar-menu-button` csak megjelenésében aktív, ezért az `aria-pressed` vagy az `aria-current` attribútumot saját kezűleg állítsd be rajta.
+- A látható szöveg nélküli vezérlők alapértelmezés szerint angol nyelvű akadálymentes nevet kapnak. Ennek lecseréléséhez állítsd be a `label` propot a `bo-sidebar-menu-action`, a `bo-sidebar-group-action`, a `bo-sidebar-trigger` és a `bo-sidebar-rail` komponensen.
+- Az összecsukható csoport gombja a csoport címkéjéből kapja a nevét. Más név használatához állítsd be a `toggle-label` propot. A gomb `aria-expanded` és `aria-controls` attribútummal rendelkezik.
 - A bezárt csoport tartalma `inert`, így nem kerülhet fókuszba.
 - A `bo-sidebar-trigger` és a `bo-sidebar-rail` `aria-expanded` attribútummal rendelkezik, és az `aria-controls` attribútummal az oldalsávra mutat.
 - Kis képernyőn a panel `dialog` szerepkörű, nyitott állapotban benn tartja a fókuszt, bezáráskor pedig visszaadja a fókuszt a kiváltó elemnek. Amíg a panel zárva van, a kiváltó elemnek nincs `aria-controls` attribútuma, mert a panel nincs az oldalon.
 - Az ikonokra összecsukott oldalsáv megtartja a címkéket a kisegítő technológiák számára, az elemleírásokat pedig elrejti előlük.
-- A `bo-sidebar-menu-sub` egy `ul` elemet jelenít meg. Csak `bo-sidebar-menu-sub-item` elemeket helyezzen bele.
+- A `bo-sidebar-menu-sub` egy `ul` elemet jelenít meg. Csak `bo-sidebar-menu-sub-item` elemeket helyezz bele.
 
 ## API-referencia {#api-reference}
 
@@ -384,7 +384,7 @@ A `BoSidebarTrigger` és a `BoSidebarRail` kivételével minden résznek van `de
 
 ### useSidebar {#usesidebar}
 
-A `useSidebar()` függvényt a `BoSidebarProvider` vagy a `BoSidebar` komponensen belüli komponensben hívja meg.
+A `useSidebar()` függvényt a `BoSidebarProvider` vagy a `BoSidebar` komponensen belüli komponensben hívd meg.
 
 | Tulajdonság     | Típus                      | Leírás                                                                           |
 | --------------- | -------------------------- | -------------------------------------------------------------------------------- |

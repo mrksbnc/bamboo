@@ -54,7 +54,7 @@ const lineExample = `<bo-tabs v-model="active">
 
 ## Variante „line“ {#line-variant}
 
-Setzen Sie `variant="line"` auf `bo-tabs-list`, um den Hintergrund zu entfernen und den aktiven Tab mit einer Linie zu markieren.
+Setze `variant="line"` auf `bo-tabs-list`, um den Hintergrund zu entfernen und den aktiven Tab mit einer Linie zu markieren.
 
 <ExampleFrame :code="lineExample">
   <bo-tabs v-model="active"><bo-tabs-list variant="line" aria-label="Project pages"><bo-tabs-trigger value="overview">Overview</bo-tabs-trigger><bo-tabs-trigger value="activity">Activity</bo-tabs-trigger></bo-tabs-list><bo-tabs-content value="overview">Project overview.</bo-tabs-content><bo-tabs-content value="activity">Recent project activity.</bo-tabs-content></bo-tabs>
@@ -70,7 +70,7 @@ Setzen Sie `variant="line"` auf `bo-tabs-list`, um den Hintergrund zu entfernen 
 
 ## Barrierefreiheit {#accessibility}
 
-- Geben Sie `bo-tabs-list` ein `aria-label`.
+- Gib `bo-tabs-list` ein `aria-label`.
 - Nur der aktive Auslöser ist in der Tab-Reihenfolge. Die Pfeiltasten, <kbd>Pos1</kbd> und <kbd>Ende</kbd> wechseln zwischen den Auslösern.
 - Jede Tab-Gruppe hat eigene IDs, sodass zwei Gruppen auf einer Seite dieselben Werte verwenden können.
 

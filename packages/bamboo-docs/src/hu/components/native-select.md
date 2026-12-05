@@ -57,11 +57,11 @@ const stateExample = `<div class="grid w-full max-w-xs gap-4">
 
 # Native Select
 
-A `bo-native-select` komponenst akkor használja, ha a böngésző saját opciólistájára van szükség, például mobilon vagy hosszú űrlapokban. A zárt vezérlő 36 px magas (kis méretben 32 px), 8 px-es lekerekítéssel, a végén egy nyíllal és 2 px-es fókuszkerettel. Ha egyéni opciótartalomra vagy keresésre van szüksége, használja a `bo-select` komponenst.
+A `bo-native-select` komponenst akkor használd, ha a böngésző saját opciólistájára van szükség, például mobilon vagy hosszú űrlapokban. A zárt vezérlő 36 px magas (kis méretben 32 px), 8 px-es lekerekítéssel, a végén egy nyíllal és 2 px-es fókuszkerettel. Ha egyéni opciótartalomra vagy keresésre van szükséged, használd a `bo-select` komponenst.
 
 ## Használat {#usage}
 
-Az `options` propot `{ value, label, disabled? }` alakú objektumokként adja át. A modell az opció eredeti értékét kapja meg, így a számok számok maradnak. Ha beállítja a `placeholder` propot, az halvány szövegként jelenik meg, amíg nincs kiválasztott érték.
+Az `options` propot `{ value, label, disabled? }` alakú objektumokként add át. A modell az opció eredeti értékét kapja meg, így a számok számok maradnak. Ha beállítod a `placeholder` propot, az halvány szövegként jelenik meg, amíg nincs kiválasztott érték.
 
 <ExampleFrame :code="example">
   <div class="grid gap-2">
@@ -72,7 +72,7 @@ Az `options` propot `{ value, label, disabled? }` alakú objektumokként adja á
 
 ## Opciók a slotban {#options-in-the-slot}
 
-Az alapértelmezett sloton keresztül `<option>` és `<optgroup>` elemeket is átadhat. Ezek az `options` elemei után jelennek meg.
+Az alapértelmezett sloton keresztül `<option>` és `<optgroup>` elemeket is átadhatsz. Ezek az `options` elemei után jelennek meg.
 
 <ExampleFrame :code="slotExample">
   <bo-native-select v-model="city" label="City">
@@ -88,7 +88,7 @@ Az alapértelmezett sloton keresztül `<option>` és `<optgroup>` elemeket is á
 
 ## Méret, hibák és letiltott állapot {#size-errors-and-disabled-state}
 
-A vezérlő olyan széles, mint a leghosszabb opciója. Ha beállítja a `full-width` attribútumot, kitölti a tárolóját. Ha beállítja az `error` propot, érvénytelen állapotú keretet kap, és beállítja az `aria-invalid="true"` attribútumot.
+A vezérlő olyan széles, mint a leghosszabb opciója. Ha beállítod a `full-width` attribútumot, kitölti a tárolóját. Ha beállítod az `error` propot, érvénytelen állapotú keretet kap, és beállítja az `aria-invalid="true"` attribútumot.
 
 <ExampleFrame :code="stateExample">
   <div class="grid w-full max-w-xs gap-4">
@@ -112,7 +112,7 @@ A vezérlő olyan széles, mint a leghosszabb opciója. Ha beállítja a `full-w
 | `fullWidth`                                        | `boolean`                | `false`                | Ha `true`, a vezérlő kitölti a tárolóját.                                                           |
 | `label`                                            | `string`                 | -                      | A látható címke.                                                                                    |
 | `description` / `hint`                             | `string`                 | -                      | A vezérlő alatt megjelenő kiegészítő szöveg.                                                        |
-| `error`                                            | `string`                 | -                      | A hibaüzenet. Ha beállítja, a vezérlő érvénytelen lesz, és az üzenet a többi szöveg helyére kerül.  |
+| `error`                                            | `string`                 | -                      | A hibaüzenet. Ha beállítod, a vezérlő érvénytelen lesz, és az üzenet a többi szöveg helyére kerül.  |
 | `required`                                         | `boolean`                | `false`                | Ha `true`, a felhasználónak kötelező értéket választania, és a címke mellett jelölés jelenik meg.   |
 | `disabled`                                         | `boolean`                | `false`                | Ha `true`, a vezérlő nem kerülhet fókuszba, nem módosítható, és halványan jelenik meg.              |
 | `name` / `autocomplete`                            | `string`                 | -                      | A mező neve az űrlapban és az automatikus kitöltésre vonatkozó javaslat.                            |

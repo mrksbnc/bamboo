@@ -20,7 +20,7 @@ A Bamboo-komponensek akadálymentes alapértelmezéseket biztosítanak, de egyet
 
 ## Nevek és leírások {#names-and-descriptions}
 
-Akadálymentes névként lehetőleg látható tartalmat használjon. Az `ariaLabel` propot csak a kizárólag ikont tartalmazó vezérlőkhöz használja, vagy akkor, ha a látható szöveg nem elegendő névként.
+Akadálymentes névként lehetőleg látható tartalmat használj. Az `ariaLabel` propot csak a kizárólag ikont tartalmazó vezérlőkhöz használd, vagy akkor, ha a látható szöveg nem elegendő névként.
 
 ```vue
 <bo-button prefix-icon="download" aria-label="Download report" />
@@ -31,11 +31,11 @@ Akadálymentes névként lehetőleg látható tartalmat használjon. Az `ariaLab
 />
 ```
 
-Ne adjon meg olyan `aria-label` értéket, amely ellentmond a látható szövegnek. Ha egy vezérlőnek a komponensen kívül van látható címkéje, kapcsolja össze őket az `ariaLabelledBy` proppal vagy natív `for`/`id` kapcsolattal.
+Ne adj meg olyan `aria-label` értéket, amely ellentmond a látható szövegnek. Ha egy vezérlőnek a komponensen kívül van látható címkéje, kapcsold össze őket az `ariaLabelledBy` proppal vagy natív `for`/`id` kapcsolattal.
 
 ## Űrlaphibák {#form-errors}
 
-A validálás után hagyja meg az értéket a mezőben, azonosítsa a hibás mezőt, és jelentse be a hibát a leíráskapcsolaton keresztül.
+A validálás után hagyd meg az értéket a mezőben, azonosítsd a hibás mezőt, és jelentsd be a hibát a leíráskapcsolaton keresztül.
 
 ```vue
 <bo-input
@@ -52,7 +52,7 @@ A validálás után hagyja meg az értéket a mezőben, azonosítsa a hibás mez
 </p>
 ```
 
-Az `aria-invalid` attribútumot csak akkor használja, ha az érték éppen érvénytelen. Ne jelöljön érvénytelennek egy érintetlen mezőt pusztán azért, mert üres, ha a felhasználó még meg sem kísérelte végrehajtani a műveletet.
+Az `aria-invalid` attribútumot csak akkor használd, ha az érték éppen érvénytelen. Ne jelölj érvénytelennek egy érintetlen mezőt pusztán azért, mert üres, ha a felhasználó még meg sem kísérelte végrehajtani a műveletet.
 
 ## Billentyűzetes viselkedés {#keyboard-behavior}
 
@@ -66,21 +66,21 @@ Az `aria-invalid` attribútumot csak akkor használja, ha az érték éppen érv
 | Harmonika és összecsukható elem | Az `Enter`/`Space` átváltja a kiváltó elem állapotát                                               |
 | Görgethető terület              | Akadálymentes neve van, és fókuszba kerülhet, ha billentyűzetes görgetésre van szükség             |
 
-Egyéni alkalmazásvezérlőkhöz lehetőség szerint natív elemeket használjon. Ha egy komponens saját billentyűzetmodellel rendelkezik, ne foglalja olyan másik elembe, amely ugyanazokat a billentyűket elfogja.
+Egyéni alkalmazásvezérlőkhöz lehetőség szerint natív elemeket használj. Ha egy komponens saját billentyűzetmodellel rendelkezik, ne foglald olyan másik elembe, amely ugyanazokat a billentyűket elfogja.
 
 ## Fókuszkezelés {#focus-management}
 
 A fókusznak jeleznie kell a felhasználónak, hol történik a következő művelet.
 
-- Tartsa meg az alapértelmezett fókuszkeretet, kivéve, ha a helyettesítője legalább annyira jól látható.
+- Tartsd meg az alapértelmezett fókuszkeretet, kivéve, ha a helyettesítője legalább annyira jól látható.
 - Ne távolítsa el a körvonalakat az `outline-none` osztállyal helyettesítő fókuszstílus nélkül.
 - Egy modális ablak, fiókpanel, menü vagy felugró panel bezárása után vigye vissza a fókuszt a kiváltó elemre.
-- Ha egy művelet után új tartalom jelenik meg, jelentse be, vagy csak akkor helyezze át rá a fókuszt, ha a felhasználónak azonnal cselekednie kell.
-- A `bo-visually-hidden` komponenst kiegészítő, képernyőolvasóknak szóló szöveghez használja, ne kötelező vizuális utasításokhoz.
+- Ha egy művelet után új tartalom jelenik meg, jelentsd be, vagy csak akkor helyezd át rá a fókuszt, ha a felhasználónak azonnal cselekednie kell.
+- A `bo-visually-hidden` komponenst kiegészítő, képernyőolvasóknak szóló szöveghez használd, ne kötelező vizuális utasításokhoz.
 
 ## Párbeszédablakok, fiókpanelek, menük és felugró panelek {#dialogs-drawers-menus-and-popovers}
 
-Adjon nevet minden átfedő elemnek. A látható cím előnyösebb; ennek hiányában adja meg az `ariaLabel` vagy az `ariaLabelledBy` propot. A destruktív műveleteket tegye egyértelművé, és ne hagyatkozzon kizárólag a színre.
+Adj nevet minden átfedő elemnek. A látható cím előnyösebb; ennek hiányában add meg az `ariaLabel` vagy az `ariaLabelledBy` propot. A destruktív műveleteket tedd egyértelművé, és ne hagyatkozz kizárólag a színre.
 
 ```vue
 <bo-dialog
@@ -95,11 +95,11 @@ Adjon nevet minden átfedő elemnek. A látható cím előnyösebb; ennek hiány
 </bo-dialog>
 ```
 
-A menük műveleteket tartalmaznak. Ha a tartalom magyarázó jellegű vagy űrlapszerű, a menüszemantika erőltetése helyett használjon párbeszédablakot, felugró panelt vagy fiókpanelt.
+A menük műveleteket tartalmaznak. Ha a tartalom magyarázó jellegű vagy űrlapszerű, a menüszemantika erőltetése helyett használj párbeszédablakot, felugró panelt vagy fiókpanelt.
 
 ## Élő régiók és állapot {#live-regions-and-status}
 
-Olyan eredményhez, amely nem a következő szükséges művelet, használjon toast értesítést vagy figyelmeztetést. Ha a felhasználónak a folytatás előtt javítania kell valamit, használjon soron belüli hibaüzenetet vagy párbeszédablakot.
+Olyan eredményhez, amely nem a következő szükséges művelet, használj toast értesítést vagy figyelmeztetést. Ha a felhasználónak a folytatás előtt javítania kell valamit, használj soron belüli hibaüzenetet vagy párbeszédablakot.
 
 ```vue
 <bo-alert variant="success" title="Profile saved">
@@ -107,7 +107,7 @@ Olyan eredményhez, amely nem a következő szükséges művelet, használjon to
 </bo-alert>
 ```
 
-Az állapotüzenetek legyenek tömörek. Kerülje a másodpercenként sokszor változó folyamatállapot ismételt bejelentését. Hosszú műveleteknél tegye elérhetővé a folyamat értékét és egy állandó címkét.
+Az állapotüzenetek legyenek tömörek. Kerüld a másodpercenként sokszor változó folyamatállapot ismételt bejelentését. Hosszú műveleteknél tedd elérhetővé a folyamat értékét és egy állandó címkét.
 
 ## Képek, ikonok és diagramok {#images-icons-and-charts}
 
@@ -131,12 +131,12 @@ A Bamboo CSS-belépési pontja csökkenti az animációk és az átmenetek időt
 
 ## Akadálymentességi ellenőrzés munkafolyamata {#accessibility-audit-workflow}
 
-1. Futtassa a teljes tesztkészletet és a típusellenőrzést.
-2. Futtasson automatizált szabályokat, például az axe-et, a jellemző állapotokon, ne csak a kezdőoldalon.
-3. Navigáljon az oldalon kizárólag billentyűzettel.
-4. Teszteljen 200%-os nagyítással és keskeny nézetablakkal.
-5. Tesztelje a világos és a sötét témát, a csökkentett mozgást, és ha elérhető, egy képernyőolvasóval is.
-6. Ellenőrizze a dinamikus állapotokat: validálás, betöltés, üres, letiltott, nyitott, kibontott, kijelölt és hibás állapot.
+1. Futtasd a teljes tesztkészletet és a típusellenőrzést.
+2. Futtass automatizált szabályokat, például az axe-et, a jellemző állapotokon, ne csak a kezdőoldalon.
+3. Navigálj az oldalon kizárólag billentyűzettel.
+4. Tesztelj 200%-os nagyítással és keskeny nézetablakkal.
+5. Teszteld a világos és a sötét témát, a csökkentett mozgást, és ha elérhető, egy képernyőolvasóval is.
+6. Ellenőrizd a dinamikus állapotokat: validálás, betöltés, üres, letiltott, nyitott, kibontott, kijelölt és hibás állapot.
 
 Az automatizált ellenőrzések felismerik a szerkezeti problémákat, de azt nem ellenőrzik, hogy a címkék, az utasítások és a fókusz mozgása érthető-e egy ember számára.
 

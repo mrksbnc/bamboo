@@ -1,6 +1,6 @@
 ---
 title: Icon
-description: Zeigen Sie ein SVG-Symbol aus dem Bamboo-Symbolsatz an.
+description: Zeige ein SVG-Symbol aus dem Bamboo-Symbolsatz an.
 category: display
 tags:
   - icon
@@ -72,7 +72,7 @@ const customColorsExample = `<div class="flex gap-4">
 
 # Icon
 
-Verwenden Sie `bo-icon`, um ein SVG-Symbol aus dem Bamboo-Symbolsatz anzuzeigen. Standardmäßig übernimmt ein Symbol die Textfarbe seines übergeordneten Elements und ist für assistive Technologien ausgeblendet.
+Verwende `bo-icon`, um ein SVG-Symbol aus dem Bamboo-Symbolsatz anzuzeigen. Standardmäßig übernimmt ein Symbol die Textfarbe seines übergeordneten Elements und ist für assistive Technologien ausgeblendet.
 
 ## Grundlegende Verwendung {#basic-usage}
 
@@ -86,7 +86,7 @@ Verwenden Sie `bo-icon`, um ein SVG-Symbol aus dem Bamboo-Symbolsatz anzuzeigen.
 
 ## Varianten {#variants}
 
-Verwenden Sie `variant`, um die Farbe des Symbols festzulegen. Die verfügbaren Werte sind `current`, `inherit`, `primary`, `secondary`, `success`, `warning`, `destructive`, `white` und `black`.
+Verwende `variant`, um die Farbe des Symbols festzulegen. Die verfügbaren Werte sind `current`, `inherit`, `primary`, `secondary`, `success`, `warning`, `destructive`, `white` und `black`.
 
 <ExampleFrame :code="variantsExample">
   <div class="flex gap-4 items-center" style="padding: 0.5rem;">
@@ -107,7 +107,7 @@ Verwenden Sie `variant`, um die Farbe des Symbols festzulegen. Die verfügbaren 
 
 ## Größen {#sizes}
 
-Verwenden Sie `size`, um die Größe des Symbols festzulegen. Setzen Sie einen der Werte `xs`, `sm`, `default`, `lg` und `xl` oder eine Anzahl von Pixeln.
+Verwende `size`, um die Größe des Symbols festzulegen. Setze einen der Werte `xs`, `sm`, `default`, `lg` und `xl` oder eine Anzahl von Pixeln.
 
 <ExampleFrame :code="sizesExample">
   <div class="flex items-center gap-4">
@@ -122,9 +122,9 @@ Verwenden Sie `size`, um die Größe des Symbols festzulegen. Setzen Sie einen d
 
 ## Barrierefreiheit {#accessibility}
 
-Symbole sind standardmäßig dekorativ, daher blendet Bamboo sie für assistive Technologien aus. Wenn ein Symbol Informationen vermittelt, die der umgebende Text nicht enthält, setzen Sie `ariaLabel`. Bamboo gibt dem Symbol dann die Rolle `img` und verwendet die Beschriftung als zugänglichen Namen.
+Symbole sind standardmäßig dekorativ, daher blendet Bamboo sie für assistive Technologien aus. Wenn ein Symbol Informationen vermittelt, die der umgebende Text nicht enthält, setze `ariaLabel`. Bamboo gibt dem Symbol dann die Rolle `img` und verwendet die Beschriftung als zugänglichen Namen.
 
-Wenn Sie `title` setzen, zeigt der Browser den Wert als Tooltip an. Wenn Sie nicht zusätzlich `ariaLabel` setzen, wird der Titel zum zugänglichen Namen. Um ein Symbol mit Titel weiterhin vor assistiven Technologien zu verbergen, setzen Sie `decorative` auf `true`.
+Wenn du `title` setzt, zeigt der Browser den Wert als Tooltip an. Wenn du nicht zusätzlich `ariaLabel` setzt, wird der Titel zum zugänglichen Namen. Um ein Symbol mit Titel weiterhin vor assistiven Technologien zu verbergen, setze `decorative` auf `true`.
 
 <ExampleFrame :code="accessibilityExample">
   <div class="flex gap-4">
@@ -135,7 +135,7 @@ Wenn Sie `title` setzen, zeigt der Browser den Wert als Tooltip an. Wenn Sie nic
 
 ## Cursor {#cursor}
 
-Verwenden Sie `cursor`, um den Cursor festzulegen, der über dem Symbol erscheint. Der Wert ist eine Tailwind-Cursorklasse, zum Beispiel `cursor-pointer`. Wenn Sie ihn nicht setzen, verwendet das Symbol den Cursor seines übergeordneten Elements.
+Verwende `cursor`, um den Cursor festzulegen, der über dem Symbol erscheint. Der Wert ist eine Tailwind-Cursorklasse, zum Beispiel `cursor-pointer`. Wenn du ihn nicht setzt, verwendet das Symbol den Cursor seines übergeordneten Elements.
 
 <ExampleFrame :code="cursorExample">
   <div class="flex gap-4">
@@ -147,7 +147,7 @@ Verwenden Sie `cursor`, um den Cursor festzulegen, der über dem Symbol erschein
 
 ## Eigene Farben {#custom-colors}
 
-Verwenden Sie `customColor`, um eine Farbe festzulegen, die keiner der Varianten entspricht. Sie können einen Farbnamen, einen Hex-Wert, einen `rgb()`-, `rgba()`- oder `oklch()`-Wert oder eine CSS-Variable verwenden.
+Verwende `customColor`, um eine Farbe festzulegen, die keiner der Varianten entspricht. Du kannst einen Farbnamen, einen Hex-Wert, einen `rgb()`-, `rgba()`- oder `oklch()`-Wert oder eine CSS-Variable verwenden.
 
 <ExampleFrame :code="customColorsExample">
   <div class="flex gap-4">
@@ -160,7 +160,7 @@ Verwenden Sie `customColor`, um eine Farbe festzulegen, die keiner der Varianten
 
 ## Symbol registrieren {#register-an-icon}
 
-Verwenden Sie `registerIcons`, um ein Symbol zu ersetzen oder um ein Symbol verfügbar zu machen, wenn Sie aus dem [`slim`-Einstiegspunkt](/de/guide/getting-started#ship-only-the-icons-you-use) importieren. Das Symbol ändert sich überall, wo eine Komponente es rendert.
+Verwende `registerIcons`, um ein Symbol zu ersetzen oder um ein Symbol verfügbar zu machen, wenn du aus dem [`slim`-Einstiegspunkt](/de/guide/getting-started#ship-only-the-icons-you-use) importierst. Das Symbol ändert sich überall, wo eine Komponente es rendert.
 
 ```ts
 import { registerIcons } from '@mrksbnc/bamboo-vue';
@@ -171,25 +171,25 @@ registerIcons({
 });
 ```
 
-Komponenten rendern die Quelle als HTML. Registrieren Sie daher nur SVG, dem Sie vertrauen.
+Komponenten rendern die Quelle als HTML. Registriere daher nur SVG, dem du vertraust.
 
 ## API-Referenz {#api-reference}
 
 ### Props {#props}
 
-| Prop          | Typ                      | Standardwert        | Beschreibung                                                                                                                                       |
-| ------------- | ------------------------ | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `id`          | `string`                 | Automatisch erzeugt | Die ID des Elements.                                                                                                                               |
-| `dataTestId`  | `string`                 | Automatisch erzeugt | Das Attribut `data-testid` des Elements.                                                                                                           |
-| `icon`        | `Icon`                   | -                   | Erforderlich. Der Name des anzuzeigenden Symbols.                                                                                                  |
-| `size`        | `BoIconSize`             | `default`           | Die Größe des Symbols, als Größenname oder Anzahl von Pixeln.                                                                                      |
-| `variant`     | `BoIconVariant`          | `current`           | Die Farbe des Symbols.                                                                                                                             |
-| `customColor` | `string`                 | -                   | Eine CSS-Farbe, die `variant` überschreibt.                                                                                                        |
-| `cursor`      | `BoCursor`               | -                   | Der Cursor, der über dem Symbol erscheint. Wenn Sie ihn nicht setzen, verwendet das Symbol den Cursor seines übergeordneten Elements.              |
-| `title`       | `string`                 | -                   | Der Tooltip-Text des Symbols. Wenn Sie `ariaLabel` nicht setzen, ist der Titel auch der zugängliche Name.                                          |
-| `ariaLabel`   | `string`                 | -                   | Der zugängliche Name des Symbols. Wenn Sie ihn setzen, ist das Symbol nicht dekorativ.                                                             |
-| `role`        | `HTMLAttributes['role']` | `img`               | Die Rolle eines nicht dekorativen Symbols.                                                                                                         |
-| `decorative`  | `boolean`                | -                   | Bei `true` wird das Symbol für assistive Technologien ausgeblendet. Der Standardwert ist `true`, sofern Sie nicht `title` oder `ariaLabel` setzen. |
+| Prop          | Typ                      | Standardwert        | Beschreibung                                                                                                                                     |
+| ------------- | ------------------------ | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `id`          | `string`                 | Automatisch erzeugt | Die ID des Elements.                                                                                                                             |
+| `dataTestId`  | `string`                 | Automatisch erzeugt | Das Attribut `data-testid` des Elements.                                                                                                         |
+| `icon`        | `Icon`                   | -                   | Erforderlich. Der Name des anzuzeigenden Symbols.                                                                                                |
+| `size`        | `BoIconSize`             | `default`           | Die Größe des Symbols, als Größenname oder Anzahl von Pixeln.                                                                                    |
+| `variant`     | `BoIconVariant`          | `current`           | Die Farbe des Symbols.                                                                                                                           |
+| `customColor` | `string`                 | -                   | Eine CSS-Farbe, die `variant` überschreibt.                                                                                                      |
+| `cursor`      | `BoCursor`               | -                   | Der Cursor, der über dem Symbol erscheint. Wenn du ihn nicht setzt, verwendet das Symbol den Cursor seines übergeordneten Elements.              |
+| `title`       | `string`                 | -                   | Der Tooltip-Text des Symbols. Wenn du `ariaLabel` nicht setzt, ist der Titel auch der zugängliche Name.                                          |
+| `ariaLabel`   | `string`                 | -                   | Der zugängliche Name des Symbols. Wenn du ihn setzt, ist das Symbol nicht dekorativ.                                                             |
+| `role`        | `HTMLAttributes['role']` | `img`               | Die Rolle eines nicht dekorativen Symbols.                                                                                                       |
+| `decorative`  | `boolean`                | -                   | Bei `true` wird das Symbol für assistive Technologien ausgeblendet. Der Standardwert ist `true`, sofern du nicht `title` oder `ariaLabel` setzt. |
 
 ## Verfügbare Symbole {#available-icons}
 

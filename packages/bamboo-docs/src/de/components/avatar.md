@@ -58,10 +58,10 @@ const cursorExample = `<bo-avatar label="cursor-auto" cursor="cursor-auto" />
 <bo-avatar label="cursor-not-allowed" cursor="cursor-not-allowed" />`;
 
 const groupExample = `<bo-avatar-group aria-label="Members">
-  <bo-avatar label="AL" aria-label="Ada Lovelace" />
-  <bo-avatar label="GH" aria-label="Grace Hopper" />
-  <bo-avatar label="KJ" aria-label="Katherine Johnson" />
-  <bo-avatar-group-count aria-label="3 more members">+3</bo-avatar-group-count>
+  <bo-avatar label="AL" size="lg" aria-label="Ada Lovelace" />
+  <bo-avatar label="GH" size="lg" aria-label="Grace Hopper" />
+  <bo-avatar label="KJ" size="lg" aria-label="Katherine Johnson" />
+  <bo-avatar-group-count size="lg" aria-label="3 more members">+3</bo-avatar-group-count>
 </bo-avatar-group>`;
 </script>
 
@@ -110,7 +110,7 @@ Wenn weder `src` noch `label` angegeben ist, wird ein Standard-Fallback-Bild ger
 
 ## Formen {#shapes}
 
-Verwenden Sie die Prop `kind`, um die Form des Avatars festzulegen.
+Verwende die Prop `kind`, um die Form des Avatars festzulegen.
 
 <ExampleFrame :code="shapesExample">
   <div class="flex gap-4 items-center">
@@ -125,7 +125,7 @@ Verwenden Sie die Prop `kind`, um die Form des Avatars festzulegen.
 
 ## Indikatoren {#indicators}
 
-Verwenden Sie `indicatorKind`, um einen Statusindikator auf dem Avatar anzuzeigen.
+Verwende `indicatorKind`, um einen Statusindikator auf dem Avatar anzuzeigen.
 
 <ExampleFrame :code="indicatorsExample">
   <div class="flex gap-4 items-center">
@@ -138,7 +138,7 @@ Verwenden Sie `indicatorKind`, um einen Statusindikator auf dem Avatar anzuzeige
 
 ## Position des Indikators {#indicator-position}
 
-Verwenden Sie `indicatorPosition`, um den Indikator zu platzieren. Der Standardwert ist `top-right`.
+Verwende `indicatorPosition`, um den Indikator zu platzieren. Der Standardwert ist `top-right`.
 
 <ExampleFrame :code="indicatorPositionExample">
   <div class="flex gap-4 items-center">
@@ -151,20 +151,20 @@ Verwenden Sie `indicatorPosition`, um den Indikator zu platzieren. Der Standardw
 
 ## Gruppe {#group}
 
-Platzieren Sie Avatare in einer `bo-avatar-group`, damit sie sich überlappen. Fügen Sie eine `bo-avatar-group-count` für die Avatare hinzu, die keinen Platz haben. Geben Sie dem Zähler dieselbe `size` wie den Avataren.
+Platziere Avatare in einer `bo-avatar-group`, damit sie sich überlappen. Füge eine `bo-avatar-group-count` für die Avatare hinzu, die keinen Platz haben. Gib dem Zähler dieselbe `size` wie den Avataren.
 
 <ExampleFrame :code="groupExample">
   <bo-avatar-group aria-label="Members">
-    <bo-avatar label="AL" aria-label="Ada Lovelace" />
-    <bo-avatar label="GH" aria-label="Grace Hopper" />
-    <bo-avatar label="KJ" aria-label="Katherine Johnson" />
-    <bo-avatar-group-count aria-label="3 more members">+3</bo-avatar-group-count>
+    <bo-avatar label="AL" size="lg" aria-label="Ada Lovelace" />
+    <bo-avatar label="GH" size="lg" aria-label="Grace Hopper" />
+    <bo-avatar label="KJ" size="lg" aria-label="Katherine Johnson" />
+    <bo-avatar-group-count size="lg" aria-label="3 more members">+3</bo-avatar-group-count>
   </bo-avatar-group>
 </ExampleFrame>
 
 ## Eigene Farben {#custom-colors}
 
-Verwenden Sie `customColor` und `customTextColor` für beliebige Farben. Akzeptiert werden Hex, RGB/RGBA, OKLCH oder CSS-Variablen.
+Verwende `customColor` und `customTextColor` für beliebige Farben. Akzeptiert werden Hex, RGB/RGBA, OKLCH oder CSS-Variablen.
 
 <ExampleFrame :code="customColorsExample">
   <div class="flex gap-4 items-center">
@@ -188,9 +188,9 @@ Verwenden Sie `customColor` und `customTextColor` für beliebige Farben. Akzepti
 ## Barrierefreiheit {#accessibility}
 
 - Ohne `src` und `label` oder wenn das Bild nicht geladen werden kann und kein `label` vorhanden ist, zeigt der Avatar ein Nutzersymbol an.
-- Der Avatar hat `role="img"`. Setzen Sie `aria-label` auf den Namen der Person.
-- Ein Indikator hat keinen Text. Nennen Sie den Status in der Beschriftung, zum Beispiel `aria-label="Ada Lovelace, online"`.
-- Benennen Sie eine Gruppe mit `aria-label`, und geben Sie in der Beschriftung eines Zählers an, was er zählt.
+- Der Avatar hat `role="img"`. Setze `aria-label` auf den Namen der Person.
+- Ein Indikator hat keinen Text. Nenne den Status in der Beschriftung, zum Beispiel `aria-label="Ada Lovelace, online"`.
+- Benenne eine Gruppe mit `aria-label`, und gib in der Beschriftung eines Zählers an, was er zählt.
 
 ## API-Referenz {#api-reference}
 
