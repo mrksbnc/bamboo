@@ -8,7 +8,7 @@
 	}
 
 	.bo-input-otp__slots {
-		@apply flex items-center;
+		@apply flex items-center gap-2;
 	}
 
 	.bo-input-otp__separator {
@@ -19,14 +19,18 @@
 		@apply size-4;
 	}
 
+	/* Each cell is a separate field, a little taller than it is wide. */
 	.bo-input-otp__input {
-		@apply relative flex size-9 items-center justify-center border-y border-e border-bo-input bg-transparent p-0 text-center text-sm text-bo-foreground shadow-xs transition-[color,background-color,border-color];
-		@apply first:rounded-s-bo-md first:border-s last:rounded-e-bo-md;
+		@apply flex h-10 w-9 cursor-text items-center justify-center rounded-bo-md border border-bo-input bg-transparent p-0 text-center text-sm text-bo-foreground shadow-xs transition-[color,background-color,border-color];
 		@apply dark:bg-bo-input/30;
 	}
 
+	.bo-input-otp__input::placeholder {
+		@apply text-bo-muted-foreground;
+	}
+
 	.bo-input-otp__input:focus-visible {
-		@apply z-10 border-bo-ring outline-2 -outline-offset-1 outline-bo-ring;
+		@apply border-bo-ring outline-2 -outline-offset-1 outline-bo-ring;
 	}
 
 	.bo-input-otp__input[aria-invalid='true'] {

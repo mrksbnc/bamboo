@@ -41,6 +41,8 @@ export interface BoInputOtpProps {
 	name?: string;
 	/** Browser autofill hint, defaulting to a one-time code. */
 	autocomplete?: string;
+	/** The character shown in each empty cell, such as `○`. */
+	placeholder?: string;
 	/** The visible label. */
 	label?: string;
 	/** Description displayed below the control. */
