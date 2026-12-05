@@ -43,6 +43,11 @@
 		@apply bg-bo-accent/50 text-bo-accent-foreground hover:bg-bo-accent;
 	}
 
+	/* A link in the menu bar matches the triggers next to it. A link in a panel keeps the compact style. */
+	.bo-navigation-menu__list > .bo-navigation-menu__item > .bo-navigation-menu__link {
+		@apply h-9 rounded-bo-md px-4 py-2 font-medium;
+	}
+
 	.bo-navigation-menu__content {
 		@apply w-full p-2;
 	}
