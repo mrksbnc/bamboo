@@ -24,9 +24,10 @@
 		@apply h-full w-fit flex-col;
 	}
 
+	/* The minimum height keeps the lines visible in a row that sets no height. */
 	.bo-separator--with-label[data-orientation='vertical']::before,
 	.bo-separator--with-label[data-orientation='vertical']::after {
-		@apply h-auto w-px;
+		@apply h-auto min-h-3 w-px;
 	}
 
 	.bo-separator__label {
