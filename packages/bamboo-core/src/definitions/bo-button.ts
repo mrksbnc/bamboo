@@ -38,8 +38,8 @@ export interface BoButtonProps {
 	/** If `true`, the button is disabled and can't be focused or activated. */
 	disabled?: boolean;
 	/**
-	 * If `true`, the button shows a loader before its content, sets `aria-busy`, and is
-	 * disabled until loading ends.
+	 * If `true`, the button covers its content with a loader, sets `aria-busy`, and is disabled
+	 * until loading ends. The button keeps its size.
 	 */
 	isLoading?: boolean;
 	/** The loader that the button shows while `isLoading` is `true`. */
@@ -154,6 +154,10 @@ export interface BoButtonStyleManifest {
 	base: string;
 	/** The class of the prefix and suffix icons. */
 	icon: string;
+	/** The class of a loading button, which hides its content under the loader. */
+	loading: string;
+	/** The class of the loader, which covers the content of a loading button. */
+	loader: string;
 	pressed: string;
 	linkVariantWithShadow: string;
 	size: BoButtonSizeStyleMap;

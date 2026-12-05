@@ -21,14 +21,8 @@
 		:aria-busy="isLoading ? 'true' : undefined"
 		@click.capture="onClickCapture"
 	>
-		<bo-loading-spinner
-			v-if="isLoading && loaderType !== 'pulse'"
-			:size="loaderSizeValue"
-			custom-color="currentColor"
-		/>
-		<bo-loading-pulse v-else-if="isLoading" :size="loaderSizeValue" custom-color="currentColor" />
 		<bo-icon
-			v-if="prefixIcon && !isLoading"
+			v-if="prefixIcon"
 			:class="BUTTON_MANIFEST.styles.icon"
 			:icon="prefixIcon"
 			:size="iconSizeValue"
@@ -39,6 +33,18 @@
 			:class="BUTTON_MANIFEST.styles.icon"
 			:icon="suffixIcon"
 			:size="iconSizeValue"
+		/>
+		<bo-loading-pulse
+			v-if="isLoading && loaderType === 'pulse'"
+			:class="BUTTON_MANIFEST.styles.loader"
+			:size="loaderSizeValue"
+			custom-color="currentColor"
+		/>
+		<bo-loading-spinner
+			v-else-if="isLoading"
+			:class="BUTTON_MANIFEST.styles.loader"
+			:size="loaderSizeValue"
+			custom-color="currentColor"
 		/>
 	</button>
 </template>
@@ -147,6 +153,7 @@ const classValues = computed<string>(() => {
 		cursorClassValues.value,
 		widthClass,
 		pressedClass,
+		props.isLoading ? BUTTON_MANIFEST.styles.loading : '',
 		props.kind === 'link' && props.linkVariantWithShadow
 			? BUTTON_MANIFEST.styles.linkVariantWithShadow
 			: '',
