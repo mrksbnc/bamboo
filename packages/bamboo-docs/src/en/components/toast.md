@@ -113,7 +113,7 @@ Use `title` for the short result and `description` for optional supporting detai
 
 ## Variants
 
-The supported variants are `default`, `primary`, `success`, `warning`, and `destructive`. The semantic variants also provide a corresponding status icon.
+The supported variants are `default`, `primary`, `success`, `warning`, and `destructive`. Each semantic variant adds a status icon. The `primary`, `success`, and `warning` variants tint the border, and `destructive` colors the text, as [Alert](./alert) does.
 
 <ExampleFrame :code="variantsExample">
   <div class="grid max-w-xl gap-2">

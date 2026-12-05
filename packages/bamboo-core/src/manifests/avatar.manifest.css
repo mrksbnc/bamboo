@@ -77,7 +77,7 @@
 	}
 
 	.bo-avatar[data-kind]:not([data-kind^='outline'])[data-variant='destructive'] {
-		@apply bg-bo-destructive text-white dark:bg-bo-destructive/60;
+		@apply bg-bo-destructive text-bo-destructive-foreground dark:bg-bo-destructive/60;
 	}
 
 	.bo-avatar[data-kind]:not([data-kind^='outline'])[data-variant='warning'] {

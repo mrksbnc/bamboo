@@ -70,7 +70,7 @@
 	}
 
 	.bo-button-group__item--destructive.bo-button-group__item--selected {
-		@apply border-bo-destructive bg-bo-destructive text-white hover:bg-bo-destructive/90 dark:border-transparent dark:bg-bo-destructive/60 dark:hover:bg-bo-destructive/50;
+		@apply border-bo-destructive bg-bo-destructive text-bo-destructive-foreground hover:bg-bo-destructive/90 dark:border-transparent dark:bg-bo-destructive/60 dark:hover:bg-bo-destructive/50;
 	}
 
 	.bo-button-group__item--success.bo-button-group__item--selected {
