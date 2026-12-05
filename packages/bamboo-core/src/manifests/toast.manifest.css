@@ -81,7 +81,7 @@
 	}
 
 	.bo-toast {
-		@apply pointer-events-auto relative grid w-full grid-cols-[auto_1fr_auto] items-start gap-3 rounded-bo-lg border border-bo-border bg-bo-popover px-4 py-3 text-sm text-bo-popover-foreground shadow-lg;
+		@apply pointer-events-auto relative flex w-full items-start gap-3 rounded-bo-lg border border-bo-border bg-bo-popover px-4 py-3 text-sm text-bo-popover-foreground shadow-lg;
 	}
 
 	.bo-toast--default {
@@ -109,23 +109,24 @@
 	}
 
 	.bo-toast__content {
-		@apply col-start-2 flex min-w-0 flex-col gap-0.5;
+		@apply flex min-w-0 flex-1 flex-col gap-0.5;
 	}
 
 	.bo-toast__title {
-		@apply font-medium leading-none;
+		@apply leading-5 font-medium;
 	}
 
 	.bo-toast__description {
-		@apply leading-relaxed text-bo-muted-foreground;
+		@apply leading-5 text-bo-muted-foreground;
 	}
 
 	.bo-toast--destructive .bo-toast__description {
 		@apply text-bo-destructive/90;
 	}
 
+	/* The negative margins keep the button from making a one-line toast taller. */
 	.bo-toast__close {
-		@apply col-start-3 -me-2 -mt-2;
+		@apply -my-1.5 -me-2 shrink-0;
 	}
 
 	.bo-toast-enter-active,
