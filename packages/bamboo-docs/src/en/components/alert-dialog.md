@@ -1,5 +1,5 @@
 ---
-title: Alert dialog
+title: Alert Dialog
 description: Interrupt the user with an important decision that needs a response.
 category: overlay
 tags: [alert-dialog, dialog, confirmation, overlay]
@@ -52,7 +52,7 @@ const destructiveExample = `<bo-button variant="destructive" @click="destructive
 />`;
 </script>
 
-# Alert dialog
+# Alert Dialog
 
 `bo-alert-dialog` asks the user to confirm or cancel an important action, such as deleting data. Unlike [`bo-dialog`](./dialog), it doesn't close when the user clicks the backdrop, and by default it doesn't close on Escape, so the user must choose an action. While it's open, it locks the page scroll and keeps keyboard focus inside the panel. When it closes, focus returns to the element that opened it.
 

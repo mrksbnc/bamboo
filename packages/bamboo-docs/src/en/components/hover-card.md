@@ -1,5 +1,5 @@
 ---
-title: Hover card
+title: Hover Card
 description: Show a preview when someone points at or focuses a trigger.
 category: overlay
 tags:
@@ -54,7 +54,7 @@ const controlledExample = `<bo-hover-card v-model:open="open">
 </bo-hover-card>`;
 </script>
 
-# Hover card
+# Hover Card
 
 Use `bo-hover-card` to preview what is behind a link, for example a profile or a file. The content opens after a delay when someone points at the trigger or moves focus to it.
 
