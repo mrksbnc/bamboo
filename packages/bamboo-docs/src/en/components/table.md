@@ -71,7 +71,7 @@ const sort = ref<{ key: string; direction: 'asc' | 'desc' } | null>({
   direction: 'desc',
 });
 const selected = ref<(string | number)[]>(['INV002']);
-const loading = ref(true);
+const loading = ref(false);
 
 function statusVariant(status: string) {
   return status === 'Paid' ? 'success' : status === 'Pending' ? 'warning' : 'destructive';
@@ -248,7 +248,7 @@ If `rows` is empty, the table shows one row with `No results.` across all column
 
 ## Loading state
 
-If you set `loading`, the table shows a loading row instead of the body rows and sets `aria-busy="true"`. To change the `Loading…` text, use the `loading` slot.
+If you set `loading`, the table shows a loading row instead of the body rows and sets `aria-busy="true"`. The body keeps the height of the rows it replaces and the columns keep their widths, so the headers and the content under the table don't move. To change the `Loading…` text, use the `loading` slot.
 
 <ExampleFrame :code="loadingExample">
   <div class="grid w-full justify-items-start gap-3">

@@ -1,5 +1,12 @@
 <template>
-	<div :id="id" :data-testid="dataTestId" data-slot="data-table" :class="styles.base">
+	<div
+		:id="id"
+		ref="root"
+		:data-testid="dataTestId"
+		data-slot="data-table"
+		:class="styles.base"
+		:style="{ minHeight }"
+	>
 		<div v-if="hasToolbar" data-slot="data-table-toolbar" :class="styles.toolbar">
 			<div v-if="searchable" :class="styles.search">
 				<bo-input
@@ -93,7 +100,7 @@ import {
 	type BoTableRowKey,
 	type BoTableSort,
 } from '@workspace/bamboo-core';
-import { computed, useSlots, watch } from 'vue';
+import { computed, ref, useSlots, watch } from 'vue';
 import { BoButton } from '#/components/bo-button/index.js';
 import { matchesSearch } from '#/components/bo-command/filter.js';
 import { BoDropdown, BoDropdownCheckboxItem } from '#/components/bo-dropdown/index.js';
@@ -202,6 +209,22 @@ const pageActions = computed<BoTableAction[] | undefined>(() =>
 		...action,
 		onClick: (row, index) => action.onClick?.(row, rowIndex(index)),
 	})),
+);
+
+/*
+ * When the page changes, the data table keeps the height it had, and the footer stays at the bottom,
+ * so the pagination buttons don't move if the new page has fewer rows. Another row count or page
+ * size releases the height. The watcher runs before the DOM update, while the old page is rendered.
+ */
+const root = ref<HTMLElement | null>(null);
+const minHeight = ref<string | undefined>();
+const pagingKey = computed(() => `${rowTotal.value}:${props.pageSize}`);
+watch(
+	[currentPage, pagingKey],
+	([, key], [, oldKey]) => {
+		minHeight.value = key === oldKey && root.value ? `${root.value.offsetHeight}px` : undefined;
+	},
+	{ flush: 'pre' },
 );
 
 // Another search or order starts again at the first page.

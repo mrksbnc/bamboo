@@ -28,7 +28,7 @@ const slotExample = `<bo-select v-model="plan" label="Plan" placeholder="Choose 
   <bo-select-option value="team" label="Team" description="Shared workspaces" disabled />
 </bo-select>`;
 
-const openExample = `<bo-select v-model="fruit" v-model:open="open" :options="fruits" aria-label="Fruit" />
+const openExample = `<bo-select v-model="fruit" v-model:open="open" class="w-45" :options="fruits" aria-label="Fruit" />
 <bo-button kind="outline" @click="open = !open">Toggle list</bo-button>`;
 
 const statesExample = `<bo-select v-model="empty" :options="fruits" label="Fruit" required error="Choose a fruit." />
@@ -70,7 +70,7 @@ Bind `v-model:open` to open or close the list from your own code, or to react wh
 
 <ExampleFrame :code="openExample">
   <div class="flex h-56 items-start gap-3">
-    <bo-select v-model="fruit" v-model:open="open" :options="fruits" aria-label="Fruit" />
+    <bo-select v-model="fruit" v-model:open="open" class="w-45" :options="fruits" aria-label="Fruit" />
     <bo-button kind="outline" @click="open = !open">Toggle list</bo-button>
   </div>
 </ExampleFrame>

@@ -17,10 +17,10 @@ import { BoBadge, BoDataTable } from '@mrksbnc/bamboo-vue';
 const selected = ref<(string | number)[]>(['INV002']);
 
 const columns = [
-  { key: 'invoice', label: 'Invoice', hideable: false },
-  { key: 'status', label: 'Status' },
-  { key: 'method', label: 'Method', sortable: true },
-  { key: 'amount', label: 'Amount', align: 'end' as const, sortable: true },
+  { key: 'invoice', label: 'Invoice', hideable: false, width: 1 },
+  { key: 'status', label: 'Status', width: 1 },
+  { key: 'method', label: 'Method', sortable: true, width: 1.5 },
+  { key: 'amount', label: 'Amount', align: 'end' as const, sortable: true, width: 1 },
 ];
 const rows: Record<string, unknown>[] = [
   { invoice: 'INV001', status: 'Paid', method: 'Credit Card', amount: 250 },
@@ -39,10 +39,10 @@ function statusVariant(status: string) {
 const basicExample = `<bo-data-table
   v-model:selected="selected"
   :columns="[
-    { key: 'invoice', label: 'Invoice', hideable: false },
-    { key: 'status', label: 'Status' },
-    { key: 'method', label: 'Method', sortable: true },
-    { key: 'amount', label: 'Amount', align: 'end', sortable: true },
+    { key: 'invoice', label: 'Invoice', hideable: false, width: 1 },
+    { key: 'status', label: 'Status', width: 1 },
+    { key: 'method', label: 'Method', sortable: true, width: 1.5 },
+    { key: 'amount', label: 'Amount', align: 'end', sortable: true, width: 1 },
   ]"
   :rows="rows"
   row-key="invoice"
@@ -85,6 +85,8 @@ Use `bo-data-table` for a list of records that people search, sort, select or pa
     aria-label="Invoices"
   />
 </ExampleFrame>
+
+When the page changes, the data table keeps its height, so the pagination buttons stay in place on a page with fewer rows. To keep the columns in place too, give each column a `width`.
 
 ## Cells and actions
 

@@ -4,7 +4,7 @@
 		:data-testid="dataTestId"
 		role="table"
 		:class="rootClasses"
-		:style="{ gridTemplateColumns }"
+		:style="{ gridTemplateColumns: loadingTracks ?? gridTemplateColumns }"
 		:aria-label="ariaLabel"
 		:aria-labelledby="!ariaLabel && caption ? captionId : undefined"
 		:aria-describedby="ariaLabel && caption ? captionId : undefined"
@@ -17,7 +17,7 @@
 		</div>
 
 		<div role="rowgroup" :class="styles.head">
-			<div role="row" aria-rowindex="1" :class="styles.row">
+			<div ref="headerRow" role="row" aria-rowindex="1" :class="styles.row">
 				<div
 					v-if="selectable"
 					role="columnheader"
@@ -84,7 +84,7 @@
 			</div>
 		</div>
 
-		<div role="rowgroup" :class="styles.body">
+		<div ref="body" role="rowgroup" :class="styles.body" :style="{ minHeight: bodyMinHeight }">
 			<div v-if="loading" role="row" aria-rowindex="2" :class="styles.row">
 				<div role="cell" :aria-colspan="columnCount" :class="[styles.cell, styles.empty]">
 					<span role="status" :class="styles.loading">
@@ -198,7 +198,7 @@ import {
 	type BoTableSort,
 	type BoTableSortDirection,
 } from '@workspace/bamboo-core';
-import { computed, useSlots } from 'vue';
+import { computed, ref, useSlots, watch } from 'vue';
 import { BoButton } from '#/components/bo-button/index.js';
 import { BoCheckbox } from '#/components/bo-checkbox/index.js';
 import { sortEntries, toEntries, type BoTableEntry } from '#/components/bo-table/rows.js';
@@ -239,6 +239,38 @@ const rawSlots = useSlots();
 
 const styles = TABLE_MANIFEST.styles;
 const defaults = TABLE_MANIFEST.defaults;
+
+/*
+ * When loading starts, the body keeps the height of the rows it replaces and the columns keep their
+ * widths, so neither the headers nor the content under the table move. The watcher runs before the
+ * DOM update, while the rows are still rendered.
+ */
+const body = ref<HTMLElement | null>(null);
+const headerRow = ref<HTMLElement | null>(null);
+const bodyMinHeight = ref<string | undefined>();
+const loadingTracks = ref<string | undefined>();
+watch(
+	() => props.loading,
+	(loading) => {
+		bodyMinHeight.value = loading && body.value ? `${body.value.offsetHeight}px` : undefined;
+		loadingTracks.value = loading ? measuredTracks() : undefined;
+	},
+	{ flush: 'pre' },
+);
+
+/** The current column widths as tracks that can grow, but not shrink, with the table. */
+function measuredTracks(): string | undefined {
+	const headers = Array.from(headerRow.value?.children ?? []);
+	if (!headers.length) {
+		return undefined;
+	}
+	return headers
+		.map((header) => {
+			const width = Math.round(header.getBoundingClientRect().width * 100) / 100;
+			return `minmax(${width}px, ${width}fr)`;
+		})
+		.join(' ');
+}
 
 const captionId = computed(() => `${props.id}-caption`);
 const hasActions = computed(() => props.actions.length > 0 || !!slots.actions);

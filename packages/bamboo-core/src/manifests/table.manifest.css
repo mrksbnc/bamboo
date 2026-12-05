@@ -115,8 +115,20 @@
 		@apply pointer-events-none size-4 shrink-0;
 	}
 
+	/*
+	 * The rows of the body take their own height. While the table loads, the body keeps the height of the
+	 * rows it replaced, and the loading row fills it.
+	 */
+	.bo-table__body {
+		@apply content-start;
+	}
+
+	.bo-table__body > .bo-table__row:has(> .bo-table__empty) {
+		min-height: inherit;
+	}
+
 	.bo-table__empty {
-		@apply col-span-full h-24 justify-center text-center;
+		@apply col-span-full min-h-24 justify-center text-center;
 		/* The message takes the table width and never widens a column. */
 		contain: inline-size;
 	}

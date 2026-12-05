@@ -155,4 +155,16 @@ describe('BoDataTable', () => {
 		expect(button(wrapper, 'Forward').exists()).toBe(true);
 		expect(button(wrapper, 'Previous').exists()).toBe(true);
 	});
+
+	it('keeps its height when the page changes and releases it for other rows', async () => {
+		const height = vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(240);
+		const wrapper = mountTable();
+		expect(wrapper.element.style.minHeight).toBe('');
+		await button(wrapper, 'Next').trigger('click');
+		expect(names(wrapper)).toEqual(['Banana']);
+		expect(wrapper.element.style.minHeight).toBe('240px');
+		await wrapper.setProps({ rows: rows.slice(0, 2) });
+		expect(wrapper.element.style.minHeight).toBe('');
+		height.mockRestore();
+	});
 });

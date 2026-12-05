@@ -87,7 +87,9 @@ export interface BoSelectStyleManifest {
 	trigger: string;
 	triggerSize: Record<BoSelectSize, string>;
 	triggerContent: string;
+	value: string;
 	placeholder: string;
+	sizer: string;
 	icon: string;
 	menu: string;
 	option: string;
