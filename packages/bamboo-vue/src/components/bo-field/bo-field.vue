@@ -8,12 +8,9 @@
 		:data-disabled="disabled ? 'true' : undefined"
 		:class="fieldClasses"
 	>
-		<div
-			v-if="label || required || description || errors.length > 0"
-			:class="FIELD_MANIFEST.styles.content"
-		>
+		<div v-if="label || description || errors.length > 0" :class="FIELD_MANIFEST.styles.content">
 			<bo-label
-				v-if="label || required"
+				v-if="label"
 				:for="controlId"
 				:required="required"
 				:disabled="disabled"

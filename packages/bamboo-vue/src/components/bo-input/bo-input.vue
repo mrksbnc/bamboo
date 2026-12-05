@@ -1,9 +1,6 @@
 <template>
 	<div :class="baseClasses">
-		<div
-			v-if="label || required || $slots['topRightContent']"
-			:class="INPUT_MANIFEST.styles.labels.container"
-		>
+		<div v-if="label || $slots['topRightContent']" :class="INPUT_MANIFEST.styles.labels.container">
 			<bo-label
 				:for="id"
 				:required="required"
