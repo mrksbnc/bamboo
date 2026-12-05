@@ -24,15 +24,15 @@ const shapesExample = `<div class="flex items-center gap-4">
 
 # Skeleton
 
-`bo-skeleton` is a loading placeholder with text, circle, and rectangle shapes. It exposes `role="status"`, `aria-busy="true"`, and an accessible loading label by default.
+`bo-skeleton` is a loading placeholder with text, circle, and rectangle shapes. It is hidden from assistive technology unless you set `aria-label`, which makes it a `status` region with `aria-busy="true"`.
 
-## Placeholder Content
+## Placeholder content
 
 <ExampleFrame :code="basicExample">
   <div class="grid gap-3"><bo-skeleton variant="text" width="12rem" height="1rem" /><bo-skeleton variant="rect" width="100%" height="5rem" /></div>
 </ExampleFrame>
 
-## Shapes and Animation
+## Shapes and animation
 
 Set `:animated="false"` when a static placeholder is preferred. `width` and `height` accept any CSS size string.
 

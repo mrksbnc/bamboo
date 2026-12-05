@@ -107,7 +107,7 @@ Use `bo-toast` for brief feedback that does not interrupt the current task. Use 
   <bo-toast-viewport position="top-right" />
 </ExampleFrame>
 
-## Title and Description
+## Title and description
 
 Use `title` for the short result and `description` for optional supporting detail. When the default slot is supplied, it replaces both generated text blocks.
 
@@ -125,7 +125,7 @@ The supported variants are `default`, `primary`, `success`, `warning`, and `dest
   </div>
 </ExampleFrame>
 
-## Toast Container and Positions
+## Toast container and positions
 
 `bo-toast-viewport` is the container for queued notifications. It teleports a fixed, pointer-aware region to `body`, announces it as a polite live region, and filters queued toasts by `position`. The default position is `top-right`. Supported positions are `top-left`, `top-center`, `top-right`, `bottom-left`, `bottom-center`, and `bottom-right`.
 
@@ -146,9 +146,9 @@ Mount one viewport for each position that the application uses. A toast shown wi
   <bo-toast-viewport position="bottom-center" />
 </ExampleFrame>
 
-## Close and Dismiss
+## Close and dismiss
 
-Toasts are closable by default. The close button updates `open` to false and emits `close`; set `closable` to `false` when an automatic duration or programmatic dismissal is the only close path. `useToast().dismiss(id)` removes one queued toast, while `clear()` removes all queued toasts.
+Toasts are closable by default. The close button sets `open` to `false` and emits `close`; set `closable` to `false` when an automatic duration or programmatic dismissal is the only close path. `useToast().dismiss(id)` removes one queued toast, while `clear()` removes all queued toasts.
 
 <ExampleFrame :code="closeExample">
   <div class="grid max-w-xl gap-2">
@@ -194,7 +194,7 @@ Each call to `show` appends a toast to the shared queue and returns its id. View
 
 ## API reference
 
-### `BoToast` Props
+### `BoToast` props
 
 | Prop             | Type                     | Default              | Description                                                   |
 | ---------------- | ------------------------ | -------------------- | ------------------------------------------------------------- |
@@ -209,7 +209,7 @@ Each call to `show` appends a toast to the shared queue and returns its id. View
 | `closeAriaLabel` | `string`                 | `Close notification` | Accessible close-button label.                                |
 | `role`           | `HTMLAttributes['role']` | `status`             | Notification accessibility role.                              |
 
-### `BoToast` Events and Slots
+### `BoToast` events and slots
 
 | Name          | Type      | Description                                |
 | ------------- | --------- | ------------------------------------------ |
@@ -217,7 +217,7 @@ Each call to `show` appends a toast to the shared queue and returns its id. View
 | `close`       | -         | Emitted after automatic or manual closing. |
 | `default`     | slot      | Replaces generated title and description.  |
 
-### `BoToastViewport` Props and Slots
+### `BoToastViewport` props and slots
 
 | Prop       | Type              | Default         | Description                               |
 | ---------- | ----------------- | --------------- | ----------------------------------------- |

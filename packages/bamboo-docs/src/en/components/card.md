@@ -83,7 +83,7 @@ Passing `title` and `description` generates the standard header. The default slo
   </bo-card>
 </ExampleFrame>
 
-## Headerless Card
+## Headerless card
 
 Omit both `title` and `description` when the content can stand on its own. The header is not rendered unless one of those props or the `header` slot is present.
 
@@ -94,7 +94,7 @@ Omit both `title` and `description` when the content can stand on its own. The h
   </bo-card>
 </ExampleFrame>
 
-## Media-Only Top-Filling Card
+## Media-only top-filling card
 
 The `media` slot is rendered before the body and clips to the card surface. Give the card and media content an explicit height when the media should fill the top area. When the default slot is empty, no empty body wrapper is rendered.
 
@@ -106,7 +106,7 @@ The `media` slot is rendered before the body and clips to the card surface. Give
   </bo-card>
 </ExampleFrame>
 
-## Media with Content
+## Media with content
 
 Use media together with a generated header and body content for previews, summaries, and other visual cards.
 
@@ -132,7 +132,7 @@ Use the `action` slot for a control in the top corner of the header, next to the
   </bo-card>
 </ExampleFrame>
 
-## Header Slot
+## Header slot
 
 The `header` slot replaces the generated title and description together. Use it when the header needs actions, a custom hierarchy, or a different layout.
 
@@ -165,7 +165,7 @@ The `footer` slot is rendered only when provided. Keep related actions together 
   </bo-card>
 </ExampleFrame>
 
-## Custom Content
+## Custom content
 
 The default slot accepts arbitrary content. Cards do not impose a data model or interaction pattern on the body.
 

@@ -49,9 +49,9 @@ Do not force action rows to stay on one line. Wrapping is preferable to clipped 
 
 When a desktop sidebar or table is not useful on mobile, provide a real alternative:
 
-- Move navigation into a drawer with a labelled trigger.
+- Move navigation into a drawer with a labeled trigger.
 - Use a card/list representation for dense tabular data when the column relationships are not essential.
-- Keep the table in an explicitly labelled horizontal scroll region when relationships are essential.
+- Keep the table in an explicitly labeled horizontal scroll region when relationships are essential.
 - Move secondary filters into a disclosure or popover, but keep the active filter summary visible.
 
 ## Teleported surfaces

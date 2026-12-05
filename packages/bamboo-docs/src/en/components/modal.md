@@ -27,7 +27,7 @@ const footerExample = `<bo-button kind="outline" @click="footerOpen = true">Edit
 const longExample = `<bo-button kind="outline" @click="longOpen = true">Read the terms</bo-button>
 <bo-modal v-model:open="longOpen" size="lg" title="Terms of service">
   <p v-for="section in 20" :key="section">
-    Section {{ section }}. Shared content is visible to the members of your organisation.
+    Section {{ section }}. Shared content is visible to the members of your organization.
   </p>
   <template #footer>
     <bo-button @click="longOpen = false">Accept</bo-button>
@@ -73,7 +73,7 @@ The panel is never taller than the screen minus a 16px margin. If the content is
   <bo-button kind="outline" @click="longOpen = true">Read the terms</bo-button>
   <bo-modal v-model:open="longOpen" size="lg" title="Terms of service">
     <p v-for="section in 20" :key="section">
-      Section {{ section }}. Shared content is visible to the members of your organisation.
+      Section {{ section }}. Shared content is visible to the members of your organization.
     </p>
     <template #footer>
       <bo-button @click="longOpen = false">Accept</bo-button>

@@ -22,7 +22,7 @@ Use `bo-loading-ring` when a loading indicator should feel more dimensional than
   <bo-loading-ring />
 </ExampleFrame>
 
-## Sizes, Colors, and Text
+## Sizes, colors, and text
 
 <ExampleFrame :code="textExample">
   <div class="flex flex-wrap items-center gap-6">

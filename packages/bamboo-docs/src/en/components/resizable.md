@@ -40,15 +40,15 @@ const gripExample = `<bo-resizable class="min-h-40 w-full rounded-lg border bord
 
 # Resizable
 
-`bo-resizable` lays out two panels around a handle. Drag the handle or focus it and use the arrow keys, Home, and End. Panel sizes are percentages.
+`bo-resizable` lays out panels with a handle between each pair. Drag the handle or focus it and use the arrow keys, Home, and End. Panel sizes are percentages.
 
-## Horizontal Panels
+## Horizontal panels
 
 <ExampleFrame :code="horizontalExample">
   <bo-resizable class="min-h-40 w-full rounded-lg border border-bo-border"><bo-resizable-panel :default-size="35" :min-size="20"><div class="p-4">Navigation</div></bo-resizable-panel><bo-resizable-handle /><bo-resizable-panel :default-size="65" :min-size="30"><div class="p-4">Main content</div></bo-resizable-panel></bo-resizable>
 </ExampleFrame>
 
-## Vertical Panels
+## Vertical panels
 
 <ExampleFrame :code="verticalExample">
   <bo-resizable direction="vertical" class="min-h-64 w-full rounded-lg border border-bo-border"><bo-resizable-panel :default-size="60"><div class="p-4">Preview</div></bo-resizable-panel><bo-resizable-handle /><bo-resizable-panel :default-size="40"><div class="p-4">Details</div></bo-resizable-panel></bo-resizable>
