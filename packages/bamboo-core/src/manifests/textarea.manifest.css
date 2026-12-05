@@ -50,7 +50,7 @@
 	}
 
 	.bo-textarea__field:disabled {
-		@apply pointer-events-none cursor-not-allowed;
+		@apply cursor-not-allowed;
 	}
 
 	.bo-textarea__field--min-height {

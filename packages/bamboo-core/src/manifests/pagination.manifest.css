@@ -13,10 +13,10 @@
 
 	/* A page looks like a neutral ghost button. The current page looks like an outline button. */
 	.bo-pagination__button {
-		@apply inline-flex size-9 shrink-0 items-center justify-center gap-1 rounded-bo-md text-sm font-medium text-bo-foreground transition-[color,background-color,border-color];
+		@apply cursor-pointer inline-flex size-9 shrink-0 items-center justify-center gap-1 rounded-bo-md text-sm font-medium text-bo-foreground transition-[color,background-color,border-color];
 		@apply hover:bg-bo-accent hover:text-bo-accent-foreground dark:hover:bg-bo-accent/50;
 		@apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bo-ring;
-		@apply disabled:pointer-events-none disabled:opacity-50;
+		@apply disabled:cursor-not-allowed disabled:opacity-50;
 	}
 
 	.bo-pagination__button--active {

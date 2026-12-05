@@ -1,6 +1,6 @@
 @layer components {
 	.bo-popover-trigger {
-		@apply inline-flex rounded-bo-md;
+		@apply cursor-pointer inline-flex rounded-bo-md disabled:cursor-not-allowed;
 		@apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bo-ring;
 	}
 	.bo-popover-content {

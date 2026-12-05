@@ -28,10 +28,10 @@
 	}
 
 	.bo-tabs__trigger {
-		@apply relative inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-bo-md border border-transparent px-2 py-1 text-sm font-medium whitespace-nowrap text-bo-foreground/60 transition-[color,background-color,border-color];
+		@apply cursor-pointer relative inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-bo-md border border-transparent px-2 py-1 text-sm font-medium whitespace-nowrap text-bo-foreground/60 transition-[color,background-color,border-color];
 		@apply hover:text-bo-foreground dark:text-bo-muted-foreground dark:hover:text-bo-foreground;
 		@apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bo-ring;
-		@apply disabled:pointer-events-none disabled:opacity-50;
+		@apply disabled:cursor-not-allowed disabled:opacity-50;
 		@apply [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0;
 	}
 

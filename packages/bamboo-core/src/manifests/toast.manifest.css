@@ -126,7 +126,7 @@
 
 	/* The negative margins keep the button from making a one-line toast taller. */
 	.bo-toast__close {
-		@apply -my-1.5 -me-2 shrink-0;
+		@apply cursor-pointer -my-1.5 -me-2 shrink-0;
 	}
 
 	.bo-toast-enter-active,

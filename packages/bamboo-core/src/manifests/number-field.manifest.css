@@ -21,7 +21,7 @@
 	}
 
 	.bo-number-field__container--disabled {
-		@apply pointer-events-none cursor-not-allowed opacity-50;
+		@apply cursor-not-allowed opacity-50;
 	}
 
 	.bo-number-field__input {
@@ -44,7 +44,7 @@
 	}
 
 	.bo-number-field__button {
-		@apply flex h-full w-9 items-center justify-center border-s border-bo-input text-bo-muted-foreground transition-colors outline-none;
+		@apply cursor-pointer flex h-full w-9 items-center justify-center border-s border-bo-input text-bo-muted-foreground transition-colors outline-none;
 	}
 
 	.bo-number-field__button .bo-icon {

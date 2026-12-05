@@ -9,7 +9,7 @@
 		@apply hover:bg-bo-accent hover:text-bo-accent-foreground;
 		@apply dark:border-bo-input dark:bg-bo-input/30 dark:hover:bg-bo-input/50;
 		@apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bo-ring;
-		@apply disabled:pointer-events-none disabled:opacity-50;
+		@apply disabled:cursor-not-allowed disabled:opacity-50;
 		@apply [&_svg]:pointer-events-none [&_svg]:shrink-0;
 	}
 

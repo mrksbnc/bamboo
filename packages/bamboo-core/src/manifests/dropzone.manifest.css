@@ -15,7 +15,7 @@
 		@apply border-bo-destructive outline-bo-destructive;
 	}
 	.bo-dropzone--disabled .bo-dropzone__area {
-		@apply pointer-events-none cursor-not-allowed opacity-50;
+		@apply cursor-not-allowed opacity-50;
 	}
 	.bo-dropzone__input {
 		@apply absolute inset-0 z-0 h-full w-full cursor-pointer opacity-0;

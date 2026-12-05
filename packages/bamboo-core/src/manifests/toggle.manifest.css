@@ -4,7 +4,7 @@
 		@apply hover:bg-bo-muted hover:text-bo-muted-foreground;
 		@apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bo-ring;
 		@apply aria-invalid:border-bo-destructive aria-invalid:outline-bo-destructive;
-		@apply disabled:pointer-events-none disabled:opacity-50;
+		@apply disabled:cursor-not-allowed disabled:opacity-50;
 		@apply [&_svg]:pointer-events-none [&_svg]:shrink-0;
 	}
 

@@ -16,7 +16,7 @@
 	}
 
 	.bo-label--disabled {
-		@apply pointer-events-none cursor-not-allowed opacity-50;
+		@apply cursor-not-allowed opacity-50;
 	}
 
 	.bo-label__required {
