@@ -1,5 +1,5 @@
 @layer components {
-	/* Items are joined like the shadcn/ui ToggleGroup: no gap, no inner radius, shared borders. */
+	/* Items are joined: no gap, no inner radius, shared borders. */
 	.bo-toggle-group {
 		@apply flex w-fit max-w-full items-center rounded-bo-md;
 	}

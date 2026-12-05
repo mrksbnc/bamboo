@@ -127,7 +127,7 @@ const overflowExample = `<div style="max-width: 320px">
 
 # Table
 
-Use `bo-table` to show rows of data in columns. You describe the columns and pass the rows; the table renders the header, the body and an optional footer. It looks and measures like the shadcn/ui table: 40px headers, 8px cell padding, a border under each row and a muted background on hover.
+Use `bo-table` to show rows of data in columns. You describe the columns and pass the rows; the table renders the header, the body and an optional footer. It has 40px headers, 8px cell padding, a border under each row and a muted background on hover.
 
 For a table with a search field, pages and a columns menu, use [`bo-data-table`](./data-table).
 
@@ -208,7 +208,7 @@ Set `sortable: true` on a column to make its header a sort button. Clicking it s
 
 Set `selectable` to add a checkbox column. The header checkbox selects or clears every row. Bind the selected row keys with `v-model:selected`. Set `rowKey` to the row property that identifies a row; if you don't, the table uses the row's index in `rows`. Selected rows have a muted background.
 
-Set `outlined` to draw a rounded border around the table, like a shadcn/ui data table.
+Set `outlined` to draw a rounded border around the table.
 
 <ExampleFrame :code="dataTableExample">
 <bo-table

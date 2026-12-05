@@ -29,7 +29,7 @@ const iconExample = `<div class="grid w-full max-w-sm gap-3">
 
 # Input
 
-Use `bo-input` for single-line values. It renders a label, the native input, optional icons, and helper text, and it matches the shadcn/ui input: 36px tall, an 8px radius, and a 2px focus outline.
+Use `bo-input` for single-line values. It renders a label, the native input, optional icons, and helper text. The input is 36px tall, with an 8px radius and a 2px focus outline.
 
 ## Usage
 

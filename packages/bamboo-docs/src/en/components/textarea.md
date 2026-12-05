@@ -26,7 +26,7 @@ const sizingExample = `<div class="grid w-full max-w-md gap-3">
 
 # Textarea
 
-Use `bo-textarea` for multi-line values. It matches the shadcn/ui textarea: at least 64px tall, 12px horizontal and 8px vertical padding, an 8px radius, and a 2px focus outline.
+Use `bo-textarea` for multi-line values. It is at least 64px tall, with 12px horizontal and 8px vertical padding, an 8px radius, and a 2px focus outline.
 
 ## Usage
 

@@ -63,7 +63,7 @@ const errorExample = `<div class="w-full max-w-md">
 
 # Form
 
-Use `bo-form` as the form element and `bo-form-field` to group a label, a control, a description, and an error, in that order, like the shadcn/ui form item.
+Use `bo-form` as the form element and `bo-form-field` to group a label, a control, a description, and an error, in that order.
 
 ## Usage
 

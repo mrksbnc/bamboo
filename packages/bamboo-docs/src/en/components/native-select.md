@@ -57,7 +57,7 @@ const stateExample = `<div class="grid w-full max-w-xs gap-4">
 
 # Native Select
 
-Use `bo-native-select` when you want the browser's own option list, for example on mobile or in long forms. It styles the closed control like the shadcn/ui native select: 36px tall (32px when small), an 8px radius, a chevron at the end, and a 2px focus outline. If you need custom option content or search, use `bo-select`.
+Use `bo-native-select` when you want the browser's own option list, for example on mobile or in long forms. The closed control is 36px tall (32px when small), with an 8px radius, a chevron at the end, and a 2px focus outline. If you need custom option content or search, use `bo-select`.
 
 ## Usage
 
