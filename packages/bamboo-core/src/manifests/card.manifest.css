@@ -27,6 +27,19 @@
 		@apply w-full overflow-hidden;
 	}
 
+	/* Media at the top or the bottom of the card reaches that edge, inside the rounded corners. */
+	.bo-card:has(> .bo-card__media) {
+		@apply overflow-hidden;
+	}
+
+	.bo-card:has(> .bo-card__media:first-child) {
+		@apply pt-0;
+	}
+
+	.bo-card:has(> .bo-card__media:last-child) {
+		@apply pb-0;
+	}
+
 	.bo-card__body {
 		@apply min-h-0 flex-1 px-6;
 	}
