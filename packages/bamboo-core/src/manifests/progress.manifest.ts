@@ -3,6 +3,7 @@ import { ProgressManifest } from '#/definitions/index.js';
 export const PROGRESS_MANIFEST = {
 	meta: { name: 'Progress', version: '1.0.0' },
 	styles: {
+		base: 'bo-progress',
 		track: 'bo-progress__track',
 		indicator: 'bo-progress__indicator',
 		size: {
@@ -18,6 +19,7 @@ export const PROGRESS_MANIFEST = {
 			success: 'bo-progress__indicator--success',
 		},
 		label: 'bo-progress__label',
+		value: 'bo-progress__value',
 	},
 	defaults: {
 		variant: 'primary',
