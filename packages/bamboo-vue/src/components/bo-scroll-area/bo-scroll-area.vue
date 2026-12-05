@@ -108,19 +108,27 @@ function metrics() {
 			};
 }
 
+/**
+ * Returns the size and position of a thumb. The thumb keeps a 1 pixel inset from every edge of its
+ * scrollbar, so its length and offset are fractions of the track without that inset.
+ */
 function thumbStyle(orientation: 'vertical' | 'horizontal'): Record<string, string> {
 	void viewportTick.value;
 	const { scrollTop, scrollLeft, scrollHeight, scrollWidth, clientHeight, clientWidth } = metrics();
+	const along = (fraction: number): string => `calc((100% - 2px) * ${fraction})`;
 	if (orientation === 'vertical') {
-		const size = Math.min(100, Math.max((clientHeight / Math.max(scrollHeight, 1)) * 100, 10));
-		const travel = Math.max(100 - size, 0);
-		const position = (scrollTop / Math.max(scrollHeight - clientHeight, 1)) * travel;
-		return { height: `${size}%`, top: `${position}%`, left: '1px', right: '1px' };
+		const size = Math.min(1, Math.max(clientHeight / Math.max(scrollHeight, 1), 0.1));
+		const position = (scrollTop / Math.max(scrollHeight - clientHeight, 1)) * Math.max(1 - size, 0);
+		return {
+			height: along(size),
+			top: `calc(1px + ${along(position)})`,
+			left: '1px',
+			right: '1px',
+		};
 	}
-	const size = Math.min(100, Math.max((clientWidth / Math.max(scrollWidth, 1)) * 100, 10));
-	const travel = Math.max(100 - size, 0);
-	const position = (scrollLeft / Math.max(scrollWidth - clientWidth, 1)) * travel;
-	return { width: `${size}%`, left: `${position}%`, top: '1px', bottom: '1px' };
+	const size = Math.min(1, Math.max(clientWidth / Math.max(scrollWidth, 1), 0.1));
+	const position = (scrollLeft / Math.max(scrollWidth - clientWidth, 1)) * Math.max(1 - size, 0);
+	return { width: along(size), left: `calc(1px + ${along(position)})`, top: '1px', bottom: '1px' };
 }
 
 function onScroll(): void {

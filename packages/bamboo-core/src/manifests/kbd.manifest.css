@@ -12,7 +12,8 @@
 		@apply bg-bo-background/20 text-bo-background dark:bg-bo-background/10;
 	}
 
+	/* A group is a kbd element too, so it resets the monospace font of the browser as well. */
 	.bo-kbd-group {
-		@apply inline-flex items-center gap-1;
+		@apply inline-flex items-center gap-1 [font-family:inherit];
 	}
 }

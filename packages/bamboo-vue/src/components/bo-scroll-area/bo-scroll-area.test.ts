@@ -48,7 +48,7 @@ describe('BoScrollArea', () => {
 			wrapper
 				.find('[data-orientation="vertical"] [data-slot="scroll-area-thumb"]')
 				.attributes('style'),
-		).toContain('height: 25%');
+		).toContain('height: calc(25% - 0.5px)');
 		expect(observe).toHaveBeenCalled();
 
 		wrapper.unmount();

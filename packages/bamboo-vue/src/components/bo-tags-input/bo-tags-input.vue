@@ -48,7 +48,7 @@
 				:id="inputId"
 				:data-testid="`${dataTestId}-input`"
 				type="text"
-				:placeholder="placeholder"
+				:placeholder="isFull ? undefined : placeholder"
 				:inputmode="inputMode"
 				:value="draft"
 				:disabled="disabled"
@@ -114,6 +114,10 @@ const inputId = computed(() => {
 });
 const labelId = computed(() => {
 	return `${props.id}-label`;
+});
+/** Whether the input holds `maxTags` tags, so it takes no more and hides its placeholder. */
+const isFull = computed<boolean>(() => {
+	return props.maxTags !== undefined && model.value.length >= props.maxTags;
 });
 const invalid = computed<boolean>(() => {
 	const ariaInvalid = props.ariaInvalid;
