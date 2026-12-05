@@ -56,7 +56,6 @@ export interface BoSliderStyleManifest {
 	readonly input: 'bo-slider__input';
 	readonly track: 'bo-slider__track';
 	readonly range: 'bo-slider__range';
-	readonly thumb: 'bo-slider__thumb';
 }
 
 export type SliderManifest = ComponentManifest<

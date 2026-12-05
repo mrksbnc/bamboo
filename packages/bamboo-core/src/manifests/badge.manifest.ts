@@ -65,27 +65,6 @@ export const BADGE_MANIFEST = {
 				black: 'bo-badge--link-black',
 			},
 		},
-		textColor: {
-			filled: {
-				primary: '',
-				secondary: '',
-				destructive: '',
-				warning: '',
-				success: '',
-				light: '',
-				black: '',
-			},
-			outline: {
-				primary: '',
-				secondary: '',
-				destructive: '',
-				warning: '',
-				success: '',
-				light: '',
-				black: '',
-			},
-		},
-		fontSize: { sm: 'xs', default: 'xs', lg: 'sm' },
 		iconSize: { sm: 'sm', default: 'sm', lg: 'default' },
 	},
 	defaults: {

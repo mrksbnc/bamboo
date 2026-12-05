@@ -40,7 +40,6 @@ export interface BoAlertContainerStyleManifest {
 export interface BoAlertStyleManifest {
 	readonly base: 'bo-alert';
 	readonly variant: BoAlertVariantStyleMap;
-	readonly icon: 'bo-alert__icon';
 	readonly container: BoAlertContainerStyleManifest;
 	readonly content: 'bo-alert__content';
 	readonly title: 'bo-alert__title';

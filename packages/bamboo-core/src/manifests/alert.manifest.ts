@@ -14,7 +14,6 @@ export const ALERT_MANIFEST = {
 			warning: 'bo-alert--warning',
 			destructive: 'bo-alert--destructive',
 		},
-		icon: 'bo-alert__icon',
 		container: {
 			base: 'bo-alert-container',
 			item: 'bo-alert-container__item',
