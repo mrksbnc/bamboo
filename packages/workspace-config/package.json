@@ -16,5 +16,8 @@
 	},
 	"scripts": {
 		"purge": "rm -rf .turbo"
+	},
+	"dependencies": {
+		"vitest": "catalog:"
 	}
 }

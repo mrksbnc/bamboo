@@ -7,7 +7,7 @@ Main monorepo for the Bamboo project.
 | Package                                           | Description                                       |
 | ------------------------------------------------- | ------------------------------------------------- |
 | [`@workspace/bamboo-core`](/packages/bamboo-core) | Shared constants, definitions and style manifests |
-| [`@mrksbnc/bamboo-docs`](/packages/bamboo-docs)   | Documentation site for the bamboo packages        |
+| [`@workspace/bamboo-docs`](/packages/bamboo-docs) | Documentation site for the bamboo packages        |
 | [`@mrksbnc/bamboo-vue`](/packages/bamboo-vue)     | Vue components for the bamboo project             |
 
 ## Release Process

@@ -30,7 +30,7 @@ export default defineConfig({
 			},
 		},
 		rollupOptions: {
-			external: ['vue', 'clsx', 'tailwind-merge'],
+			external: ['vue'],
 			platform: 'neutral',
 			optimization: {
 				inlineConst: {
