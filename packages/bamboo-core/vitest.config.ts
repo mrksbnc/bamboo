@@ -9,10 +9,10 @@ export default mergeConfig(
 		test: {
 			coverage: {
 				thresholds: {
-					statements: 60,
-					branches: 50,
-					functions: 60,
-					lines: 60,
+					statements: 65,
+					branches: 60,
+					functions: 80,
+					lines: 65,
 				},
 			},
 			root: fileURLToPath(new URL('./', import.meta.url)),

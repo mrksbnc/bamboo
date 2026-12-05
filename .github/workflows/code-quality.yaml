@@ -14,6 +14,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+
+    permissions:
+      # Required to checkout the code
+      contents: read
+      # Required to post the bundle size on the pull request
+      pull-requests: write
+
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -36,8 +43,35 @@ jobs:
           pnpm build
 
       - name: Check the bundle size
+        working-directory: packages/bamboo-vue
         run: |
-          pnpm size
+          exit_code=0
+          pnpm exec size-limit --json > "$RUNNER_TEMP/size-limit.json" || exit_code=$?
+          node -e "
+            const results = require(process.argv[1]);
+            const kilobytes = (bytes) => (bytes / 1000).toFixed(2) + ' kB';
+            const rows = results.map((result) =>
+              '| ' + (result.passed ? 'Pass' : '**Over the limit**') + ' | ' + result.name + ' | ' + kilobytes(result.size) + ' | ' + kilobytes(result.sizeLimit) + ' |');
+            console.log(['<!-- size-limit -->', '### Bundle size', '', 'Minified and compressed with Brotli.', '', '| Status | Entry | Size | Limit |', '| --- | --- | ---: | ---: |', ...rows].join('\\n'));
+          " "$RUNNER_TEMP/size-limit.json" > "$RUNNER_TEMP/size-limit.md"
+          cat "$RUNNER_TEMP/size-limit.md" >> "$GITHUB_STEP_SUMMARY"
+          exit "$exit_code"
+
+      - name: Post the bundle size
+        if: always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          report="$RUNNER_TEMP/size-limit.md"
+          test -s "$report" || exit 0
+          comments="repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments"
+          id=$(gh api "$comments" --paginate --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- size-limit -->"))) | .id' | head -n 1)
+          if [ -n "$id" ]; then
+            gh api --method PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F body=@"$report" > /dev/null
+          else
+            gh api --method POST "$comments" -F body=@"$report" > /dev/null
+          fi
 
   type-check:
     runs-on: ubuntu-latest

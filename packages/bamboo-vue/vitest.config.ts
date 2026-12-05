@@ -17,6 +17,14 @@ export default mergeConfig(
 			},
 		},
 		test: {
+			coverage: {
+				thresholds: {
+					statements: 89,
+					branches: 85,
+					functions: 84,
+					lines: 90,
+				},
+			},
 			exclude: [...configDefaults.exclude, 'visual/tests/**'],
 			root: fileURLToPath(new URL('./', import.meta.url)),
 		},
