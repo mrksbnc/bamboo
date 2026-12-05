@@ -150,8 +150,8 @@
 				{{ entry.label }}
 			</li>
 		</ul>
-		<p :id="`${id}-summary`" class="sr-only">{{ summary }}</p>
-		<div v-if="hasData" class="sr-only">
+		<p :id="`${id}-summary`" :class="CHART_MANIFEST.styles.srOnly">{{ summary }}</p>
+		<div v-if="hasData" :class="CHART_MANIFEST.styles.srOnly">
 			<table>
 				<thead>
 					<tr>
@@ -169,7 +169,7 @@
 				</tbody>
 			</table>
 		</div>
-		<p v-if="interactive" class="sr-only" role="status">{{ announcement }}</p>
+		<p v-if="interactive" :class="CHART_MANIFEST.styles.srOnly" role="status">{{ announcement }}</p>
 	</section>
 </template>
 

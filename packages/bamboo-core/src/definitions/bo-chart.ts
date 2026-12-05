@@ -71,6 +71,7 @@ export interface BoChartStyleManifest {
 	readonly tooltipName: 'bo-chart__tooltip-name';
 	readonly tooltipValue: 'bo-chart__tooltip-value';
 	readonly empty: 'bo-chart__empty';
+	readonly srOnly: 'bo-chart__sr-only';
 }
 
 export type ChartManifest = ComponentManifest<

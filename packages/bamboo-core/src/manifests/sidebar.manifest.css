@@ -240,6 +240,10 @@
 		@apply ms-auto inline-flex h-5 min-w-5 items-center justify-center rounded-bo-md px-1 text-xs font-medium tabular-nums select-none;
 	}
 
+	.bo-sidebar__menu-label {
+		@apply truncate;
+	}
+
 	.bo-sidebar__menu-sub {
 		@apply mx-3.5 flex min-w-0 list-none flex-col gap-1 border-s border-bo-sidebar-border px-2.5 py-0.5;
 	}

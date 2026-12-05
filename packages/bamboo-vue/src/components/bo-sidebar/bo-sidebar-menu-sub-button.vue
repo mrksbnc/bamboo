@@ -9,7 +9,7 @@
 	>
 		<bo-icon v-if="icon" :icon="icon" size="sm" aria-hidden="true" /><span
 			v-if="label"
-			class="truncate"
+			:class="SIDEBAR_MANIFEST.styles.menuLabel"
 			>{{ label }}</span
 		><slot />
 	</button>

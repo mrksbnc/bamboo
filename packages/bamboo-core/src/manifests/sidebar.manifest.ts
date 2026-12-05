@@ -41,6 +41,7 @@ export const SIDEBAR_MANIFEST = {
 			hover: 'bo-sidebar__menu-action--hover',
 		},
 		menuBadge: 'bo-sidebar__menu-badge',
+		menuLabel: 'bo-sidebar__menu-label',
 		menuSub: 'bo-sidebar__menu-sub',
 		menuSubButton: 'bo-sidebar__menu-sub-button',
 		menuSubItem: 'bo-sidebar__menu-sub-item',

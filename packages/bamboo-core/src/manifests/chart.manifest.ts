@@ -26,6 +26,7 @@ export const CHART_MANIFEST = {
 		tooltipName: 'bo-chart__tooltip-name',
 		tooltipValue: 'bo-chart__tooltip-value',
 		empty: 'bo-chart__empty',
+		srOnly: 'bo-chart__sr-only',
 	},
 	defaults: {
 		type: 'line',

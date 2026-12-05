@@ -105,6 +105,7 @@ export interface BoSidebarStyleManifest {
 		readonly hover: 'bo-sidebar__menu-action--hover';
 	};
 	readonly menuBadge: 'bo-sidebar__menu-badge';
+	readonly menuLabel: 'bo-sidebar__menu-label';
 	readonly menuSub: 'bo-sidebar__menu-sub';
 	readonly menuSubButton: 'bo-sidebar__menu-sub-button';
 	readonly menuSubItem: 'bo-sidebar__menu-sub-item';
