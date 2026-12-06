@@ -15,6 +15,9 @@ import { ref } from 'vue';
 import { BoNumberField } from '@mrksbnc/bamboo-vue';
 
 const quantity = ref(2);
+const seats = ref(2);
+const price = ref(4.5);
+
 const basicExample = `<div class="grid w-full max-w-xs gap-2">
   <bo-number-field
     v-model="quantity"
@@ -25,9 +28,16 @@ const basicExample = `<div class="grid w-full max-w-xs gap-2">
   />
   <span class="text-sm text-bo-muted-foreground">Value: {{ quantity }}</span>
 </div>`;
+const boundsExample = `<div class="grid w-full max-w-xs gap-4">
+  <bo-number-field v-model="seats" label="Seats" min="0" step="2" description="Changes in steps of two." />
+  <bo-number-field v-model="price" label="Price" min="0" step="0.25" description="Changes in steps of 0.25." />
+</div>`;
 const statesExample = `<div class="grid w-full max-w-xs gap-4">
-  <bo-number-field label="Seats" min="1" step="2" description="Changes in increments of two." />
+  <bo-number-field label="Disabled value" :model-value="4" disabled />
   <bo-number-field label="Read-only value" :model-value="8" read-only />
+</div>`;
+const validationExample = `<div class="grid w-full max-w-xs gap-4">
+  <bo-number-field label="Guests" min="1" required hint="Enter at least one guest." />
   <bo-number-field label="Invalid value" :model-value="0" error="Enter a valid quantity." />
 </div>`;
 </script>
@@ -38,21 +48,50 @@ const statesExample = `<div class="grid w-full max-w-xs gap-4">
 
 ## Verwendung {#usage}
 
+Binde `v-model` an eine Zahl. Benutzer können einen Wert eingeben, die Buttons verwenden oder den Wert mit <kbd>Pfeiltaste oben</kbd> und <kbd>Pfeiltaste unten</kbd> um einen Schritt ändern.
+
 <ExampleFrame :code="basicExample">
   <div class="grid w-full max-w-xs gap-2">
-    <bo-number-field v-model="quantity" label="Quantity" min="1" max="10" hint="Choose between 1 and 10." />
+    <bo-number-field
+      v-model="quantity"
+      label="Quantity"
+      min="1"
+      max="10"
+      hint="Choose between 1 and 10."
+    />
     <span class="text-sm text-bo-muted-foreground">Value: {{ quantity }}</span>
   </div>
 </ExampleFrame>
 
-## Grenzen und Zustände {#bounds-and-states}
+## Grenzen und Schritt {#bounds-and-step}
 
-`min`, `max` und `step` beschränken die Buttons, und ein Button ist deaktiviert, wenn der nächste Schritt den Bereich verlassen würde. Wenn du `error` setzt, rendert das Feld den Rahmen für ungültige Werte und setzt `aria-invalid="true"`.
+`min`, `max` und `step` beschränken die Buttons und die Pfeiltasten, und ein Button ist deaktiviert, wenn der nächste Schritt den Bereich verlassen würde. `step` akzeptiert Dezimalzahlen, zum Beispiel `0.25` für einen Preis.
+
+<ExampleFrame :code="boundsExample">
+  <div class="grid w-full max-w-xs gap-4">
+    <bo-number-field v-model="seats" label="Seats" min="0" step="2" description="Changes in steps of two." />
+    <bo-number-field v-model="price" label="Price" min="0" step="0.25" description="Changes in steps of 0.25." />
+  </div>
+</ExampleFrame>
+
+## Deaktiviert und schreibgeschützt {#disabled-and-read-only}
+
+Wenn du `disabled` setzt, sind das Eingabefeld und die Buttons deaktiviert, und das Feld wird abgeblendet. Wenn du `read-only` setzt, bleibt der Wert lesbar und fokussierbar, kann aber weder bearbeitet noch schrittweise geändert werden.
 
 <ExampleFrame :code="statesExample">
   <div class="grid w-full max-w-xs gap-4">
-    <bo-number-field label="Seats" min="1" step="2" description="Changes in increments of two." />
+    <bo-number-field label="Disabled value" :model-value="4" disabled />
     <bo-number-field label="Read-only value" :model-value="8" read-only />
+  </div>
+</ExampleFrame>
+
+## Validierung {#validation}
+
+Wenn du `required` setzt, ist das Eingabefeld ein Pflichtfeld, und die Beschriftung zeigt eine Markierung. Wenn du `error` setzt, rendert das Feld den Rahmen für ungültige Werte und setzt `aria-invalid="true"`, und die Meldung ersetzt den Hinweis.
+
+<ExampleFrame :code="validationExample">
+  <div class="grid w-full max-w-xs gap-4">
+    <bo-number-field label="Guests" min="1" required hint="Enter at least one guest." />
     <bo-number-field label="Invalid value" :model-value="0" error="Enter a valid quantity." />
   </div>
 </ExampleFrame>

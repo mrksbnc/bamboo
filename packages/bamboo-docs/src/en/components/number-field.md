@@ -15,6 +15,9 @@ import { ref } from 'vue';
 import { BoNumberField } from '@mrksbnc/bamboo-vue';
 
 const quantity = ref(2);
+const seats = ref(2);
+const price = ref(4.5);
+
 const basicExample = `<div class="grid w-full max-w-xs gap-2">
   <bo-number-field
     v-model="quantity"
@@ -25,9 +28,16 @@ const basicExample = `<div class="grid w-full max-w-xs gap-2">
   />
   <span class="text-sm text-bo-muted-foreground">Value: {{ quantity }}</span>
 </div>`;
+const boundsExample = `<div class="grid w-full max-w-xs gap-4">
+  <bo-number-field v-model="seats" label="Seats" min="0" step="2" description="Changes in steps of two." />
+  <bo-number-field v-model="price" label="Price" min="0" step="0.25" description="Changes in steps of 0.25." />
+</div>`;
 const statesExample = `<div class="grid w-full max-w-xs gap-4">
-  <bo-number-field label="Seats" min="1" step="2" description="Changes in increments of two." />
+  <bo-number-field label="Disabled value" :model-value="4" disabled />
   <bo-number-field label="Read-only value" :model-value="8" read-only />
+</div>`;
+const validationExample = `<div class="grid w-full max-w-xs gap-4">
+  <bo-number-field label="Guests" min="1" required hint="Enter at least one guest." />
   <bo-number-field label="Invalid value" :model-value="0" error="Enter a valid quantity." />
 </div>`;
 </script>
@@ -38,21 +48,50 @@ const statesExample = `<div class="grid w-full max-w-xs gap-4">
 
 ## Usage
 
+Bind `v-model` to a number. People can type a value, use the buttons, or press <kbd>Arrow Up</kbd> and <kbd>Arrow Down</kbd> to change it by one step.
+
 <ExampleFrame :code="basicExample">
   <div class="grid w-full max-w-xs gap-2">
-    <bo-number-field v-model="quantity" label="Quantity" min="1" max="10" hint="Choose between 1 and 10." />
+    <bo-number-field
+      v-model="quantity"
+      label="Quantity"
+      min="1"
+      max="10"
+      hint="Choose between 1 and 10."
+    />
     <span class="text-sm text-bo-muted-foreground">Value: {{ quantity }}</span>
   </div>
 </ExampleFrame>
 
-## Bounds and states
+## Bounds and step
 
-`min`, `max`, and `step` constrain the buttons, and a button is disabled when the next step would leave the range. If you set `error`, the field renders the invalid border and sets `aria-invalid="true"`.
+`min`, `max`, and `step` constrain the buttons and the arrow keys, and a button is disabled when the next step would leave the range. `step` accepts decimals, such as `0.25` for a price.
+
+<ExampleFrame :code="boundsExample">
+  <div class="grid w-full max-w-xs gap-4">
+    <bo-number-field v-model="seats" label="Seats" min="0" step="2" description="Changes in steps of two." />
+    <bo-number-field v-model="price" label="Price" min="0" step="0.25" description="Changes in steps of 0.25." />
+  </div>
+</ExampleFrame>
+
+## Disabled and read-only
+
+If you set `disabled`, the input and the buttons are disabled and the field is dimmed. If you set `read-only`, the value stays readable and focusable, but people can't edit or step it.
 
 <ExampleFrame :code="statesExample">
   <div class="grid w-full max-w-xs gap-4">
-    <bo-number-field label="Seats" min="1" step="2" description="Changes in increments of two." />
+    <bo-number-field label="Disabled value" :model-value="4" disabled />
     <bo-number-field label="Read-only value" :model-value="8" read-only />
+  </div>
+</ExampleFrame>
+
+## Validation
+
+If you set `required`, the input is required and the label shows a marker. If you set `error`, the field renders the invalid border and sets `aria-invalid="true"`, and the message replaces the hint.
+
+<ExampleFrame :code="validationExample">
+  <div class="grid w-full max-w-xs gap-4">
+    <bo-number-field label="Guests" min="1" required hint="Enter at least one guest." />
     <bo-number-field label="Invalid value" :model-value="0" error="Enter a valid quantity." />
   </div>
 </ExampleFrame>
