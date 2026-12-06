@@ -193,7 +193,7 @@ Tick the checkbox only when `pnpm check` ran on the branch and passed. When a ch
 
 ## Breaking changes
 
-Deprecate before you remove: keep the old prop working, log a warning in development (`import.meta.env.DEV`), and remove it in the next major version.
+Deprecate before you remove: keep the old prop working, log a warning in development, behind `process.env.NODE_ENV !== 'production'`, and remove it in the next major version.
 
 ## Security
 

@@ -64,6 +64,7 @@ import { buttonGroupContextKey } from '#/components/bo-button-group/keys.js';
 import { BoIcon } from '#/components/bo-icon/index.js';
 import { BoLoadingPulse } from '#/components/bo-loading-pulse/index.js';
 import { BoLoadingSpinner } from '#/components/bo-loading-spinner/index.js';
+import { warnInDevelopment } from '#/composables/internal/warn.js';
 
 const props = withDefaults(defineProps<BoButtonProps>(), {
 	id: () => generateComponentId('button'),
@@ -187,9 +188,9 @@ const styleValues = computed<StyleValue>(() => {
 watch(
 	isIconOnly,
 	(iconOnly) => {
-		if (import.meta.env.DEV && iconOnly && !props.ariaLabel && !props.ariaLabelledBy) {
-			console.warn(
-				'[bamboo] BoButton renders without visible text. Provide `aria-label` or `aria-labelledby` for an accessible name.',
+		if (iconOnly && !props.ariaLabel && !props.ariaLabelledBy) {
+			warnInDevelopment(
+				'BoButton renders without visible text. Provide `aria-label` or `aria-labelledby` for an accessible name.',
 			);
 		}
 	},

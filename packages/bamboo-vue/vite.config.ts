@@ -66,6 +66,23 @@ function copyIcons(): Plugin {
 	};
 }
 
+/**
+ * The UMD build also runs from a script tag, where no bundler sets `process.env.NODE_ENV`, so it
+ * ships without the development warnings. The ES build keeps the check for the bundler of the app.
+ */
+function productionEnvInUmd(): Plugin {
+	return {
+		name: 'bamboo:production-env-in-umd',
+		apply: 'build',
+		renderChunk(code, _chunk, outputOptions) {
+			if (outputOptions.format !== 'umd') {
+				return null;
+			}
+			return code.replaceAll('process.env.NODE_ENV', '"production"');
+		},
+	};
+}
+
 /** Apps that use Tailwind CSS import this file to get the `bo-*` theme utilities. */
 function copyThemeCss(): Plugin {
 	return {
@@ -101,6 +118,7 @@ export default defineConfig({
 				),
 			}),
 		}),
+		productionEnvInUmd(),
 		copyCoreTypes(),
 		copyThemeCss(),
 		copyIcons(),
