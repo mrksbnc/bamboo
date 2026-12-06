@@ -34,6 +34,10 @@
 		@apply text-bo-muted-foreground;
 	}
 
+	.bo-number-field__input:disabled {
+		@apply cursor-not-allowed;
+	}
+
 	.bo-number-field__input::-webkit-inner-spin-button,
 	.bo-number-field__input::-webkit-outer-spin-button {
 		@apply m-0 appearance-none;
