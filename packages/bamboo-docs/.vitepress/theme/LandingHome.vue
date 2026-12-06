@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { BoButton, BoCard, BoInput, BoSwitch } from '@mrksbnc/bamboo-vue';
+import { withBase } from 'vitepress';
 import { computed, ref } from 'vue';
 import { useLocale } from '#/theme/messages/index.js';
 
@@ -13,7 +14,16 @@ const weeklyDigest = ref(true);
 <template>
 	<main class="landing">
 		<section class="landing-hero">
-			<p class="landing-eyebrow">{{ text.eyebrow }}</p>
+			<p class="landing-eyebrow">
+				<img
+					class="landing-logo"
+					:src="withBase('/assets/logo.webp')"
+					alt=""
+					width="16"
+					height="22"
+				/>
+				<span>{{ text.eyebrow }}</span>
+			</p>
 
 			<h1 class="landing-title">
 				<span>{{ text.title[0] }}</span>
@@ -140,12 +150,20 @@ const weeklyDigest = ref(true);
 }
 
 .landing .landing-eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
 	margin-bottom: 1.25rem;
 	color: var(--site-subtle);
 	font-family: var(--site-mono);
 	font-size: 0.6875rem;
 	letter-spacing: 0.12em;
 	text-transform: uppercase;
+}
+
+.landing-logo {
+	width: auto;
+	height: 1.375rem;
 }
 
 .landing-title {

@@ -12,16 +12,16 @@ export const de: ThemeMessages = {
 	},
 	landing: {
 		eyebrow: 'Komponentenbibliothek für Vue 3',
-		title: ['Oberflächen bauen.', 'Kontrolle behalten.'],
-		lead: 'Typisierte, manifestbasierte Komponenten für Vue. Jede Farbe und jeder Radius stammt aus einem Token. So ändern Sie das Aussehen, ohne die Styles der Komponenten neu zu schreiben.',
+		title: ['Oberflächen bauen', 'leicht gemacht.'],
+		lead: 'Typisierte, manifestbasierte Komponenten für Vue. Jede Farbe und jeder Radius kommt aus einem Token. So änderst du das Aussehen, ohne die Styles der Komponenten neu zu schreiben.',
 		getStarted: 'Erste Schritte',
 		viewOnGitHub: 'Auf GitHub ansehen',
-		exampleTitle: 'Komponenten im Template zusammensetzen',
+		exampleTitle: 'Komponenten im Template kombinieren',
 		exampleDescription:
-			'Die Vorschau ist der Code daneben, gerendert mit den veröffentlichten Styles.',
+			'Die Vorschau zeigt den Code daneben, gerendert mit den veröffentlichten Styles.',
 		themingTitle: 'Das Theme mit CSS-Variablen ändern',
 		themingDescription:
-			'Überschreiben Sie ein Token einmal, und jede Komponente, die es verwendet, folgt. Sie brauchen weder eine Konfigurationsdatei noch einen Build-Schritt.',
+			'Überschreibe ein Token einmal, und jede Komponente, die es verwendet, übernimmt den neuen Wert. Du brauchst keine Konfigurationsdatei und keinen Build-Schritt.',
 		sectionsLabel: 'Bereiche der Dokumentation',
 		sections: [
 			{
@@ -41,7 +41,7 @@ export const de: ThemeMessages = {
 			{
 				title: 'Barrierefreiheit',
 				description:
-					'Was die Komponenten für Sie übernehmen und was Ihre Anwendung noch selbst bereitstellen muss.',
+					'Was die Komponenten für dich übernehmen und was deine Anwendung selbst bereitstellen muss.',
 				link: 'guide/accessibility',
 				linkText: 'Leitfaden zur Barrierefreiheit lesen',
 			},
