@@ -179,6 +179,18 @@ describe('BoTable', () => {
 		expect(wrapper.findAll('.bo-table__body [role="row"]')).toHaveLength(1);
 	});
 
+	it('keeps the body height while it loads', async () => {
+		const height = vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(123);
+		const wrapper = mount(BoTable, { props: { columns, rows } });
+		const body = () => wrapper.find<HTMLElement>('.bo-table__body').element;
+		expect(body().style.minHeight).toBe('');
+		await wrapper.setProps({ loading: true });
+		expect(body().style.minHeight).toBe('123px');
+		await wrapper.setProps({ loading: false });
+		expect(body().style.minHeight).toBe('');
+		height.mockRestore();
+	});
+
 	it('truncates long values and shows them as a tooltip', () => {
 		const wrapper = mount(BoTable, {
 			props: {

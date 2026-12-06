@@ -104,7 +104,7 @@ describe('BoSelect', () => {
 		});
 		await wrapper.vm.$nextTick();
 
-		expect(wrapper.find('.bo-select__trigger-content').text()).toBe('Pro');
+		expect(wrapper.find('.bo-select__value').text()).toBe('Pro');
 		expect(wrapper.find('button').attributes('data-placeholder')).toBeUndefined();
 	});
 

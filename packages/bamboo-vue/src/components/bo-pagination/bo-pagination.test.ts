@@ -12,6 +12,25 @@ describe('BoPagination', () => {
 		expect(w.emitted('update:page')).toEqual([[3], [2]]);
 	});
 
+	it('renders the same number of items on every page', () => {
+		const items = (page: number, siblingCount?: number): string[] =>
+			mount(BoPagination, { props: { total: 200, pageSize: 10, page, siblingCount } })
+				.findAll('.bo-pagination__item')
+				.slice(1, -1)
+				.map((item) => (item.find('.bo-pagination__ellipsis').exists() ? '...' : item.text()));
+
+		expect(items(1)).toEqual(['1', '2', '3', '4', '5', '...', '20']);
+		expect(items(4)).toEqual(['1', '2', '3', '4', '5', '...', '20']);
+		expect(items(5)).toEqual(['1', '...', '4', '5', '6', '...', '20']);
+		expect(items(16)).toEqual(['1', '...', '15', '16', '17', '...', '20']);
+		expect(items(17)).toEqual(['1', '...', '16', '17', '18', '19', '20']);
+		expect(items(18)).toEqual(['1', '...', '16', '17', '18', '19', '20']);
+		expect(items(20)).toEqual(['1', '...', '16', '17', '18', '19', '20']);
+		for (let page = 1; page <= 20; page++) {
+			expect(items(page, 2)).toHaveLength(9);
+		}
+	});
+
 	it('renders buttons that do not submit a form and accepts other labels', () => {
 		const wrapper = mount(BoPagination, {
 			props: {

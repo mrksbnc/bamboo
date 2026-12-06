@@ -73,12 +73,20 @@
 		@apply h-10;
 	}
 
+	/*
+	 * The labels of every option sit in one grid cell, and only the shown one is visible, so the trigger
+	 * keeps the width of the longest label and doesn't resize when the selection changes.
+	 */
 	.bo-select__trigger-content {
-		@apply flex min-w-0 flex-1 items-center gap-2 truncate text-start;
+		@apply grid min-w-0 flex-1 grid-cols-1 items-center text-start;
 	}
 
 	.bo-select__trigger-content > span {
-		@apply truncate;
+		@apply col-start-1 row-start-1 truncate;
+	}
+
+	.bo-select__sizer {
+		@apply invisible;
 	}
 
 	.bo-select__placeholder {

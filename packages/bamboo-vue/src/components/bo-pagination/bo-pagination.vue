@@ -99,29 +99,29 @@ const totalPages = computed<number>(() => {
 	return Math.max(1, Math.ceil(props.total / (props.pageSize ?? 10)));
 });
 
+/*
+ * Renders the same number of items on every page, so the Previous and Next buttons never move: the first
+ * and last pages, the current page with `siblingCount` pages on each side, and an ellipsis or a page
+ * between them. Near either end, the pages next to that end fill the place of the missing ellipsis.
+ */
 const visiblePages = computed<(number | string)[]>(() => {
 	const total = totalPages.value;
-	const current = page.value;
-	const siblings = props.siblingCount ?? 1;
+	const current = Math.min(Math.max(page.value, 1), total);
+	const siblings = Math.max(0, props.siblingCount ?? 1);
+	const slots = siblings * 2 + 5;
+	const range = (from: number, to: number): number[] =>
+		Array.from({ length: to - from + 1 }, (_, i) => from + i);
 
-	if (total <= 7) {
-		return Array.from({ length: total }, (_, i) => i + 1);
+	if (total <= slots) {
+		return range(1, total);
 	}
-
-	const left = Math.max(2, current - siblings);
-	const right = Math.min(total - 1, current + siblings);
-	const pages: (number | string)[] = [1];
-
-	if (left > 2) {
-		pages.push('...');
+	if (current <= siblings + 3) {
+		return [...range(1, slots - 2), '...', total];
 	}
-	for (let i = left; i <= right; i++) pages.push(i);
-	if (right < total - 1) {
-		pages.push('...');
+	if (current >= total - siblings - 2) {
+		return [1, '...', ...range(total - slots + 3, total)];
 	}
-	pages.push(total);
-
-	return pages;
+	return [1, '...', ...range(current - siblings, current + siblings), '...', total];
 });
 
 function onPage(p: number): void {

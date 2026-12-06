@@ -15,8 +15,9 @@
 		@apply ms-auto;
 	}
 
+	/* `mt-auto` keeps the footer at the bottom while the data table keeps its height between pages. */
 	.bo-data-table__footer {
-		@apply flex flex-wrap items-center justify-end gap-2;
+		@apply mt-auto flex flex-wrap items-center justify-end gap-2;
 	}
 
 	.bo-data-table__status {
@@ -24,6 +25,6 @@
 	}
 
 	.bo-data-table__page {
-		@apply text-sm font-medium;
+		@apply text-sm font-medium tabular-nums;
 	}
 }

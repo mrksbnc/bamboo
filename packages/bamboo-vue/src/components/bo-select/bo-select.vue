@@ -45,8 +45,18 @@
 				@click="toggle"
 			>
 				<span :class="SELECT_MANIFEST.styles.triggerContent">
-					<span v-if="selectedLabel !== undefined">{{ selectedLabel }}</span>
+					<span v-if="selectedLabel !== undefined" :class="SELECT_MANIFEST.styles.value">
+						{{ selectedLabel }}
+					</span>
 					<span v-else :class="SELECT_MANIFEST.styles.placeholder">{{ placeholder }}</span>
+					<span
+						v-for="(sizerLabel, index) in sizerLabels"
+						:key="index"
+						:class="SELECT_MANIFEST.styles.sizer"
+						aria-hidden="true"
+					>
+						{{ sizerLabel }}
+					</span>
 				</span>
 				<bo-icon :class="SELECT_MANIFEST.styles.icon" icon="chevron_down" aria-hidden="true" />
 			</button>
@@ -173,6 +183,12 @@ const selectedLabel = computed<string | undefined>(() => {
 	}
 	return undefined;
 });
+/** Every label the trigger can show. The trigger takes the width of the longest one. */
+const sizerLabels = computed<string[]>(() => [
+	props.placeholder,
+	...(props.options?.map((option) => option.label) ?? []),
+	...Array.from(registered.values(), (option) => option.value.label),
+]);
 const baseClasses = computed(() =>
 	mergeTwClasses(
 		SELECT_MANIFEST.styles.base,

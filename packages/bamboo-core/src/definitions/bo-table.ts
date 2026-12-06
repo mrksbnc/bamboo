@@ -114,7 +114,8 @@ export interface BoTableProps {
 	 */
 	outlined?: boolean;
 	/**
-	 * If `true`, the table shows a loading row instead of the body rows and sets `aria-busy`.
+	 * If `true`, the table shows a loading row instead of the body rows and sets `aria-busy`. The body keeps
+	 * the height of the rows it replaces.
 	 * @default false
 	 */
 	loading?: boolean;
