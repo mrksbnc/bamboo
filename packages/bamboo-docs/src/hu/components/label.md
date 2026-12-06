@@ -16,12 +16,18 @@ const sizeExample = `<div class="flex flex-wrap items-center gap-4">
   <bo-label size="sm">Small</bo-label>
   <bo-label>Default</bo-label>
   <bo-label size="lg">Large</bo-label>
-  <bo-label disabled>Disabled</bo-label>
 </div>`;
-const iconExample = `<bo-label>
-  <bo-icon icon="lock" aria-hidden="true" />
-  Password
-</bo-label>`;
+const disabledExample = `<div class="grid w-full max-w-sm gap-2">
+  <bo-label for="label-docs-company" disabled>Company</bo-label>
+  <bo-input id="label-docs-company" model-value="Acme Inc." disabled />
+</div>`;
+const iconExample = `<div class="grid w-full max-w-sm gap-2">
+  <bo-label for="label-docs-password">
+    <bo-icon icon="lock" aria-hidden="true" />
+    Password
+  </bo-label>
+  <bo-input id="label-docs-password" type="password" />
+</div>`;
 </script>
 
 # Label
@@ -39,41 +45,56 @@ A `for` értékét állítsd a vezérlő azonosítójára. Ha beállítod a `req
   </div>
 </ExampleFrame>
 
-## Méretek és letiltott állapot {#sizes-and-disabled-state}
+## Méretek {#sizes}
 
-Ha beállítod a `disabled` propot, a címke halványabban jelenik meg, hogy illeszkedjen a letiltott vezérlőhöz.
+A `size` prop `sm`, `default` vagy `lg` értéke 12, 14 vagy 16 px-es szöveget ad. A címke méretét igazítsd az általa megnevezett vezérlőhöz.
 
 <ExampleFrame :code="sizeExample">
   <div class="flex flex-wrap items-center gap-4">
     <bo-label size="sm">Small</bo-label>
     <bo-label>Default</bo-label>
     <bo-label size="lg">Large</bo-label>
-    <bo-label disabled>Disabled</bo-label>
+  </div>
+</ExampleFrame>
+
+## Letiltott állapot {#disabled-state}
+
+Ha beállítod a `disabled` propot, a címke a letiltott vezérlőhöz illeszkedve halványabban jelenik meg, a kurzor pedig jelzi, hogy a művelet nem engedélyezett. A vezérlőn is állítsd be a `disabled` propot.
+
+<ExampleFrame :code="disabledExample">
+  <div class="grid w-full max-w-sm gap-2">
+    <bo-label for="label-docs-company" disabled>Company</bo-label>
+    <bo-input id="label-docs-company" model-value="Acme Inc." disabled />
   </div>
 </ExampleFrame>
 
 ## Ikonnal {#with-an-icon}
 
+Helyezz ikont a szöveg elé az alapértelmezett slotban. A címke 8 px-es térközt tesz közéjük. A dekoratív ikont rejtsd el az `aria-hidden="true"` attribútummal.
+
 <ExampleFrame :code="iconExample">
-  <bo-label>
-    <bo-icon icon="lock" aria-hidden="true" />
-    Password
-  </bo-label>
+  <div class="grid w-full max-w-sm gap-2">
+    <bo-label for="label-docs-password">
+      <bo-icon icon="lock" aria-hidden="true" />
+      Password
+    </bo-label>
+    <bo-input id="label-docs-password" type="password" />
+  </div>
 </ExampleFrame>
 
 ## API {#api}
 
 ### Propok {#props}
 
-| Prop                | Típus                 | Alapértelmezett        | Leírás                                                                                      |
-| ------------------- | --------------------- | ---------------------- | ------------------------------------------------------------------------------------------- |
-| `id` / `dataTestId` | `string`              | Automatikusan generált | A címke azonosítója és teszt azonosítója.                                                   |
-| `for`               | `string`              | -                      | A címke által megnevezett vezérlő azonosítója.                                              |
-| `required`          | `boolean`             | `false`                | Ha `true`, a szöveget egy destruktív színű csillag követi.                                  |
-| `disabled`          | `boolean`             | `false`                | Ha `true`, a címke halványabban jelenik meg, és figyelmen kívül hagyja a mutatóeseményeket. |
-| `size`              | `sm \| default \| lg` | `'default'`            | A szöveg mérete: 12 px, 14 px vagy 16 px.                                                   |
-| `role`              | `string`              | -                      | A címke ARIA-szerepköre.                                                                    |
-| `ariaLabel`         | `string`              | -                      | Az akadálymentes név, ha el kell térnie a látható szövegtől.                                |
+| Prop                | Típus                 | Alapértelmezett        | Leírás                                                                                               |
+| ------------------- | --------------------- | ---------------------- | ---------------------------------------------------------------------------------------------------- |
+| `id` / `dataTestId` | `string`              | Automatikusan generált | A címke azonosítója és teszt azonosítója.                                                            |
+| `for`               | `string`              | -                      | A címke által megnevezett vezérlő azonosítója.                                                       |
+| `required`          | `boolean`             | `false`                | Ha `true`, a szöveget egy destruktív színű csillag követi.                                           |
+| `disabled`          | `boolean`             | `false`                | Ha `true`, a címke halványabban jelenik meg, a kurzor pedig jelzi, hogy a művelet nem engedélyezett. |
+| `size`              | `sm \| default \| lg` | `'default'`            | A szöveg mérete: 12 px, 14 px vagy 16 px.                                                            |
+| `role`              | `string`              | -                      | A címke ARIA-szerepköre.                                                                             |
+| `ariaLabel`         | `string`              | -                      | Az akadálymentes név, ha el kell térnie a látható szövegtől.                                         |
 
 ### Slotok {#slots}
 
