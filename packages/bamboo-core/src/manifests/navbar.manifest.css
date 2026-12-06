@@ -15,7 +15,7 @@
 
 	.bo-navbar__content {
 		@apply hidden min-h-0 flex-1 flex-col overflow-y-auto border-b border-bo-border px-2 py-3;
-		@apply md:flex;
+		@apply md:flex md:border-b-0;
 	}
 
 	.bo-navbar__content--open {
