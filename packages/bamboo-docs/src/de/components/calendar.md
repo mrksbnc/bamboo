@@ -28,7 +28,7 @@ const constrainedExample = `<bo-calendar
 
 # Calendar
 
-Verwende `bo-calendar`, wenn das Datumsraster sichtbar bleiben soll. Für ein kompaktes Feld verwendest du [`Date picker`](./date-picker).
+Verwende `bo-calendar`, wenn das Datumsraster sichtbar bleiben soll. Für ein kompaktes Feld verwendest du [Date Picker](./date-picker).
 
 ## Verwendung {#usage}
 

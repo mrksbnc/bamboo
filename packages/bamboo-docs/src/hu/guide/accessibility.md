@@ -70,10 +70,10 @@ Egyéni alkalmazásvezérlőkhöz lehetőség szerint natív elemeket használj.
 
 ## Fókuszkezelés {#focus-management}
 
-A fókusznak jeleznie kell a felhasználónak, hol történik a következő művelet.
+A fókusz megmutatja a felhasználónak, hol történik a következő művelet.
 
 - Tartsd meg az alapértelmezett fókuszkeretet, kivéve, ha a helyettesítője legalább annyira jól látható.
-- Ne távolítsa el a körvonalakat az `outline-none` osztállyal helyettesítő fókuszstílus nélkül.
+- Ne távolítsd el a fókuszkeretet az `outline-none` osztállyal helyettesítő fókuszstílus nélkül.
 - Egy modális ablak, fiókpanel, menü vagy felugró panel bezárása után vigye vissza a fókuszt a kiváltó elemre.
 - Ha egy művelet után új tartalom jelenik meg, jelentsd be, vagy csak akkor helyezd át rá a fókuszt, ha a felhasználónak azonnal cselekednie kell.
 - A `bo-visually-hidden` komponenst kiegészítő, képernyőolvasóknak szóló szöveghez használd, ne kötelező vizuális utasításokhoz.

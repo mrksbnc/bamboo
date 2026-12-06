@@ -88,4 +88,4 @@ Set `variant="line"` on `bo-tabs-list` to remove the background and to mark the 
 | `BoTabsTrigger`  | component                    | -            | Trigger with required `value` and optional `disabled`, `ariaLabel`.       |
 | `BoTabsContent`  | component                    | -            | Panel with required `value`; `forceMount` keeps inactive content mounted. |
 
-The root emits `update:modelValue`. Triggers support Enter/Space, Home, End, and axis-appropriate arrow keys.
+The root emits `update:modelValue`. Triggers support Enter, Space, Home, End, and axis-appropriate arrow keys.

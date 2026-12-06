@@ -14,7 +14,7 @@ Der Leitfaden behandelt die Entscheidungen rund um die Komponenten: Installation
 3. [Farben und Theming](./color-and-theming) dokumentiert die Design-Token, den dunklen Modus und das Überschreiben von Token.
 4. [Barrierefreiheit](./accessibility) beschreibt die Regeln für Tastatur, Fokus, Benennung und Live-Regionen, die in der gesamten Bibliothek gelten.
 5. [Responsive Komposition](./responsive-composition) zeigt, wie du Grundbausteine zu robusten Anwendungslayouts zusammensetzt.
-6. [Tests und Qualität](./testing-and-quality) macht aus den lokalen Prüfungen eine wiederholbare Checkliste für Releases.
+6. [Testen und Qualität](./testing-and-quality) macht aus den lokalen Prüfungen eine wiederholbare Checkliste für Releases.
 
 ## Designprinzip {#design-principle}
 

@@ -69,7 +69,7 @@ Wenn deine App Tailwind CSS v4 verwendet, importiere nach Tailwind zusätzlich `
 @import '@mrksbnc/bamboo-vue/theme.css';
 ```
 
-Die Liste der Tokens findest du unter [Farbe und Theming](./color-and-theming).
+Die Liste der Tokens findest du unter [Farben und Theming](./color-and-theming).
 
 ## Komponenten verwenden {#use-the-components}
 
@@ -198,7 +198,7 @@ Bamboo wechselt zu seinen dunklen Tokens, wenn ein Vorfahrenelement die Klasse `
 document.documentElement.classList.toggle('dark', prefersDarkMode);
 ```
 
-Um ein kurzes Aufblitzen des falschen Themes zu vermeiden, setze die Klasse vor der ersten Darstellung, zum Beispiel in einem Inline-Skript in `index.html`. Weitere Informationen findest du unter [Farbe und Theming](./color-and-theming).
+Um ein kurzes Aufblitzen des falschen Themes zu vermeiden, setze die Klasse vor der ersten Darstellung, zum Beispiel in einem Inline-Skript in `index.html`. Weitere Informationen findest du unter [Farben und Theming](./color-and-theming).
 
 ## Fehlerbehebung {#troubleshooting}
 

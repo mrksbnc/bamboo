@@ -70,7 +70,7 @@ Use native elements for custom application controls whenever possible. If a comp
 
 ## Focus management
 
-Focus should tell the user where the next action will occur.
+Focus shows the user where the next action happens.
 
 - Keep the default focus outline unless the replacement is at least as visible.
 - Do not remove outlines with `outline-none` without a replacement focus style.
@@ -132,7 +132,7 @@ Bamboo's CSS entry point reduces animation and transition durations for users wh
 ## Accessibility audit workflow
 
 1. Run the full test suite and type-check.
-2. Run automated rules such as axe against representative states, not just the initial page.
+2. Run automated rules such as axe against representative states, not only the initial page.
 3. Navigate the page with only a keyboard.
 4. Test at 200% zoom and a narrow viewport.
 5. Test light and dark themes, reduced motion, and a screen reader when available.

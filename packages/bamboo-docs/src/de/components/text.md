@@ -141,7 +141,7 @@ Text wird standardmäßig an `start` ausgerichtet. Das ist bei Text von links na
 
 ## Benutzerdefinierte Farbe {#custom-color}
 
-Verwende `custom-color`, wenn ein Design-Token oder eine Produktfarbe nicht durch eine semantische Variante abgebildet wird. Die Prop akzeptiert CSS-Variablen, benannte Farben, Hex, RGB/RGBA und andere gültige CSS-Farbwerte.
+Verwende `custom-color`, wenn ein Design-Token oder eine Produktfarbe nicht durch eine semantische Variante abgebildet wird. Die Prop akzeptiert CSS-Variablen, benannte Farben, Hex, RGB, RGBA und andere gültige CSS-Farbwerte.
 
 <ExampleFrame :code="colorExample">
   <div class="flex flex-wrap items-center gap-3">

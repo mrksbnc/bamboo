@@ -102,14 +102,14 @@ A `bo-range-calendar` a tartománynaptárat beágyazva jeleníti meg. Támogatja
 </ExampleFrame>
 
 :::warning
-A `bo-date-picker` és a `bo-date-range-picker` nem támogatja a `minDate` és a `maxDate` propot. Ha korlátokra van szükség, használd a `bo-range-calendar` komponenst, vagy egy [`Popover`](./popover) elemen belül a [`Calendar`](./calendar) komponenst.
+A `bo-date-picker` és a `bo-date-range-picker` nem támogatja a `minDate` és a `maxDate` propot. Ha korlátokra van szükség, használd a `bo-range-calendar` komponenst, vagy egy [Popover](./popover) elemen belül a [Calendar](./calendar) komponenst.
 :::
 
 ## Használati irányelvek {#usage-guidance}
 
 - A modellt `Date` értékekként tárold, és csak megjelenítéskor vagy beküldéskor formázza.
 - Állítsd be a `locale` propot, ha az alkalmazás területi beállítása nem `en-US`.
-- Használd a [`Calendar`](./calendar) komponenst, ha egy dátumot egy folyamatosan látható naptárból kell kiválasztani.
+- Használd a [Calendar](./calendar) komponenst, ha egy dátumot egy folyamatosan látható naptárból kell kiválasztani.
 
 ## API-referencia {#api-reference}
 

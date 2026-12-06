@@ -42,7 +42,7 @@ const sizesExample = `<bo-select v-model="fruit" :options="fruits" size="sm" ari
 
 # Select
 
-A `bo-select` egy beviteli mezőhöz hasonló kiváltó elemet jelenít meg. Megnyitáskor listázza a lehetőségeket, amelyek közül egy értéket választhat. Akkor használd, ha több lehetőség van, mint amennyi egy választógomb-csoportban elfér.
+A `bo-select` egy beviteli mezőhöz hasonló kiváltó elemet jelenít meg. Ha megnyitod, megjeleníti a lehetőségeket, és közülük egy értéket választhatsz. Akkor használd, ha több lehetőség van, mint amennyi egy választógomb-csoportban elfér.
 
 ## Használat {#usage}
 

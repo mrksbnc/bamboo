@@ -102,14 +102,14 @@ If you set `disabled`, the picker can't be opened. `locale` sets the weekday nam
 </ExampleFrame>
 
 :::warning
-`bo-date-picker` and `bo-date-range-picker` don't support `minDate` or `maxDate`. If you need limits, use `bo-range-calendar` or [`Calendar`](./calendar) inside a [`Popover`](./popover).
+`bo-date-picker` and `bo-date-range-picker` don't support `minDate` or `maxDate`. If you need limits, use `bo-range-calendar` or [Calendar](./calendar) inside a [Popover](./popover).
 :::
 
 ## Usage guidance
 
 - Keep the model as `Date` values and format it only when you display or submit it.
 - Set `locale` when the application locale isn't `en-US`.
-- Use [`Calendar`](./calendar) when one date should be picked from a calendar that stays visible.
+- Use [Calendar](./calendar) when one date should be picked from a calendar that stays visible.
 
 ## API reference
 

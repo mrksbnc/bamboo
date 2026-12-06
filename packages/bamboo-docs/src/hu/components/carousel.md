@@ -28,7 +28,7 @@ const loopExample = `<bo-carousel v-model="compactSlide" loop aria-label="Releas
 
 # Carousel
 
-A `bo-carousel` elnevezett `item-N` slotok sorozatát jeleníti meg előző/következő vezérlőkkel és vezérelt aktív indexszel. Egymáshoz kapcsolódó tartalmakhoz használd, ne kritikus navigációhoz vagy olyan tartalomhoz, amelyet a felhasználóknak egyszerre kell összehasonlítaniuk.
+A `bo-carousel` elnevezett `item-N` slotok sorozatát jeleníti meg előző és következő vezérlőkkel és vezérelt aktív indexszel. Egymáshoz kapcsolódó tartalmakhoz használd, ne kritikus navigációhoz vagy olyan tartalomhoz, amelyet a felhasználóknak egyszerre kell összehasonlítaniuk.
 
 ## Alapvető használat {#basic-usage}
 
@@ -66,8 +66,8 @@ A diák kártyákat, képeket és műveleteket is tartalmazhatnak. Minden dia c�
 ## Állapotok és viselkedés {#states-and-behavior}
 
 - A `v-model` a nulla alapú indexszel azonosítja az aktív diát, és külső vezérlőkkel is frissíthető.
-- Tiltsd le vagy rejtsd el a navigációt, ha nincs előző/következő elem.
-- Alapvető fontosságú tartalomhoz kerüld az automatikus lejátszást. Ha automatikus lejátszást adsz hozzá, rámutatáskor/fókuszáláskor szüneteltesd, és biztosíts szüneteltető vezérlőt.
+- Tiltsd le vagy rejtsd el a navigációt, ha nincs előző vagy következő elem.
+- Alapvető fontosságú tartalomhoz kerüld az automatikus lejátszást. Ha automatikus lejátszást adsz hozzá, rámutatáskor és fókuszáláskor szüneteltesd, és biztosíts szüneteltető vezérlőt.
 - A dia magassága maradjon állandó, hogy elkerüld az elrendezés elcsúszását.
 
 ## Akadálymentességi és reszponzív irányelvek {#accessibility-and-responsive-guidance}
@@ -86,7 +86,7 @@ Add meg az `aria-label` attribútumot, ha a körhinta kontextusa nem egyértelm�
 
 ### Slotok és metódusok {#slots-and-methods}
 
-| Slot/API      | Leírás                 |
+| Slot vagy API | Leírás                 |
 | ------------- | ---------------------- |
 | `item-N`      | Az `N`. dia tartalma.  |
 | `previous()`  | Az előző diára lép.    |

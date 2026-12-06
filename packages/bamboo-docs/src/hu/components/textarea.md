@@ -49,7 +49,7 @@ A `description`, az `error` és a `hint` szövege a szövegmező alatt jelenik m
 
 ## Méretezés {#sizing}
 
-Ha beállítod a `rows` propot, a szövegmező pontosan annyi sor magas; ellenkező esetben legalább 64 px magas. Ha az `auto-resize` propot állítod be, a szövegmező ehelyett a tartalmával együtt nő. A `resizable` proppal lehetővé teheti, hogy a felhasználó húzással állítsa be a magasságot; rögzített elrendezésekhez használd a `height`, a `max-height` vagy az `expand` propot.
+Ha beállítod a `rows` propot, a szövegmező pontosan annyi sor magas; ellenkező esetben legalább 64 px magas. Ha az `auto-resize` propot állítod be, a szövegmező ehelyett a tartalmával együtt nő. A `resizable` proppal lehetővé teheted, hogy a felhasználó húzással állítsa be a magasságot; rögzített elrendezésekhez használd a `height`, a `max-height` vagy az `expand` propot.
 
 <ExampleFrame :code="sizingExample">
   <div class="grid w-full max-w-md gap-3">

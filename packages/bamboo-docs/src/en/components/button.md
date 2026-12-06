@@ -238,7 +238,7 @@ A loading button keeps its size: the loader covers its content. The button sets 
 
 ## Toggle buttons
 
-If you set `pressed`, the button renders `aria-pressed` with that value, so assistive technologies announce it as a toggle button. If you don't set it, `aria-pressed` isn't rendered. While `pressed` is `true`, the button keeps its size and shows the hover color of its kind. For a toolbar of on and off controls, use [Toggle](./toggle) or [Toggle group](./toggle-group).
+If you set `pressed`, the button renders `aria-pressed` with that value, so assistive technologies announce it as a toggle button. If you don't set it, `aria-pressed` isn't rendered. While `pressed` is `true`, the button keeps its size and shows the hover color of its kind. For a toolbar of on and off controls, use [Toggle](./toggle) or [Toggle Group](./toggle-group).
 
 <ExampleFrame :code="pressedExample">
   <bo-button kind="outline" variant="secondary" class="min-w-28" :pressed="pressed" @click="pressed = !pressed">

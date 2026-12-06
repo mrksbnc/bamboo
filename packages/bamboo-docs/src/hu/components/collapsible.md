@@ -22,7 +22,7 @@ const customExample = `<bo-collapsible v-model:open="customOpen">
 
 # Collapsible
 
-A `bo-collapsible` komponenst egyetlen, önálló kinyitható területhez használd. Több elemből álló gyűjteményhez az [`Accordion`](./accordion) komponenst használd.
+A `bo-collapsible` komponenst egyetlen, önálló kinyitható területhez használd. Több elemből álló gyűjteményhez az [Accordion](./accordion) komponenst használd.
 
 ## Alapvető használat {#basic-usage}
 

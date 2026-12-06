@@ -141,7 +141,7 @@ Text aligns to `start` by default, which is the left edge in left-to-right text 
 
 ## Custom color
 
-Use `custom-color` when a design token or product color is not represented by a semantic variant. It accepts CSS variables, named colors, hex, RGB/RGBA, and other valid CSS color values.
+Use `custom-color` when a design token or product color is not represented by a semantic variant. It accepts CSS variables, named colors, hex, RGB, RGBA, and other valid CSS color values.
 
 <ExampleFrame :code="colorExample">
   <div class="flex flex-wrap items-center gap-3">

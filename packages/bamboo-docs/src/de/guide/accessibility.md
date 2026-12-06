@@ -70,7 +70,7 @@ Verwende für eigene Anwendungssteuerelemente nach Möglichkeit native Elemente.
 
 ## Fokusverwaltung {#focus-management}
 
-Der Fokus sollte dem Benutzer zeigen, wo die nächste Aktion stattfindet.
+Der Fokus zeigt dem Benutzer, wo die nächste Aktion stattfindet.
 
 - Behalte den Standard-Fokusrahmen bei, es sei denn, der Ersatz ist mindestens genauso gut sichtbar.
 - Entferne Fokusrahmen nicht mit `outline-none`, ohne einen Ersatz-Fokusstil bereitzustellen.

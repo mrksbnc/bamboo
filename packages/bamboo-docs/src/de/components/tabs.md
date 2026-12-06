@@ -88,4 +88,4 @@ Setze `variant="line"` auf `bo-tabs-list`, um den Hintergrund zu entfernen und d
 | `BoTabsTrigger`   | Komponente                   | -            | Auslöser mit erforderlichem `value` und optionalem `disabled` und `ariaLabel`.    |
 | `BoTabsContent`   | Komponente                   | -            | Bereich mit erforderlichem `value`; `forceMount` hält inaktive Inhalte gemountet. |
 
-Das Wurzelelement löst `update:modelValue` aus. Auslöser unterstützen Eingabetaste/Leertaste, Pos1, Ende und die zur Achse passenden Pfeiltasten.
+Das Wurzelelement löst `update:modelValue` aus. Auslöser unterstützen Eingabetaste, Leertaste, Pos1, Ende und die zur Achse passenden Pfeiltasten.

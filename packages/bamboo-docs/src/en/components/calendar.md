@@ -28,7 +28,7 @@ const constrainedExample = `<bo-calendar
 
 # Calendar
 
-Use `bo-calendar` when the date grid should stay visible. For a compact field, use [`Date picker`](./date-picker).
+Use `bo-calendar` when the date grid should stay visible. For a compact field, use [Date Picker](./date-picker).
 
 ## Usage
 

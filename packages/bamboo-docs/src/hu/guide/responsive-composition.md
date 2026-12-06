@@ -56,7 +56,7 @@ Ha egy asztali oldalsáv vagy táblázat mobilon nem hasznos, biztosíts valódi
 
 ## Teleportált felületek {#teleported-surfaces}
 
-A párbeszédablakok, a fiókpanelek, a felugró panelek és a toast értesítések nézetablakai a dokumentum törzsében is megjelenhetnek. Vizuális pozíciójuk ezért független a helyi rétegzési környezettől (stacking context). Csatold őket az alkalmazáskeret közelébe, lássa el őket címkével, és kerüld, hogy `overflow-hidden` tárolókon belül levágódjanak.
+A párbeszédablakok, a fiókpanelek, a felugró panelek és a toast értesítések nézetablakai a dokumentum törzsében is megjelenhetnek. Vizuális pozíciójuk ezért független a helyi rétegzési környezettől (stacking context). Csatold őket az alkalmazáskeret közelébe, lásd el őket címkével, és kerüld, hogy `overflow-hidden` tárolókon belül levágódjanak.
 
 ## Reszponzív ellenőrzőlista {#responsive-review-checklist}
 

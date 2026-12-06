@@ -141,7 +141,7 @@ A szöveg alapértelmezés szerint a `start` oldalra igazodik, ami balról jobbr
 
 ## Egyéni szín {#custom-color}
 
-Használd a `custom-color` attribútumot, ha egy design tokent vagy termékszínt egyik szemantikus változat sem képvisel. CSS-változókat, színneveket, hexadecimális, RGB/RGBA és más érvényes CSS-színértékeket fogad el.
+Használd a `custom-color` attribútumot, ha egy design tokent vagy termékszínt egyik szemantikus változat sem képvisel. CSS-változókat, színneveket, hexadecimális, RGB, RGBA és más érvényes CSS-színértékeket fogad el.
 
 <ExampleFrame :code="colorExample">
   <div class="flex flex-wrap items-center gap-3">

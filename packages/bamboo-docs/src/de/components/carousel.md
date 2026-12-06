@@ -86,7 +86,7 @@ Gib `aria-label` an, wenn der Kontext des Karussells nicht offensichtlich ist. D
 
 ### Slots und Methoden {#slots-and-methods}
 
-| Slot/API      | Beschreibung                        |
+| Slot oder API | Beschreibung                        |
 | ------------- | ----------------------------------- |
 | `item-N`      | Inhalt für Folie `N`.               |
 | `previous()`  | Wechselt zur vorherigen Folie.      |

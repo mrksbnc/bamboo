@@ -35,7 +35,7 @@ const validationExample = `<bo-dropzone
 
 # Dropzone
 
-Use `bo-dropzone` when users drag files into a large target or click it to browse. For a compact control, use [`Input`](./input) with `type="file"`.
+Use `bo-dropzone` when users drag files into a large target or click it to browse. For a compact control, use [Input](./input) with `type="file"`.
 
 ## Usage
 

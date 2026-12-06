@@ -13,7 +13,7 @@ The guide covers the decisions that sit around the components: installation, app
 2. [Layout and spacing](./layout-and-spacing) explains padding, gaps, widths, and responsive containers.
 3. [Color and theming](./color-and-theming) documents the design tokens, dark mode, and token overrides.
 4. [Accessibility](./accessibility) gives the keyboard, focus, naming, and live-region rules used throughout the library.
-5. [Responsive Composition](./responsive-composition) shows how to compose primitives into resilient application layouts.
+5. [Responsive composition](./responsive-composition) shows how to compose primitives into resilient application layouts.
 6. [Testing and quality](./testing-and-quality) turns the local checks into a repeatable release checklist.
 
 ## Design principle

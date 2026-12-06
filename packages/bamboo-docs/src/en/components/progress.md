@@ -88,7 +88,7 @@ The track uses `role="progressbar"`, `aria-valuenow`, `aria-valuemin="0"`, and `
 ## Usage guidance
 
 - Update `value` as work progresses and keep `max` stable for the operation.
-- Use `showValue` when users benefit from an exact percentage, not just a visual indication.
+- Use `showValue` when users benefit from an exact percentage, not only a visual indication.
 - Use `variant="destructive"` for failed or dangerous progress states only when the surrounding UI explains the meaning.
 - Use a loading spinner for work with no meaningful percentage.
 

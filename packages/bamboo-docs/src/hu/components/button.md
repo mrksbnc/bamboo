@@ -141,7 +141,7 @@ A `kind="outline"` beállítással a lap hátterén látható szegélyű gombot 
 
 ## Ghost gombok {#ghost-buttons}
 
-A `kind="ghost"` beállítást kevésbé hangsúlyos műveletekhez használja, amelyek csak rámutatáskor jelenítenek meg hátteret. A `secondary` változat az előtérszínt használja, amely jól illik a táblázatsorok ikonos műveleteihez és a bezárógombokhoz.
+A `kind="ghost"` beállítást kevésbé hangsúlyos műveletekhez használd, amelyek csak rámutatáskor jelenítenek meg hátteret. A `secondary` változat az előtérszínt használja, amely jól illik a táblázatsorok ikonos műveleteihez és a bezárógombokhoz.
 
 <ExampleFrame :code="ghostExample">
   <div class="flex flex-wrap gap-2">
@@ -238,7 +238,7 @@ A betöltő gomb megtartja a méretét: a betöltésjelző eltakarja a tartalmá
 
 ## Kapcsológombok {#toggle-buttons}
 
-Ha beállítod a `pressed` propot, a gomb ezzel az értékkel rendereli az `aria-pressed` attribútumot, így a kisegítő technológiák kapcsológombként jelentik be. Ha nem állítod be, az `aria-pressed` nem renderelődik. Amíg a `pressed` értéke `true`, a gomb megtartja a méretét, és a fajtájának rámutatáskori színét mutatja. Be- és kikapcsolható vezérlőkből álló eszköztárhoz használd a [Toggle](./toggle) vagy a [Toggle group](./toggle-group) komponenst.
+Ha beállítod a `pressed` propot, a gomb ezzel az értékkel rendereli az `aria-pressed` attribútumot, így a kisegítő technológiák kapcsológombként jelentik be. Ha nem állítod be, az `aria-pressed` nem renderelődik. Amíg a `pressed` értéke `true`, a gomb megtartja a méretét, és a fajtájának rámutatáskori színét mutatja. Be- és kikapcsolható vezérlőkből álló eszköztárhoz használd a [Toggle](./toggle) vagy a [Toggle Group](./toggle-group) komponenst.
 
 <ExampleFrame :code="pressedExample">
   <bo-button kind="outline" variant="secondary" class="min-w-28" :pressed="pressed" @click="pressed = !pressed">

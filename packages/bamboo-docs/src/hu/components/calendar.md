@@ -28,7 +28,7 @@ const constrainedExample = `<bo-calendar
 
 # Calendar
 
-Akkor használd a `bo-calendar` komponenst, ha a dátumrácsnak láthatónak kell maradnia. Kompakt mezőhöz használd a [`Date picker`](./date-picker) komponenst.
+Akkor használd a `bo-calendar` komponenst, ha a dátumrácsnak láthatónak kell maradnia. Kompakt mezőhöz használd a [Date Picker](./date-picker) komponenst.
 
 ## Használat {#usage}
 

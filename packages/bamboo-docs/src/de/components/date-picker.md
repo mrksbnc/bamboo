@@ -102,14 +102,14 @@ Wenn du `disabled` setzt, lässt sich der Picker nicht öffnen. `locale` legt di
 </ExampleFrame>
 
 :::warning
-`bo-date-picker` und `bo-date-range-picker` unterstützen weder `minDate` noch `maxDate`. Wenn du Grenzen benötigst, verwende `bo-range-calendar` oder [`Calendar`](./calendar) in einem [`Popover`](./popover).
+`bo-date-picker` und `bo-date-range-picker` unterstützen weder `minDate` noch `maxDate`. Wenn du Grenzen benötigst, verwende `bo-range-calendar` oder [Calendar](./calendar) in einem [Popover](./popover).
 :::
 
 ## Hinweise zur Verwendung {#usage-guidance}
 
 - Belasse das Model als `Date`-Werte, und formatiere es erst, wenn du es anzeigst oder absenden.
 - Setze `locale`, wenn das Gebietsschema der Anwendung nicht `en-US` ist.
-- Verwende [`Calendar`](./calendar), wenn ein einzelnes Datum in einem dauerhaft sichtbaren Kalender ausgewählt werden soll.
+- Verwende [Calendar](./calendar), wenn ein einzelnes Datum in einem dauerhaft sichtbaren Kalender ausgewählt werden soll.
 
 ## API-Referenz {#api-reference}
 

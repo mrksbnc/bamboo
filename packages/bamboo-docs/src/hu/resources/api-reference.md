@@ -85,7 +85,7 @@ import '@mrksbnc/bamboo-vue/lib.css';
 
 A stíluslap tartalmazza a komponensek stílusait, a világos és sötét módhoz tartozó `--bo-*` design tokeneket, valamint a csökkentett mozgásra vonatkozó szabályokat. Egyszer importáld, az alkalmazás belépési pontjában.
 
-Ha az alkalmazás Tailwind CSS v4-et használ, a Tailwind után importáld a `@mrksbnc/bamboo-vue/theme.css` fájlt is, hogy a tokeneket utility osztályként, például `bg-bo-primary` formában használhassa. További információ: [Színek és témázás](../guide/color-and-theming).
+Ha az alkalmazás Tailwind CSS v4-et használ, a Tailwind után importáld a `@mrksbnc/bamboo-vue/theme.css` fájlt is, hogy a tokeneket utility osztályként, például `bg-bo-primary` formában használhasd. További információ: [Színek és témázás](../guide/color-and-theming).
 
 ## Alapcsomag {#core-package}
 
