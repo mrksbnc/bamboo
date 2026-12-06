@@ -44,7 +44,7 @@ When no commit has a release type, the run publishes nothing.
 
 The rules are in `.releaserc`. The first tag is `bamboo-vue-v0.0.0`, so the first release is `0.0.1`, or `0.1.0` for a `feat` commit.
 
-The `release` job has the `id-token: write` permission, so it can publish with npm trusted publishing once the package is set up for it on npm. Until then, semantic-release publishes with the `NPM_TOKEN` secret. [Configuration](configuration.md) lists the secrets.
+The `release` job publishes with npm trusted publishing. Its `id-token: write` permission lets it request an OIDC token from GitHub, which npm exchanges for a short-lived publish token, so the repository stores no npm token. npm accepts the token only when a trusted publisher of `@mrksbnc/bamboo-vue` names the repository `mrksbnc/bamboo` and the workflow `release.yaml`. [Release fails to publish](runbooks/release-fails-to-publish.md) lists its settings.
 
 ## Visual tests
 
