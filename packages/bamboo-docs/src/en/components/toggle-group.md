@@ -12,20 +12,20 @@ import { BoIcon, BoToggleGroup, BoToggleGroupItem } from '@mrksbnc/bamboo-vue';
 const format = ref('list');
 const filters = ref<string[]>(['open']);
 
-const singleExample = `<div class="grid gap-2">
+const singleExample = `<div class="grid w-48 justify-items-start gap-2">
   <bo-toggle-group v-model="format" variant="outline" aria-label="View format">
     <bo-toggle-group-item value="list">List</bo-toggle-group-item>
     <bo-toggle-group-item value="grid">Grid</bo-toggle-group-item>
   </bo-toggle-group>
-  <span class="text-sm text-bo-muted-foreground">{{ format || 'No format selected' }}</span>
+  <span class="min-h-5 text-sm text-bo-muted-foreground">{{ format || 'No format selected' }}</span>
 </div>`;
 
-const multipleExample = `<div class="grid gap-2">
+const multipleExample = `<div class="grid w-48 justify-items-start gap-2">
   <bo-toggle-group v-model="filters" multiple aria-label="Filters">
     <bo-toggle-group-item value="open">Open</bo-toggle-group-item>
     <bo-toggle-group-item value="assigned">Assigned</bo-toggle-group-item>
   </bo-toggle-group>
-  <span class="text-sm text-bo-muted-foreground">{{ filters.join(', ') }}</span>
+  <span class="min-h-5 text-sm text-bo-muted-foreground">{{ filters.join(', ') }}</span>
 </div>`;
 
 const iconExample = `<bo-toggle-group size="sm" variant="outline" default-value="center" aria-label="Text alignment">
@@ -56,12 +56,12 @@ Use `bo-toggle-group` when related toggles share one selection. Use a `bo-toggle
 Use `v-model` to bind the selected value. If you pass `modelValue`, with `v-model` or a one-way `:model-value` binding, the parent owns the selection. Otherwise, use `defaultValue` to set the initial selection.
 
 <ExampleFrame :code="singleExample">
-  <div class="grid gap-2">
+  <div class="grid w-48 justify-items-start gap-2">
     <bo-toggle-group v-model="format" variant="outline" aria-label="View format">
       <bo-toggle-group-item value="list">List</bo-toggle-group-item>
       <bo-toggle-group-item value="grid">Grid</bo-toggle-group-item>
     </bo-toggle-group>
-    <span class="text-sm text-bo-muted-foreground">{{ format || 'No format selected' }}</span>
+    <span class="min-h-5 text-sm text-bo-muted-foreground">{{ format || 'No format selected' }}</span>
   </div>
 </ExampleFrame>
 
@@ -70,12 +70,12 @@ Use `v-model` to bind the selected value. If you pass `modelValue`, with `v-mode
 If you set `multiple`, `v-model` holds a `string[]`.
 
 <ExampleFrame :code="multipleExample">
-  <div class="grid gap-2">
+  <div class="grid w-48 justify-items-start gap-2">
     <bo-toggle-group v-model="filters" multiple aria-label="Filters">
       <bo-toggle-group-item value="open">Open</bo-toggle-group-item>
       <bo-toggle-group-item value="assigned">Assigned</bo-toggle-group-item>
     </bo-toggle-group>
-    <span class="text-sm text-bo-muted-foreground">{{ filters.join(', ') }}</span>
+    <span class="min-h-5 text-sm text-bo-muted-foreground">{{ filters.join(', ') }}</span>
   </div>
 </ExampleFrame>
 

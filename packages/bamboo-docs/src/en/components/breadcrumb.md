@@ -84,7 +84,9 @@ Use `separator` to replace the default chevron between items with your own text.
 Set `maxItems` to shorten a long trail. The breadcrumb keeps the first item and the last ones, and an ellipsis button replaces the others. The button shows every item. To show the hidden items in another way, for example in a dropdown, use the `ellipsis` slot.
 
 <ExampleFrame :code="collapsedExample">
-  <bo-breadcrumb :items="longItems" :max-items="3" />
+  <div class="w-full max-w-md">
+    <bo-breadcrumb :items="longItems" :max-items="3" />
+  </div>
 </ExampleFrame>
 
 ## Usage guidance

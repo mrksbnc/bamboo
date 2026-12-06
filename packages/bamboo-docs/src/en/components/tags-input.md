@@ -38,7 +38,7 @@ Use `bo-tags-input` when users enter a list of short text values. Enter or a del
 
 ## Usage
 
-<ExampleFrame :code="example">
+<ExampleFrame align="start" :code="example">
   <div class="grid w-full max-w-md gap-2">
     <bo-tags-input
       v-model="tags"

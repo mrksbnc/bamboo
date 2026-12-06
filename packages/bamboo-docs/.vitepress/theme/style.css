@@ -230,7 +230,6 @@
 	min-width: 0;
 	flex-direction: column;
 	margin: 16px 0 48px;
-	overflow: hidden;
 	border: 1px solid var(--vp-c-divider);
 	border-radius: var(--site-radius);
 	background: var(--vp-c-bg);
@@ -245,6 +244,7 @@
 	min-height: 288px;
 	justify-content: center;
 	padding: 40px;
+	border-radius: calc(var(--site-radius) - 1px) calc(var(--site-radius) - 1px) 0 0;
 	background: var(--bo-background);
 	color: var(--bo-foreground);
 }
@@ -316,7 +316,9 @@
 	position: relative;
 	width: 100%;
 	min-width: 0;
+	overflow: hidden;
 	border-top: 1px solid var(--vp-c-divider);
+	border-radius: 0 0 calc(var(--site-radius) - 1px) calc(var(--site-radius) - 1px);
 	background: var(--site-code-bg);
 }
 
