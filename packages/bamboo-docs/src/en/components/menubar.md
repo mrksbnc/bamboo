@@ -316,9 +316,9 @@ The floating bar is constrained to the viewport. Its `main` region scrolls horiz
 | `disabled`   | `boolean` | `false`       | Prevents opening and keyboard focus.            |
 | `open`       | `boolean` | `false`       | Open state used by `v-model:open`.              |
 
-| Event         | Payload   | Description                          |
-| ------------- | --------- | ------------------------------------ |
-| `update:open` | `boolean` | Emitted when this menu opens/closes. |
+| Event         | Payload   | Description                             |
+| ------------- | --------- | --------------------------------------- |
+| `update:open` | `boolean` | Emitted when this menu opens or closes. |
 
 | Slot      | Description                        |
 | --------- | ---------------------------------- |

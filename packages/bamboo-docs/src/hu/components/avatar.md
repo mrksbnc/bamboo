@@ -164,7 +164,7 @@ Az avatarokat helyezd egy `bo-avatar-group` elembe, hogy átfedjék egymást. Az
 
 ## Egyéni színek {#custom-colors}
 
-Tetszőleges színekhez használd a `customColor` és a `customTextColor` propot. Hexadecimális, RGB/RGBA és OKLCH értékeket, valamint CSS-változókat fogad el.
+A `customColor` és a `customTextColor` proppal bármilyen színt beállíthatsz. Hexadecimális, RGB, RGBA és OKLCH értékeket, valamint CSS-változókat fogadnak el.
 
 <ExampleFrame :code="customColorsExample">
   <div class="flex gap-4 items-center">

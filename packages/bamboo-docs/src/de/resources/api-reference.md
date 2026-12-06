@@ -85,7 +85,7 @@ import '@mrksbnc/bamboo-vue/lib.css';
 
 Das Stylesheet enthält die Komponenten-Styles, die `--bo-*`-Design-Tokens für den hellen und den dunklen Modus und die Regeln für reduzierte Bewegung. Importiere es einmalig im Einstiegspunkt deiner Anwendung.
 
-Wenn deine App Tailwind CSS v4 verwendet, importiere nach Tailwind zusätzlich `@mrksbnc/bamboo-vue/theme.css`, um die Tokens als Utilities wie `bg-bo-primary` zu verwenden. Weitere Informationen findest du unter [Farbe und Theming](../guide/color-and-theming).
+Wenn deine App Tailwind CSS v4 verwendet, importiere nach Tailwind zusätzlich `@mrksbnc/bamboo-vue/theme.css`, um die Tokens als Utilities wie `bg-bo-primary` zu verwenden. Weitere Informationen findest du unter [Farben und Theming](../guide/color-and-theming).
 
 ## Core-Paket {#core-package}
 

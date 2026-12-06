@@ -88,4 +88,4 @@ Az `orientation` módosítja a füllista irányát és a nyílbillentyűs navig�
 | `BoTabsTrigger`  | komponens                    | -               | Kiváltó elem kötelező `value` és opcionális `disabled`, `ariaLabel` proppal.          |
 | `BoTabsContent`  | komponens                    | -               | Panel kötelező `value` értékkel; a `forceMount` csatolva tartja az inaktív tartalmat. |
 
-A gyökérelem kibocsátja az `update:modelValue` eseményt. A kiváltó elemek támogatják az Enter/Szóköz, a Home és az End billentyűt, valamint a tengelynek megfelelő nyílbillentyűket.
+A gyökérelem kibocsátja az `update:modelValue` eseményt. A kiváltó elemek támogatják az Enter, a Szóköz, a Home és az End billentyűt, valamint a tengelynek megfelelő nyílbillentyűket.

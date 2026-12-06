@@ -22,7 +22,7 @@ const customExample = `<bo-collapsible v-model:open="customOpen">
 
 # Collapsible
 
-Use `bo-collapsible` for one independent disclosure. Use [`Accordion`](./accordion) for a collection of items.
+Use `bo-collapsible` for one independent disclosure. Use [Accordion](./accordion) for a collection of items.
 
 ## Basic usage
 

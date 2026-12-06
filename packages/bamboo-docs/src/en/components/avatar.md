@@ -164,7 +164,7 @@ Put avatars in a `bo-avatar-group` to overlap them. Add a `bo-avatar-group-count
 
 ## Custom colors
 
-Use `customColor` and `customTextColor` for arbitrary colors. Accepts hex, RGB/RGBA, OKLCH, or CSS variables.
+Use `customColor` and `customTextColor` to set any color. They accept hex, RGB, RGBA, OKLCH, and CSS variables.
 
 <ExampleFrame :code="customColorsExample">
   <div class="flex gap-4 items-center">

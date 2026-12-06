@@ -119,7 +119,7 @@ Helyezz `bo-button` gyermekelemeket egy csoportba az összekapcsolásukhoz: köz
 
 ## Egyszeres kijelölés {#single-selection}
 
-Kiválasztó vezérlőhöz használj `bo-button-group-item` gyermekelemeket és `v-model` direktívát. Alapértelmezés szerint a `v-model` egyetlen kiválasztott karakterláncot vagy számot tartalmaz. Ha ismét kiválasztja az aktuális elemet, a kijelölés törlődik, kivéve, ha beállította a `required` propot.
+Kiválasztó vezérlőhöz használj `bo-button-group-item` gyermekelemeket és `v-model` direktívát. Alapértelmezés szerint a `v-model` egyetlen kiválasztott karakterláncot vagy számot tartalmaz. Ha ismét kiválasztod az aktuális elemet, a kijelölés törlődik, kivéve, ha beállítottad a `required` propot.
 
 <ExampleFrame :code="singleExample">
   <div class="grid gap-2">

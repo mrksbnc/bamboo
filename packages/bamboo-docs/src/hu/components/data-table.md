@@ -101,7 +101,7 @@ A `cell-{key}`, a `footer-{key}`, az `actions`, az `empty` és a `loading` slot,
 
 ## Adatok szerverről {#data-from-a-server}
 
-Ha az adatok keresését, rendezését és lapozását egy szerver végzi, állítsd be a `manual` propot. Az aktuális oldal sorait a `rows`, az összes sor számát a `total` propban add át, és töltsön be új sorokat, amikor a `search`, a `sort` vagy a `page` értéke megváltozik.
+Ha az adatok keresését, rendezését és lapozását egy szerver végzi, állítsd be a `manual` propot. Az aktuális oldal sorait a `rows`, az összes sor számát a `total` propban add át, és tölts be új sorokat, amikor a `search`, a `sort` vagy a `page` értéke megváltozik.
 
 ```vue
 <bo-data-table

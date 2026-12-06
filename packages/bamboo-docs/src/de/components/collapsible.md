@@ -22,7 +22,7 @@ const customExample = `<bo-collapsible v-model:open="customOpen">
 
 # Collapsible
 
-Verwende `bo-collapsible` für einen einzelnen, unabhängigen aufklappbaren Bereich. Verwende [`Accordion`](./accordion) für eine Sammlung von Elementen.
+Verwende `bo-collapsible` für einen einzelnen, unabhängigen aufklappbaren Bereich. Verwende [Accordion](./accordion) für eine Sammlung von Elementen.
 
 ## Grundlegende Verwendung {#basic-usage}
 

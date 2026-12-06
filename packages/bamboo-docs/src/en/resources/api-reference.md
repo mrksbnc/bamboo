@@ -49,14 +49,14 @@ Global registration is convenient for a product shell. Direct imports are easier
 
 ## Composables
 
-| Composable         | Use it for                                          | Shared state                                     |
-| ------------------ | --------------------------------------------------- | ------------------------------------------------ |
-| `useToast`         | Queued feedback notifications                       | `createToastState` via plugin or fallback state  |
-| `useDrawer`        | Imperative drawer messages                          | `createDrawerState` via plugin or fallback state |
-| `useAlert`         | Alert messages positioned in the app                | Local/shared alert state                         |
-| `useForm`          | Form-level values, validation, and submission state | Form instance                                    |
-| `useFormField`     | Field-level descriptions and errors                 | Form field instance                              |
-| `useFileSelection` | Normalize the files selected in a dropzone          | Selection instance                               |
+| Composable         | Use it for                                          | Shared state                                                |
+| ------------------ | --------------------------------------------------- | ----------------------------------------------------------- |
+| `useToast`         | Queued feedback notifications                       | `createToastState` through the plugin, or a fallback state  |
+| `useDrawer`        | Imperative drawer messages                          | `createDrawerState` through the plugin, or a fallback state |
+| `useAlert`         | Alert messages positioned in the app                | Local or shared alert state                                 |
+| `useForm`          | Form-level values, validation, and submission state | Form instance                                               |
+| `useFormField`     | Field-level descriptions and errors                 | Form field instance                                         |
+| `useFileSelection` | Normalize the files selected in a dropzone          | Selection instance                                          |
 
 The `create*State` functions are useful when an application has more than one Vue app or needs to provide an isolated state container in tests.
 

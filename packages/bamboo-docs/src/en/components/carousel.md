@@ -28,7 +28,7 @@ const loopExample = `<bo-carousel v-model="compactSlide" loop aria-label="Releas
 
 # Carousel
 
-`bo-carousel` presents a sequence of named `item-N` slots with previous/next controls and a controlled active index. Use it for related content, not for critical navigation or content that users must compare at once.
+`bo-carousel` presents a sequence of named `item-N` slots with previous and next controls and a controlled active index. Use it for related content, not for critical navigation or content that users must compare at once.
 
 ## Basic usage
 
@@ -66,8 +66,8 @@ Slides can contain cards, images, and actions. Keep each slide's heading unique 
 ## States and behavior
 
 - `v-model` identifies the active zero-based slide and can be updated by external controls.
-- Disable or hide navigation when there is no previous/next item.
-- Avoid autoplay for essential content. If autoplay is added, pause on hover/focus and provide a pause control.
+- Disable or hide navigation when there is no previous or next item.
+- Avoid autoplay for essential content. If you add autoplay, pause it on hover and on focus, and provide a pause control.
 - Keep slide height stable to prevent layout shift.
 
 ## Accessibility and responsive guidance
@@ -86,7 +86,7 @@ Provide `aria-label` when the carousel context is not obvious. The arrow keys of
 
 ### Slots and methods
 
-| Slot/API      | Description                 |
+| Slot or API   | Description                 |
 | ------------- | --------------------------- |
 | `item-N`      | Content for slide `N`.      |
 | `previous()`  | Move to the previous slide. |

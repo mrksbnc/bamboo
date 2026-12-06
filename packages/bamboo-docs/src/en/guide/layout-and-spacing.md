@@ -17,7 +17,7 @@ Tailwind's default spacing scale is based on `0.25rem` increments:
 | `1`          | `0.25rem` |          `4px` | Icon-to-label gap, compact badge padding |
 | `2`          |  `0.5rem` |          `8px` | Inline controls, field helper spacing    |
 | `3`          | `0.75rem` |         `12px` | Button groups, compact cards             |
-| `4`          |    `1rem` |         `16px` | Default field/card padding               |
+| `4`          |    `1rem` |         `16px` | Default field and card padding           |
 | `6`          |  `1.5rem` |         `24px` | Section separation, modal padding        |
 | `8`          |    `2rem` |         `32px` | Page section separation                  |
 | `12`         |    `3rem` |         `48px` | Hero and major layout breaks             |

@@ -54,7 +54,7 @@ Egy billentyűparancs billentyűit foglald egy `bo-kbd-group` elembe.
 ## Akadálymentesség {#accessibility}
 
 - Mindkét komponens `kbd` elemet renderel, így a csoport egy olyan `kbd` elem, amely minden billentyűhöz egy-egy `kbd` elemet tartalmaz.
-- Az olyan szimbólumokat, mint a `⌘`, nem minden képernyőolvasó olvassa fel ugyanúgy. Ha a billentyűparancsot máshol nem magyarázza el, add hozzá a billentyű nevét rejtett szövegként a [`bo-visually-hidden`](./visually-hidden) komponenssel.
+- Az olyan szimbólumokat, mint a `⌘`, nem minden képernyőolvasó olvassa fel ugyanúgy. Ha a billentyűparancsot máshol nem magyarázod el, add hozzá a billentyű nevét rejtett szövegként a [`bo-visually-hidden`](./visually-hidden) komponenssel.
 
 ## API-referencia {#api-reference}
 

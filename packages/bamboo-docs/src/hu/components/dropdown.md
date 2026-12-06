@@ -230,7 +230,7 @@ Be- vagy kikapcsolható beállításhoz a `bo-dropdown-checkbox-item`, néhány 
 
 ## Változó tartalom {#variable-content}
 
-Az alapértelmezett slot szokásos Vue-tartalom, így az elemek reaktívan hozzáadhatók, eltávolíthatók vagy letilthatók. Gondoskodj arról, hogy a menü a tartalma változásakor is használható maradjon, és ne változtassa meg egy elem jelentését, amíg az fókuszban van.
+Az alapértelmezett slot szokásos Vue-tartalom, így az elemek reaktívan hozzáadhatók, eltávolíthatók vagy letilthatók. Gondoskodj arról, hogy a menü a tartalma változásakor is használható maradjon. Ne változtasd meg egy elem jelentését, amíg az fókuszban van.
 
 <ExampleFrame :code="variableExample">
   <div class="grid justify-items-start gap-3">

@@ -113,7 +113,7 @@ Az aktiválás megakadályozásához használd a `disabled` propot. Ha egy nem v
 
 ## Címke és alapértelmezett slot {#label-and-default-slot}
 
-Egyszerű szöveghez használd a `label` propot. Ha elhagyja az alapértelmezett slotot, a váltógomb a `label` értékét jeleníti meg.
+Egyszerű szöveghez használd a `label` propot. Ha elhagyod az alapértelmezett slotot, a váltógomb a `label` értékét jeleníti meg.
 
 <ExampleFrame :code="labelExample">
   <div class="flex flex-wrap gap-2">

@@ -43,7 +43,7 @@ Testvérelemek közötti távolsághoz lehetőleg a `gap`, a tároló belső lev
 </template>
 ```
 
-A `minmax(0, ...)` sávok megakadályozzák, hogy a hosszú tartalom a tárolójánál szélesebbre kényszerítse a rácsot. A `w-full max-w-*` rugalmasan tartja az elrendezést, miközben korlátozd az olvasási és interakciós szélességet.
+A `minmax(0, ...)` sávok megakadályozzák, hogy a hosszú tartalom a tárolójánál szélesebbre kényszerítse a rácsot. A `w-full max-w-*` rugalmasan tartja az elrendezést, miközben korlátozza az olvasási és interakciós szélességet.
 
 ## Belső margó és érintési célterületek {#padding-and-touch-targets}
 
