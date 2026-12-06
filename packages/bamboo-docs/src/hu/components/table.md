@@ -123,6 +123,12 @@ const loadingExample = `<bo-table :columns="columns" :rows="rows" :loading="load
 const overflowExample = `<div style="max-width: 320px">
   <bo-table :columns="columns" :rows="rows" outlined aria-label="Invoices" />
 </div>`;
+
+
+const appearanceExample = `<div class="grid w-full gap-6">
+  <bo-table :columns="columns" :rows="rows" striped outlined aria-label="Invoices, striped" />
+  <bo-table :columns="columns" :rows="rows" bordered outlined aria-label="Invoices, bordered" />
+</div>`;
 </script>
 
 # Table
@@ -143,6 +149,17 @@ Add át a `columns` és a `rows` propot. Az egyes oszlopok `key` értéke annak 
   :rows="rows"
   caption="A list of your recent invoices."
 />
+</ExampleFrame>
+
+## Csíkozás és szegélyek {#stripes-and-borders}
+
+A `striped` beállításával a táblázattörzs minden második sora visszafogott hátteret kap, így széles táblázatban is könnyebb követni egy sort. A `bordered` beállításával függőleges szegélyek választják el a cellákat. Az `outlined` beállításával lekerekített szegélyt rajzolhatsz a táblázat köré. Mindhármat kombinálhatod.
+
+<ExampleFrame :code="appearanceExample">
+  <div class="grid w-full gap-6">
+    <bo-table :columns="columns" :rows="rows" striped outlined aria-label="Invoices, striped" />
+    <bo-table :columns="columns" :rows="rows" bordered outlined aria-label="Invoices, bordered" />
+  </div>
 </ExampleFrame>
 
 ## Oszlopok {#columns}
@@ -209,8 +226,6 @@ Ha saját tartalmat szeretnél renderelni a műveletoszlopban, használd az `act
 Állítsd be egy oszlopon a `sortable: true` értéket, hogy a fejléce rendezőgombbá váljon. Kattintásra a táblázat a sorokat növekvő, majd csökkenő sorrendbe rendezi, végül visszaállítja az eredeti sorrendet. A rendezési állapotot a `v-model:sort` direktívával kösd; értéke `{ key, direction }` vagy `null`. A táblázat a számokat értékük szerint, a többi értéket szövegként hasonlítja össze. Ha egy oszlopot másképp szeretnél rendezni, adj meg neki egy `compare` függvényt. Ha az adatokat saját magad rendezed, például szerveren, állítsd be a `manualSort` propot, hogy a táblázat megtartsa a `rows` sorrendjét.
 
 A `selectable` prop beállításával jelölőnégyzet-oszlopot adhatsz a táblázathoz. A fejlécben lévő jelölőnégyzet az összes sort kijelöli, vagy törli a kijelölésüket. A kijelölt sorok kulcsait a `v-model:selected` direktívával kösd. A `rowKey` propban add meg a sort azonosító sortulajdonságot; ha nem adod meg, a táblázat a sor `rows` tömbbeli indexét használja. A kijelölt sorok visszafogott hátteret kapnak.
-
-Az `outlined` beállításával lekerekített szegélyt rajzolhatsz a táblázat köré.
 
 <ExampleFrame :code="dataTableExample">
   <div class="grid w-full justify-items-start gap-3">

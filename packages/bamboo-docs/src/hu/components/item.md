@@ -51,6 +51,22 @@ const groupExample = `<bo-item-group aria-label="Members">
     <template #media><bo-avatar label="GR" /></template>
   </bo-item>
 </bo-item-group>`;
+
+
+const variantsExample = `<div class="grid w-full max-w-md gap-3">
+  <bo-item title="Default" description="No border and no background." />
+  <bo-item variant="outline" title="Outline" description="A border around the item." />
+  <bo-item variant="muted" title="Muted" description="A muted background." />
+</div>`;
+
+const sizesExample = `<div class="grid w-full max-w-md gap-3">
+  <bo-item variant="outline" title="Default size" description="16px of padding on every side.">
+    <template #actions><bo-button size="sm" kind="outline">Open</bo-button></template>
+  </bo-item>
+  <bo-item variant="outline" size="sm" title="Small size" description="12px of padding above and below.">
+    <template #actions><bo-button size="sm" kind="outline">Open</bo-button></template>
+  </bo-item>
+</div>`;
 </script>
 
 # Item
@@ -70,7 +86,32 @@ A `bo-item` komponenst egy lista sorához, egy beállításhoz vagy egy értesí
   </bo-item>
 </ExampleFrame>
 
-Látható felülethez állítsd a `variant` propot `outline` vagy `muted` értékre, sűrűbb sorhoz pedig állítsd be a `size="sm"` attribútumot.
+## Változatok {#variants}
+
+A `default` változatnak nincs szegélye és háttere, így az elem beleolvad a tárolójába. Olyan csoportban vagy kártyán használd, amely már rajzol felületet. Az `outline` változat szegélyt, a `muted` változat visszafogott hátteret ad az elemhez.
+
+<ExampleFrame :code="variantsExample">
+  <div class="grid w-full max-w-md gap-3">
+    <bo-item title="Default" description="No border and no background." />
+    <bo-item variant="outline" title="Outline" description="A border around the item." />
+    <bo-item variant="muted" title="Muted" description="A muted background." />
+  </div>
+</ExampleFrame>
+
+## Méretek {#sizes}
+
+A `default` méret belső margója 16 px, a média, a szöveg és a műveletek közötti térköz pedig 16 px. Az `sm` méret függőleges belső margója 12 px, a térköz 10 px, így sűrűbb listát kapsz.
+
+<ExampleFrame :code="sizesExample">
+  <div class="grid w-full max-w-md gap-3">
+    <bo-item variant="outline" title="Default size" description="16px of padding on every side.">
+      <template #actions><bo-button size="sm" kind="outline">Open</bo-button></template>
+    </bo-item>
+    <bo-item variant="outline" size="sm" title="Small size" description="12px of padding above and below.">
+      <template #actions><bo-button size="sm" kind="outline">Open</bo-button></template>
+    </bo-item>
+  </div>
+</ExampleFrame>
 
 ## Média {#media}
 

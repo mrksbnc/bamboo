@@ -123,6 +123,12 @@ const loadingExample = `<bo-table :columns="columns" :rows="rows" :loading="load
 const overflowExample = `<div style="max-width: 320px">
   <bo-table :columns="columns" :rows="rows" outlined aria-label="Invoices" />
 </div>`;
+
+
+const appearanceExample = `<div class="grid w-full gap-6">
+  <bo-table :columns="columns" :rows="rows" striped outlined aria-label="Invoices, striped" />
+  <bo-table :columns="columns" :rows="rows" bordered outlined aria-label="Invoices, bordered" />
+</div>`;
 </script>
 
 # Table
@@ -143,6 +149,17 @@ Die Tabelle besteht aus `div`-Elementen mit ARIA-Tabellenrollen (`table`, `rowgr
   :rows="rows"
   caption="A list of your recent invoices."
 />
+</ExampleFrame>
+
+## Streifen und Rahmen {#stripes-and-borders}
+
+Setze `striped`, damit jede zweite Zeile im Tabellenkörper einen gedämpften Hintergrund erhält. So können Benutzer einer Zeile in einer breiten Tabelle leichter folgen. Setze `bordered`, um die Zellen durch senkrechte Linien zu trennen. Setze `outlined`, um einen abgerundeten Rahmen um die Tabelle zu zeichnen. Du kannst alle drei kombinieren.
+
+<ExampleFrame :code="appearanceExample">
+  <div class="grid w-full gap-6">
+    <bo-table :columns="columns" :rows="rows" striped outlined aria-label="Invoices, striped" />
+    <bo-table :columns="columns" :rows="rows" bordered outlined aria-label="Invoices, bordered" />
+  </div>
 </ExampleFrame>
 
 ## Spalten {#columns}
@@ -209,8 +226,6 @@ Um eigenen Inhalt in der Aktionsspalte zu rendern, verwende den Slot `actions`. 
 Setze `sortable: true` für eine Spalte, um ihren Spaltenkopf zu einem Sortier-Button zu machen. Klicks darauf sortieren die Zeilen erst aufsteigend, dann absteigend und stellen dann die ursprüngliche Reihenfolge wieder her. Binde den Sortierzustand mit `v-model:sort`; sein Wert ist `{ key, direction }` oder `null`. Die Tabelle vergleicht Zahlen nach ihrem Wert und andere Werte als Text. Um eine Spalte anders zu sortieren, gib ihr eine `compare`-Funktion. Wenn du die Daten selbst sortierst, zum Beispiel auf einem Server, setze `manualSort`, damit die Tabelle die Reihenfolge von `rows` beibehält.
 
 Setze `selectable`, um eine Checkbox-Spalte hinzuzufügen. Die Checkbox im Spaltenkopf wählt alle Zeilen aus oder hebt die Auswahl auf. Binde die Schlüssel der ausgewählten Zeilen mit `v-model:selected`. Setze `rowKey` auf die Zeileneigenschaft, die eine Zeile identifiziert; andernfalls verwendet die Tabelle den Index der Zeile in `rows`. Ausgewählte Zeilen haben einen gedämpften Hintergrund.
-
-Setze `outlined`, um einen abgerundeten Rahmen um die Tabelle zu zeichnen.
 
 <ExampleFrame :code="dataTableExample">
   <div class="grid w-full justify-items-start gap-3">

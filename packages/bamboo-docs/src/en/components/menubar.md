@@ -69,8 +69,9 @@ const itemsExample = `<bo-menubar>
       <bo-menubar-item icon="download" shortcut="Ctrl+D" value="download">
         Download
       </bo-menubar-item>
-      <bo-menubar-item disabled value="unavailable">Unavailable</bo-menubar-item>
-      <bo-menubar-item variant="destructive" value="delete">Delete</bo-menubar-item>
+      <bo-menubar-item inset value="rename">Rename</bo-menubar-item>
+      <bo-menubar-item inset disabled value="unavailable">Unavailable</bo-menubar-item>
+      <bo-menubar-item inset variant="destructive" value="delete">Delete</bo-menubar-item>
     </bo-menubar-trigger>
   </template>
 </bo-menubar>`;
@@ -204,7 +205,7 @@ Use `bo-menubar-label` and `bo-menubar-separator` to organize a menu. `bo-menuba
 
 ## Item states and presentation
 
-Items support icons, shortcuts, inset alignment, disabled state, and a default or destructive variant.
+Set `icon` to show an icon before the label, and `shortcut` to show a keyboard shortcut after it. Set `inset` on an item without an icon to line it up with the items that have one. Set `disabled` on an item that isn't available, and `variant="destructive"` on an item that deletes data.
 
 <ExampleFrame :code="itemsExample">
   <div class="min-h-24 w-full">
@@ -214,8 +215,9 @@ Items support icons, shortcuts, inset alignment, disabled state, and a default o
           <bo-menubar-item icon="download" shortcut="Ctrl+D" value="download">
             Download
           </bo-menubar-item>
-          <bo-menubar-item disabled value="unavailable">Unavailable</bo-menubar-item>
-          <bo-menubar-item variant="destructive" value="delete">Delete</bo-menubar-item>
+          <bo-menubar-item inset value="rename">Rename</bo-menubar-item>
+          <bo-menubar-item inset disabled value="unavailable">Unavailable</bo-menubar-item>
+          <bo-menubar-item inset variant="destructive" value="delete">Delete</bo-menubar-item>
         </bo-menubar-trigger>
       </template>
     </bo-menubar>

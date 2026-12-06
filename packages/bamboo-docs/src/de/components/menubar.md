@@ -69,8 +69,9 @@ const itemsExample = `<bo-menubar>
       <bo-menubar-item icon="download" shortcut="Ctrl+D" value="download">
         Download
       </bo-menubar-item>
-      <bo-menubar-item disabled value="unavailable">Unavailable</bo-menubar-item>
-      <bo-menubar-item variant="destructive" value="delete">Delete</bo-menubar-item>
+      <bo-menubar-item inset value="rename">Rename</bo-menubar-item>
+      <bo-menubar-item inset disabled value="unavailable">Unavailable</bo-menubar-item>
+      <bo-menubar-item inset variant="destructive" value="delete">Delete</bo-menubar-item>
     </bo-menubar-trigger>
   </template>
 </bo-menubar>`;
@@ -204,7 +205,7 @@ Verwende `bo-menubar-label` und `bo-menubar-separator`, um ein Menü zu gliedern
 
 ## Zustände und Darstellung von Elementen {#item-states-and-presentation}
 
-Elemente unterstützen Symbole, Tastenkürzel, eingerückte Ausrichtung, den deaktivierten Zustand sowie die Variante `default` oder `destructive`.
+Setze `icon`, um ein Symbol vor der Beschriftung anzuzeigen, und `shortcut`, um ein Tastenkürzel dahinter anzuzeigen. Setze `inset` für ein Element ohne Symbol, um es an den Elementen mit Symbol auszurichten. Setze `disabled` für ein Element, das nicht verfügbar ist, und `variant="destructive"` für ein Element, das Daten löscht.
 
 <ExampleFrame :code="itemsExample">
   <div class="min-h-24 w-full">
@@ -214,8 +215,9 @@ Elemente unterstützen Symbole, Tastenkürzel, eingerückte Ausrichtung, den dea
           <bo-menubar-item icon="download" shortcut="Ctrl+D" value="download">
             Download
           </bo-menubar-item>
-          <bo-menubar-item disabled value="unavailable">Unavailable</bo-menubar-item>
-          <bo-menubar-item variant="destructive" value="delete">Delete</bo-menubar-item>
+          <bo-menubar-item inset value="rename">Rename</bo-menubar-item>
+          <bo-menubar-item inset disabled value="unavailable">Unavailable</bo-menubar-item>
+          <bo-menubar-item inset variant="destructive" value="delete">Delete</bo-menubar-item>
         </bo-menubar-trigger>
       </template>
     </bo-menubar>

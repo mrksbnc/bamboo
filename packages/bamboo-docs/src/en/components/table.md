@@ -123,6 +123,12 @@ const loadingExample = `<bo-table :columns="columns" :rows="rows" :loading="load
 const overflowExample = `<div style="max-width: 320px">
   <bo-table :columns="columns" :rows="rows" outlined aria-label="Invoices" />
 </div>`;
+
+
+const appearanceExample = `<div class="grid w-full gap-6">
+  <bo-table :columns="columns" :rows="rows" striped outlined aria-label="Invoices, striped" />
+  <bo-table :columns="columns" :rows="rows" bordered outlined aria-label="Invoices, bordered" />
+</div>`;
 </script>
 
 # Table
@@ -143,6 +149,17 @@ Pass `columns` and `rows`. Each column's `key` names the row property that the c
   :rows="rows"
   caption="A list of your recent invoices."
 />
+</ExampleFrame>
+
+## Stripes and borders
+
+Set `striped` to give every other body row a muted background, which helps people follow a row across a wide table. Set `bordered` to separate the cells with vertical borders. Set `outlined` to draw a rounded border around the table. You can combine all three.
+
+<ExampleFrame :code="appearanceExample">
+  <div class="grid w-full gap-6">
+    <bo-table :columns="columns" :rows="rows" striped outlined aria-label="Invoices, striped" />
+    <bo-table :columns="columns" :rows="rows" bordered outlined aria-label="Invoices, bordered" />
+  </div>
 </ExampleFrame>
 
 ## Columns
@@ -209,8 +226,6 @@ To render your own content in the actions column, use the `actions` slot. It rec
 Set `sortable: true` on a column to make its header a sort button. Clicking it sorts the rows ascending, then descending, then back to their original order. Bind the sort state with `v-model:sort`; its value is `{ key, direction }` or `null`. The table compares numbers by value and other values as text. To sort a column another way, give it a `compare` function. If you sort the data yourself, for example on a server, set `manualSort` so that the table keeps the order of `rows`.
 
 Set `selectable` to add a checkbox column. The header checkbox selects or clears every row. Bind the selected row keys with `v-model:selected`. Set `rowKey` to the row property that identifies a row; if you don't, the table uses the row's index in `rows`. Selected rows have a muted background.
-
-Set `outlined` to draw a rounded border around the table.
 
 <ExampleFrame :code="dataTableExample">
   <div class="grid w-full justify-items-start gap-3">

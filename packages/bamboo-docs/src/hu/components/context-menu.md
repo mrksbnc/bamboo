@@ -72,6 +72,22 @@ const submenuExample = `<bo-context-menu>
     </bo-context-menu-sub>
   </bo-context-menu-content>
 </bo-context-menu>`;
+
+
+const starred = ref(true);
+const itemStatesExample = `<bo-context-menu>
+  <bo-context-menu-trigger>
+    <div class="rounded border border-bo-border p-8">Right-click this file</div>
+  </bo-context-menu-trigger>
+  <bo-context-menu-content>
+    <bo-context-menu-label inset>File</bo-context-menu-label>
+    <bo-context-menu-checkbox-item v-model:checked="starred">Starred</bo-context-menu-checkbox-item>
+    <bo-context-menu-item inset>Duplicate</bo-context-menu-item>
+    <bo-context-menu-item inset disabled>Move to the shared drive</bo-context-menu-item>
+    <bo-context-menu-separator />
+    <bo-context-menu-item inset variant="destructive">Delete</bo-context-menu-item>
+  </bo-context-menu-content>
+</bo-context-menu>`;
 </script>
 
 # Context Menu
@@ -79,6 +95,8 @@ const submenuExample = `<bo-context-menu>
 A `bo-context-menu` a mutató helyén nyit meg egy menüt, amikor a kiváltó elemére a felhasználó jobb gombbal kattint. A tartalom a `body` elembe teleportálódik, és menüszemantikát kap.
 
 ## Alapvető használat {#basic-usage}
+
+A menüt megnyitó felületet tedd egy `bo-context-menu-trigger` elembe, a menü elemeit pedig egy `bo-context-menu-content` elembe. Egy elem `select` eseményt bocsát ki, amikor valaki kiválasztja, és a menü bezárul. Az adatokat törlő elemen állítsd be a `variant="destructive"` attribútumot, és egy `bo-context-menu-separator` elemmel válaszd el a többi elemtől.
 
 <ExampleFrame :code="basicExample">
   <div class="grid justify-items-center">
@@ -132,6 +150,26 @@ Egy elem billentyűparancsának megjelenítéséhez állítsd be a `shortcut` pr
         <bo-context-menu-item shortcut="⌘S">Save page</bo-context-menu-item>
         <bo-context-menu-item>Developer tools</bo-context-menu-item>
       </bo-context-menu-sub>
+    </bo-context-menu-content>
+  </bo-context-menu>
+</ExampleFrame>
+
+## Letiltott és behúzott elemek {#disabled-and-inset-items}
+
+A jelenleg nem elérhető elemen állítsd be a `disabled` propot. Az elem a menüben marad, így látszik, hogy a művelet létezik, de nem lehet rá fókuszálni, és nem lehet kiválasztani. Az `inset` beállításával az elemeket és a címkéket a jelölőnégyzetes és a választógombos elemek szövegéhez igazíthatod.
+
+<ExampleFrame :code="itemStatesExample">
+  <bo-context-menu>
+    <bo-context-menu-trigger>
+      <div class="rounded border border-bo-border p-8">Right-click this file</div>
+    </bo-context-menu-trigger>
+    <bo-context-menu-content>
+      <bo-context-menu-label inset>File</bo-context-menu-label>
+      <bo-context-menu-checkbox-item v-model:checked="starred">Starred</bo-context-menu-checkbox-item>
+      <bo-context-menu-item inset>Duplicate</bo-context-menu-item>
+      <bo-context-menu-item inset disabled>Move to the shared drive</bo-context-menu-item>
+      <bo-context-menu-separator />
+      <bo-context-menu-item inset variant="destructive">Delete</bo-context-menu-item>
     </bo-context-menu-content>
   </bo-context-menu>
 </ExampleFrame>

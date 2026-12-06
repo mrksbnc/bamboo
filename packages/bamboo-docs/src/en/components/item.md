@@ -51,6 +51,22 @@ const groupExample = `<bo-item-group aria-label="Members">
     <template #media><bo-avatar label="GR" /></template>
   </bo-item>
 </bo-item-group>`;
+
+
+const variantsExample = `<div class="grid w-full max-w-md gap-3">
+  <bo-item title="Default" description="No border and no background." />
+  <bo-item variant="outline" title="Outline" description="A border around the item." />
+  <bo-item variant="muted" title="Muted" description="A muted background." />
+</div>`;
+
+const sizesExample = `<div class="grid w-full max-w-md gap-3">
+  <bo-item variant="outline" title="Default size" description="16px of padding on every side.">
+    <template #actions><bo-button size="sm" kind="outline">Open</bo-button></template>
+  </bo-item>
+  <bo-item variant="outline" size="sm" title="Small size" description="12px of padding above and below.">
+    <template #actions><bo-button size="sm" kind="outline">Open</bo-button></template>
+  </bo-item>
+</div>`;
 </script>
 
 # Item
@@ -70,7 +86,32 @@ Use `bo-item` for a row of a list, a setting, or a notification. For a block of 
   </bo-item>
 </ExampleFrame>
 
-Set `variant` to `outline` or `muted` for a visible surface, and `size="sm"` for a denser row.
+## Variants
+
+The `default` variant has no border and no background, so the item blends into its container. Use it in a group or a card that already draws a surface. The `outline` variant adds a border, and the `muted` variant adds a muted background.
+
+<ExampleFrame :code="variantsExample">
+  <div class="grid w-full max-w-md gap-3">
+    <bo-item title="Default" description="No border and no background." />
+    <bo-item variant="outline" title="Outline" description="A border around the item." />
+    <bo-item variant="muted" title="Muted" description="A muted background." />
+  </div>
+</ExampleFrame>
+
+## Sizes
+
+The `default` size has 16px of padding and a 16px gap between the media, the text, and the actions. The `sm` size has 12px of vertical padding and a 10px gap, for a denser list.
+
+<ExampleFrame :code="sizesExample">
+  <div class="grid w-full max-w-md gap-3">
+    <bo-item variant="outline" title="Default size" description="16px of padding on every side.">
+      <template #actions><bo-button size="sm" kind="outline">Open</bo-button></template>
+    </bo-item>
+    <bo-item variant="outline" size="sm" title="Small size" description="12px of padding above and below.">
+      <template #actions><bo-button size="sm" kind="outline">Open</bo-button></template>
+    </bo-item>
+  </div>
+</ExampleFrame>
 
 ## Media
 

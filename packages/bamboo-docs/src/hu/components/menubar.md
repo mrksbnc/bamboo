@@ -69,8 +69,9 @@ const itemsExample = `<bo-menubar>
       <bo-menubar-item icon="download" shortcut="Ctrl+D" value="download">
         Download
       </bo-menubar-item>
-      <bo-menubar-item disabled value="unavailable">Unavailable</bo-menubar-item>
-      <bo-menubar-item variant="destructive" value="delete">Delete</bo-menubar-item>
+      <bo-menubar-item inset value="rename">Rename</bo-menubar-item>
+      <bo-menubar-item inset disabled value="unavailable">Unavailable</bo-menubar-item>
+      <bo-menubar-item inset variant="destructive" value="delete">Delete</bo-menubar-item>
     </bo-menubar-trigger>
   </template>
 </bo-menubar>`;
@@ -204,7 +205,7 @@ A menü rendezéséhez használd a `bo-menubar-label` és a `bo-menubar-separato
 
 ## Elemállapotok és megjelenítés {#item-states-and-presentation}
 
-Az elemek támogatják az ikonokat, a billentyűparancsokat, a behúzott igazítást, a letiltott állapotot, valamint az alapértelmezett és a destruktív változatot.
+Az `icon` beállításával ikont jeleníthetsz meg a felirat előtt, a `shortcut` beállításával pedig billentyűparancsot utána. Az ikon nélküli elemen állítsd be az `inset` propot, hogy az ikonnal rendelkező elemekhez igazodjon. A nem elérhető elemen állítsd be a `disabled` propot, az adatokat törlő elemen pedig a `variant="destructive"` értéket.
 
 <ExampleFrame :code="itemsExample">
   <div class="min-h-24 w-full">
@@ -214,8 +215,9 @@ Az elemek támogatják az ikonokat, a billentyűparancsokat, a behúzott igazít
           <bo-menubar-item icon="download" shortcut="Ctrl+D" value="download">
             Download
           </bo-menubar-item>
-          <bo-menubar-item disabled value="unavailable">Unavailable</bo-menubar-item>
-          <bo-menubar-item variant="destructive" value="delete">Delete</bo-menubar-item>
+          <bo-menubar-item inset value="rename">Rename</bo-menubar-item>
+          <bo-menubar-item inset disabled value="unavailable">Unavailable</bo-menubar-item>
+          <bo-menubar-item inset variant="destructive" value="delete">Delete</bo-menubar-item>
         </bo-menubar-trigger>
       </template>
     </bo-menubar>
