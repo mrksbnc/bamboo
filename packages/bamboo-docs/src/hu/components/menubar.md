@@ -183,7 +183,7 @@ A `start`, a `main` és az `end` slottal a sávot márka-, menü- és záró mű
 
 ## Almenük, címkék és elválasztók {#submenus-labels-and-separators}
 
-A menü rendezéséhez használd a `bo-menubar-label` és a `bo-menubar-separator` komponenst. A `bo-menubar-sub-trigger` beágyazott menüt nyit meg; az alapértelmezett slotja a beágyazott elemeket tartalmazza, a `trigger` slotja pedig a látható címkét szabályozd.
+A menü rendezéséhez használd a `bo-menubar-label` és a `bo-menubar-separator` komponenst. A `bo-menubar-sub-trigger` beágyazott menüt nyit meg; az alapértelmezett slotja a beágyazott elemeket tartalmazza, a `trigger` slotja pedig a látható címkét szabályozza.
 
 <ExampleFrame :code="submenuExample">
   <div class="min-h-32 w-full">

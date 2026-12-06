@@ -164,7 +164,7 @@ A `bo-text` nem kényszerít ki rámutatáskor megjelenő színt. Ha maga a szö
 
 ## Interakció és túlcsordulás {#interaction-and-overflow}
 
-A mutatós interakció jelzéséhez állítsd be a `clickable` propot, vagy adj meg explicit `cursor` értéket. A `line-clamp` korlátozza a látható sorok számát, a `white-space` pedig a tördelés viselkedését szabályozd.
+A mutatós interakció jelzéséhez állítsd be a `clickable` propot, vagy adj meg explicit `cursor` értéket. A `line-clamp` korlátozza a látható sorok számát, a `white-space` pedig a tördelés viselkedését szabályozza.
 
 <ExampleFrame :code="behaviorExample" align="start">
   <div class="grid w-full gap-4 sm:grid-cols-2">
