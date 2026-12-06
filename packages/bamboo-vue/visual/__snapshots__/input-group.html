@@ -1,5 +1,5 @@
 <section class="flex flex-col gap-3">
-  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">inline addons: icon, text, button, kbd</h2>
+  <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">inline addons: icon, text, button</h2>
   <div class="flex flex-wrap items-start gap-4">
     <div class="grid w-[380px] gap-4">
       <div id="input-group-v-0" data-testid="data-testid-input-group-v-1" role="group" data-slot="input-group" aria-label="Search" class="bo-input-group">
@@ -30,17 +30,6 @@
             <!--v-if-->
           </button></div>
       </div>
-      <div id="input-group-v-20" data-testid="data-testid-input-group-v-21" role="group" data-slot="input-group" aria-label="Find" class="bo-input-group">
-        <div class="bo-input bo-input--full-width">
-          <!--v-if-->
-          <div class="bo-input__container">
-            <!--v-if--><input id="input-v-22" data-testid="data-testid-input-v-23" type="text" placeholder="Find" class="bo-input__field" aria-label="Find">
-            <!--v-if-->
-          </div>
-          <!--v-if-->
-        </div>
-        <div id="input-group-addon-v-24" data-testid="data-testid-input-group-addon-v-25" data-slot="input-group-addon" data-align="inline-end" class="bo-input-group__addon bo-input-group__addon--inline-end"><kbd id="kbd-v-26" data-testid="data-testid-kbd-v-27" data-slot="kbd" class="bo-kbd">⌘K</kbd></div>
-      </div>
     </div>
   </div>
 </section>
@@ -48,29 +37,29 @@
   <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">invalid, disabled</h2>
   <div class="flex flex-wrap items-start gap-4">
     <div class="grid w-[380px] gap-4">
-      <div id="input-group-v-28" data-testid="data-testid-input-group-v-29" role="group" data-slot="input-group" aria-label="Price" class="bo-input-group">
-        <div id="input-group-addon-v-30" data-testid="data-testid-input-group-addon-v-31" data-slot="input-group-addon" data-align="inline-start" class="bo-input-group__addon bo-input-group__addon--inline-start">$</div>
+      <div id="input-group-v-20" data-testid="data-testid-input-group-v-21" role="group" data-slot="input-group" aria-label="Price" class="bo-input-group">
+        <div id="input-group-addon-v-22" data-testid="data-testid-input-group-addon-v-23" data-slot="input-group-addon" data-align="inline-start" class="bo-input-group__addon bo-input-group__addon--inline-start">$</div>
         <div class="bo-input bo-input--full-width">
           <!--v-if-->
           <div class="bo-input__container bo-input__container--invalid">
-            <!--v-if--><input id="input-v-32" data-testid="data-testid-input-v-33" type="text" class="bo-input__field" aria-label="Price" aria-invalid="true">
+            <!--v-if--><input id="input-v-24" data-testid="data-testid-input-v-25" type="text" class="bo-input__field" aria-label="Price" aria-invalid="true">
+            <!--v-if-->
+          </div>
+          <!--v-if-->
+        </div>
+        <div id="input-group-addon-v-26" data-testid="data-testid-input-group-addon-v-27" data-slot="input-group-addon" data-align="inline-end" class="bo-input-group__addon bo-input-group__addon--inline-end">USD</div>
+      </div>
+      <div id="input-group-v-28" data-testid="data-testid-input-group-v-29" role="group" data-slot="input-group" aria-label="Price, disabled" class="bo-input-group">
+        <div id="input-group-addon-v-30" data-testid="data-testid-input-group-addon-v-31" data-slot="input-group-addon" data-align="inline-start" class="bo-input-group__addon bo-input-group__addon--inline-start">$</div>
+        <div class="bo-input bo-input--full-width">
+          <!--v-if-->
+          <div class="bo-input__container bo-input__container--disabled">
+            <!--v-if--><input id="input-v-32" data-testid="data-testid-input-v-33" type="text" disabled="" class="bo-input__field" aria-label="Price, disabled">
             <!--v-if-->
           </div>
           <!--v-if-->
         </div>
         <div id="input-group-addon-v-34" data-testid="data-testid-input-group-addon-v-35" data-slot="input-group-addon" data-align="inline-end" class="bo-input-group__addon bo-input-group__addon--inline-end">USD</div>
-      </div>
-      <div id="input-group-v-36" data-testid="data-testid-input-group-v-37" role="group" data-slot="input-group" aria-label="Price, disabled" class="bo-input-group">
-        <div id="input-group-addon-v-38" data-testid="data-testid-input-group-addon-v-39" data-slot="input-group-addon" data-align="inline-start" class="bo-input-group__addon bo-input-group__addon--inline-start">$</div>
-        <div class="bo-input bo-input--full-width">
-          <!--v-if-->
-          <div class="bo-input__container bo-input__container--disabled">
-            <!--v-if--><input id="input-v-40" data-testid="data-testid-input-v-41" type="text" disabled="" class="bo-input__field" aria-label="Price, disabled">
-            <!--v-if-->
-          </div>
-          <!--v-if-->
-        </div>
-        <div id="input-group-addon-v-42" data-testid="data-testid-input-group-addon-v-43" data-slot="input-group-addon" data-align="inline-end" class="bo-input-group__addon bo-input-group__addon--inline-end">USD</div>
       </div>
     </div>
   </div>
@@ -79,27 +68,27 @@
   <h2 class="m-0 text-xs font-medium uppercase tracking-wide text-neutral-500">block addons with an input and a textarea</h2>
   <div class="flex flex-wrap items-start gap-4">
     <div class="grid w-[380px] gap-4">
-      <div id="input-group-v-44" data-testid="data-testid-input-group-v-45" role="group" data-slot="input-group" aria-label="Name" class="bo-input-group">
+      <div id="input-group-v-36" data-testid="data-testid-input-group-v-37" role="group" data-slot="input-group" aria-label="Name" class="bo-input-group">
         <div class="bo-input bo-input--full-width">
           <!--v-if-->
           <div class="bo-input__container">
-            <!--v-if--><input id="input-v-46" data-testid="data-testid-input-v-47" type="text" placeholder="Ada Lovelace" class="bo-input__field" aria-label="Name">
+            <!--v-if--><input id="input-v-38" data-testid="data-testid-input-v-39" type="text" placeholder="Ada Lovelace" class="bo-input__field" aria-label="Name">
             <!--v-if-->
           </div>
           <!--v-if-->
         </div>
-        <div id="input-group-addon-v-48" data-testid="data-testid-input-group-addon-v-49" data-slot="input-group-addon" data-align="block-start" class="bo-input-group__addon bo-input-group__addon--block-start">Full name</div>
+        <div id="input-group-addon-v-40" data-testid="data-testid-input-group-addon-v-41" data-slot="input-group-addon" data-align="block-start" class="bo-input-group__addon bo-input-group__addon--block-start">Full name</div>
       </div>
-      <div id="input-group-v-50" data-testid="data-testid-input-group-v-51" role="group" data-slot="input-group" aria-label="Message" class="bo-input-group">
+      <div id="input-group-v-42" data-testid="data-testid-input-group-v-43" role="group" data-slot="input-group" aria-label="Message" class="bo-input-group">
         <div class="bo-textarea">
           <!--v-if-->
           <div class="bo-textarea__container bo-textarea__container--default bo-textarea__container--variant-default">
-            <!--v-if--><textarea id="textarea-v-52" data-testid="data-testid-textarea-v-53" placeholder="Write a message" class="bo-textarea__field bo-textarea__field--min-height" aria-label="Message"></textarea>
+            <!--v-if--><textarea id="textarea-v-44" data-testid="data-testid-textarea-v-45" placeholder="Write a message" class="bo-textarea__field bo-textarea__field--min-height" aria-label="Message"></textarea>
             <!--v-if-->
           </div>
           <!--v-if-->
         </div>
-        <div id="input-group-addon-v-54" data-testid="data-testid-input-group-addon-v-55" data-slot="input-group-addon" data-align="block-end" class="bo-input-group__addon bo-input-group__addon--block-end"><span>120 characters left</span><button id="button-v-56" data-testid="data-testid-button-v-57" type="button" class="bo-button bo-button--xs bo-button--shape-default bo-button--default-primary bo-button--cursor-default ms-auto">
+        <div id="input-group-addon-v-46" data-testid="data-testid-input-group-addon-v-47" data-slot="input-group-addon" data-align="block-end" class="bo-input-group__addon bo-input-group__addon--block-end"><span>120 characters left</span><button id="button-v-48" data-testid="data-testid-button-v-49" type="button" class="bo-button bo-button--xs bo-button--shape-default bo-button--default-primary bo-button--cursor-default ms-auto">
             <!--v-if-->Send
             <!--v-if-->
             <!--v-if-->

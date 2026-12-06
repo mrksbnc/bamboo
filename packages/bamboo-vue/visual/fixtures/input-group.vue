@@ -1,5 +1,5 @@
 <template>
-	<fixture-row title="inline addons: icon, text, button, kbd">
+	<fixture-row title="inline addons: icon, text, button">
 		<div class="grid w-[380px] gap-4">
 			<bo-input-group aria-label="Search">
 				<bo-input placeholder="Search..." full-width aria-label="Search" />
@@ -12,10 +12,6 @@
 				<bo-input-group-addon align="inline-end">
 					<bo-button size="xs" kind="ghost" variant="secondary">Copy</bo-button>
 				</bo-input-group-addon>
-			</bo-input-group>
-			<bo-input-group aria-label="Find">
-				<bo-input placeholder="Find" full-width aria-label="Find" />
-				<bo-input-group-addon align="inline-end"><bo-kbd>⌘K</bo-kbd></bo-input-group-addon>
 			</bo-input-group>
 		</div>
 	</fixture-row>
@@ -51,14 +47,6 @@
 </template>
 
 <script setup lang="ts">
-import {
-	BoButton,
-	BoIcon,
-	BoInput,
-	BoInputGroup,
-	BoInputGroupAddon,
-	BoKbd,
-	BoTextarea,
-} from '#/index.js';
+import { BoButton, BoIcon, BoInput, BoInputGroup, BoInputGroupAddon, BoTextarea } from '#/index.js';
 import FixtureRow from '#visual/fixture-row.vue';
 </script>

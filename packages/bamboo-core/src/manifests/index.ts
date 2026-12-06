@@ -122,7 +122,6 @@ export { NATIVE_SELECT_MANIFEST } from '#/manifests/native-select.manifest.js';
 export { SELECT_MANIFEST } from '#/manifests/select.manifest.js';
 export { SHEET_MANIFEST } from '#/manifests/sheet.manifest.js';
 export { SIDEBAR_MANIFEST } from '#/manifests/sidebar.manifest.js';
-export { KBD_MANIFEST } from '#/manifests/kbd.manifest.js';
 export { ITEM_MANIFEST } from '#/manifests/item.manifest.js';
 export { FIELD_MANIFEST } from '#/manifests/field.manifest.js';
 export { INPUT_GROUP_MANIFEST } from '#/manifests/input-group.manifest.js';

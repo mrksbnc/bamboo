@@ -315,7 +315,6 @@ export * from '#/definitions/bo-native-select.js';
 export * from '#/definitions/bo-select.js';
 export * from '#/definitions/bo-sheet.js';
 export * from '#/definitions/bo-sidebar.js';
-export * from '#/definitions/bo-kbd.js';
 export * from '#/definitions/bo-item.js';
 export * from '#/definitions/bo-field.js';
 export * from '#/definitions/bo-input-group.js';
