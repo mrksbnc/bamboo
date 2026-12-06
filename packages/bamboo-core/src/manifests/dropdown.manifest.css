@@ -12,6 +12,22 @@
 		@apply disabled:cursor-not-allowed disabled:opacity-50;
 	}
 
+	/*
+	 * The labels of every radio item sit in one grid cell, and only the selected one is visible, so the
+	 * trigger keeps the width of the longest label and doesn't resize when the selection changes.
+	 */
+	.bo-dropdown__value {
+		@apply grid grid-cols-1 text-start font-normal text-bo-muted-foreground;
+	}
+
+	.bo-dropdown__value > span {
+		@apply col-start-1 row-start-1;
+	}
+
+	.bo-dropdown__value-sizer {
+		@apply invisible;
+	}
+
 	.bo-dropdown__content {
 		@apply absolute end-0 top-full z-50 mt-1 w-max max-w-[calc(100vw-1rem)] min-w-32 rounded-bo-md border border-bo-border bg-bo-popover p-1 text-bo-popover-foreground shadow-md;
 	}

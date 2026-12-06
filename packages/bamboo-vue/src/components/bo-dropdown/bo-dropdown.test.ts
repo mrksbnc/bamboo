@@ -11,6 +11,7 @@ import BoDropdownSeparator from '#/components/bo-dropdown/bo-dropdown-separator.
 import BoDropdownSub from '#/components/bo-dropdown/bo-dropdown-sub.vue';
 import BoDropdownTrigger from '#/components/bo-dropdown/bo-dropdown-trigger.vue';
 import BoDropdown from '#/components/bo-dropdown/bo-dropdown.vue';
+import { BoIcon } from '#/components/bo-icon/index.js';
 
 describe('BoDropdown', () => {
 	it('opens its menu from the trigger', async () => {
@@ -161,6 +162,131 @@ describe('BoDropdown', () => {
 			wrapper.findAll('[role="menuitemradio"]').map((radio) => radio.attributes('aria-checked')),
 		).toEqual(['false', 'true']);
 		wrapper.unmount();
+	});
+
+	it('shows the selected radio item in the trigger, and keeps the width of the longest one', async () => {
+		const sort = ref('newest');
+		const wrapper = mount(
+			{
+				components: {
+					BoDropdown,
+					BoDropdownItem,
+					BoDropdownRadioGroup,
+					BoDropdownRadioItem,
+					BoIcon,
+				},
+				setup: () => ({
+					sort,
+					items: [
+						{ value: 'newest', label: 'Newest' },
+						{ value: 'oldest', label: 'Oldest' },
+						{ value: 'popular', label: 'Most popular' },
+					],
+				}),
+				template: `<bo-dropdown>
+					<template #trigger>Sort</template>
+					<bo-dropdown-item>Refresh</bo-dropdown-item>
+					<bo-dropdown-radio-group v-model:value="sort" aria-label="Sort">
+						<bo-dropdown-radio-item v-for="item in items" :key="item.value" :value="item.value">
+							<bo-icon icon="check" aria-hidden="true" />
+							{{ item.label }}
+						</bo-dropdown-radio-item>
+					</bo-dropdown-radio-group>
+				</bo-dropdown>`,
+			},
+			{ attachTo: document.body },
+		);
+		const trigger = wrapper.get('button');
+		const value = trigger.get('.bo-dropdown__value');
+		const sizers = value.findAll('.bo-dropdown__value-sizer');
+		expect(value.get('span:not(.bo-dropdown__value-sizer)').text()).toBe('Newest');
+		expect(sizers.map((sizer) => sizer.text())).toEqual(['Newest', 'Oldest', 'Most popular']);
+		expect(sizers.every((sizer) => sizer.attributes('aria-hidden') === 'true')).toBe(true);
+
+		await trigger.trigger('click');
+		await wrapper.findAll('[role="menuitemradio"]')[2]!.trigger('click');
+		expect(sort.value).toBe('popular');
+		expect(wrapper.get('.bo-dropdown__value span:not(.bo-dropdown__value-sizer)').text()).toBe(
+			'Most popular',
+		);
+
+		// A value that no item has shows no label, and the trigger keeps its width.
+		sort.value = 'unknown';
+		await nextTick();
+		expect(wrapper.find('.bo-dropdown__value span:not(.bo-dropdown__value-sizer)').exists()).toBe(
+			false,
+		);
+		expect(wrapper.findAll('.bo-dropdown__value-sizer')).toHaveLength(3);
+		wrapper.unmount();
+	});
+
+	it('shows the first radio group outside submenus, with number values', () => {
+		const wrapper = mount({
+			components: { BoDropdown, BoDropdownRadioGroup, BoDropdownRadioItem, BoDropdownSub },
+			setup: () => ({ zoom: 2, theme: 'dark' }),
+			template: `<bo-dropdown>
+				<template #trigger>Zoom</template>
+				<bo-dropdown-sub label="Theme">
+					<bo-dropdown-radio-group :value="theme">
+						<bo-dropdown-radio-item value="dark">Dark</bo-dropdown-radio-item>
+					</bo-dropdown-radio-group>
+				</bo-dropdown-sub>
+				<template v-if="true">
+					<bo-dropdown-radio-group :value="zoom">
+						<bo-dropdown-radio-item :value="1">100%</bo-dropdown-radio-item>
+						<bo-dropdown-radio-item :value="2">200%</bo-dropdown-radio-item>
+					</bo-dropdown-radio-group>
+				</template>
+				<bo-dropdown-radio-group value="b">
+					<bo-dropdown-radio-item value="b">Other</bo-dropdown-radio-item>
+				</bo-dropdown-radio-group>
+			</bo-dropdown>`,
+		});
+		expect(wrapper.get('.bo-dropdown__value span:not(.bo-dropdown__value-sizer)').text()).toBe(
+			'200%',
+		);
+		expect(wrapper.findAll('.bo-dropdown__value-sizer').map((sizer) => sizer.text())).toEqual([
+			'100%',
+			'200%',
+		]);
+	});
+
+	it('shows no selection with hideSelection, without a radio group, or with its own trigger', () => {
+		const group = `<bo-dropdown-radio-group value="a">
+			<bo-dropdown-radio-item value="a">Alpha</bo-dropdown-radio-item>
+		</bo-dropdown-radio-group>`;
+		const global = {
+			components: {
+				BoDropdownContent,
+				BoDropdownItem,
+				BoDropdownRadioGroup,
+				BoDropdownRadioItem,
+				BoDropdownTrigger,
+			},
+		};
+		const hidden = mount(BoDropdown, {
+			props: { hideSelection: true, ariaLabel: 'Sort' },
+			global,
+			slots: { default: group, trigger: 'Sort' },
+		});
+		expect(hidden.get('button').text()).toBe('Sort');
+		expect(hidden.find('.bo-dropdown__value').exists()).toBe(false);
+
+		const actions = mount(BoDropdown, {
+			global,
+			slots: { default: '<bo-dropdown-item>Rename</bo-dropdown-item>', trigger: 'Actions' },
+		});
+		expect(actions.find('.bo-dropdown__value').exists()).toBe(false);
+
+		const parts = mount(BoDropdown, {
+			global,
+			slots: {
+				default: `<bo-dropdown-trigger>Sort</bo-dropdown-trigger>
+					<bo-dropdown-content>${group}</bo-dropdown-content>`,
+			},
+		});
+		expect(parts.get('button').text()).toBe('Sort');
+		expect(parts.find('.bo-dropdown__value').exists()).toBe(false);
 	});
 
 	it('closes after a choice, and requires a radio group', async () => {
