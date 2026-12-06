@@ -72,6 +72,22 @@ const submenuExample = `<bo-context-menu>
     </bo-context-menu-sub>
   </bo-context-menu-content>
 </bo-context-menu>`;
+
+
+const starred = ref(true);
+const itemStatesExample = `<bo-context-menu>
+  <bo-context-menu-trigger>
+    <div class="rounded border border-bo-border p-8">Right-click this file</div>
+  </bo-context-menu-trigger>
+  <bo-context-menu-content>
+    <bo-context-menu-label inset>File</bo-context-menu-label>
+    <bo-context-menu-checkbox-item v-model:checked="starred">Starred</bo-context-menu-checkbox-item>
+    <bo-context-menu-item inset>Duplicate</bo-context-menu-item>
+    <bo-context-menu-item inset disabled>Move to the shared drive</bo-context-menu-item>
+    <bo-context-menu-separator />
+    <bo-context-menu-item inset variant="destructive">Delete</bo-context-menu-item>
+  </bo-context-menu-content>
+</bo-context-menu>`;
 </script>
 
 # Context Menu
@@ -79,6 +95,8 @@ const submenuExample = `<bo-context-menu>
 `bo-context-menu` öffnet bei einem Rechtsklick auf den Auslöser ein Menü an der Zeigerposition. Der Inhalt wird nach `body` teleportiert und erhält Menüsemantik.
 
 ## Grundlegende Verwendung {#basic-usage}
+
+Lege die Fläche, die das Menü öffnet, in `bo-context-menu-trigger` und die Elemente in `bo-context-menu-content`. Ein Element löst `select` aus, wenn jemand es auswählt, und das Menü schließt sich. Setze `variant="destructive"` für ein Element, das Daten löscht, und trenne es mit `bo-context-menu-separator` von den anderen Elementen.
 
 <ExampleFrame :code="basicExample">
   <div class="grid justify-items-center">
@@ -132,6 +150,26 @@ Setze `shortcut`, um das Tastenkürzel eines Elements anzuzeigen. Das Menü zeig
         <bo-context-menu-item shortcut="⌘S">Save page</bo-context-menu-item>
         <bo-context-menu-item>Developer tools</bo-context-menu-item>
       </bo-context-menu-sub>
+    </bo-context-menu-content>
+  </bo-context-menu>
+</ExampleFrame>
+
+## Deaktivierte und eingerückte Elemente {#disabled-and-inset-items}
+
+Setze `disabled` für ein Element, das gerade nicht verfügbar ist. Es bleibt im Menü, damit Benutzer wissen, dass es die Aktion gibt, aber sie können es weder fokussieren noch auswählen. Setze `inset` für Elemente und Beschriftungen, um sie am Text von Kontrollkästchen- und Optionselementen auszurichten.
+
+<ExampleFrame :code="itemStatesExample">
+  <bo-context-menu>
+    <bo-context-menu-trigger>
+      <div class="rounded border border-bo-border p-8">Right-click this file</div>
+    </bo-context-menu-trigger>
+    <bo-context-menu-content>
+      <bo-context-menu-label inset>File</bo-context-menu-label>
+      <bo-context-menu-checkbox-item v-model:checked="starred">Starred</bo-context-menu-checkbox-item>
+      <bo-context-menu-item inset>Duplicate</bo-context-menu-item>
+      <bo-context-menu-item inset disabled>Move to the shared drive</bo-context-menu-item>
+      <bo-context-menu-separator />
+      <bo-context-menu-item inset variant="destructive">Delete</bo-context-menu-item>
     </bo-context-menu-content>
   </bo-context-menu>
 </ExampleFrame>

@@ -72,6 +72,22 @@ const submenuExample = `<bo-context-menu>
     </bo-context-menu-sub>
   </bo-context-menu-content>
 </bo-context-menu>`;
+
+
+const starred = ref(true);
+const itemStatesExample = `<bo-context-menu>
+  <bo-context-menu-trigger>
+    <div class="rounded border border-bo-border p-8">Right-click this file</div>
+  </bo-context-menu-trigger>
+  <bo-context-menu-content>
+    <bo-context-menu-label inset>File</bo-context-menu-label>
+    <bo-context-menu-checkbox-item v-model:checked="starred">Starred</bo-context-menu-checkbox-item>
+    <bo-context-menu-item inset>Duplicate</bo-context-menu-item>
+    <bo-context-menu-item inset disabled>Move to the shared drive</bo-context-menu-item>
+    <bo-context-menu-separator />
+    <bo-context-menu-item inset variant="destructive">Delete</bo-context-menu-item>
+  </bo-context-menu-content>
+</bo-context-menu>`;
 </script>
 
 # Context Menu
@@ -79,6 +95,8 @@ const submenuExample = `<bo-context-menu>
 `bo-context-menu` opens a menu at the pointer position when its trigger is context-clicked. The content is teleported to `body` and receives menu semantics.
 
 ## Basic usage
+
+Wrap the surface that opens the menu in `bo-context-menu-trigger`, and put the items in `bo-context-menu-content`. An item emits `select` when someone chooses it, and the menu closes. Set `variant="destructive"` on an item that deletes data, and separate it from the other items with `bo-context-menu-separator`.
 
 <ExampleFrame :code="basicExample">
   <div class="grid justify-items-center">
@@ -132,6 +150,26 @@ Set `shortcut` to show the keyboard shortcut of an item. The menu only shows the
         <bo-context-menu-item shortcut="⌘S">Save page</bo-context-menu-item>
         <bo-context-menu-item>Developer tools</bo-context-menu-item>
       </bo-context-menu-sub>
+    </bo-context-menu-content>
+  </bo-context-menu>
+</ExampleFrame>
+
+## Disabled and inset items
+
+Set `disabled` on an item that isn't available right now. It stays in the menu, so people know that the action exists, but they can't focus or choose it. Set `inset` on items and labels to line them up with the text of checkbox and radio items.
+
+<ExampleFrame :code="itemStatesExample">
+  <bo-context-menu>
+    <bo-context-menu-trigger>
+      <div class="rounded border border-bo-border p-8">Right-click this file</div>
+    </bo-context-menu-trigger>
+    <bo-context-menu-content>
+      <bo-context-menu-label inset>File</bo-context-menu-label>
+      <bo-context-menu-checkbox-item v-model:checked="starred">Starred</bo-context-menu-checkbox-item>
+      <bo-context-menu-item inset>Duplicate</bo-context-menu-item>
+      <bo-context-menu-item inset disabled>Move to the shared drive</bo-context-menu-item>
+      <bo-context-menu-separator />
+      <bo-context-menu-item inset variant="destructive">Delete</bo-context-menu-item>
     </bo-context-menu-content>
   </bo-context-menu>
 </ExampleFrame>
