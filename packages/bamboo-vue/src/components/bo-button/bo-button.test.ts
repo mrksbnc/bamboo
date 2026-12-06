@@ -326,4 +326,25 @@ describe('BoButton', () => {
 		const wrapper = mount(BoButton, { props: { prefixIcon: 'plus', ariaLabel: 'Add' } });
 		expect(wrapper.find('.bo-button__icon').exists()).toBe(true);
 	});
+
+	describe('accessible name warning', () => {
+		it('warns about an icon-only button without an accessible name', () => {
+			const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+			mount(BoButton, { props: { prefixIcon: 'plus' } });
+			expect(warn).toHaveBeenCalledWith(
+				expect.stringContaining('BoButton renders without visible text'),
+			);
+			warn.mockRestore();
+		});
+
+		it.each([{ ariaLabel: 'Add' }, { ariaLabelledBy: 'add-label' }])(
+			'stays quiet when an icon-only button has %o',
+			(nameProps) => {
+				const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+				mount(BoButton, { props: { prefixIcon: 'plus', ...nameProps } });
+				expect(warn).not.toHaveBeenCalled();
+				warn.mockRestore();
+			},
+		);
+	});
 });
