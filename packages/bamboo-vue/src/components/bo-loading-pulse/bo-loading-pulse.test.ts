@@ -53,8 +53,12 @@ describe('BoLoadingPulse', () => {
 					components: { BoText },
 				},
 			});
-			const container = wrapper.find('div[data-testid]');
-			expect(container.classes()).toContain(`bo-loading-pulse--${variant}`);
+			expect(wrapper.find('.bo-loading-pulse__dots').classes()).toContain(
+				`bo-loading-pulse--${variant}`,
+			);
+			expect(wrapper.find('div[data-testid]').classes()).not.toContain(
+				`bo-loading-pulse--${variant}`,
+			);
 		});
 	});
 
@@ -79,7 +83,49 @@ describe('BoLoadingPulse', () => {
 				components: { BoText },
 			},
 		});
-		expect(wrapper.find('div[data-testid]').attributes('style')).toContain('color');
+		expect(wrapper.find('.bo-loading-pulse__dots').attributes('style')).toContain('color');
+		expect(wrapper.find('div[data-testid]').attributes('style')).toBeUndefined();
+	});
+
+	it('gives the text the foreground color and keeps the custom color on the dots', () => {
+		const wrapper = mount(BoLoadingPulse, {
+			props: { loaderText: 'Loading', variant: 'success', customColor: '#ff0000' },
+		});
+		const text = wrapper.find('.bo-loading-pulse__text');
+		expect(text.classes()).toContain('bo-text--variant-default');
+		expect(text.attributes('style')).toBeUndefined();
+	});
+
+	it('gives the text the color of the dots for the white and current variants', () => {
+		const white = mount(BoLoadingPulse, { props: { loaderText: 'Loading', variant: 'white' } });
+		const current = mount(BoLoadingPulse, { props: { loaderText: 'Loading', variant: 'current' } });
+		expect(white.find('.bo-loading-pulse__text').classes()).toContain('bo-text--variant-white');
+		expect(current.find('.bo-loading-pulse__text').classes()).toContain('bo-text--variant-inherit');
+	});
+
+	it('uses a text one step smaller than the dots and a font size for the dot offset', () => {
+		const sizes = { xs: 'xs', sm: 'xs', default: 'sm', lg: 'sm', xl: 'default' } as const;
+		for (const [size, fontSize] of Object.entries(sizes)) {
+			const wrapper = mount(BoLoadingPulse, {
+				props: { loaderText: 'Loading', size: size as keyof typeof sizes },
+			});
+			expect(wrapper.find('.bo-loading-pulse__text').classes()).toContain(`bo-text--${fontSize}`);
+			expect(wrapper.find('.bo-loading-pulse__dots').classes()).toContain(
+				`bo-loading-pulse__dots--${size}`,
+			);
+		}
+	});
+
+	it('takes the color of its surroundings for a custom color of currentColor', () => {
+		const wrapper = mount(BoLoadingPulse, { props: { customColor: 'currentColor' } });
+		const container = wrapper.find('div[data-testid]');
+		expect(container.attributes('class')).not.toMatch(/--(primary|secondary|success)/);
+		expect(wrapper.find('.bo-loading-pulse__dots').attributes('style')).toContain('currentcolor');
+	});
+
+	it('hides the dots from assistive technology', () => {
+		const wrapper = mount(BoLoadingPulse);
+		expect(wrapper.find('.bo-loading-pulse__dots').attributes('aria-hidden')).toBe('true');
 	});
 
 	it('applies custom id and data-testid', () => {

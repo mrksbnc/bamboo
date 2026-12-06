@@ -33,10 +33,19 @@ export const LOADING_SPINNER_MANIFEST = {
 		},
 		labelFontSize: {
 			xs: 'xs',
-			sm: 'sm',
-			default: 'default',
-			lg: 'lg',
-			xl: 'xl',
+			sm: 'xs',
+			default: 'sm',
+			lg: 'sm',
+			xl: 'default',
+		},
+		labelVariant: {
+			primary: 'default',
+			secondary: 'default',
+			success: 'default',
+			warning: 'default',
+			destructive: 'default',
+			white: 'white',
+			current: 'inherit',
 		},
 	},
 	defaults: {

@@ -4,7 +4,6 @@
 		:data-testid="dataTestId"
 		:role="role"
 		:class="containerClassValues"
-		:style="styleValues"
 		:aria-live="ariaLive"
 		:aria-label="ariaLabel"
 		:aria-busy="ariaBusy"
@@ -18,7 +17,7 @@
 			v-if="loaderText"
 			:font-size="spinnerLabelFontSize"
 			:class="textClassValues"
-			variant="inherit"
+			:variant="spinnerLabelVariant"
 			>{{ loaderText }}</bo-text
 		>
 	</div>
@@ -33,6 +32,7 @@ import {
 	mergeTwClasses,
 	type BoFontSize,
 	type BoLoadingSpinnerProps,
+	type BoTextVariant,
 } from '@workspace/bamboo-core';
 import { computed, type StyleValue } from 'vue';
 import { BoText } from '#/components/bo-text/index.js';
@@ -51,11 +51,14 @@ const spinnerLabelFontSize = computed<BoFontSize>(() => {
 	return LOADING_SPINNER_MANIFEST.styles.labelFontSize[props.size || 'default'];
 });
 
+const spinnerLabelVariant = computed<BoTextVariant>(() => {
+	return LOADING_SPINNER_MANIFEST.styles.labelVariant[props.variant || 'primary'];
+});
+
 const containerClassValues = computed<string>(() => {
 	return mergeTwClasses(
 		LOADING_SPINNER_MANIFEST.styles.container,
 		LOADING_SPINNER_MANIFEST.styles.textPosition[props.textPosition || 'after'],
-		LOADING_SPINNER_MANIFEST.styles.variant[props.variant || 'primary'],
 	);
 });
 
@@ -67,6 +70,7 @@ const trackClassValues = computed<string>(() => {
 	return mergeTwClasses(
 		LOADING_SPINNER_MANIFEST.styles.base,
 		LOADING_SPINNER_MANIFEST.styles.size[props.size || 'default'],
+		LOADING_SPINNER_MANIFEST.styles.variant[props.variant || 'primary'],
 	);
 });
 

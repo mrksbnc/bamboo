@@ -53,8 +53,12 @@ describe('BoLoadingSpinner', () => {
 					components: { BoText },
 				},
 			});
-			const container = wrapper.find('div[data-testid]');
-			expect(container.classes()).toContain(`bo-loading-spinner--${variant}`);
+			expect(wrapper.find('div[aria-hidden="true"]').classes()).toContain(
+				`bo-loading-spinner--${variant}`,
+			);
+			expect(wrapper.find('div[data-testid]').classes()).not.toContain(
+				`bo-loading-spinner--${variant}`,
+			);
 		});
 	});
 
@@ -81,6 +85,44 @@ describe('BoLoadingSpinner', () => {
 		});
 		const spinner = wrapper.find('div[aria-hidden="true"]');
 		expect(spinner.attributes('style')).toContain('color');
+		expect(wrapper.find('div[data-testid]').attributes('style')).toBeUndefined();
+	});
+
+	it('gives the text the foreground color and keeps the custom color on the spinner', () => {
+		const wrapper = mount(BoLoadingSpinner, {
+			props: { loaderText: 'Loading', variant: 'success', customColor: '#ff0000' },
+		});
+		const text = wrapper.find('.bo-loading-spinner__text');
+		expect(text.classes()).toContain('bo-text--variant-default');
+		expect(text.attributes('style')).toBeUndefined();
+	});
+
+	it('gives the text the color of the spinner for the white and current variants', () => {
+		const white = mount(BoLoadingSpinner, { props: { loaderText: 'Loading', variant: 'white' } });
+		const current = mount(BoLoadingSpinner, {
+			props: { loaderText: 'Loading', variant: 'current' },
+		});
+		expect(white.find('.bo-loading-spinner__text').classes()).toContain('bo-text--variant-white');
+		expect(current.find('.bo-loading-spinner__text').classes()).toContain(
+			'bo-text--variant-inherit',
+		);
+	});
+
+	it('takes the color of its surroundings for a custom color of currentColor', () => {
+		const wrapper = mount(BoLoadingSpinner, { props: { customColor: 'currentColor' } });
+		const container = wrapper.find('div[data-testid]');
+		expect(container.attributes('class')).not.toMatch(/--(primary|secondary|success)/);
+		expect(wrapper.find('div[aria-hidden="true"]').attributes('style')).toContain('currentcolor');
+	});
+
+	it('uses a text one step smaller than the spinner', () => {
+		const sizes = { xs: 'xs', sm: 'xs', default: 'sm', lg: 'sm', xl: 'default' } as const;
+		for (const [size, fontSize] of Object.entries(sizes)) {
+			const wrapper = mount(BoLoadingSpinner, {
+				props: { loaderText: 'Loading', size: size as keyof typeof sizes },
+			});
+			expect(wrapper.find('.bo-loading-spinner__text').classes()).toContain(`bo-text--${fontSize}`);
+		}
 	});
 
 	it('applies custom id and data-testid', () => {
