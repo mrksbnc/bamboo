@@ -9,7 +9,7 @@ tags: [empty, placeholder, state]
 import { BoButton, BoEmpty, BoIcon } from '@mrksbnc/bamboo-vue';
 
 const basicExample = `<bo-empty title="No projects yet" description="Create a project to get started.">
-  <template #media><bo-icon icon="folder" size="lg" /></template>
+  <template #media><bo-icon icon="folder" size="lg" aria-hidden="true" /></template>
   <template #action><bo-button>Create project</bo-button></template>
 </bo-empty>`;
 const iconExample = `<bo-empty
@@ -19,10 +19,21 @@ const iconExample = `<bo-empty
 >
   <template #media><bo-icon icon="folder" aria-hidden="true" /></template>
 </bo-empty>`;
+const borderExample = `<bo-empty class="border" title="Drop files here" description="Upload PDF or image files up to 10 MB.">
+  <template #media><bo-icon icon="upload" size="lg" aria-hidden="true" /></template>
+  <template #action><bo-button kind="outline">Choose files</bo-button></template>
+</bo-empty>`;
+const actionsExample = `<bo-empty media-variant="icon" title="No invoices" description="Create an invoice or import one from a file.">
+  <template #media><bo-icon icon="file_text" aria-hidden="true" /></template>
+  <template #action>
+    <bo-button>Create invoice</bo-button>
+    <bo-button kind="outline">Import</bo-button>
+  </template>
+</bo-empty>`;
 const customExample = `<bo-empty>
   <template #default>
-    <strong>Nothing matches this filter.</strong>
-    <p>Try a broader search.</p>
+    <p class="font-medium">Nothing matches this filter.</p>
+    <p class="text-sm text-bo-muted-foreground">Try a broader search.</p>
   </template>
   <template #action><bo-button kind="outline">Clear filters</bo-button></template>
 </bo-empty>`;
@@ -34,9 +45,11 @@ Use `bo-empty` for a collection, search, or view with no current content.
 
 ## Basic usage
 
+Set `title` and `description`, and add an icon in the `media` slot and a button in the `action` slot.
+
 <ExampleFrame :code="basicExample">
   <bo-empty title="No projects yet" description="Create a project to get started.">
-    <template #media><bo-icon icon="folder" size="lg" /></template>
+    <template #media><bo-icon icon="folder" size="lg" aria-hidden="true" /></template>
     <template #action><bo-button>Create project</bo-button></template>
   </bo-empty>
 </ExampleFrame>
@@ -55,6 +68,31 @@ Set `mediaVariant` to `icon` to put the icon on a small muted tile.
   </bo-empty>
 </ExampleFrame>
 
+## Dashed border
+
+The empty state has a dashed border style but no border width. Add the `border` class to show the border, for example around a drop zone.
+
+<ExampleFrame :code="borderExample">
+  <bo-empty class="border" title="Drop files here" description="Upload PDF or image files up to 10 MB.">
+    <template #media><bo-icon icon="upload" size="lg" aria-hidden="true" /></template>
+    <template #action><bo-button kind="outline">Choose files</bo-button></template>
+  </bo-empty>
+</ExampleFrame>
+
+## Several actions
+
+The `action` slot places its children in a row with an 8px gap. Put the primary action first.
+
+<ExampleFrame :code="actionsExample">
+  <bo-empty media-variant="icon" title="No invoices" description="Create an invoice or import one from a file.">
+    <template #media><bo-icon icon="file_text" aria-hidden="true" /></template>
+    <template #action>
+      <bo-button>Create invoice</bo-button>
+      <bo-button kind="outline">Import</bo-button>
+    </template>
+  </bo-empty>
+</ExampleFrame>
+
 ## Custom content
 
 The default slot replaces the generated title and description.
@@ -62,8 +100,8 @@ The default slot replaces the generated title and description.
 <ExampleFrame :code="customExample">
   <bo-empty>
     <template #default>
-      <strong>Nothing matches this filter.</strong>
-      <p>Try a broader search.</p>
+      <p class="font-medium">Nothing matches this filter.</p>
+      <p class="text-sm text-bo-muted-foreground">Try a broader search.</p>
     </template>
     <template #action><bo-button kind="outline">Clear filters</bo-button></template>
   </bo-empty>
