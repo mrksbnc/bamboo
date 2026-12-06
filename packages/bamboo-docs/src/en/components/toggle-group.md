@@ -45,6 +45,37 @@ const verticalExample = `<bo-toggle-group orientation="vertical" variant="outlin
   <bo-toggle-group-item value="dark">Dark</bo-toggle-group-item>
   <bo-toggle-group-item value="system">System preference</bo-toggle-group-item>
 </bo-toggle-group>`;
+
+const variantsExample = `<div class="grid justify-items-start gap-3">
+  <bo-toggle-group default-value="bold" aria-label="Text style">
+    <bo-toggle-group-item value="bold">Bold</bo-toggle-group-item>
+    <bo-toggle-group-item value="italic">Italic</bo-toggle-group-item>
+    <bo-toggle-group-item value="underline">Underline</bo-toggle-group-item>
+  </bo-toggle-group>
+  <bo-toggle-group variant="outline" default-value="bold" aria-label="Text style (outline)">
+    <bo-toggle-group-item value="bold">Bold</bo-toggle-group-item>
+    <bo-toggle-group-item value="italic">Italic</bo-toggle-group-item>
+    <bo-toggle-group-item value="underline">Underline</bo-toggle-group-item>
+  </bo-toggle-group>
+</div>`;
+
+const sizesExample = `<div class="grid justify-items-start gap-3">
+  <bo-toggle-group size="sm" variant="outline" default-value="day" aria-label="Range (small)">
+    <bo-toggle-group-item value="day">Day</bo-toggle-group-item>
+    <bo-toggle-group-item value="week">Week</bo-toggle-group-item>
+    <bo-toggle-group-item value="month">Month</bo-toggle-group-item>
+  </bo-toggle-group>
+  <bo-toggle-group variant="outline" default-value="day" aria-label="Range">
+    <bo-toggle-group-item value="day">Day</bo-toggle-group-item>
+    <bo-toggle-group-item value="week">Week</bo-toggle-group-item>
+    <bo-toggle-group-item value="month">Month</bo-toggle-group-item>
+  </bo-toggle-group>
+  <bo-toggle-group size="lg" variant="outline" default-value="day" aria-label="Range (large)">
+    <bo-toggle-group-item value="day">Day</bo-toggle-group-item>
+    <bo-toggle-group-item value="week">Week</bo-toggle-group-item>
+    <bo-toggle-group-item value="month">Month</bo-toggle-group-item>
+  </bo-toggle-group>
+</div>`;
 </script>
 
 # Toggle Group
@@ -95,6 +126,49 @@ An item can hold only an icon. Give each one an accessible name with `ariaLabel`
       <bo-icon icon="align_right" aria-hidden="true" />
     </bo-toggle-group-item>
   </bo-toggle-group>
+</ExampleFrame>
+
+## Variants
+
+The `default` variant has no border. The `outline` variant draws a border around each item and a small shadow around the group. In both variants, the pressed items use the accent background.
+
+<ExampleFrame :code="variantsExample">
+  <div class="grid justify-items-start gap-3">
+    <bo-toggle-group default-value="bold" aria-label="Text style">
+      <bo-toggle-group-item value="bold">Bold</bo-toggle-group-item>
+      <bo-toggle-group-item value="italic">Italic</bo-toggle-group-item>
+      <bo-toggle-group-item value="underline">Underline</bo-toggle-group-item>
+    </bo-toggle-group>
+    <bo-toggle-group variant="outline" default-value="bold" aria-label="Text style (outline)">
+      <bo-toggle-group-item value="bold">Bold</bo-toggle-group-item>
+      <bo-toggle-group-item value="italic">Italic</bo-toggle-group-item>
+      <bo-toggle-group-item value="underline">Underline</bo-toggle-group-item>
+    </bo-toggle-group>
+  </div>
+</ExampleFrame>
+
+## Sizes
+
+The size sets the height of the items: `sm` is 32px, `default` is 36px, and `lg` is 40px. Every item has 12px of horizontal padding.
+
+<ExampleFrame :code="sizesExample">
+  <div class="grid justify-items-start gap-3">
+    <bo-toggle-group size="sm" variant="outline" default-value="day" aria-label="Range (small)">
+      <bo-toggle-group-item value="day">Day</bo-toggle-group-item>
+      <bo-toggle-group-item value="week">Week</bo-toggle-group-item>
+      <bo-toggle-group-item value="month">Month</bo-toggle-group-item>
+    </bo-toggle-group>
+    <bo-toggle-group variant="outline" default-value="day" aria-label="Range">
+      <bo-toggle-group-item value="day">Day</bo-toggle-group-item>
+      <bo-toggle-group-item value="week">Week</bo-toggle-group-item>
+      <bo-toggle-group-item value="month">Month</bo-toggle-group-item>
+    </bo-toggle-group>
+    <bo-toggle-group size="lg" variant="outline" default-value="day" aria-label="Range (large)">
+      <bo-toggle-group-item value="day">Day</bo-toggle-group-item>
+      <bo-toggle-group-item value="week">Week</bo-toggle-group-item>
+      <bo-toggle-group-item value="month">Month</bo-toggle-group-item>
+    </bo-toggle-group>
+  </div>
 </ExampleFrame>
 
 ## Vertical orientation
