@@ -7,16 +7,25 @@ tags: [collapsible, disclosure]
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { BoCollapsible } from '@mrksbnc/bamboo-vue';
+import { BoCollapsible, BoIcon } from '@mrksbnc/bamboo-vue';
 
 const open = ref(false);
 const customOpen = ref(false);
-const basicExample = `<bo-collapsible v-model:open="open" label="Account details">
-  <p>Additional account information.</p>
+
+const basicExample = `<bo-collapsible v-model:open="open" label="Shipping details">
+  <p>Orders ship within two business days.</p>
 </bo-collapsible>`;
 const customExample = `<bo-collapsible v-model:open="customOpen">
-  <template #trigger>Advanced settings</template>
+  <template #trigger>
+    <span class="flex items-center gap-2">
+      <bo-icon icon="settings" size="sm" aria-hidden="true" />
+      Advanced settings
+    </span>
+  </template>
   <p>Optional settings.</p>
+</bo-collapsible>`;
+const disabledExample = `<bo-collapsible label="Billing history" disabled>
+  <p>Billing history is available after the first invoice.</p>
 </bo-collapsible>`;
 </script>
 
@@ -26,20 +35,37 @@ Verwende `bo-collapsible` für einen einzelnen, unabhängigen aufklappbaren Bere
 
 ## Grundlegende Verwendung {#basic-usage}
 
+Binde `v-model:open` an den Öffnungszustand und setze `label` für den Text des Auslösers. Das Pfeilsymbol dreht sich, wenn sich der Inhalt öffnet.
+
 <ExampleFrame align="start" :code="basicExample">
-  <bo-collapsible v-model:open="open" label="Account details">
-    <p>Additional account information.</p>
+  <bo-collapsible v-model:open="open" label="Shipping details">
+    <p>Orders ship within two business days.</p>
   </bo-collapsible>
 </ExampleFrame>
 
 ## Benutzerdefinierter Auslöser {#custom-trigger}
 
-Ersetze die Standardbeschriftung über den Slot `trigger`. Verwende `disabled`, um das Umschalten zu verhindern.
+Ersetze die Standardbeschriftung über den Slot `trigger`, zum Beispiel um ein Icon hinzuzufügen. Das Pfeilsymbol bleibt erhalten. Der Slot wird innerhalb der Auslöser-Schaltfläche gerendert. Platziere darin daher keine Links oder weiteren Schaltflächen.
 
 <ExampleFrame align="start" :code="customExample">
   <bo-collapsible v-model:open="customOpen">
-    <template #trigger>Advanced settings</template>
+    <template #trigger>
+      <span class="flex items-center gap-2">
+        <bo-icon icon="settings" size="sm" aria-hidden="true" />
+        Advanced settings
+      </span>
+    </template>
     <p>Optional settings.</p>
+  </bo-collapsible>
+</ExampleFrame>
+
+## Deaktiviert {#disabled}
+
+Setze `disabled`, um das Umschalten zu verhindern. Der Auslöser wird abgeblendet und zeigt den Cursor für nicht erlaubte Aktionen, und der Inhalt behält seinen aktuellen Zustand.
+
+<ExampleFrame align="start" :code="disabledExample">
+  <bo-collapsible label="Billing history" disabled>
+    <p>Billing history is available after the first invoice.</p>
   </bo-collapsible>
 </ExampleFrame>
 
