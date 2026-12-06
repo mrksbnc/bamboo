@@ -33,7 +33,9 @@ Ha az aktuális oldal körül több oldalt szeretnél megjeleníteni, növeld a 
 
 <ExampleFrame :code="largeExample">
   <div class="grid gap-2">
-    <bo-pagination v-model:page="page" :total="240" :page-size="10" :sibling-count="2" />
+    <div class="-m-1 overflow-x-auto p-1">
+      <bo-pagination v-model:page="page" :total="240" :page-size="10" :sibling-count="2" />
+    </div>
     <span class="text-sm text-bo-muted-foreground">Page {{ page }} of 24</span>
   </div>
 </ExampleFrame>

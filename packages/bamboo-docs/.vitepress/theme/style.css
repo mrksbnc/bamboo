@@ -530,6 +530,7 @@
 /* Code blocks on the landing page use the same shell as the content pages. */
 .landing div[class*='language-'],
 .landing .vp-code-block-title,
+.landing .vp-code-block-title-bar,
 .landing .vp-code-group,
 .landing .vp-code-group .tabs {
 	margin: 0;
