@@ -53,6 +53,7 @@ Die folgenden Komponentenfamilien werden derzeit von `@mrksbnc/bamboo-vue` expor
 | [`bo-loading-spinner`](./loading-spinner) | Rotierender Ladeindikator.                                                        |
 | [`bo-marker`](./marker)                   | Statuspunkt neben einer Beschriftung.                                             |
 | [`bo-menubar`](./menubar)                 | Horizontale Menüleiste mit Tastaturnavigation.                                    |
+| [`bo-modal`](./modal)                     | Imperatives oder deklaratives modales Overlay.                                    |
 | [`bo-native-select`](./native-select)     | Gestaltetes Browser-Select mit Optionen und Gruppen.                              |
 | [`bo-navbar`](./navbar)                   | Responsive Navigationshülle von oben nach unten.                                  |
 | [`bo-navigation-menu`](./navigation-menu) | Website-Links mit Panels.                                                         |

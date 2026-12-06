@@ -60,6 +60,9 @@ export {
 	type IconManifest,
 } from '#/definitions/bo-icon.js';
 
+// # bo-modal
+export { type BoModalSize, type BoModalProps, type ModalManifest } from '#/definitions/bo-modal.js';
+
 // # bo-input
 export {
 	type BoInputType,

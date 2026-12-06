@@ -62,6 +62,9 @@ export {
 	type BoDropzoneProps,
 	type BoDropzoneStyleManifest,
 	type DropzoneManifest,
+	type BoModalSize,
+	type BoModalProps,
+	type ModalManifest,
 
 	// Loader
 	type BoLoaderSize,
@@ -243,6 +246,7 @@ export {
 	DROPZONE_MANIFEST,
 	LOADING_PULSE_MANIFEST,
 	LOADING_SPINNER_MANIFEST,
+	MODAL_MANIFEST,
 	TEXT_MANIFEST,
 	TEXTAREA_MANIFEST,
 	TOOLTIP_MANIFEST,
