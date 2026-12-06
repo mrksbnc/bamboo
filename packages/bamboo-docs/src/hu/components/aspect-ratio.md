@@ -12,14 +12,27 @@ outline: deep
 <script setup lang="ts">
 import { BoAspectRatio } from '@mrksbnc/bamboo-vue';
 
-const basicExample = `<bo-aspect-ratio :ratio="16 / 9">
-  <div class="flex h-full items-center justify-center bg-bo-muted">
-    16:9 content
-  </div>
-</bo-aspect-ratio>`;
-const squareExample = `<bo-aspect-ratio :ratio="1">
-  <img class="h-full w-full object-cover" src="/assets/logo.webp" alt="Bamboo mark" />
-</bo-aspect-ratio>`;
+const basicExample = `<div class="w-full max-w-lg">
+  <bo-aspect-ratio :ratio="16 / 9">
+    <div class="flex h-full items-center justify-center rounded-md bg-bo-muted text-sm">16:9</div>
+  </bo-aspect-ratio>
+</div>`;
+const ratiosExample = `<div class="grid w-full max-w-lg grid-cols-3 items-start gap-4">
+  <bo-aspect-ratio :ratio="16 / 9">
+    <div class="flex h-full items-center justify-center rounded-md bg-bo-muted text-sm">16:9</div>
+  </bo-aspect-ratio>
+  <bo-aspect-ratio :ratio="4 / 3">
+    <div class="flex h-full items-center justify-center rounded-md bg-bo-muted text-sm">4:3</div>
+  </bo-aspect-ratio>
+  <bo-aspect-ratio :ratio="1">
+    <div class="flex h-full items-center justify-center rounded-md bg-bo-muted text-sm">1:1</div>
+  </bo-aspect-ratio>
+</div>`;
+const imageExample = `<div class="w-full max-w-48">
+  <bo-aspect-ratio :ratio="1">
+    <img class="h-full w-full rounded-md bg-bo-muted object-cover" src="/assets/logo.webp" alt="Bamboo mark" />
+  </bo-aspect-ratio>
+</div>`;
 </script>
 
 # Aspect Ratio
@@ -33,17 +46,37 @@ Adj meg egy numerikus `ratio` értéket, például `16 / 9` vagy `1`, és helyez
 <ExampleFrame :code="basicExample">
   <div class="w-full max-w-lg">
     <bo-aspect-ratio :ratio="16 / 9">
-      <div class="flex h-full items-center justify-center bg-bo-muted">
-        16:9 content
-      </div>
+      <div class="flex h-full items-center justify-center rounded-md bg-bo-muted text-sm">16:9</div>
     </bo-aspect-ratio>
   </div>
 </ExampleFrame>
 
-<ExampleFrame :code="squareExample">
-  <div class="w-full max-w-sm">
+## Gyakori arányok {#common-ratios}
+
+Az arány a szélesség és a magasság hányadosa. Írd osztásként, például `16 / 9` videóhoz, `4 / 3` fényképhez vagy `1` négyzethez. A szélességet a tároló adja meg, a magasság pedig az arányból következik.
+
+<ExampleFrame :code="ratiosExample">
+  <div class="grid w-full max-w-lg grid-cols-3 items-start gap-4">
+    <bo-aspect-ratio :ratio="16 / 9">
+      <div class="flex h-full items-center justify-center rounded-md bg-bo-muted text-sm">16:9</div>
+    </bo-aspect-ratio>
+    <bo-aspect-ratio :ratio="4 / 3">
+      <div class="flex h-full items-center justify-center rounded-md bg-bo-muted text-sm">4:3</div>
+    </bo-aspect-ratio>
     <bo-aspect-ratio :ratio="1">
-      <img class="h-full w-full rounded-md object-cover" src="/assets/logo.webp" alt="Bamboo mark" />
+      <div class="flex h-full items-center justify-center rounded-md bg-bo-muted text-sm">1:1</div>
+    </bo-aspect-ratio>
+  </div>
+</ExampleFrame>
+
+## Képek {#images}
+
+Helyezz a slotba egy képet a `h-full w-full object-cover` osztályokkal. A hely már a kép betöltése előtt foglalt, így az alatta lévő tartalom nem mozdul el. Az `object-cover` úgy vágja le a képet, hogy kitöltse az arányt.
+
+<ExampleFrame :code="imageExample">
+  <div class="w-full max-w-48">
+    <bo-aspect-ratio :ratio="1">
+      <img class="h-full w-full rounded-md bg-bo-muted object-cover" src="/assets/logo.webp" alt="Bamboo mark" />
     </bo-aspect-ratio>
   </div>
 </ExampleFrame>

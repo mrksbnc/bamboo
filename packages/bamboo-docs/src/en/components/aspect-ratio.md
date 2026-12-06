@@ -12,14 +12,27 @@ outline: deep
 <script setup lang="ts">
 import { BoAspectRatio } from '@mrksbnc/bamboo-vue';
 
-const basicExample = `<bo-aspect-ratio :ratio="16 / 9">
-  <div class="flex h-full items-center justify-center bg-bo-muted">
-    16:9 content
-  </div>
-</bo-aspect-ratio>`;
-const squareExample = `<bo-aspect-ratio :ratio="1">
-  <img class="h-full w-full object-cover" src="/assets/logo.webp" alt="Bamboo mark" />
-</bo-aspect-ratio>`;
+const basicExample = `<div class="w-full max-w-lg">
+  <bo-aspect-ratio :ratio="16 / 9">
+    <div class="flex h-full items-center justify-center rounded-md bg-bo-muted text-sm">16:9</div>
+  </bo-aspect-ratio>
+</div>`;
+const ratiosExample = `<div class="grid w-full max-w-lg grid-cols-3 items-start gap-4">
+  <bo-aspect-ratio :ratio="16 / 9">
+    <div class="flex h-full items-center justify-center rounded-md bg-bo-muted text-sm">16:9</div>
+  </bo-aspect-ratio>
+  <bo-aspect-ratio :ratio="4 / 3">
+    <div class="flex h-full items-center justify-center rounded-md bg-bo-muted text-sm">4:3</div>
+  </bo-aspect-ratio>
+  <bo-aspect-ratio :ratio="1">
+    <div class="flex h-full items-center justify-center rounded-md bg-bo-muted text-sm">1:1</div>
+  </bo-aspect-ratio>
+</div>`;
+const imageExample = `<div class="w-full max-w-48">
+  <bo-aspect-ratio :ratio="1">
+    <img class="h-full w-full rounded-md bg-bo-muted object-cover" src="/assets/logo.webp" alt="Bamboo mark" />
+  </bo-aspect-ratio>
+</div>`;
 </script>
 
 # Aspect Ratio
@@ -33,17 +46,37 @@ Pass a numeric `ratio`, such as `16 / 9` or `1`, and place content in the defaul
 <ExampleFrame :code="basicExample">
   <div class="w-full max-w-lg">
     <bo-aspect-ratio :ratio="16 / 9">
-      <div class="flex h-full items-center justify-center bg-bo-muted">
-        16:9 content
-      </div>
+      <div class="flex h-full items-center justify-center rounded-md bg-bo-muted text-sm">16:9</div>
     </bo-aspect-ratio>
   </div>
 </ExampleFrame>
 
-<ExampleFrame :code="squareExample">
-  <div class="w-full max-w-sm">
+## Common ratios
+
+The ratio is the width divided by the height. Write it as a division, such as `16 / 9` for video, `4 / 3` for photos, or `1` for a square. The width comes from the container, and the height follows from the ratio.
+
+<ExampleFrame :code="ratiosExample">
+  <div class="grid w-full max-w-lg grid-cols-3 items-start gap-4">
+    <bo-aspect-ratio :ratio="16 / 9">
+      <div class="flex h-full items-center justify-center rounded-md bg-bo-muted text-sm">16:9</div>
+    </bo-aspect-ratio>
+    <bo-aspect-ratio :ratio="4 / 3">
+      <div class="flex h-full items-center justify-center rounded-md bg-bo-muted text-sm">4:3</div>
+    </bo-aspect-ratio>
     <bo-aspect-ratio :ratio="1">
-      <img class="h-full w-full rounded-md object-cover" src="/assets/logo.webp" alt="Bamboo mark" />
+      <div class="flex h-full items-center justify-center rounded-md bg-bo-muted text-sm">1:1</div>
+    </bo-aspect-ratio>
+  </div>
+</ExampleFrame>
+
+## Images
+
+Place an image with `h-full w-full object-cover` in the slot. The space is reserved before the image loads, so the content below doesn't move. `object-cover` crops the image to fill the ratio.
+
+<ExampleFrame :code="imageExample">
+  <div class="w-full max-w-48">
+    <bo-aspect-ratio :ratio="1">
+      <img class="h-full w-full rounded-md bg-bo-muted object-cover" src="/assets/logo.webp" alt="Bamboo mark" />
     </bo-aspect-ratio>
   </div>
 </ExampleFrame>
