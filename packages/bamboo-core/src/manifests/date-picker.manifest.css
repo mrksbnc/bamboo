@@ -10,7 +10,7 @@
 	 */
 	.bo-date-picker .bo-date-picker__trigger,
 	.bo-date-range-picker .bo-date-range-picker__trigger {
-		@apply inline-flex h-9 w-full min-w-60 items-center justify-start gap-2 rounded-bo-md border border-bo-input bg-bo-background px-3 py-2 text-start text-sm font-normal whitespace-nowrap text-bo-foreground shadow-xs transition-[color,background-color,border-color] hover:bg-bo-accent hover:text-bo-accent-foreground focus-visible:border-bo-ring focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-bo-ring disabled:cursor-not-allowed disabled:opacity-50 dark:bg-bo-input/30 dark:hover:bg-bo-input/50;
+		@apply cursor-pointer inline-flex h-9 w-full min-w-60 items-center justify-start gap-2 rounded-bo-md border border-bo-input bg-bo-background px-3 py-2 text-start text-sm font-normal whitespace-nowrap text-bo-foreground shadow-xs transition-[color,background-color,border-color] hover:bg-bo-accent hover:text-bo-accent-foreground focus-visible:border-bo-ring focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-bo-ring disabled:cursor-not-allowed disabled:opacity-50 dark:bg-bo-input/30 dark:hover:bg-bo-input/50;
 	}
 
 	.bo-date-picker .bo-date-picker__icon,

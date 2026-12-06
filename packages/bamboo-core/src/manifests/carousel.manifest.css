@@ -24,14 +24,14 @@
 		@apply rtl:rotate-180;
 	}
 	.bo-carousel__button {
-		@apply inline-flex size-8 items-center justify-center rounded-full border border-bo-border bg-bo-background text-bo-foreground shadow-xs transition-[color,background-color,border-color];
+		@apply cursor-pointer inline-flex size-8 items-center justify-center rounded-full border border-bo-border bg-bo-background text-bo-foreground shadow-xs transition-[color,background-color,border-color];
 		@apply hover:bg-bo-accent hover:text-bo-accent-foreground;
 		@apply dark:border-bo-input dark:bg-bo-input/30 dark:hover:bg-bo-input/50;
 		@apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bo-ring;
-		@apply disabled:pointer-events-none disabled:opacity-50;
+		@apply disabled:cursor-not-allowed disabled:opacity-50;
 	}
 	.bo-carousel__indicator {
-		@apply size-2 rounded-full bg-bo-border transition-[color,background-color,border-color];
+		@apply cursor-pointer size-2 rounded-full bg-bo-border transition-[color,background-color,border-color];
 		@apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bo-ring;
 	}
 	.bo-carousel__indicator--active {

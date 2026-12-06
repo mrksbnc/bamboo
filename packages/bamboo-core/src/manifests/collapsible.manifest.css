@@ -4,7 +4,7 @@
 	}
 
 	.bo-collapsible__trigger {
-		@apply flex w-full items-center justify-between gap-3 rounded-bo-md px-3 py-2 text-start text-sm font-medium text-bo-foreground transition-[color,background-color,border-color] hover:bg-bo-accent hover:text-bo-accent-foreground disabled:pointer-events-none disabled:opacity-50;
+		@apply cursor-pointer flex w-full items-center justify-between gap-3 rounded-bo-md px-3 py-2 text-start text-sm font-medium text-bo-foreground transition-[color,background-color,border-color] hover:bg-bo-accent hover:text-bo-accent-foreground disabled:cursor-not-allowed disabled:opacity-50;
 		@apply focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-bo-ring;
 	}
 

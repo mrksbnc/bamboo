@@ -98,7 +98,7 @@
 	}
 
 	.bo-table__sort {
-		@apply -ms-2 inline-flex h-8 items-center gap-1.5 rounded-bo-md px-2 font-medium whitespace-nowrap text-bo-foreground transition-[color,background-color,border-color];
+		@apply cursor-pointer -ms-2 inline-flex h-8 items-center gap-1.5 rounded-bo-md px-2 font-medium whitespace-nowrap text-bo-foreground transition-[color,background-color,border-color];
 		@apply hover:bg-bo-accent hover:text-bo-accent-foreground dark:hover:bg-bo-accent/50;
 		@apply focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-bo-ring;
 	}

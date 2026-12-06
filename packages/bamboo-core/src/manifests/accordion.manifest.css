@@ -16,7 +16,7 @@
 	}
 
 	.bo-accordion__trigger {
-		@apply flex min-w-0 flex-1 items-start justify-between gap-4 rounded-bo-md py-4 text-start text-sm font-medium text-bo-foreground transition-[color,background-color,border-color] hover:underline disabled:pointer-events-none disabled:opacity-50;
+		@apply cursor-pointer flex min-w-0 flex-1 items-start justify-between gap-4 rounded-bo-md py-4 text-start text-sm font-medium text-bo-foreground transition-[color,background-color,border-color] hover:underline disabled:cursor-not-allowed disabled:opacity-50;
 		@apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bo-ring;
 	}
 

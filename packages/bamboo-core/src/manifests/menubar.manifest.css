@@ -25,7 +25,7 @@
 	}
 
 	.bo-menubar__trigger {
-		@apply inline-flex shrink-0 cursor-default items-center justify-center rounded-bo-sm px-2 py-1 text-center text-sm font-medium transition-[color,background-color,border-color] select-none hover:bg-bo-accent hover:text-bo-accent-foreground disabled:pointer-events-none disabled:opacity-50;
+		@apply inline-flex shrink-0 cursor-pointer items-center justify-center rounded-bo-sm px-2 py-1 text-center text-sm font-medium transition-[color,background-color,border-color] select-none hover:bg-bo-accent hover:text-bo-accent-foreground disabled:cursor-not-allowed disabled:opacity-50;
 		@apply focus-visible:bg-bo-accent focus-visible:text-bo-accent-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-bo-ring;
 	}
 
@@ -66,9 +66,9 @@
 
 	/* The focused item is the highlighted one, so the background is the focus indicator. */
 	.bo-menubar__item {
-		@apply relative flex w-full cursor-default items-center gap-2 rounded-bo-sm px-2 py-1.5 text-start text-sm outline-hidden select-none;
+		@apply relative flex w-full cursor-pointer items-center gap-2 rounded-bo-sm px-2 py-1.5 text-start text-sm outline-hidden select-none;
 		@apply hover:bg-bo-accent hover:text-bo-accent-foreground focus-visible:bg-bo-accent focus-visible:text-bo-accent-foreground;
-		@apply disabled:pointer-events-none disabled:opacity-50;
+		@apply disabled:cursor-not-allowed disabled:opacity-50;
 		@apply [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-bo-muted-foreground;
 	}
 

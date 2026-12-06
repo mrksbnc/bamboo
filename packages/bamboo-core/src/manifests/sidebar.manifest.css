@@ -146,7 +146,7 @@
 	}
 
 	.bo-sidebar__group-action {
-		@apply ms-auto inline-flex size-5 shrink-0 items-center justify-center rounded-bo-md transition-transform hover:bg-bo-sidebar-accent hover:text-bo-sidebar-accent-foreground;
+		@apply cursor-pointer ms-auto inline-flex size-5 shrink-0 items-center justify-center rounded-bo-md transition-transform hover:bg-bo-sidebar-accent hover:text-bo-sidebar-accent-foreground;
 		@apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bo-sidebar-ring;
 	}
 
@@ -180,13 +180,13 @@
 
 	.bo-sidebar__menu-button,
 	.bo-sidebar__menu-item {
-		@apply flex h-8 w-full items-center gap-2 overflow-hidden rounded-bo-md p-2 text-start text-sm no-underline transition-[color,background-color,border-color] hover:bg-bo-sidebar-accent hover:text-bo-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50;
+		@apply cursor-pointer flex h-8 w-full items-center gap-2 overflow-hidden rounded-bo-md p-2 text-start text-sm no-underline transition-[color,background-color,border-color] hover:bg-bo-sidebar-accent hover:text-bo-sidebar-accent-foreground disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50;
 		color: inherit;
 	}
 
 	.bo-sidebar__menu-sub-button,
 	.bo-sidebar__menu-sub-item {
-		@apply flex h-7 w-full items-center gap-2 overflow-hidden rounded-bo-md px-2 text-start text-sm no-underline transition-[color,background-color,border-color] hover:bg-bo-sidebar-accent hover:text-bo-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50;
+		@apply cursor-pointer flex h-7 w-full items-center gap-2 overflow-hidden rounded-bo-md px-2 text-start text-sm no-underline transition-[color,background-color,border-color] hover:bg-bo-sidebar-accent hover:text-bo-sidebar-accent-foreground disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50;
 		color: inherit;
 	}
 
@@ -219,7 +219,7 @@
 	}
 
 	.bo-sidebar__menu-action {
-		@apply ms-auto inline-flex size-5 shrink-0 items-center justify-center rounded-bo-md transition-[color,background-color,opacity] hover:bg-bo-sidebar-accent hover:text-bo-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50;
+		@apply cursor-pointer ms-auto inline-flex size-5 shrink-0 items-center justify-center rounded-bo-md transition-[color,background-color,opacity] hover:bg-bo-sidebar-accent hover:text-bo-sidebar-accent-foreground disabled:cursor-not-allowed disabled:opacity-50;
 	}
 
 	.bo-sidebar__menu-row > .bo-sidebar__menu-action {
@@ -263,7 +263,7 @@
 	}
 
 	.bo-sidebar__trigger {
-		@apply inline-flex size-7 items-center justify-center rounded-bo-md transition-[color,background-color,border-color] hover:bg-bo-sidebar-accent hover:text-bo-sidebar-accent-foreground;
+		@apply cursor-pointer inline-flex size-7 items-center justify-center rounded-bo-md transition-[color,background-color,border-color] hover:bg-bo-sidebar-accent hover:text-bo-sidebar-accent-foreground;
 	}
 
 	.bo-sidebar__inset {

@@ -32,7 +32,7 @@
 	}
 
 	.bo-menu-item-state {
-		@apply data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[inset]:ps-8;
+		@apply data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[inset]:ps-8;
 	}
 
 	.bo-menu-item-state[data-highlighted] {
@@ -43,7 +43,7 @@
 		@apply text-bo-destructive;
 	}
 
-	.bo-menu-item-destructive[data-variant='destructive']:hover {
+	.bo-menu-item-destructive[data-variant='destructive']:hover:not([data-disabled]) {
 		@apply bg-bo-destructive/10 dark:bg-bo-destructive/20;
 	}
 }

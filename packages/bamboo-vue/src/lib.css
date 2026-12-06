@@ -12,6 +12,18 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
+ * A disabled control keeps its pointer events, so it can show the not-allowed cursor, but it never takes
+ * its hover style. `:where()` keeps the specificity of every hover rule unchanged.
+ */
+@custom-variant hover {
+	@media (hover: hover) {
+		&:hover:where(:not(:disabled, [aria-disabled='true'], [data-disabled])) {
+			@slot;
+		}
+	}
+}
+
+/*
  * Design tokens. Components read these through the `bo-*` theme utilities below.
  * To retheme Bamboo, override the variables in your own stylesheet, for example:
  * :root { --bo-primary: oklch(0.6 0.2 300); }

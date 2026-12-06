@@ -65,7 +65,7 @@
 	}
 
 	.bo-sheet-close {
-		@apply absolute end-4 top-4 inline-flex items-center justify-center rounded-xs text-current opacity-70 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bo-ring disabled:pointer-events-none;
+		@apply absolute end-4 top-4 inline-flex items-center justify-center rounded-xs text-current opacity-70 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bo-ring disabled:cursor-not-allowed;
 	}
 
 	.bo-sheet-close .bo-icon {

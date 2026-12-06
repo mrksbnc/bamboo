@@ -36,7 +36,7 @@
 	}
 
 	.bo-command__item {
-		@apply relative flex cursor-default items-center gap-2 rounded-bo-sm px-2 py-1.5 text-sm outline-hidden select-none;
+		@apply relative flex cursor-pointer items-center gap-2 rounded-bo-sm px-2 py-1.5 text-sm outline-hidden select-none;
 	}
 
 	.bo-command__item[data-highlighted] {
@@ -44,7 +44,7 @@
 	}
 
 	.bo-command__item[aria-disabled='true'] {
-		@apply pointer-events-none opacity-50;
+		@apply cursor-not-allowed opacity-50;
 	}
 
 	.bo-command__item .bo-icon {

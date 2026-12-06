@@ -37,7 +37,7 @@
 	}
 
 	.bo-tags-input__remove {
-		@apply inline-flex size-4 shrink-0 items-center justify-center rounded-bo-sm text-bo-muted-foreground transition-[color,background-color,border-color];
+		@apply cursor-pointer inline-flex size-4 shrink-0 items-center justify-center rounded-bo-sm text-bo-muted-foreground transition-[color,background-color,border-color];
 	}
 
 	.bo-tags-input__remove .bo-icon {
@@ -53,7 +53,7 @@
 	}
 
 	.bo-tags-input__remove:disabled {
-		@apply pointer-events-none;
+		@apply cursor-not-allowed;
 	}
 
 	.bo-tags-input__input {
@@ -65,7 +65,7 @@
 	}
 
 	.bo-tags-input__input:disabled {
-		@apply pointer-events-none cursor-not-allowed;
+		@apply cursor-not-allowed;
 	}
 
 	.bo-tags-input__helpers {

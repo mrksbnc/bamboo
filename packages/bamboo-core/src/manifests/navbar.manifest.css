@@ -9,7 +9,7 @@
 	}
 
 	.bo-navbar__toggle {
-		@apply inline-flex size-9 items-center justify-center rounded-bo-md transition-[color,background-color,border-color] hover:bg-bo-accent hover:text-bo-accent-foreground md:hidden;
+		@apply cursor-pointer inline-flex size-9 items-center justify-center rounded-bo-md transition-[color,background-color,border-color] hover:bg-bo-accent hover:text-bo-accent-foreground md:hidden;
 		@apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bo-ring;
 	}
 
@@ -27,7 +27,7 @@
 	}
 
 	.bo-navbar__link {
-		@apply rounded-bo-md border-0 bg-transparent px-2 py-2 text-start text-sm text-bo-muted-foreground no-underline transition-[color,background-color,border-color] hover:bg-bo-accent hover:text-bo-accent-foreground;
+		@apply cursor-pointer rounded-bo-md border-0 bg-transparent px-2 py-2 text-start text-sm text-bo-muted-foreground no-underline transition-[color,background-color,border-color] hover:bg-bo-accent hover:text-bo-accent-foreground;
 		@apply focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-bo-ring;
 	}
 

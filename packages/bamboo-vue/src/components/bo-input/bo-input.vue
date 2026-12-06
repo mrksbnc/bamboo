@@ -16,7 +16,7 @@
 			<div
 				v-if="prefixIcon"
 				:class="INPUT_MANIFEST.styles.icons.prefix"
-				@click="emit('prefixIconClick')"
+				@click="disabled || emit('prefixIconClick')"
 			>
 				<bo-icon :icon="prefixIcon" aria-hidden="true" />
 			</div>
@@ -48,7 +48,7 @@
 			<div
 				v-if="suffixIcon || showPasswordToggle"
 				:class="INPUT_MANIFEST.styles.icons.suffix"
-				@click="emit('suffixIconClick')"
+				@click="disabled || emit('suffixIconClick')"
 			>
 				<bo-icon v-if="suffixIcon && !showPasswordToggle" :icon="suffixIcon" aria-hidden="true" />
 				<button
@@ -57,6 +57,7 @@
 					:class="INPUT_MANIFEST.styles.icons.passwordToggle"
 					:aria-label="passwordVisible ? 'Hide password' : 'Show password'"
 					:aria-pressed="passwordVisible ? 'true' : 'false'"
+					:disabled="disabled"
 					@click="togglePasswordVisibility"
 				>
 					<bo-icon :icon="passwordVisible ? 'eye_off' : 'eye'" aria-hidden="true" />

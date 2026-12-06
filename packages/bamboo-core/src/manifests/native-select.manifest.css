@@ -16,7 +16,7 @@
 	}
 
 	.bo-native-select__field {
-		@apply w-full min-w-0 appearance-none rounded-bo-md border border-bo-input bg-transparent ps-3 pe-9 text-sm text-bo-foreground shadow-xs transition-[color,background-color,border-color];
+		@apply cursor-pointer w-full min-w-0 appearance-none rounded-bo-md border border-bo-input bg-transparent ps-3 pe-9 text-sm text-bo-foreground shadow-xs transition-[color,background-color,border-color];
 		@apply dark:bg-bo-input/30 dark:hover:bg-bo-input/50;
 		@apply selection:bg-bo-primary selection:text-bo-primary-foreground;
 	}
@@ -42,7 +42,7 @@
 	}
 
 	.bo-native-select__field:disabled {
-		@apply pointer-events-none cursor-not-allowed;
+		@apply cursor-not-allowed;
 	}
 
 	/* The open list is drawn by the browser; give it the popover colours in both themes. */
