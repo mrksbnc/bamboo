@@ -25,6 +25,15 @@ describe('BoTagsInput', () => {
 		expect(wrapper.emitted('update:modelValue')).toBeUndefined();
 	});
 
+	it('hides the placeholder once maxTags tags are added', async () => {
+		const wrapper = mount(BoTagsInput, {
+			props: { modelValue: [], maxTags: 1, placeholder: 'Add a tag' },
+		});
+		expect(wrapper.find('input').attributes('placeholder')).toBe('Add a tag');
+		await wrapper.setProps({ modelValue: ['vue'] });
+		expect(wrapper.find('input').attributes('placeholder')).toBeUndefined();
+	});
+
 	it('renders a plain text box inside a labelled group', () => {
 		const wrapper = mount(BoTagsInput, { props: { id: 'tags', label: 'Tags' } });
 		const input = wrapper.find('input');
