@@ -27,24 +27,25 @@
 		@apply rounded-full bg-current animate-pulse;
 	}
 
+	/* The dots fade without moving, and three dots with their gaps stay close to the width of the spinner. */
 	.bo-loading-pulse__dot--xs {
-		@apply size-2;
+		@apply size-1;
 	}
 
 	.bo-loading-pulse__dot--sm {
-		@apply size-3;
+		@apply size-1.5;
 	}
 
 	.bo-loading-pulse__dot--default {
-		@apply size-4;
+		@apply size-2;
 	}
 
 	.bo-loading-pulse__dot--lg {
-		@apply size-5;
+		@apply size-2.5;
 	}
 
 	.bo-loading-pulse__dot--xl {
-		@apply size-6;
+		@apply size-3;
 	}
 
 	.bo-loading-pulse__dot--delay-0 {

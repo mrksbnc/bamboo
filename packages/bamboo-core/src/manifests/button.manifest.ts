@@ -8,6 +8,8 @@ export const BUTTON_MANIFEST: ButtonManifest = {
 	styles: {
 		base: 'bo-button',
 		icon: 'bo-button__icon',
+		loading: 'bo-button--loading',
+		loader: 'bo-button__loader',
 		pressed: 'bo-button--pressed',
 		linkVariantWithShadow: 'bo-button--link-shadow',
 		shape: {

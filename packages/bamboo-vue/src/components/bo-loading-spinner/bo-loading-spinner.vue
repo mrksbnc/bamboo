@@ -11,7 +11,7 @@
 	>
 		<div :class="trackClassValues" :style="styleValues" aria-hidden="true">
 			<svg viewBox="0 0 24 24" aria-hidden="true">
-				<circle class="bo-loading-spinner__ring" cx="12" cy="12" r="9" />
+				<path class="bo-loading-spinner__ring" d="M21 12a9 9 0 1 1-9-9" />
 			</svg>
 		</div>
 		<bo-text

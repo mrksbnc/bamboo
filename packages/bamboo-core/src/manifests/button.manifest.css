@@ -31,6 +31,24 @@
 		@apply cursor-wait;
 	}
 
+	/*
+	 * A loading button keeps its size: its content stays in place, hidden, and the loader covers it.
+	 * `-webkit-text-fill-color` hides the text without changing `currentColor`, which the loader uses,
+	 * and `opacity` keeps the hidden content in the accessible name.
+	 */
+	.bo-button--loading {
+		@apply relative;
+		-webkit-text-fill-color: transparent;
+	}
+
+	.bo-button--loading > :not(.bo-button__loader) {
+		@apply opacity-0;
+	}
+
+	.bo-button__loader {
+		@apply absolute inset-0 m-auto size-fit;
+	}
+
 	.bo-button--full-width {
 		@apply w-full;
 	}

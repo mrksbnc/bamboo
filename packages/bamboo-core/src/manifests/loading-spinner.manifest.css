@@ -23,21 +23,16 @@
 		@apply block shrink-0;
 	}
 
+	/* The arc never changes shape: only the box turns, so every frame has the same size and position. */
 	.bo-loading-spinner__track > svg {
-		@apply block size-full overflow-visible;
+		@apply block size-full animate-spin;
 	}
 
 	.bo-loading-spinner__ring {
 		fill: none;
 		stroke: currentColor;
-		stroke-width: 2.5;
+		stroke-width: 2;
 		stroke-linecap: round;
-		stroke-dasharray: 42 57;
-		transform-origin: center;
-		animation:
-			bo-loading-spinner-dash 1.15s ease-in-out infinite,
-			bo-loading-spinner-spin 1.15s linear infinite;
-		will-change: transform, stroke-dashoffset;
 	}
 
 	.bo-loading-spinner__track--xs {
@@ -58,24 +53,6 @@
 
 	.bo-loading-spinner__track--xl {
 		@apply size-8;
-	}
-
-	@keyframes bo-loading-spinner-spin {
-		to {
-			transform: rotate(360deg);
-		}
-	}
-
-	@keyframes bo-loading-spinner-dash {
-		0% {
-			stroke-dashoffset: 72;
-		}
-		50% {
-			stroke-dashoffset: 20;
-		}
-		100% {
-			stroke-dashoffset: -72;
-		}
 	}
 
 	.bo-loading-spinner--primary {
@@ -104,15 +81,5 @@
 
 	.bo-loading-spinner--current {
 		@apply text-current;
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.bo-loading-spinner__track {
-		animation: none;
-	}
-
-	.bo-loading-spinner__ring {
-		animation: none;
 	}
 }

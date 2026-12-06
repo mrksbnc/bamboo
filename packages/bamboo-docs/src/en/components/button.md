@@ -92,7 +92,7 @@ const statesExample = `<div class="flex flex-wrap items-center gap-2">
   </bo-button>
 </div>`;
 
-const pressedExample = `<bo-button kind="outline" variant="secondary" :pressed="pressed" @click="pressed = !pressed">
+const pressedExample = `<bo-button kind="outline" variant="secondary" class="min-w-28" :pressed="pressed" @click="pressed = !pressed">
   {{ pressed ? 'Following' : 'Follow' }}
 </bo-button>`;
 
@@ -225,7 +225,7 @@ The `shape` prop sets the corner radius.
 
 ## States
 
-A loading button shows a loader, sets `aria-busy`, and is disabled until loading ends. A `disabled` button can't be focused. If users need to reach an unavailable button, for example to read a tooltip that explains why it's unavailable, set `ariaDisabled` instead: the button stays focusable, looks disabled, and ignores clicks.
+A loading button keeps its size: the loader covers its content. The button sets `aria-busy` and is disabled until loading ends. A `disabled` button can't be focused. If users need to reach an unavailable button, for example to read a tooltip that explains why it's unavailable, set `ariaDisabled` instead: the button stays focusable, looks disabled, and ignores clicks.
 
 <ExampleFrame :code="statesExample">
   <div class="flex flex-wrap items-center gap-2">
@@ -241,7 +241,7 @@ A loading button shows a loader, sets `aria-busy`, and is disabled until loading
 If you set `pressed`, the button renders `aria-pressed` with that value, so assistive technologies announce it as a toggle button. If you don't set it, `aria-pressed` isn't rendered. While `pressed` is `true`, the button keeps its size and shows the hover color of its kind. For a toolbar of on and off controls, use [Toggle](./toggle) or [Toggle group](./toggle-group).
 
 <ExampleFrame :code="pressedExample">
-  <bo-button kind="outline" variant="secondary" :pressed="pressed" @click="pressed = !pressed">
+  <bo-button kind="outline" variant="secondary" class="min-w-28" :pressed="pressed" @click="pressed = !pressed">
     {{ pressed ? 'Following' : 'Follow' }}
   </bo-button>
 </ExampleFrame>
@@ -295,7 +295,7 @@ Inside a [Button Group](./button-group), buttons join into one control and use t
 | `size`                      | `BoButtonSize`                                            | `default`     | The size: `xs`, `sm`, `default`, `lg`, or `xl`.                                             |
 | `disabled`                  | `boolean`                                                 | `false`       | If `true`, the button can't be focused or activated.                                        |
 | `ariaDisabled`              | `boolean \| 'true' \| 'false'`                            | -             | If `true`, the button looks disabled and ignores clicks but stays focusable.                |
-| `isLoading`                 | `boolean`                                                 | `false`       | If `true`, the button shows a loader, sets `aria-busy`, and is disabled.                    |
+| `isLoading`                 | `boolean`                                                 | `false`       | If `true`, the loader covers the content, the button sets `aria-busy`, and is disabled.     |
 | `loaderType`                | `BoLoaderType`                                            | `spinner`     | The loader shown while loading: `spinner` or `pulse`.                                       |
 | `pressed`                   | `boolean`                                                 | -             | The pressed state of a toggle button. If you set it, the button renders `aria-pressed`.     |
 | `fullWidth`                 | `boolean`                                                 | `false`       | If `true`, the button takes the full width of its container.                                |

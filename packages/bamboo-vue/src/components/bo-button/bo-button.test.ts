@@ -124,6 +124,21 @@ describe('BoButton', () => {
 		expect(wrapper.find('button').attributes('aria-busy')).toBe('true');
 	});
 
+	it('keeps its content while loading, so its size stays the same', () => {
+		const wrapper = mount(BoButton, {
+			props: { isLoading: true, prefixIcon: 'plus' },
+			slots: { default: 'Save' },
+			global: {
+				components: { BoIcon, BoText, BoLoadingSpinner, BoLoadingPulse },
+			},
+		});
+		const button = wrapper.find('button');
+		expect(button.classes()).toContain('bo-button--loading');
+		expect(button.text()).toContain('Save');
+		expect(wrapper.findComponent(BoIcon).exists()).toBe(true);
+		expect(wrapper.findComponent(BoLoadingSpinner).classes()).toContain('bo-button__loader');
+	});
+
 	it('shows loading pulse when isLoading is true and loaderType is pulse', () => {
 		const wrapper = mount(BoButton, {
 			props: { isLoading: true, loaderType: 'pulse' },
