@@ -345,6 +345,5 @@ hideable
 Iconify
 releaserc
 iconify
-EINVALIDNPMTOKEN
 ENONPMTOKEN
 npmjs
