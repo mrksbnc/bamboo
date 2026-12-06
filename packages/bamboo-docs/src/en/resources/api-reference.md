@@ -52,6 +52,7 @@ Global registration is convenient for a product shell. Direct imports are easier
 | Composable         | Use it for                                          | Shared state                                                |
 | ------------------ | --------------------------------------------------- | ----------------------------------------------------------- |
 | `useToast`         | Queued feedback notifications                       | `createToastState` through the plugin, or a fallback state  |
+| `useModal`         | Imperative modal messages                           | `createModalState` through the plugin, or a fallback state  |
 | `useDrawer`        | Imperative drawer messages                          | `createDrawerState` through the plugin, or a fallback state |
 | `useAlert`         | Alert messages positioned in the app                | Local or shared alert state                                 |
 | `useForm`          | Form-level values, validation, and submission state | Form instance                                               |

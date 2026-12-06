@@ -16,6 +16,7 @@ export { BoIcon, registerIcons } from '#/components/bo-icon/index.js';
 export { BoInput } from '#/components/bo-input/index.js';
 export { BoLabel } from '#/components/bo-label/index.js';
 export { BoDropzone } from '#/components/bo-dropzone/index.js';
+export { BoModal, BoModalViewport } from '#/components/bo-modal/index.js';
 export { BoLoadingPulse } from '#/components/bo-loading-pulse/index.js';
 export { BoLoadingSpinner } from '#/components/bo-loading-spinner/index.js';
 export { BoMarker } from '#/components/bo-marker/index.js';

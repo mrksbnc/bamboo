@@ -52,6 +52,7 @@ A globális regisztráció kényelmes egy termék alkalmazáskeretében. A közv
 | Composable         | Mire használható                                    | Közös állapot                                                  |
 | ------------------ | --------------------------------------------------- | -------------------------------------------------------------- |
 | `useToast`         | Sorba állított visszajelző értesítések              | `createToastState` a pluginon keresztül vagy tartalék állapot  |
+| `useModal`         | Imperatív modális üzenetek                          | `createModalState` a pluginon keresztül vagy tartalék állapot  |
 | `useDrawer`        | Imperatív fiókpanel-üzenetek                        | `createDrawerState` a pluginon keresztül vagy tartalék állapot |
 | `useAlert`         | Az alkalmazásban elhelyezett figyelmeztető üzenetek | Helyi vagy közös figyelmeztetésállapot                         |
 | `useForm`          | Űrlapszintű értékek, validáció és beküldési állapot | Űrlappéldány                                                   |

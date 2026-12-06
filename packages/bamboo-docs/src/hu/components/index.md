@@ -53,6 +53,7 @@ A `@mrksbnc/bamboo-vue` jelenleg a következő komponenscsaládokat exportálja.
 | [`bo-loading-spinner`](./loading-spinner) | Forgó betöltésjelző.                                                                    |
 | [`bo-marker`](./marker)                   | Állapotjelző pont egy címke mellett.                                                    |
 | [`bo-menubar`](./menubar)                 | Vízszintes menüsor billentyűzetes navigációval.                                         |
+| [`bo-modal`](./modal)                     | Imperatív vagy deklaratív modális fedőréteg.                                            |
 | [`bo-native-select`](./native-select)     | Stílusozott böngészős választómező opciókkal és csoportokkal.                           |
 | [`bo-navbar`](./navbar)                   | Függőleges, reszponzív navigációs keret.                                                |
 | [`bo-navigation-menu`](./navigation-menu) | Webhelyhivatkozások panelekkel.                                                         |

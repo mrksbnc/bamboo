@@ -53,6 +53,7 @@ The following component families are currently exported by `@mrksbnc/bamboo-vue`
 | [`bo-loading-spinner`](./loading-spinner) | Rotating loading indicator.                                    |
 | [`bo-marker`](./marker)                   | Status dot next to a label.                                    |
 | [`bo-menubar`](./menubar)                 | Horizontal menu bar with keyboard navigation.                  |
+| [`bo-modal`](./modal)                     | Imperative or declarative modal overlay.                       |
 | [`bo-native-select`](./native-select)     | Styled browser select with options and groups.                 |
 | [`bo-navbar`](./navbar)                   | Top-to-bottom responsive navigation shell.                     |
 | [`bo-navigation-menu`](./navigation-menu) | Site links with panels.                                        |

@@ -52,6 +52,7 @@ Die globale Registrierung ist für eine Produkthülle praktisch. Direkte Importe
 | Composable         | Verwendung                                                  | Gemeinsamer Zustand                                              |
 | ------------------ | ----------------------------------------------------------- | ---------------------------------------------------------------- |
 | `useToast`         | Benachrichtigungen mit Rückmeldungen in einer Warteschlange | `createToastState` über das Plug-in oder einen Fallback-Zustand  |
+| `useModal`         | Imperative Modal-Meldungen                                  | `createModalState` über das Plug-in oder einen Fallback-Zustand  |
 | `useDrawer`        | Imperative Drawer-Meldungen                                 | `createDrawerState` über das Plug-in oder einen Fallback-Zustand |
 | `useAlert`         | In der App positionierte Alert-Meldungen                    | Lokaler oder gemeinsamer Alert-Zustand                           |
 | `useForm`          | Werte, Validierung und Sendestatus auf Formularebene        | Formularinstanz                                                  |

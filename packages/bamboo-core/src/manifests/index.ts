@@ -31,6 +31,9 @@ export { TEXT_MANIFEST } from '#/manifests/text.manifest.js';
 // # Textarea
 export { TEXTAREA_MANIFEST } from '#/manifests/textarea.manifest.js';
 
+// # Modal
+export { MODAL_MANIFEST } from '#/manifests/modal.manifest.js';
+
 // # Tooltip
 export { TOOLTIP_MANIFEST } from '#/manifests/tooltip.manifest.js';
 
