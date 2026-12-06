@@ -48,7 +48,7 @@ Without Tailwind, use the variables directly, for example `background: var(--bo-
 | `--bo-chart-1` to `--bo-chart-5`                  | `bo-chart-1` to `bo-chart-5`                  | The colors of the series in a chart, in order.       |
 | `--bo-sidebar`                                    | `bo-sidebar`                                  | The surface of a sidebar.                            |
 
-Each foreground token reaches a WCAG contrast ratio of at least 4.5:1 on its surface, in both light and dark mode. In dark mode, the primary color is a lighter blue, so `--bo-primary-foreground` is near black there. If you override a token, keep its pair at 4.5:1 or more.
+Each foreground token reaches a WCAG contrast ratio of at least 4.5:1 on its surface, in both light and dark mode. In dark mode, `--bo-primary`, `--bo-success`, and `--bo-destructive` are lighter, so text in these colors stays readable on dark surfaces. Filled components, such as buttons and badges, draw `--bo-primary` at 80% opacity and the other two at 60% there, so their white labels keep that ratio. If you override a token, keep its pair at 4.5:1 or more.
 
 The sidebar also reads `--bo-sidebar-foreground`, `--bo-sidebar-primary`, `--bo-sidebar-primary-foreground`, `--bo-sidebar-accent`, `--bo-sidebar-accent-foreground`, `--bo-sidebar-border`, and `--bo-sidebar-ring`. Bamboo doesn't set them: each one falls back to the token without `sidebar` in its name. Set one only if the sidebar must differ from the rest of the page.
 

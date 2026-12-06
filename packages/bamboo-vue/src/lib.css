@@ -64,6 +64,11 @@
 		--bo-sidebar: color-mix(in oklab, var(--bo-muted) 50%, var(--bo-background));
 	}
 
+	/*
+	 * In dark mode the primary, success and destructive colors are lighter, so text in these colors stays
+	 * readable on dark surfaces. Filled controls with a white label draw them at reduced opacity: 80% for
+	 * primary and 60% for success and destructive keep the label at a contrast ratio of at least 4.5:1.
+	 */
 	.dark {
 		color-scheme: dark;
 		--bo-background: oklch(0.145 0 0);
@@ -73,7 +78,7 @@
 		--bo-popover: oklch(0.205 0 0);
 		--bo-popover-foreground: oklch(0.985 0 0);
 		--bo-primary: oklch(0.623 0.214 259.815);
-		--bo-primary-foreground: oklch(0.145 0 0);
+		--bo-primary-foreground: oklch(0.985 0 0);
 		--bo-secondary: oklch(0.269 0 0);
 		--bo-secondary-foreground: oklch(0.985 0 0);
 		--bo-muted: oklch(0.269 0 0);
@@ -83,12 +88,12 @@
 		--bo-destructive: oklch(0.704 0.191 22.216);
 		--bo-destructive-foreground: oklch(0.985 0 0);
 		--bo-success: oklch(0.723 0.219 149.579);
-		--bo-success-foreground: oklch(0.145 0 0);
+		--bo-success-foreground: oklch(0.985 0 0);
 		--bo-warning: oklch(0.852 0.199 91.936);
 		--bo-warning-foreground: oklch(0.286 0.066 53.813);
 		--bo-border: oklch(1 0 0 / 10%);
 		--bo-input: oklch(1 0 0 / 15%);
-		--bo-ring: oklch(0.707 0.165 254.624);
+		--bo-ring: oklch(0.623 0.214 259.815);
 		--bo-overlay: oklch(0 0 0 / 50%);
 		--bo-chart-1: oklch(0.488 0.243 264.376);
 		--bo-chart-2: oklch(0.696 0.17 162.48);

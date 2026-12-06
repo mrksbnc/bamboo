@@ -63,7 +63,7 @@
 	/* Kind: default (filled) */
 
 	.bo-badge--filled-primary {
-		@apply border-transparent bg-bo-primary text-bo-primary-foreground;
+		@apply border-transparent bg-bo-primary text-bo-primary-foreground dark:bg-bo-primary/80;
 	}
 
 	.bo-badge--filled-secondary {
@@ -79,7 +79,7 @@
 	}
 
 	.bo-badge--filled-success {
-		@apply border-transparent bg-bo-success text-bo-success-foreground;
+		@apply border-transparent bg-bo-success text-bo-success-foreground dark:bg-bo-success/60;
 	}
 
 	.bo-badge--filled-light {

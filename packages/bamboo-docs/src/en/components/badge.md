@@ -67,10 +67,10 @@ const customColorsExample = `<div class="flex items-center gap-4">
   <bo-badge label="CB" custom-color="#880808" />
   <bo-badge label="CB" custom-color="rgb(34, 197, 94)" custom-text-color="#FFFFFF" />
   <bo-badge label="CB" custom-color="oklch(84.5% 0.143 164.978)" custom-text-color="#000000" />
-  <bo-badge label="CB" kind="outline" custom-color="oklch(84.5% 0.143 164.978)" />
+  <bo-badge label="CB" kind="outline" custom-color="oklch(59.6% 0.145 163.225)" />
 </div>`;
 
-const cursorExample = `<div class="flex gap-4">
+const cursorExample = `<div class="flex flex-wrap gap-4">
   <bo-badge label="cursor-auto" cursor="cursor-auto" />
   <bo-badge label="cursor-pointer" cursor="cursor-pointer" />
   <bo-badge label="cursor-not-allowed" cursor="cursor-not-allowed" />
@@ -194,14 +194,14 @@ Use `customColor` and `customTextColor` to set any color. They accept hex, RGB, 
     <bo-badge label="CB" custom-color="#880808" />
     <bo-badge label="CB" custom-color="rgb(34, 197, 94)" custom-text-color="#FFFFFF" />
     <bo-badge label="CB" custom-color="oklch(84.5% 0.143 164.978)" custom-text-color="#000000" />
-    <bo-badge label="CB" kind="outline" custom-color="oklch(84.5% 0.143 164.978)" />
+    <bo-badge label="CB" kind="outline" custom-color="oklch(59.6% 0.145 163.225)" />
   </div>
 </ExampleFrame>
 
 ## Cursor
 
 <ExampleFrame :code="cursorExample">
-  <div class="flex gap-4">
+  <div class="flex flex-wrap gap-4">
     <bo-badge label="cursor-auto" cursor="cursor-auto" />
     <bo-badge label="cursor-pointer" cursor="cursor-pointer" />
     <bo-badge label="cursor-not-allowed" cursor="cursor-not-allowed" />

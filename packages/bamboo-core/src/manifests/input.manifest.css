@@ -42,7 +42,7 @@
 
 	.bo-input__field {
 		@apply h-full min-w-0 flex-1 border-none bg-transparent p-0 text-base text-bo-foreground outline-none md:text-sm;
-		@apply selection:bg-bo-primary selection:text-bo-primary-foreground;
+		@apply selection:bg-bo-primary selection:text-bo-primary-foreground dark:selection:bg-bo-primary/80;
 		@apply file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-bo-foreground;
 	}
 
