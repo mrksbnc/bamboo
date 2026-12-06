@@ -51,6 +51,22 @@ const groupExample = `<bo-item-group aria-label="Members">
     <template #media><bo-avatar label="GR" /></template>
   </bo-item>
 </bo-item-group>`;
+
+
+const variantsExample = `<div class="grid w-full max-w-md gap-3">
+  <bo-item title="Default" description="No border and no background." />
+  <bo-item variant="outline" title="Outline" description="A border around the item." />
+  <bo-item variant="muted" title="Muted" description="A muted background." />
+</div>`;
+
+const sizesExample = `<div class="grid w-full max-w-md gap-3">
+  <bo-item variant="outline" title="Default size" description="16px of padding on every side.">
+    <template #actions><bo-button size="sm" kind="outline">Open</bo-button></template>
+  </bo-item>
+  <bo-item variant="outline" size="sm" title="Small size" description="12px of padding above and below.">
+    <template #actions><bo-button size="sm" kind="outline">Open</bo-button></template>
+  </bo-item>
+</div>`;
 </script>
 
 # Item
@@ -70,7 +86,32 @@ Verwende `bo-item` für eine Zeile einer Liste, eine Einstellung oder eine Benac
   </bo-item>
 </ExampleFrame>
 
-Setze `variant` auf `outline` oder `muted` für eine sichtbare Fläche und `size="sm"` für eine kompaktere Zeile.
+## Varianten {#variants}
+
+Die Variante `default` hat weder Rahmen noch Hintergrund, sodass das Element mit seinem Container verschmilzt. Verwende sie in einer Gruppe oder einer Karte, die schon eine Fläche zeichnet. Die Variante `outline` fügt einen Rahmen hinzu, die Variante `muted` einen gedämpften Hintergrund.
+
+<ExampleFrame :code="variantsExample">
+  <div class="grid w-full max-w-md gap-3">
+    <bo-item title="Default" description="No border and no background." />
+    <bo-item variant="outline" title="Outline" description="A border around the item." />
+    <bo-item variant="muted" title="Muted" description="A muted background." />
+  </div>
+</ExampleFrame>
+
+## Größen {#sizes}
+
+Die Größe `default` hat einen Innenabstand von 16 px und einen Abstand von 16 px zwischen Medien, Text und Aktionen. Die Größe `sm` hat einen vertikalen Innenabstand von 12 px und einen Abstand von 10 px, für eine kompaktere Liste.
+
+<ExampleFrame :code="sizesExample">
+  <div class="grid w-full max-w-md gap-3">
+    <bo-item variant="outline" title="Default size" description="16px of padding on every side.">
+      <template #actions><bo-button size="sm" kind="outline">Open</bo-button></template>
+    </bo-item>
+    <bo-item variant="outline" size="sm" title="Small size" description="12px of padding above and below.">
+      <template #actions><bo-button size="sm" kind="outline">Open</bo-button></template>
+    </bo-item>
+  </div>
+</ExampleFrame>
 
 ## Medien {#media}
 
