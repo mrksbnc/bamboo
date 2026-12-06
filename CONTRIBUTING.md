@@ -1,6 +1,6 @@
 # Contributing
 
-This page describes how to change Bamboo: the setup, the checks to run, the layout of the packages, how a component is built from its manifest, the styling rules, the visual tests, and how commits and pull requests are shaped. The [README](README.md) describes how to install and use the library.
+This page describes how to change Bamboo: the setup, the branches, the checks to run, the layout of the packages, how a component is built from its manifest, the styling rules, the visual tests, how commits and pull requests are shaped, and how a change is reviewed. The [README](README.md) describes the project, and [docs](docs) describes how it works.
 
 ## Setup
 
@@ -12,6 +12,10 @@ pnpm build
 ```
 
 `pnpm build` builds the core package, the Vue package and the docs. `pnpm docs:dev` starts the docs site with live reload, and `pnpm dev` rebuilds the core and Vue packages when a file changes.
+
+## Branches
+
+Branch from `main`, and name the branch after the type of its main commit and a short name, such as `fix/pagination-overflow` or `docs/phone-layout`. Every pull request merges into `main`, and every merge into `main` starts a release, as [Commits](#commits) describes.
 
 ## Before you push
 
@@ -155,18 +159,23 @@ fix(css): draw each one-time password cell as its own box
 docs(docs): describe the slots of the sidebar
 ```
 
-Releases are automated with semantic-release, and the changelog is generated, never edited by hand. The type decides the release:
+Releases are automated with semantic-release, and the changelog is generated, never edited by hand. The type decides the release, by the rules in `.releaserc`:
 
 | Commit type                                      | Release |
 | ------------------------------------------------ | ------- |
-| A `BREAKING CHANGE:` footer, or `breaking:`      | Major   |
+| `breaking:`, or a `BREAKING CHANGE:` footer      | Major   |
 | `feat:`                                          | Minor   |
 | `fix:`, `perf:`, `refactor:`, `chore:`, `patch:` | Patch   |
 | `docs:`, `test:`, `ci:`, `style:`, `build:`      | None    |
 
+- A change of the library is a patch, unless it adds a feature (`feat`) or breaks its users (`breaking`). Only the `breaking` type, or the footer, releases a major version.
+- Don't write `!` after the type or the scope, such as `feat!:`. semantic-release reads the subjects with its default Angular parser, which doesn't recognize the `!`, so the commit releases nothing.
+- The first tag is `bamboo-vue-v0.0.0`, so the first release is `0.0.1`, or `0.1.0` for a `feat` commit.
+- The release commits the changelog and the version as `patch(release): <version> [skip ci]`. Don't write that subject yourself.
+
 ## Pull requests
 
-Open one pull request per concern, and stack dependent pull requests with `gh stack`, so each one is small enough to review. Pull requests are squash-merged, so the title becomes the commit that semantic-release reads: make it the subject of the main commit. The description is one heading, the text, and the checkbox of the check:
+Open one pull request per concern, and stack dependent pull requests with `gh stack`, so each one is small enough to review. The repository allows only squash merges, and the squashed commit takes the title of the pull request, so the title is the commit that semantic-release reads: make it the subject of the main commit, in the form of [Commits](#commits). The description is one heading, the text, and the checkbox of the check:
 
 ```markdown
 ## Description
@@ -177,6 +186,10 @@ What the change does, by file or by component, in a few sentences or bullets.
 ```
 
 Tick the checkbox only when `pnpm check` ran on the branch and passed. When a change alters how a component or a docs page looks, add before and after screenshots of every changed piece, in light and dark mode. Merge a stack from its top pull request.
+
+## Review
+
+`.github/CODEOWNERS` makes the owner of the repository the code owner of every file, so GitHub requests their review on every pull request that someone else opens. On a pull request, CI runs the build and the bundle sizes, the type check, the format check, oxlint, cspell and the docs build, and, when the change touches the packages, the tests with coverage, the visual tests and a check that every entry point of the published package resolves to a file. [Pull request checks](docs/delivery-flows.md#pull-request-checks) lists which change starts which workflow. Fix every failing check before you ask for a review.
 
 ## Breaking changes
 
