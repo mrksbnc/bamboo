@@ -16,9 +16,21 @@ const basicExample = `<div class="grid gap-3">
   <bo-skeleton variant="text" width="12rem" height="1rem" />
   <bo-skeleton variant="rect" width="100%" height="5rem" />
 </div>`;
-const shapesExample = `<div class="flex items-center gap-4">
+const shapesExample = `<div class="grid w-full max-w-sm gap-3">
+  <bo-skeleton variant="text" />
+  <bo-skeleton variant="circle" />
+  <bo-skeleton variant="rect" />
+</div>`;
+const sizeExample = `<div class="flex items-center gap-4">
   <bo-skeleton variant="circle" width="3rem" height="3rem" />
-  <bo-skeleton variant="rect" width="8rem" height="3rem" :animated="false" />
+  <div class="grid gap-2">
+    <bo-skeleton variant="text" width="10rem" />
+    <bo-skeleton variant="text" width="6rem" height="0.75rem" />
+  </div>
+</div>`;
+const animationExample = `<div class="grid w-full max-w-sm gap-3">
+  <bo-skeleton variant="rect" height="3rem" />
+  <bo-skeleton variant="rect" height="3rem" :animated="false" />
 </div>`;
 </script>
 
@@ -32,12 +44,41 @@ const shapesExample = `<div class="flex items-center gap-4">
   <div class="grid gap-3"><bo-skeleton variant="text" width="12rem" height="1rem" /><bo-skeleton variant="rect" width="100%" height="5rem" /></div>
 </ExampleFrame>
 
-## Shapes and animation
+## Shapes
 
-Set `:animated="false"` when a static placeholder is preferred. `width` and `height` accept any CSS size string.
+Set `variant` to choose the shape. Without `width` and `height`, a `text` skeleton is a 16px line, a `circle` skeleton is a 40px circle, and a `rect` skeleton is a 40px tall rectangle. The `text` and `rect` shapes fill the width of their container and have rounded corners.
 
 <ExampleFrame :code="shapesExample">
-  <div class="flex items-center gap-4"><bo-skeleton variant="circle" width="3rem" height="3rem" /><bo-skeleton variant="rect" width="8rem" height="3rem" :animated="false" /></div>
+  <div class="grid w-full max-w-sm gap-3">
+    <bo-skeleton variant="text" />
+    <bo-skeleton variant="circle" />
+    <bo-skeleton variant="rect" />
+  </div>
+</ExampleFrame>
+
+## Size
+
+Set `width` and `height` to match the content that replaces the skeleton, so the layout doesn't move when the content loads. Both accept any CSS length, such as `10rem` or `100%`.
+
+<ExampleFrame :code="sizeExample">
+  <div class="flex items-center gap-4">
+    <bo-skeleton variant="circle" width="3rem" height="3rem" />
+    <div class="grid gap-2">
+      <bo-skeleton variant="text" width="10rem" />
+      <bo-skeleton variant="text" width="6rem" height="0.75rem" />
+    </div>
+  </div>
+</ExampleFrame>
+
+## Animation
+
+By default, the skeleton pulses. Set `:animated="false"` for a static placeholder, for example in a long list, where many pulsing rows distract.
+
+<ExampleFrame :code="animationExample">
+  <div class="grid w-full max-w-sm gap-3">
+    <bo-skeleton variant="rect" height="3rem" />
+    <bo-skeleton variant="rect" height="3rem" :animated="false" />
+  </div>
 </ExampleFrame>
 
 ## Accessibility
