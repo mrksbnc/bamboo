@@ -49,15 +49,14 @@ A globális regisztráció kényelmes egy termék alkalmazáskeretében. A közv
 
 ## Composable-ök {#composables}
 
-| Composable         | Mire használható                                              | Közös állapot                                                  |
-| ------------------ | ------------------------------------------------------------- | -------------------------------------------------------------- |
-| `useToast`         | Sorba állított visszajelző értesítések                        | `createToastState` a pluginon keresztül vagy tartalék állapot  |
-| `useModal`         | Imperatív modális üzenetek                                    | `createModalState` a pluginon keresztül vagy tartalék állapot  |
-| `useDrawer`        | Imperatív fiókpanel-üzenetek                                  | `createDrawerState` a pluginon keresztül vagy tartalék állapot |
-| `useAlert`         | Az alkalmazásban elhelyezett figyelmeztető üzenetek           | Helyi vagy közös figyelmeztetésállapot                         |
-| `useForm`          | Űrlapszintű értékek, validáció és beküldési állapot           | Űrlappéldány                                                   |
-| `useFormField`     | Mezőszintű leírások és hibák                                  | Űrlapmező-példány                                              |
-| `useFileSelection` | A fájlbeviteli mező és a dropzone kijelölésének normalizálása | Kijelöléspéldány                                               |
+| Composable         | Mire használható                                    | Közös állapot                                                  |
+| ------------------ | --------------------------------------------------- | -------------------------------------------------------------- |
+| `useToast`         | Sorba állított visszajelző értesítések              | `createToastState` a pluginon keresztül vagy tartalék állapot  |
+| `useDrawer`        | Imperatív fiókpanel-üzenetek                        | `createDrawerState` a pluginon keresztül vagy tartalék állapot |
+| `useAlert`         | Az alkalmazásban elhelyezett figyelmeztető üzenetek | Helyi vagy közös figyelmeztetésállapot                         |
+| `useForm`          | Űrlapszintű értékek, validáció és beküldési állapot | Űrlappéldány                                                   |
+| `useFormField`     | Mezőszintű leírások és hibák                        | Űrlapmező-példány                                              |
+| `useFileSelection` | A dropzone-ban kijelölt fájlok normalizálása        | Kijelöléspéldány                                               |
 
 A `create*State` függvények akkor hasznosak, ha egy alkalmazás több Vue-alkalmazásból áll, vagy ha tesztekben elkülönített állapottárolót kell biztosítania.
 

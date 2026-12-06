@@ -49,15 +49,14 @@ Die globale Registrierung ist für eine Produkthülle praktisch. Direkte Importe
 
 ## Composables {#composables}
 
-| Composable         | Verwendung                                                    | Gemeinsamer Zustand                                              |
-| ------------------ | ------------------------------------------------------------- | ---------------------------------------------------------------- |
-| `useToast`         | Benachrichtigungen mit Rückmeldungen in einer Warteschlange   | `createToastState` über das Plug-in oder einen Fallback-Zustand  |
-| `useModal`         | Imperative Modal-Meldungen                                    | `createModalState` über das Plug-in oder einen Fallback-Zustand  |
-| `useDrawer`        | Imperative Drawer-Meldungen                                   | `createDrawerState` über das Plug-in oder einen Fallback-Zustand |
-| `useAlert`         | In der App positionierte Alert-Meldungen                      | Lokaler oder gemeinsamer Alert-Zustand                           |
-| `useForm`          | Werte, Validierung und Sendestatus auf Formularebene          | Formularinstanz                                                  |
-| `useFormField`     | Beschreibungen und Fehler auf Feldebene                       | Formularfeldinstanz                                              |
-| `useFileSelection` | Dateiauswahl aus Dateieingaben und Dropzones vereinheitlichen | Auswahlinstanz                                                   |
+| Composable         | Verwendung                                                  | Gemeinsamer Zustand                                              |
+| ------------------ | ----------------------------------------------------------- | ---------------------------------------------------------------- |
+| `useToast`         | Benachrichtigungen mit Rückmeldungen in einer Warteschlange | `createToastState` über das Plug-in oder einen Fallback-Zustand  |
+| `useDrawer`        | Imperative Drawer-Meldungen                                 | `createDrawerState` über das Plug-in oder einen Fallback-Zustand |
+| `useAlert`         | In der App positionierte Alert-Meldungen                    | Lokaler oder gemeinsamer Alert-Zustand                           |
+| `useForm`          | Werte, Validierung und Sendestatus auf Formularebene        | Formularinstanz                                                  |
+| `useFormField`     | Beschreibungen und Fehler auf Feldebene                     | Formularfeldinstanz                                              |
+| `useFileSelection` | In einer Dropzone ausgewählte Dateien vereinheitlichen      | Auswahlinstanz                                                   |
 
 Die Funktionen `create*State` sind nützlich, wenn eine Anwendung mehr als eine Vue-App hat oder in Tests einen isolierten Zustandscontainer bereitstellen muss.
 

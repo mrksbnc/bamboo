@@ -17,7 +17,6 @@ export { ICON_MANIFEST } from '#/manifests/icon.manifest.js';
 
 // # Input
 export { INPUT_MANIFEST } from '#/manifests/input.manifest.js';
-export { FILE_INPUT_MANIFEST } from '#/manifests/file-input.manifest.js';
 export { DROPZONE_MANIFEST } from '#/manifests/dropzone.manifest.js';
 
 // # Loading Pulse
@@ -31,9 +30,6 @@ export { TEXT_MANIFEST } from '#/manifests/text.manifest.js';
 
 // # Textarea
 export { TEXTAREA_MANIFEST } from '#/manifests/textarea.manifest.js';
-
-// # Modal
-export { MODAL_MANIFEST } from '#/manifests/modal.manifest.js';
 
 // # Tooltip
 export { TOOLTIP_MANIFEST } from '#/manifests/tooltip.manifest.js';
@@ -120,7 +116,6 @@ export { LABEL_MANIFEST } from '#/manifests/label.manifest.js';
 export { MARKER_MANIFEST } from '#/manifests/marker.manifest.js';
 export { NAVIGATION_MENU_MANIFEST } from '#/manifests/navigation-menu.manifest.js';
 export { NATIVE_SELECT_MANIFEST } from '#/manifests/native-select.manifest.js';
-export { PIN_INPUT_MANIFEST } from '#/manifests/pin-input.manifest.js';
 export { SELECT_MANIFEST } from '#/manifests/select.manifest.js';
 export { SHEET_MANIFEST } from '#/manifests/sheet.manifest.js';
 export { SIDEBAR_MANIFEST } from '#/manifests/sidebar.manifest.js';

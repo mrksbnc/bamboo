@@ -101,7 +101,7 @@ import '@mrksbnc/bamboo-vue/lib.css';
 createApp(App).use(BambooVue).mount('#app');
 ```
 
-The plugin registers every `Bo*` component and provides the shared state that `useToast`, `useDrawer`, and `useModal` use. It doesn't add a router or change your application styles.
+The plugin registers every `Bo*` component and provides the shared state that `useToast` and `useDrawer` use. It doesn't add a router or change your application styles.
 
 ### Ship only the icons you use
 

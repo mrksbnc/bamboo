@@ -35,7 +35,7 @@ const validationExample = `<bo-dropzone
 
 # Dropzone
 
-A `bo-dropzone` komponenst akkor használja, ha a felhasználók egy nagy célterületre húzzák a fájlokat, vagy tallózáshoz rákattintanak. Kompakt vezérlőhöz a [`File input`](./file-input) komponenst használja.
+A `bo-dropzone` komponenst akkor használja, ha a felhasználók egy nagy célterületre húzzák a fájlokat, vagy tallózáshoz rákattintanak. Kompakt vezérlőhöz az [`Input`](./input) komponenst használja `type="file"` értékkel.
 
 ## Használat {#usage}
 

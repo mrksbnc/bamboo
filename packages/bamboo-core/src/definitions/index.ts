@@ -60,9 +60,6 @@ export {
 	type IconManifest,
 } from '#/definitions/bo-icon.js';
 
-// # bo-modal
-export { type BoModalSize, type BoModalProps, type ModalManifest } from '#/definitions/bo-modal.js';
-
 // # bo-input
 export {
 	type BoInputType,
@@ -70,13 +67,6 @@ export {
 	type BoInputProps,
 	type InputManifest,
 } from '#/definitions/bo-input.js';
-
-// # bo-file-input
-export {
-	type BoFileInputProps,
-	type BoFileInputStyleManifest,
-	type FileInputManifest,
-} from '#/definitions/bo-file-input.js';
 
 // # bo-dropzone
 export {
@@ -106,9 +96,6 @@ export {
 	type BoLoadingSpinnerStyleManifest,
 	type LoadingSpinnerManifest,
 } from '#/definitions/bo-loading-spinner.js';
-
-// # bo-loading-ring
-export type { BoLoadingRingProps } from '#/definitions/bo-loading-ring.js';
 
 // # bo-text
 export {
@@ -322,7 +309,6 @@ export * from '#/definitions/bo-label.js';
 export * from '#/definitions/bo-marker.js';
 export * from '#/definitions/bo-navigation-menu.js';
 export * from '#/definitions/bo-native-select.js';
-export * from '#/definitions/bo-pin-input.js';
 export * from '#/definitions/bo-select.js';
 export * from '#/definitions/bo-sheet.js';
 export * from '#/definitions/bo-sidebar.js';

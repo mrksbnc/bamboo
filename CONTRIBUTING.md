@@ -150,8 +150,8 @@ The docs site is in English, German and Hungarian. Each language has a folder in
 Make small commits that each do one thing. Write the subject as `type(scope): lowercase imperative subject`, with no period. The scope names the area, for example:
 
 ```text
-feat(components): add the pin input
-fix(css): draw each pin input cell as its own box
+feat(components): add the one-time password input
+fix(css): draw each one-time password cell as its own box
 docs(docs): describe the slots of the sidebar
 ```
 
