@@ -1,6 +1,6 @@
 ---
 title: Input OTP
-description: Enter a one-time password in segmented fields.
+description: Enter a one-time password in separate fields.
 category: form
 tags: [input-otp, otp, verification]
 ---
@@ -36,7 +36,7 @@ const passwordExample = `<bo-input-otp
 
 # Input OTP
 
-Use `bo-input-otp` for short verification codes. It renders one cell per character, joined into one control, and supports typing, arrow-key navigation, Backspace, paste, and one-time-code autofill.
+Use `bo-input-otp` for short verification codes. It renders one field per character and supports typing, arrow-key navigation, Backspace, paste, and one-time-code autofill.
 
 ## Usage
 
@@ -88,6 +88,7 @@ The first cell carries `id`, and the other cells get `<id>-2`, `<id>-3`, and so 
 | `pattern` / `inputMode`                            | `string` / native input mode | `'[0-9]'` / `'numeric'` | The pattern each character must match, and the virtual keyboard hint.               |
 | `name`                                             | `string`                     | -                       | The form name of a hidden input that holds the whole code.                          |
 | `autocomplete`                                     | `string`                     | `'one-time-code'`       | The autofill hint of the first cell.                                                |
+| `placeholder`                                      | `string`                     | -                       | The character shown in each empty cell, such as `○`.                                |
 | `label`                                            | `string`                     | -                       | The visible label.                                                                  |
 | `description` / `hint`                             | `string`                     | -                       | The supporting text below the cells.                                                |
 | `error`                                            | `string`                     | -                       | The error message. If you set it, the cells are invalid.                            |

@@ -36,6 +36,7 @@
 						:inputmode="inputMode || INPUT_OTP_MANIFEST.defaults.inputMode"
 						:pattern="pattern || INPUT_OTP_MANIFEST.defaults.pattern"
 						:maxlength="1"
+						:placeholder="placeholder"
 						:value="characterAt(index)"
 						:disabled="disabled"
 						:readonly="readOnly"
