@@ -81,7 +81,6 @@ const renderCases: RenderCase[] = [
 	['icon', () => h(Bamboo.BoIcon, { icon: 'home' })],
 	['input', () => h(Bamboo.BoInput)],
 	['item', () => h(Bamboo.BoItemGroup, () => [h(Bamboo.BoItem, { title: 'Item', href: '#' })])],
-	['kbd', () => h(Bamboo.BoKbdGroup, () => [h(Bamboo.BoKbd, () => 'K')])],
 	['dropzone', () => h(Bamboo.BoDropzone)],
 	['loading pulse', () => h(Bamboo.BoLoadingPulse)],
 	['loading spinner', () => h(Bamboo.BoLoadingSpinner)],

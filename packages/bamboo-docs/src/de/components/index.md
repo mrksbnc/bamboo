@@ -47,7 +47,6 @@ Die folgenden Komponentenfamilien werden derzeit von `@mrksbnc/bamboo-vue` expor
 | [`bo-input-group`](./input-group)         | Icons, Text und Schaltflächen in einem Eingabefeld.                               |
 | [`bo-input-otp`](./input-otp)             | Eingabe für Einmalpasswörter in separaten Feldern.                                |
 | [`bo-item`](./item)                       | Zeile mit Titel, Beschreibung, Medien und Aktionen.                               |
-| [`bo-kbd`](./kbd)                         | Eine Taste oder ein Tastenkürzel.                                                 |
 | [`bo-label`](./label)                     | Zugängliche Beschriftung für ein Formularsteuerelement.                           |
 | [`bo-loading-pulse`](./loading-pulse)     | Kompakter, pulsierender Ladeindikator.                                            |
 | [`bo-loading-spinner`](./loading-spinner) | Rotierender Ladeindikator.                                                        |

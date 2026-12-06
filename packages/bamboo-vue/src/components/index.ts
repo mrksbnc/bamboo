@@ -59,7 +59,6 @@ export * from '#/components/bo-toggle-group/index.js';
 export * from '#/components/bo-toggle/index.js';
 
 export * from '#/components/bo-dropdown/index.js';
-export * from '#/components/bo-kbd/index.js';
 export * from '#/components/bo-item/index.js';
 export * from '#/components/bo-field/index.js';
 export * from '#/components/bo-input-group/index.js';

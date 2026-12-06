@@ -47,7 +47,6 @@ The following component families are currently exported by `@mrksbnc/bamboo-vue`
 | [`bo-input-group`](./input-group)         | Icons, text, and buttons in an input.                          |
 | [`bo-input-otp`](./input-otp)             | One-time password input in separate fields.                    |
 | [`bo-item`](./item)                       | Row with a title, a description, media, and actions.           |
-| [`bo-kbd`](./kbd)                         | A key or a keyboard shortcut.                                  |
 | [`bo-label`](./label)                     | Accessible label for a form control.                           |
 | [`bo-loading-pulse`](./loading-pulse)     | Compact pulsing loading indicator.                             |
 | [`bo-loading-spinner`](./loading-spinner) | Rotating loading indicator.                                    |

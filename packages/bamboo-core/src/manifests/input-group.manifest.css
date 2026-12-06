@@ -74,10 +74,6 @@
 		@apply rounded-[calc(var(--bo-radius)-5px)] shadow-none;
 	}
 
-	.bo-input-group__addon .bo-kbd {
-		@apply rounded-[calc(var(--bo-radius)-5px)];
-	}
-
 	.bo-input-group__addon--inline-start {
 		@apply order-first ps-3;
 	}
@@ -86,20 +82,12 @@
 		@apply -ms-[0.45rem];
 	}
 
-	.bo-input-group__addon--inline-start:has(> .bo-kbd) {
-		@apply -ms-[0.35rem];
-	}
-
 	.bo-input-group__addon--inline-end {
 		@apply order-last pe-3;
 	}
 
 	.bo-input-group__addon--inline-end:has(> .bo-button) {
 		@apply -me-[0.45rem];
-	}
-
-	.bo-input-group__addon--inline-end:has(> .bo-kbd) {
-		@apply -me-[0.35rem];
 	}
 
 	.bo-input-group__addon--block-start {

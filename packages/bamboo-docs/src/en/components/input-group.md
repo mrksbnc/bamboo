@@ -12,7 +12,7 @@ outline: deep
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { BoButton, BoIcon, BoInput, BoInputGroup, BoInputGroupAddon, BoKbd, BoTextarea } from '@mrksbnc/bamboo-vue';
+import { BoButton, BoIcon, BoInput, BoInputGroup, BoInputGroupAddon, BoTextarea } from '@mrksbnc/bamboo-vue';
 
 const query = ref('');
 const website = ref('');
