@@ -16,5 +16,13 @@ catalog:
   vitest: ^5.1.2
   vue: ^3.5.46
 
+# Moves dev-only dependencies off versions with security advisories, until the
+# packages that depend on them accept the fixed major versions. js-beautify (from
+# @vue/test-utils) asks for glob 13, and editorconfig (from js-beautify) asks for
+# minimatch 10.
+overrides:
+  glob@13: ^14.0.6
+  minimatch@10: ^11.0.8
+
 allowBuilds:
   esbuild: true
