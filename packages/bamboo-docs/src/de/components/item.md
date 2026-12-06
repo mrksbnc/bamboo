@@ -1,6 +1,6 @@
 ---
 title: Item
-description: Zeigen Sie einen Titel, eine Beschreibung, Medien und Aktionen in einer Zeile an.
+description: Zeige einen Titel, eine Beschreibung, Medien und Aktionen in einer Zeile an.
 category: display
 tags:
   - item
@@ -55,7 +55,7 @@ const groupExample = `<bo-item-group aria-label="Members">
 
 # Item
 
-Verwenden Sie `bo-item` für eine Zeile einer Liste, eine Einstellung oder eine Benachrichtigung. Für einen Inhaltsblock mit Header und Inhaltsbereich verwenden Sie [`bo-card`](./card).
+Verwende `bo-item` für eine Zeile einer Liste, eine Einstellung oder eine Benachrichtigung. Für einen Inhaltsblock mit Header und Inhaltsbereich verwendest du [`bo-card`](./card).
 
 ## Grundlegende Verwendung {#basic-usage}
 
@@ -70,11 +70,11 @@ Verwenden Sie `bo-item` für eine Zeile einer Liste, eine Einstellung oder eine 
   </bo-item>
 </ExampleFrame>
 
-Setzen Sie `variant` auf `outline` oder `muted` für eine sichtbare Fläche und `size="sm"` für eine kompaktere Zeile.
+Setze `variant` auf `outline` oder `muted` für eine sichtbare Fläche und `size="sm"` für eine kompaktere Zeile.
 
 ## Medien {#media}
 
-Setzen Sie `media-variant="icon"`, um ein Quadrat um ein Symbol zu zeichnen, oder `media-variant="image"`, um ein Bild quadratisch zuzuschneiden. Ein Avatar benötigt keine Medienvariante.
+Setze `media-variant="icon"`, um ein Quadrat um ein Symbol zu zeichnen, oder `media-variant="image"`, um ein Bild quadratisch zuzuschneiden. Ein Avatar benötigt keine Medienvariante.
 
 <ExampleFrame :code="mediaExample">
   <bo-item
@@ -90,7 +90,7 @@ Setzen Sie `media-variant="icon"`, um ein Quadrat um ein Symbol zu zeichnen, ode
 
 ## Link {#link}
 
-Setzen Sie `href`, um das gesamte Element zu einem Link zu machen. Der Titel ist der Linktext, daher benötigt `href` einen Titel. Schaltflächen im Slot `actions` bleiben vom Link getrennt.
+Setze `href`, um das gesamte Element zu einem Link zu machen. Der Titel ist der Linktext, daher benötigt `href` einen Titel. Schaltflächen im Slot `actions` bleiben vom Link getrennt.
 
 <ExampleFrame :code="linkExample">
   <bo-item class="max-w-md" variant="outline" size="sm" title="Visit the documentation" href="#link">
@@ -100,7 +100,7 @@ Setzen Sie `href`, um das gesamte Element zu einem Link zu machen. Der Titel ist
 
 ## Gruppe {#group}
 
-Umschließen Sie Elemente mit `bo-item-group`, um sie zu einer Liste zu machen.
+Umschließe Elemente mit `bo-item-group`, um sie zu einer Liste zu machen.
 
 <ExampleFrame :code="groupExample">
   <bo-item-group class="max-w-md" aria-label="Members">
@@ -116,10 +116,10 @@ Umschließen Sie Elemente mit `bo-item-group`, um sie zu einer Liste zu machen.
 
 ## Barrierefreiheit {#accessibility}
 
-- `bo-item-group` hat die Rolle `list`, und jedes Element darin hat die Rolle `listitem`. Setzen Sie `aria-label`, um die Liste zu benennen.
-- Der Titel wird als Text gerendert, nicht als Überschrift. Verwenden Sie den Slot `title`, wenn die Gliederung der Seite eine Überschrift benötigt.
-- Setzen Sie `decorative` auf einer Trennlinie zwischen zwei Elementen, damit die Liste nur Listenelemente enthält.
-- Geben Sie einer Schaltfläche im Slot `actions` einen Namen, der das Element identifiziert, zum Beispiel „Ada bearbeiten“.
+- `bo-item-group` hat die Rolle `list`, und jedes Element darin hat die Rolle `listitem`. Setze `aria-label`, um die Liste zu benennen.
+- Der Titel wird als Text gerendert, nicht als Überschrift. Verwende den Slot `title`, wenn die Gliederung der Seite eine Überschrift benötigt.
+- Setze `decorative` auf einer Trennlinie zwischen zwei Elementen, damit die Liste nur Listenelemente enthält.
+- Gib einer Schaltfläche im Slot `actions` einen Namen, der das Element identifiziert, zum Beispiel „Ada bearbeiten“.
 
 ## API-Referenz {#api-reference}
 

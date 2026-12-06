@@ -1,6 +1,6 @@
 ---
 title: Tooltip
-description: Ergänzen Sie ein interaktives Element um kurzen Kontext.
+description: Ergänze ein interaktives Element um kurzen Kontext.
 category: overlay
 tags: [tooltip, overlay, help]
 ---
@@ -21,7 +21,7 @@ const triggerExample = `<bo-tooltip content="Click for details" trigger="click">
 
 # Tooltip
 
-Verwenden Sie `bo-tooltip` für kurzen, nicht interaktiven Kontext, der an ein Steuerelement gebunden ist.
+Verwende `bo-tooltip` für kurzen, nicht interaktiven Kontext, der an ein Steuerelement gebunden ist.
 
 ## Grundlegende Verwendung {#basic-usage}
 
@@ -33,7 +33,7 @@ Verwenden Sie `bo-tooltip` für kurzen, nicht interaktiven Kontext, der an ein S
 
 ## Platzierung {#placement}
 
-Verwenden Sie eine der Platzierungen aus Seite und Ausrichtung. Die Standardplatzierung ist `top`. An der oberen und der unteren Seite folgen `start` und `end` der Textrichtung, sodass sie bei Text von rechts nach links gespiegelt werden.
+Verwende eine der Platzierungen aus Seite und Ausrichtung. Die Standardplatzierung ist `top`. An der oberen und der unteren Seite folgen `start` und `end` der Textrichtung, sodass sie bei Text von rechts nach links gespiegelt werden.
 
 <ExampleFrame :code="placementExample">
   <bo-tooltip content="Shown above" placement="top" :arrow="false">
@@ -43,7 +43,7 @@ Verwenden Sie eine der Platzierungen aus Seite und Ausrichtung. Die Standardplat
 
 ## Auslöser und Verzögerungen {#triggers-and-delays}
 
-Der Standardauslöser ist `hover`. Verwenden Sie `focus`, `click` oder `manual` mit `visible`. `show-delay` und `hide-delay` werden in Millisekunden gemessen.
+Der Standardauslöser ist `hover`. Verwende `focus`, `click` oder `manual` mit `visible`. `show-delay` und `hide-delay` werden in Millisekunden gemessen.
 
 <ExampleFrame :code="triggerExample">
   <div class="flex flex-wrap gap-2">
@@ -58,9 +58,9 @@ Der Standardauslöser ist `hover`. Verwenden Sie `focus`, `click` oder `manual` 
 
 ## Barrierefreiheit {#accessibility}
 
-- Ein Tooltip mit dem Standardauslöser öffnet sich beim Darüberfahren und beim Tastaturfokus. Platzieren Sie darin keine wesentlichen Informationen.
+- Ein Tooltip mit dem Standardauslöser öffnet sich beim Darüberfahren und beim Tastaturfokus. Platziere darin keine wesentlichen Informationen.
 - Der Tooltip bleibt geöffnet, solange sich der Zeiger darüber befindet, und <kbd>Escape</kbd> schließt ihn.
-- Solange er geöffnet ist, fügt der Tooltip seine ID zum `aria-describedby` seines Auslösers hinzu. IDs, die Sie selbst setzen, bleiben erhalten.
+- Solange er geöffnet ist, fügt der Tooltip seine ID zum `aria-describedby` seines Auslösers hinzu. IDs, die du selbst setzt, bleiben erhalten.
 
 ## API-Referenz {#api-reference}
 
@@ -73,7 +73,7 @@ Der Standardauslöser ist `hover`. Verwenden Sie `focus`, `click` oder `manual` 
 | `visible`                 | `boolean`                           | `false`             | Sichtbarkeit bei einem manuellen Auslöser.               |
 | `disabled`                | `boolean`                           | `false`             | Verhindert, dass der Tooltip angezeigt wird.             |
 | `showDelay` / `hideDelay` | `number`                            | `100`               | Verzögerungen beim Ein- und Ausblenden in Millisekunden. |
-| `offset`                  | `number`                            | `8`                 | Abstand zum Auslöser.                                    |
+| `offset`                  | `number`                            | `10`                | Abstand zum Auslöser.                                    |
 | `arrow`                   | `boolean`                           | `true`              | Zeigt den Pfeil an.                                      |
 | `role`                    | `HTMLAttributes['role']`            | `tooltip`           | Semantik des Tooltips.                                   |
 | `show` / `hide`           | Event                               | -                   | Wird ausgelöst, wenn sich die Sichtbarkeit ändert.       |

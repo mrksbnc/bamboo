@@ -1,6 +1,6 @@
 ---
 title: API-Referenz
-description: Lernen Sie die Exporte, die gemeinsam genutzten Composables und die Typkonventionen von Bamboo kennen.
+description: Lerne die Exporte, die gemeinsam genutzten Composables und die Typkonventionen von Bamboo kennen.
 order: 1
 ---
 
@@ -14,7 +14,7 @@ Der öffentliche Vue-Einstiegspunkt von Bamboo exportiert Komponenten, Anwendung
 import { BambooVue, BoButton, BoInput, BoToastViewport, useToast } from '@mrksbnc/bamboo-vue';
 ```
 
-Das Paket exportiert außerdem Komponententypen über seine Komponenten-Barrel-Datei. Importieren Sie die Komponente und ihre öffentlichen Typen bevorzugt aus demselben Paket, statt auf `src`-Pfade zuzugreifen.
+Das Paket exportiert außerdem Komponententypen über seine Komponenten-Barrel-Datei. Importiere die Komponente und ihre öffentlichen Typen bevorzugt aus demselben Paket, statt auf `src`-Pfade zuzugreifen.
 
 ## Komponenten {#components}
 
@@ -33,7 +33,7 @@ import {
 } from '@mrksbnc/bamboo-vue';
 ```
 
-Den Interaktionsvertrag finden Sie auf der jeweiligen Komponentenseite, die unter [Komponenten](../components/) verlinkt ist. Untergeordnete Teile zusammengesetzter Komponenten sollten innerhalb ihres übergeordneten Elements bleiben, damit Tastatur- und ARIA-Zustand koordiniert werden können.
+Den Interaktionsvertrag findest du auf der jeweiligen Komponentenseite, die unter [Komponenten](../components/) verlinkt ist. Untergeordnete Teile zusammengesetzter Komponenten sollten innerhalb ihres übergeordneten Elements bleiben, damit Tastatur- und ARIA-Zustand koordiniert werden können.
 
 ## Anwendungs-Plug-in {#application-plugin}
 
@@ -62,7 +62,7 @@ Die Funktionen `create*State` sind nützlich, wenn eine Anwendung mehr als eine 
 
 ## Props für Identität und Barrierefreiheit {#identity-and-accessibility-props}
 
-Komponenten, die eine aussagekräftige DOM-Identität rendern, akzeptieren `id` und `dataTestId`. Wenn keine explizite ID angegeben ist, erzeugen die Komponenten stabile Instanz-IDs. Übergeben Sie eine explizite ID, wenn ein anderes Element darauf verweisen muss, zum Beispiel eine benutzerdefinierte Beschriftung oder Beschreibung.
+Komponenten, die eine aussagekräftige DOM-Identität rendern, akzeptieren `id` und `dataTestId`. Wenn keine explizite ID angegeben ist, erzeugen die Komponenten stabile Instanz-IDs. Übergib eine explizite ID, wenn ein anderes Element darauf verweisen muss, zum Beispiel eine benutzerdefinierte Beschriftung oder Beschreibung.
 
 Gängige Barrierefreiheits-Props verwenden Vue-freundliche Namen in camelCase:
 
@@ -75,7 +75,7 @@ Gängige Barrierefreiheits-Props verwenden Vue-freundliche Namen in camelCase:
 />
 ```
 
-Die gerenderten Attribute verwenden ihre nativen Namen in kebab-case. Regeln für Benennung und Beziehungen finden Sie unter [Barrierefreiheit](../guide/accessibility).
+Die gerenderten Attribute verwenden ihre nativen Namen in kebab-case. Regeln für Benennung und Beziehungen findest du unter [Barrierefreiheit](../guide/accessibility).
 
 ## CSS-Einstiegspunkt {#css-entry-point}
 
@@ -83,14 +83,14 @@ Die gerenderten Attribute verwenden ihre nativen Namen in kebab-case. Regeln fü
 import '@mrksbnc/bamboo-vue/lib.css';
 ```
 
-Das Stylesheet enthält die Komponenten-Styles, die `--bo-*`-Design-Tokens für den hellen und den dunklen Modus und die Regeln für reduzierte Bewegung. Importieren Sie es einmalig im Einstiegspunkt Ihrer Anwendung.
+Das Stylesheet enthält die Komponenten-Styles, die `--bo-*`-Design-Tokens für den hellen und den dunklen Modus und die Regeln für reduzierte Bewegung. Importiere es einmalig im Einstiegspunkt deiner Anwendung.
 
-Wenn Ihre App Tailwind CSS v4 verwendet, importieren Sie nach Tailwind zusätzlich `@mrksbnc/bamboo-vue/theme.css`, um die Tokens als Utilities wie `bg-bo-primary` zu verwenden. Weitere Informationen finden Sie unter [Farbe und Theming](../guide/color-and-theming).
+Wenn deine App Tailwind CSS v4 verwendet, importiere nach Tailwind zusätzlich `@mrksbnc/bamboo-vue/theme.css`, um die Tokens als Utilities wie `bg-bo-primary` zu verwenden. Weitere Informationen findest du unter [Farbe und Theming](../guide/color-and-theming).
 
 ## Core-Paket {#core-package}
 
-`@workspace/bamboo-core` ist ein internes Workspace-Paket, das die Vue-Implementierung von Bamboo verwendet. Es enthält Definitionen und Manifeste, keine zweite Komponenten-API für Anwendungen. Wenn Sie eine Komponente beitragen, aktualisieren Sie ihre Definition, ihr Manifest, ihre Vue-Implementierung, ihre Tests und ihre Dokumentation gemeinsam.
+`@workspace/bamboo-core` ist ein internes Workspace-Paket, das die Vue-Implementierung von Bamboo verwendet. Es enthält Definitionen und Manifeste, keine zweite Komponenten-API für Anwendungen. Wenn du eine Komponente beiträgst, aktualisiere ihre Definition, ihr Manifest, ihre Vue-Implementierung, ihre Tests und ihre Dokumentation gemeinsam.
 
 ## Erwartungen an die Versionierung {#versioning-expectations}
 
-Behandeln Sie Änderungen an Props und Events als API-Änderungen. Fügen Sie für ein neu unterstütztes Verhalten ein Dokumentationsbeispiel hinzu, für überprüfbares Verhalten einen Regressionstest und für Änderungen, die für Benutzer sichtbar sind, einen Release-Hinweis. Die lokale Prüfreihenfolge finden Sie unter [Testen und Qualität](../guide/testing-and-quality).
+Behandle Änderungen an Props und Events als API-Änderungen. Füge für ein neu unterstütztes Verhalten ein Dokumentationsbeispiel hinzu, für überprüfbares Verhalten einen Regressionstest und für Änderungen, die für Benutzer sichtbar sind, einen Release-Hinweis. Die lokale Prüfreihenfolge findest du unter [Testen und Qualität](../guide/testing-and-quality).

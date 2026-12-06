@@ -71,7 +71,7 @@ const sort = ref<{ key: string; direction: 'asc' | 'desc' } | null>({
   direction: 'desc',
 });
 const selected = ref<(string | number)[]>(['INV002']);
-const loading = ref(true);
+const loading = ref(false);
 
 function statusVariant(status: string) {
   return status === 'Paid' ? 'success' : status === 'Pending' ? 'warning' : 'destructive';
@@ -127,15 +127,15 @@ const overflowExample = `<div style="max-width: 320px">
 
 # Table
 
-A `bo-table` komponenssel adatsorokat jeleníthet meg oszlopokban. Leírja az oszlopokat és átadja a sorokat, a táblázat pedig rendereli a fejlécet, a törzset és egy opcionális láblécet. A fejlécek 40 px magasak, a cellák belső margója 8 px, minden sor alatt szegély van, rámutatáskor pedig a sor visszafogott hátteret kap.
+A `bo-table` komponenssel adatsorokat jeleníthetsz meg oszlopokban. Leírja az oszlopokat és átadja a sorokat, a táblázat pedig rendereli a fejlécet, a törzset és egy opcionális láblécet. A fejlécek 40 px magasak, a cellák belső margója 8 px, minden sor alatt szegély van, rámutatáskor pedig a sor visszafogott hátteret kap.
 
-Keresőmezővel, lapozással és oszlopmenüvel rendelkező táblázathoz használja a [`bo-data-table`](./data-table) komponenst.
+Keresőmezővel, lapozással és oszlopmenüvel rendelkező táblázathoz használd a [`bo-data-table`](./data-table) komponenst.
 
 A táblázat ARIA-táblázatszerepkörökkel (`table`, `rowgroup`, `row`, `columnheader` és `cell`) ellátott `div` elemekből épül fel. Egyetlen CSS-rácsból áll: a táblázat határozza meg az oszlopsávokat, és minden sor subgridet használ, így a fejlécek, a cellák és a láblécellák mindig egy vonalba kerülnek.
 
 ## Alapvető használat {#basic-usage}
 
-Adja át a `columns` és a `rows` propot. Az egyes oszlopok `key` értéke annak a sortulajdonságnak a neve, amelyet az oszlop megjelenít. A táblázat leírásához adjon meg egy `caption` értéket. A felirat a táblázat alatt jelenik meg, és ez adja a táblázat akadálymentes nevét. Ha nem szeretne látható feliratot, állítsa be helyette az `aria-label` attribútumot.
+Add át a `columns` és a `rows` propot. Az egyes oszlopok `key` értéke annak a sortulajdonságnak a neve, amelyet az oszlop megjelenít. A táblázat leírásához adj meg egy `caption` értéket. A felirat a táblázat alatt jelenik meg, és ez adja a táblázat akadálymentes nevét. Ha nem szeretnél látható feliratot, állítsd be helyette az `aria-label` attribútumot.
 
 <ExampleFrame :code="basicExample">
 <bo-table
@@ -149,8 +149,8 @@ Adja át a `columns` és a `rows` propot. Az egyes oszlopok `key` értéke annak
 
 Minden oszlop egy `key` és egy `label` értéket, valamint a következő opcionális mezőket fogadja:
 
-- `align`: a fejlécet és a cellákat a `start`, a `center` vagy az `end` pozícióhoz igazítja. Számokhoz használja az `end` értéket.
-- `width`: az oszlop szélességét állítja be. A karakterlánc egy CSS-rácssáv, például `'100px'`, `'auto'`, `'minmax(8rem, 1fr)'` vagy `'2fr'`. A szám a szabad hely relatív része, így a `20` és a `80` értékű oszlopok egy a négyhez arányban osztoznak rajta. Ha nem állít be szélességet, az oszlop a tartalmához igazodik, és a fennmaradó helyen a többi `auto` oszloppal osztozik.
+- `align`: a fejlécet és a cellákat a `start`, a `center` vagy az `end` pozícióhoz igazítja. Számokhoz használd az `end` értéket.
+- `width`: az oszlop szélességét állítja be. A karakterlánc egy CSS-rácssáv, például `'100px'`, `'auto'`, `'minmax(8rem, 1fr)'` vagy `'2fr'`. A szám a szabad hely relatív része, így a `20` és a `80` értékű oszlopok egy a négyhez arányban osztoznak rajta. Ha nem állítasz be szélességet, az oszlop a tartalmához igazodik, és a fennmaradó helyen a többi `auto` oszloppal osztozik.
 - `sortable`, `compare` és `truncate`: lásd a [Rendezés és kijelölés](#sorting-and-selection) és a [Hosszú tartalom](#long-content) szakaszt.
 
 Az oldal példáinak oszlopai így néznek ki:
@@ -168,7 +168,7 @@ A cellák tartalma nem tördelődik. Ha az oszlopok nem férnek el, a táblázat
 
 ## Cellaslotok {#cell-slots}
 
-Egy oszlop egyéni tartalmának rendereléséhez használja a `cell-{key}` slotot. A slot megkapja a cella értékét (`value`), a sort (`row`) és a sor indexét (`index`) a `rows` tömbben.
+Egy oszlop egyéni tartalmának rendereléséhez használd a `cell-{key}` slotot. A slot megkapja a cella értékét (`value`), a sort (`row`) és a sor indexét (`index`) a `rows` tömbben.
 
 <ExampleFrame :code="cellsExample">
 <bo-table :columns="columns" :rows="rows" aria-label="Invoices">
@@ -180,7 +180,7 @@ Egy oszlop egyéni tartalmának rendereléséhez használja a `cell-{key}` sloto
 
 ## Lábléc {#footer}
 
-Láblécsor hozzáadásához adja át a `footer` propot oszlopkulcsok szerint megadott értékekkel, például egy összeggel. Az érték nélküli oszlopok üresek maradnak. Egyéni lábléctartalom rendereléséhez használja a `footer-{key}` slotot.
+Láblécsor hozzáadásához add át a `footer` propot oszlopkulcsok szerint megadott értékekkel, például egy összeggel. Az érték nélküli oszlopok üresek maradnak. Egyéni lábléctartalom rendereléséhez használd a `footer-{key}` slotot.
 
 <ExampleFrame :code="footerExample">
 <bo-table
@@ -193,7 +193,7 @@ Láblécsor hozzáadásához adja át a `footer` propot oszlopkulcsok szerint me
 
 ## Sorműveletek {#row-actions}
 
-Az `actions` prop átadásával minden sor végére műveletoszlopot adhat. Minden művelet gombként jelenik meg, alapértelmezés szerint kis ghost gombként. Ha a műveletnek van `icon` értéke, a gomb csak az ikont jeleníti meg, és a `label` értéket használja akadálymentes névként. Az adatokat törlő műveletekhez állítsa be a `variant: 'destructive'` értéket, más gombstílushoz pedig a `kind` mezőt. Amikor valaki a gombra kattint, az `onClick` függvény megkapja a sort és annak indexét a `rows` tömbben.
+Az `actions` prop átadásával minden sor végére műveletoszlopot adhatsz. Minden művelet gombként jelenik meg, alapértelmezés szerint kis ghost gombként. Ha a műveletnek van `icon` értéke, a gomb csak az ikont jeleníti meg, és a `label` értéket használja akadálymentes névként. Az adatokat törlő műveletekhez állítsd be a `variant: 'destructive'` értéket, más gombstílushoz pedig a `kind` mezőt. Amikor valaki a gombra kattint, az `onClick` függvény megkapja a sort és annak indexét a `rows` tömbben.
 
 <ExampleFrame :code="actionsExample">
   <div class="grid w-full justify-items-start gap-3">
@@ -202,15 +202,15 @@ Az `actions` prop átadásával minden sor végére műveletoszlopot adhat. Mind
   </div>
 </ExampleFrame>
 
-Ha saját tartalmat szeretne renderelni a műveletoszlopban, használja az `actions` slotot. A slot megkapja az `actions`, a `row` és az `index` értéket. Ha a slotot használja, a táblázat akkor is rendereli a műveletoszlopot, ha az `actions` üres.
+Ha saját tartalmat szeretnél renderelni a műveletoszlopban, használd az `actions` slotot. A slot megkapja az `actions`, a `row` és az `index` értéket. Ha a slotot használod, a táblázat akkor is rendereli a műveletoszlopot, ha az `actions` üres.
 
 ## Rendezés és kijelölés {#sorting-and-selection}
 
-Állítsa be egy oszlopon a `sortable: true` értéket, hogy a fejléce rendezőgombbá váljon. Kattintásra a táblázat a sorokat növekvő, majd csökkenő sorrendbe rendezi, végül visszaállítja az eredeti sorrendet. A rendezési állapotot a `v-model:sort` direktívával kösse; értéke `{ key, direction }` vagy `null`. A táblázat a számokat értékük szerint, a többi értéket szövegként hasonlítja össze. Ha egy oszlopot másképp szeretne rendezni, adjon meg neki egy `compare` függvényt. Ha az adatokat saját maga rendezi, például szerveren, állítsa be a `manualSort` propot, hogy a táblázat megtartsa a `rows` sorrendjét.
+Állítsd be egy oszlopon a `sortable: true` értéket, hogy a fejléce rendezőgombbá váljon. Kattintásra a táblázat a sorokat növekvő, majd csökkenő sorrendbe rendezi, végül visszaállítja az eredeti sorrendet. A rendezési állapotot a `v-model:sort` direktívával kösd; értéke `{ key, direction }` vagy `null`. A táblázat a számokat értékük szerint, a többi értéket szövegként hasonlítja össze. Ha egy oszlopot másképp szeretnél rendezni, adj meg neki egy `compare` függvényt. Ha az adatokat saját magad rendezed, például szerveren, állítsd be a `manualSort` propot, hogy a táblázat megtartsa a `rows` sorrendjét.
 
-A `selectable` prop beállításával jelölőnégyzet-oszlopot adhat a táblázathoz. A fejlécben lévő jelölőnégyzet az összes sort kijelöli, vagy törli a kijelölésüket. A kijelölt sorok kulcsait a `v-model:selected` direktívával kösse. A `rowKey` propban adja meg a sort azonosító sortulajdonságot; ha nem adja meg, a táblázat a sor `rows` tömbbeli indexét használja. A kijelölt sorok visszafogott hátteret kapnak.
+A `selectable` prop beállításával jelölőnégyzet-oszlopot adhatsz a táblázathoz. A fejlécben lévő jelölőnégyzet az összes sort kijelöli, vagy törli a kijelölésüket. A kijelölt sorok kulcsait a `v-model:selected` direktívával kösd. A `rowKey` propban add meg a sort azonosító sortulajdonságot; ha nem adod meg, a táblázat a sor `rows` tömbbeli indexét használja. A kijelölt sorok visszafogott hátteret kapnak.
 
-Az `outlined` beállításával lekerekített szegélyt rajzolhat a táblázat köré.
+Az `outlined` beállításával lekerekített szegélyt rajzolhatsz a táblázat köré.
 
 <ExampleFrame :code="dataTableExample">
   <div class="grid w-full justify-items-start gap-3">
@@ -230,7 +230,7 @@ Az `outlined` beállításával lekerekített szegélyt rajzolhat a táblázat k
 
 ## Hosszú tartalom {#long-content}
 
-Ha egy oszlopon beállítja a `truncate: true` értéket, a hosszú értékek az oszlop kiszélesítése helyett három ponttal végződnek, a teljes érték pedig elemleírásként jelenik meg. Adjon az oszlopnak zsugorodni képes szélességet, például `'minmax(0, 1fr)'`.
+Ha egy oszlopon beállítod a `truncate: true` értéket, a hosszú értékek az oszlop kiszélesítése helyett három ponttal végződnek, a teljes érték pedig elemleírásként jelenik meg. Adj az oszlopnak zsugorodni képes szélességet, például `'minmax(0, 1fr)'`.
 
 <ExampleFrame :code="truncateExample">
 <bo-table :columns="truncateColumns" :rows="longRows" aria-label="Customers" />
@@ -238,7 +238,7 @@ Ha egy oszlopon beállítja a `truncate: true` értéket, a hosszú értékek az
 
 ## Üres állapot {#empty-state}
 
-Ha a `rows` üres, a táblázat egyetlen, az összes oszlopon átívelő sort jelenít meg a `No results.` szöveggel. Más üzenet megjelenítéséhez használja az `empty` slotot.
+Ha a `rows` üres, a táblázat egyetlen, az összes oszlopon átívelő sort jelenít meg a `No results.` szöveggel. Más üzenet megjelenítéséhez használd az `empty` slotot.
 
 <ExampleFrame :code="emptyExample">
 <bo-table :columns="columns" :rows="emptyRows" aria-label="Invoices">
@@ -248,7 +248,7 @@ Ha a `rows` üres, a táblázat egyetlen, az összes oszlopon átívelő sort je
 
 ## Betöltési állapot {#loading-state}
 
-Ha beállítja a `loading` propot, a táblázat a törzs sorai helyett egy betöltési sort jelenít meg, és beállítja az `aria-busy="true"` attribútumot. A `Loading…` szöveg módosításához használja a `loading` slotot.
+Ha beállítod a `loading` propot, a táblázat a törzs sorai helyett egy betöltési sort jelenít meg, és beállítja az `aria-busy="true"` attribútumot. A törzs megtartja a lecserélt sorok magasságát, az oszlopok pedig a szélességüket, így sem a fejlécek, sem a táblázat alatti tartalom nem mozdul el. A `Loading…` szöveg módosításához használd a `loading` slotot.
 
 <ExampleFrame :code="loadingExample">
   <div class="grid w-full justify-items-start gap-3">
@@ -269,10 +269,10 @@ A táblázat kitölti a tárolóját. Ha az oszlopok szélesebbek a tárolónál
 
 ## Akadálymentesség {#accessibility}
 
-- Adjon minden táblázatnak nevet a `caption` proppal vagy az `aria-label` attribútummal.
+- Adj minden táblázatnak nevet a `caption` proppal vagy az `aria-label` attribútummal.
 - A rendezőgombok valódi gombok, a rendezett oszlop fejlécén pedig `aria-sort` attribútum van.
 - A kijelölő jelölőnégyzetek neve `Select all rows`, illetve `Select row 1`, `Select row 2` és így tovább.
-- A csak ikont tartalmazó műveletgombok a művelet `label` vagy `ariaLabel` értékét használják névként. Ha több sorban is ugyanaz a művelet szerepel, foglalja bele a sort az `ariaLabel` értékébe, hogy minden gombnak egyedi neve legyen.
+- A csak ikont tartalmazó műveletgombok a művelet `label` vagy `ariaLabel` értékét használják névként. Ha több sorban is ugyanaz a művelet szerepel, foglald bele a sort az `ariaLabel` értékébe, hogy minden gombnak egyedi neve legyen.
 
 ## API-referencia {#api-reference}
 
@@ -292,8 +292,8 @@ A táblázat kitölti a tárolóját. Ha az oszlopok szélesebbek a tárolónál
 | `loading`      | `boolean`                       | `false`                | Ha `true`, a táblázat betöltési sort jelenít meg, és beállítja az `aria-busy` attribútumot.                                            |
 | `selectable`   | `boolean`                       | `false`                | Ha `true`, minden sor egy kijelölő jelölőnégyzettel kezdődik.                                                                          |
 | `rowKey`       | `string \| (row, index) => key` | -                      | A sort a `selected` listában azonosító sortulajdonság, vagy egy függvény, amely visszaadja a kulcsot. Az alapértelmezett a sor indexe. |
-| `selected`     | `(string \| number)[]`          | `[]`                   | A kijelölt sorok kulcsai. Kösse a `v-model:selected` direktívával.                                                                     |
-| `sort`         | `BoTableSort \| null`           | `null`                 | A rendezett oszlop és a rendezés iránya. Kösse a `v-model:sort` direktívával.                                                          |
+| `selected`     | `(string \| number)[]`          | `[]`                   | A kijelölt sorok kulcsai. Kösd a `v-model:selected` direktívával.                                                                      |
+| `sort`         | `BoTableSort \| null`           | `null`                 | A rendezett oszlop és a rendezés iránya. Kösd a `v-model:sort` direktívával.                                                           |
 | `manualSort`   | `boolean`                       | `false`                | Ha `true`, a táblázat nem rendezi át a `rows` elemeit, amikor a rendezés megváltozik.                                                  |
 | `ariaLabel`    | `HTMLAttributes['aria-label']`  | -                      | A táblázat akadálymentes neve.                                                                                                         |
 | `actions`      | `BoTableAction[]`               | `[]`                   | A műveletoszlopban minden sorban megjelenő gombok.                                                                                     |
@@ -324,7 +324,7 @@ A táblázat kitölti a tárolóját. Ha az oszlopok szélesebbek a tárolónál
 | ----------- | ---------------------- | --------------- | -------------------------------------------------------------------------- |
 | `label`     | `string`               | Kötelező        | A gomb szövege, vagy az ikongomb akadálymentes neve.                       |
 | `ariaLabel` | `string`               | -               | Az akadálymentes név, ha el kell térnie a `label` értékétől.               |
-| `icon`      | `Icon`                 | -               | Az ikon. Ha beállítja, a gomb csak az ikont jeleníti meg.                  |
+| `icon`      | `Icon`                 | -               | Az ikon. Ha beállítod, a gomb csak az ikont jeleníti meg.                  |
 | `variant`   | `BoButtonVariant`      | `'secondary'`   | A gomb színváltozata.                                                      |
 | `kind`      | `BoButtonKind`         | `'ghost'`       | A gomb fajtája.                                                            |
 | `disabled`  | `boolean`              | `false`         | Ha `true`, a gomb letiltott.                                               |

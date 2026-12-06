@@ -79,9 +79,9 @@ A `bo-accordion` komponens függőlegesen egymás alá rendezett, összecsukhat�
 
 ## Alapvető használat {#basic-usage}
 
-A `bo-accordion` komponenst egy vagy több `bo-accordion-item` komponenssel használja. Ha egy elemet a `v-model` használata nélkül szeretne kezdetben nyitva megjeleníteni, állítsa be a `default-value` propot:
+A `bo-accordion` komponenst egy vagy több `bo-accordion-item` komponenssel használd. Ha egy elemet a `v-model` használata nélkül szeretnél kezdetben nyitva megjeleníteni, állítsd be a `default-value` propot:
 
-<ExampleFrame :code="basicExample">
+<ExampleFrame align="start" :code="basicExample">
   <bo-accordion default-value="one">
     <bo-accordion-item value="one">
       <template #trigger>What is Bamboo?</template>
@@ -100,9 +100,9 @@ A `bo-accordion` komponenst egy vagy több `bo-accordion-item` komponenssel hasz
 
 ## Több nyitott elem {#multiple-opened-items}
 
-Állítsa be a `multiple` propot, ha egyszerre több elem is nyitva maradhat. A `multiple` használatakor a modell értéke tömb:
+Állítsd be a `multiple` propot, ha egyszerre több elem is nyitva maradhat. A `multiple` használatakor a modell értéke tömb:
 
-<ExampleFrame :code="multipleExample">
+<ExampleFrame align="start" :code="multipleExample">
   <div class="w-full">
     <bo-accordion v-model="openItems" multiple>
       <bo-accordion-item value="one">
@@ -124,13 +124,13 @@ A `bo-accordion` komponenst egy vagy több `bo-accordion-item` komponenssel hasz
   </div>
 </ExampleFrame>
 
-Ha meg szeretné akadályozni, hogy az utolsó nyitott elem bezáródjon, állítsa a `collapsible` propot `false` értékre. Alapértelmezett értéke `true`.
+Ha meg szeretnéd akadályozni, hogy az utolsó nyitott elem bezáródjon, állítsd a `collapsible` propot `false` értékre. Alapértelmezett értéke `true`.
 
 ## Letiltott elemek {#disabled-items}
 
-A `disabled` propot a harmonikán beállítva minden elemet letilt, de egyes elemeken külön is beállíthatja:
+A `disabled` propot a harmonikán beállítva minden elemet letilt, de egyes elemeken külön is beállíthatod:
 
-<ExampleFrame :code="disabledExample">
+<ExampleFrame align="start" :code="disabledExample">
   <bo-accordion default-value="one">
     <bo-accordion-item value="one">
       <template #trigger>Available section</template>
@@ -145,9 +145,9 @@ A `disabled` propot a harmonikán beállítva minden elemet letilt, de egyes ele
 
 ## Elemek és slotok {#items-and-slots}
 
-A `value` prop azonosítja az elemet, és karakterláncot vagy számot fogad el. A kattintható fejléchez a `trigger`, az összecsukható törzshöz a `content` slotot használja. Ha a `trigger` nincs megadva, az alapértelmezett slot tartalma lesz a kiváltó elem tartalma:
+A `value` prop azonosítja az elemet, és karakterláncot vagy számot fogad el. A kattintható fejléchez a `trigger`, az összecsukható törzshöz a `content` slotot használd. Ha a `trigger` nincs megadva, az alapértelmezett slot tartalma lesz a kiváltó elem tartalma:
 
-<ExampleFrame :code="slotsExample">
+<ExampleFrame align="start" :code="slotsExample">
   <bo-accordion default-value="one">
     <bo-accordion-item value="one">
       Default slot as trigger
@@ -174,8 +174,8 @@ A `value` prop azonosítja az elemet, és karakterláncot vagy számot fogad el.
 
 ## Akadálymentesség {#accessibility}
 
-- Minden kiváltó elem egy `h3` elemen belüli gomb, `aria-expanded` és `aria-controls` attribútummal. Az <kbd>Enter</kbd> és a <kbd>Szóköz</kbd> billentyű nyitja és zárja.
-- A tartalom `role="region"` attribútummal rendelkezik, és a nevét a kiváltó elemétől kapja. Sok elemet tartalmazó harmonikán állítson be másik `role` értéket, hogy ne váljon minden elem landmarkká.
+- Minden kiváltó elem egy `h3` elemen belüli gomb, `aria-expanded` és `aria-controls` attribútummal. Az <kbd>Enter</kbd> és a <kbd>Szóköz</kbd> billentyű nyitja és zárd.
+- A tartalom `role="region"` attribútummal rendelkezik, és a nevét a kiváltó elemétől kapja. Sok elemet tartalmazó harmonikán állíts be másik `role` értéket, hogy ne váljon minden elem landmarkká.
 
 ## API-referencia {#api-reference}
 

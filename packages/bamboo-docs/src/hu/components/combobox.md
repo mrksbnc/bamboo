@@ -74,7 +74,7 @@ const groupExample = `<bo-field v-slot="field" label="Time zone">
 
 # Combobox
 
-A `bo-combobox` komponenst olyan listából való választáshoz használja, amely elég hosszú ahhoz, hogy keresni kelljen benne. Rövid listához használja a [`bo-select`](./select) komponenst. Műveletekhez használja a [`bo-command`](./command) komponenst.
+A `bo-combobox` komponenst olyan listából való választáshoz használd, amely elég hosszú ahhoz, hogy keresni kelljen benne. Rövid listához használd a [`bo-select`](./select) komponenst. Műveletekhez használd a [`bo-command`](./command) komponenst.
 
 ## Alapvető használat {#basic-usage}
 
@@ -101,7 +101,7 @@ A `multiple` beállítása esetén az érték egy lista, és a panel minden vál
 
 ## Csoportok egy mezőben {#groups-in-a-field}
 
-Az azonos `group` értékű lehetőségek egy közös címsor alatt jelennek meg. Címke, leírás vagy hibaüzenet hozzáadásához helyezze a comboboxot egy [`bo-field`](./field) elembe.
+Az azonos `group` értékű lehetőségek egy közös címsor alatt jelennek meg. Címke, leírás vagy hibaüzenet hozzáadásához helyezd a comboboxot egy [`bo-field`](./field) elembe.
 
 <ExampleFrame :code="groupExample">
   <bo-field v-slot="field" class="max-w-xs" label="Time zone">
@@ -111,13 +111,13 @@ Az azonos `group` értékű lehetőségek egy közös címsor alatt jelennek meg
 
 ## Keresés a szerveren {#search-on-a-server}
 
-Állítsa be a `:should-filter="false"` értéket, kösse a `v-model:search` direktívát, és minden kérés után cserélje le az `options` értékét a kérés eredményére.
+Állítsd be a `:should-filter="false"` értéket, kösd a `v-model:search` direktívát, és minden kérés után cseréld le az `options` értékét a kérés eredményére.
 
 ## Akadálymentesség {#accessibility}
 
 - A kiváltó elem szerepköre `combobox`, és egy keresőmezőt és egy listát tartalmazó panelt nyit meg. A fókusz a keresőmezőre kerül, majd a panel bezárásakor visszatér a kiváltó elemre.
 - A Fel és a Le nyílbillentyű megnyitja a panelt, és a lehetőségek között mozog, az Enter kiválaszt egy lehetőséget, az Esc pedig bezárja a panelt.
-- Adjon nevet a kiváltó elemnek egy címkével vagy az `aria-label` attribútummal.
+- Adj nevet a kiváltó elemnek egy címkével vagy az `aria-label` attribútummal.
 
 ## API-referencia {#api-reference}
 

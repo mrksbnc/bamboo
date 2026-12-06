@@ -30,11 +30,11 @@ const panelExample = `<bo-navigation-menu aria-label="Products">
 
 # Navigation Menu
 
-A `bo-navigation-menu` komponenst egy webhely vagy egy szakasz fő hivatkozásaihoz használja. Ha a kapcsolódó hivatkozások egy csoportjának saját panelre van szüksége, adjon hozzá egy kiváltó elemet. Műveletek menüjéhez használja a [Dropdown](./dropdown) vagy a [Menubar](./menubar) komponenst.
+A `bo-navigation-menu` komponenst egy webhely vagy egy szakasz fő hivatkozásaihoz használd. Ha a kapcsolódó hivatkozások egy csoportjának saját panelre van szükséged, adj hozzá egy kiváltó elemet. Műveletek menüjéhez használd a [Dropdown](./dropdown) vagy a [Menubar](./menubar) komponenst.
 
 ## Alapvető használat {#basic-usage}
 
-Adjon minden menünek `aria-label` attribútumot, és az aktuális oldalra mutató hivatkozáson állítsa be az `active` propot.
+Adj minden menünek `aria-label` attribútumot, és az aktuális oldalra mutató hivatkozáson állítsd be az `active` propot.
 
 <ExampleFrame :code="basicExample">
   <bo-navigation-menu aria-label="Main">
@@ -73,7 +73,7 @@ A panelen belül a nyílbillentyűk, valamint a <kbd>Home</kbd> és az <kbd>End<
 
 ## Akadálymentesség {#accessibility}
 
-- A menü egy `nav` tájékozódási pontot (landmark) renderel. Egy oldalon mindegyik menühöz egyedi `aria-label` értéket használjon.
+- A menü egy `nav` tájékozódási pontot (landmark) renderel. Egy oldalon mindegyik menühöz egyedi `aria-label` értéket használj.
 - Az aktív hivatkozás `aria-current="page"` attribútumot kap.
 - A kiváltó elem `aria-expanded` attribútummal rendelkezik, a panel nyitott állapotában pedig `aria-controls` attribútummal is. A panelnek nincs menü szerepköre, mert hivatkozásokat tartalmaz.
 - A menün kívüli kattintás, illetve a fókusz kikerülése a menüből bezárja a nyitott panelt.

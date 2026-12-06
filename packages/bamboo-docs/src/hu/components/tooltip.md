@@ -21,7 +21,7 @@ const triggerExample = `<bo-tooltip content="Click for details" trigger="click">
 
 # Tooltip
 
-A `bo-tooltip` komponenssel rövid, nem interaktív kiegészítő információt csatolhat egy vezérlőhöz.
+A `bo-tooltip` komponenssel rövid, nem interaktív kiegészítő információt csatolhatsz egy vezérlőhöz.
 
 ## Alapvető használat {#basic-usage}
 
@@ -33,7 +33,7 @@ A `bo-tooltip` komponenssel rövid, nem interaktív kiegészítő információt 
 
 ## Elhelyezés {#placement}
 
-Válasszon az oldal és az igazítás szerinti elhelyezések közül. Az alapértelmezett elhelyezés a `top`. A felső és az alsó oldalon a `start` és az `end` a szövegirányt követi, ezért jobbról balra írt szövegben tükröződik.
+Válassz az oldal és az igazítás szerinti elhelyezések közül. Az alapértelmezett elhelyezés a `top`. A felső és az alsó oldalon a `start` és az `end` a szövegirányt követi, ezért jobbról balra írt szövegben tükröződik.
 
 <ExampleFrame :code="placementExample">
   <bo-tooltip content="Shown above" placement="top" :arrow="false">
@@ -43,7 +43,7 @@ Válasszon az oldal és az igazítás szerinti elhelyezések közül. Az alapér
 
 ## Kiváltó események és késleltetések {#triggers-and-delays}
 
-Az alapértelmezett kiváltó esemény a `hover`. Használja a `focus`, a `click` vagy a `manual` értéket a `visible` proppal együtt. A `show-delay` és a `hide-delay` értéke ezredmásodpercben értendő.
+Az alapértelmezett kiváltó esemény a `hover`. Használd a `focus`, a `click` vagy a `manual` értéket a `visible` proppal együtt. A `show-delay` és a `hide-delay` értéke ezredmásodpercben értendő.
 
 <ExampleFrame :code="triggerExample">
   <div class="flex flex-wrap gap-2">
@@ -58,9 +58,9 @@ Az alapértelmezett kiváltó esemény a `hover`. Használja a `focus`, a `click
 
 ## Akadálymentesség {#accessibility}
 
-- Az alapértelmezett kiváltó eseménnyel az elemleírás rámutatáskor és billentyűzetes fókuszáláskor nyílik meg. Ne helyezzen el benne nélkülözhetetlen információt.
+- Az alapértelmezett kiváltó eseménnyel az elemleírás rámutatáskor és billentyűzetes fókuszáláskor nyílik meg. Ne helyezz el benne nélkülözhetetlen információt.
 - Az elemleírás nyitva marad, amíg a mutató felette van, és az <kbd>Escape</kbd> billentyű bezárja.
-- Amíg nyitva van, az elemleírás hozzáadja az azonosítóját a kiváltó elem `aria-describedby` attribútumához. A saját maga által beállított azonosítók megmaradnak.
+- Amíg nyitva van, az elemleírás hozzáadja az azonosítóját a kiváltó elem `aria-describedby` attribútumához. A saját magad által beállított azonosítók megmaradnak.
 
 ## API-referencia {#api-reference}
 
@@ -73,7 +73,7 @@ Az alapértelmezett kiváltó esemény a `hover`. Használja a `focus`, a `click
 | `visible`                 | `boolean`                           | `false`                | Láthatóság kézi kiváltás esetén.                                |
 | `disabled`                | `boolean`                           | `false`                | Megakadályozza az elemleírás megjelenítését.                    |
 | `showDelay` / `hideDelay` | `number`                            | `100`                  | Megjelenítési és elrejtési késleltetés ezredmásodpercben.       |
-| `offset`                  | `number`                            | `8`                    | Távolság a kiváltó elemtől.                                     |
+| `offset`                  | `number`                            | `10`                   | Távolság a kiváltó elemtől.                                     |
 | `arrow`                   | `boolean`                           | `true`                 | Megjeleníti a kiváltó elemre mutató nyilat.                     |
 | `role`                    | `HTMLAttributes['role']`            | `tooltip`              | Az elemleírás szemantikája.                                     |
 | `show` / `hide`           | esemény                             | -                      | A komponens akkor bocsátja ki, amikor a láthatóság megváltozik. |

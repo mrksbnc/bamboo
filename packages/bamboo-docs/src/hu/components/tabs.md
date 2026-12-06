@@ -54,7 +54,7 @@ A `bo-tabs` kiváltó elemek listáját és tartalompaneleket hangol össze. Ha 
 
 ## Vonalas változat {#line-variant}
 
-Ha el szeretné távolítani a hátteret, és az aktív fület egy vonallal szeretné jelölni, állítsa be a `variant="line"` attribútumot a `bo-tabs-list` elemen.
+Ha el szeretnéd távolítani a hátteret, és az aktív fület egy vonallal szeretnéd jelölni, állítsd be a `variant="line"` attribútumot a `bo-tabs-list` elemen.
 
 <ExampleFrame :code="lineExample">
   <bo-tabs v-model="active"><bo-tabs-list variant="line" aria-label="Project pages"><bo-tabs-trigger value="overview">Overview</bo-tabs-trigger><bo-tabs-trigger value="activity">Activity</bo-tabs-trigger></bo-tabs-list><bo-tabs-content value="overview">Project overview.</bo-tabs-content><bo-tabs-content value="activity">Recent project activity.</bo-tabs-content></bo-tabs>
@@ -70,7 +70,7 @@ Az `orientation` módosítja a füllista irányát és a nyílbillentyűs navig�
 
 ## Akadálymentesség {#accessibility}
 
-- Adjon a `bo-tabs-list` elemnek `aria-label` attribútumot.
+- Adj a `bo-tabs-list` elemnek `aria-label` attribútumot.
 - A Tab-sorrendben csak az aktív kiváltó elem szerepel. A nyílbillentyűk, a <kbd>Home</kbd> és az <kbd>End</kbd> a kiváltó elemek között mozgatja a fókuszt.
 - Minden fülkészletnek saját azonosítói vannak, így egy oldalon két készlet is használhatja ugyanazokat az értékeket.
 

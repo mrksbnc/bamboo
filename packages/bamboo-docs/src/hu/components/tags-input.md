@@ -34,11 +34,11 @@ const limitsExample = `<div class="w-full max-w-md">
 
 # Tags Input
 
-A `bo-tags-input` komponenst akkor használja, ha a felhasználók rövid szöveges értékek listáját adják meg. Az Enter vagy egy elválasztó karakter címkeként hozzáadja a begépelt szöveget, üres beviteli mezőben pedig a Backspace eltávolítja az utolsó címkét.
+A `bo-tags-input` komponenst akkor használd, ha a felhasználók rövid szöveges értékek listáját adják meg. Az Enter vagy egy elválasztó karakter címkeként hozzáadja a begépelt szöveget, üres beviteli mezőben pedig a Backspace eltávolítja az utolsó címkét.
 
 ## Használat {#usage}
 
-<ExampleFrame :code="example">
+<ExampleFrame align="start" :code="example">
   <div class="grid w-full max-w-md gap-2">
     <bo-tags-input
       v-model="tags"
@@ -52,7 +52,7 @@ A `bo-tags-input` komponenst akkor használja, ha a felhasználók rövid szöve
 
 ## Korlátok és elválasztó karakterek {#limits-and-delimiters}
 
-A címkék számát a `max-tags` attribútummal korlátozhatja, a címkét hozzáadó karaktereket pedig a `delimiters` proppal módosíthatja. Ha a felhasználó több, elválasztó karakterrel tagolt értéket illeszt be, a komponens a korlátig minden értéket hozzáad, a bele nem férő szöveg pedig a beviteli mezőben marad.
+A címkék számát a `max-tags` attribútummal korlátozhatod, a címkét hozzáadó karaktereket pedig a `delimiters` proppal módosíthatod. Ha a felhasználó több, elválasztó karakterrel tagolt értéket illeszt be, a komponens a korlátig minden értéket hozzáad, a bele nem férő szöveg pedig a beviteli mezőben marad.
 
 <ExampleFrame :code="limitsExample">
   <div class="w-full max-w-md">
@@ -89,11 +89,11 @@ A címkék számát a `max-tags` attribútummal korlátozhatja, a címkét hozz�
 | `name`                                             | `string`            | -                      | A mező neve az űrlapban. A komponens a címkéket az első elválasztó karakterrel összefűzve küldi be. |
 | `label`                                            | `string`            | -                      | A látható mezőcímke.                                                                                |
 | `description` / `hint`                             | `string`            | -                      | A mező alatt megjelenő kiegészítő szöveg.                                                           |
-| `error`                                            | `string`            | -                      | A hibaüzenet. Ha beállítja, a mező érvénytelen lesz, és az üzenet a többi szöveg helyére kerül.     |
+| `error`                                            | `string`            | -                      | A hibaüzenet. Ha beállítod, a mező érvénytelen lesz, és az üzenet a többi szöveg helyére kerül.     |
 | `required`                                         | `boolean`           | `false`                | Ha `true`, a mezőhöz legalább egy címke szükséges, és a mezőcímke mellett jelölés jelenik meg.      |
 | `disabled` / `readOnly`                            | `boolean`           | `false`                | Ha `true`, a felhasználó nem adhat hozzá és nem távolíthat el címkéket.                             |
 | `autofocus`                                        | `boolean`           | `false`                | Ha `true`, a szövegbeviteli mező csatoláskor fókuszba kerül.                                        |
-| `role`                                             | `string`            | -                      | A szövegbeviteli mező ARIA-szerepköre. Egyszerű szövegmezőhöz ne állítsa be.                        |
+| `role`                                             | `string`            | -                      | A szövegbeviteli mező ARIA-szerepköre. Egyszerű szövegmezőhöz ne állítsd be.                        |
 | `ariaLabel` / `ariaLabelledBy` / `ariaDescribedBy` | `string`            | -                      | Az akadálymentes név és leírás.                                                                     |
 | `ariaInvalid`                                      | `boolean \| string` | -                      | Az érvénytelen állapot. Ha értéke `true` vagy `'true'`, a mező érvénytelen állapotú keretet kap.    |
 

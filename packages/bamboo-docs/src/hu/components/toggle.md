@@ -57,11 +57,11 @@ const keyboardExample = `<div class="grid justify-items-start gap-2">
 
 # Toggle
 
-A `bo-toggle` komponenst egyetlen, visszafordítható, be- és kikapcsolt állapottal rendelkező művelethez használja, például egy formázási beállításhoz vagy egy megjelenítési módhoz. Ha több váltógomb egyetlen kijelölésen osztozik, használja a [Toggle Group](./toggle-group) komponenst.
+A `bo-toggle` komponenst egyetlen, visszafordítható, be- és kikapcsolt állapottal rendelkező művelethez használd, például egy formázási beállításhoz vagy egy megjelenítési módhoz. Ha több váltógomb egyetlen kijelölésen osztozik, használd a [Toggle Group](./toggle-group) komponenst.
 
 ## Alapvető használat {#basic-usage}
 
-A lenyomott állapotot a `v-model` direktívával kötheti. A váltógomb kibocsátja az `update:modelValue` eseményt, amikor a felhasználó aktiválja.
+A lenyomott állapotot a `v-model` direktívával kötheted. A váltógomb kibocsátja az `update:modelValue` eseményt, amikor a felhasználó aktiválja.
 
 <ExampleFrame :code="basicExample">
   <div class="grid justify-items-start gap-2">
@@ -101,7 +101,7 @@ A méretek: `sm` (32 px), `default` (36 px) és `lg` (40 px). A csak ikont tarta
 
 ## Állapotok {#states}
 
-Az aktiválás megakadályozásához használja a `disabled` propot. Ha egy nem vezérelt váltógombot lenyomott állapotban szeretne indítani, használja a `defaultValue` propot. Ha átadja a `modelValue` értékét, akár `v-model`, akár egyirányú `:model-value` kötéssel, az állapot a szülőkomponenshez tartozik, a váltógomb pedig csak kibocsátja az `update:modelValue` eseményt.
+Az aktiválás megakadályozásához használd a `disabled` propot. Ha egy nem vezérelt váltógombot lenyomott állapotban szeretnél indítani, használd a `defaultValue` propot. Ha átadod a `modelValue` értékét, akár `v-model`, akár egyirányú `:model-value` kötéssel, az állapot a szülőkomponenshez tartozik, a váltógomb pedig csak kibocsátja az `update:modelValue` eseményt.
 
 <ExampleFrame :code="statesExample">
   <div class="flex flex-wrap items-center gap-2">
@@ -113,7 +113,7 @@ Az aktiválás megakadályozásához használja a `disabled` propot. Ha egy nem 
 
 ## Címke és alapértelmezett slot {#label-and-default-slot}
 
-Egyszerű szöveghez használja a `label` propot. Ha elhagyja az alapértelmezett slotot, a váltógomb a `label` értékét jeleníti meg.
+Egyszerű szöveghez használd a `label` propot. Ha elhagyja az alapértelmezett slotot, a váltógomb a `label` értékét jeleníti meg.
 
 <ExampleFrame :code="labelExample">
   <div class="flex flex-wrap gap-2">
@@ -135,14 +135,14 @@ A váltógomb `aria-pressed="true"` vagy `aria-pressed="false"`, valamint `data-
 
 ## Akadálymentesség {#accessibility}
 
-Az alapértelmezett szerepkör `button`. Ha nem állítja be az `ariaLabel` propot, a váltógomb a `label` értékét használja akadálymentes névként. Ha a váltógomb csak ikont tartalmaz, állítsa be az `ariaLabel` vagy az `ariaLabelledBy` propot.
+Az alapértelmezett szerepkör `button`. Ha nem állítod be az `ariaLabel` propot, a váltógomb a `label` értékét használja akadálymentes névként. Ha a váltógomb csak ikont tartalmaz, állítsd be az `ariaLabel` vagy az `ariaLabelledBy` propot.
 
 ## Használati irányelvek {#usage-guidance}
 
-- Váltógombot csak akkor használjon, ha a műveletnek tartós be- és kikapcsolt állapota van.
+- Váltógombot csak akkor használj, ha a műveletnek tartós be- és kikapcsolt állapota van.
 - A címke a beállítást nevezze meg, ne a megvalósítást.
-- Használja a `v-model` direktívát, ha az állapot a felület más részeit is befolyásolja.
-- Kölcsönösen kizáró választási lehetőségekhez ne használjon váltógombot. Ilyenkor váltógombcsoportot vagy gombcsoportot használjon.
+- Használd a `v-model` direktívát, ha az állapot a felület más részeit is befolyásolja.
+- Kölcsönösen kizáró választási lehetőségekhez ne használj váltógombot. Ilyenkor váltógombcsoportot vagy gombcsoportot használj.
 
 ## API-referencia {#api-reference}
 
@@ -152,8 +152,8 @@ Az alapértelmezett szerepkör `button`. Ha nem állítja be az `ariaLabel` prop
 | ---------------- | ----------------------------------- | ---------------------- | -------------------------------------------------------------------------------- |
 | `id`             | `string`                            | Automatikusan generált | A váltógomb azonosítója.                                                         |
 | `dataTestId`     | `string`                            | Automatikusan generált | A váltógomb teszt azonosítója.                                                   |
-| `modelValue`     | `boolean`                           | -                      | A lenyomott állapot. Ha átadja, az állapot a szülőkomponenshez tartozik.         |
-| `defaultValue`   | `boolean`                           | `false`                | A kezdeti lenyomott állapot, ha nem adja át a `modelValue` értékét.              |
+| `modelValue`     | `boolean`                           | -                      | A lenyomott állapot. Ha átadod, az állapot a szülőkomponenshez tartozik.         |
+| `defaultValue`   | `boolean`                           | `false`                | A kezdeti lenyomott állapot, ha nem adod át a `modelValue` értékét.              |
 | `disabled`       | `boolean`                           | `false`                | Ha `true`, a váltógomb figyelmen kívül hagyja a kattintásokat és a billentyűket. |
 | `variant`        | `BoToggleVariant`                   | `default`              | A felület: `default` vagy `outline`.                                             |
 | `size`           | `BoToggleSize`                      | `default`              | A méret: `sm`, `default` vagy `lg`.                                              |
@@ -168,7 +168,7 @@ Az alapértelmezett szerepkör `button`. Ha nem állítja be az `ariaLabel` prop
 | ------------------- | --------- | ------------------------------------------------ |
 | `update:modelValue` | `boolean` | A lenyomott állapot megváltozásakor bocsátja ki. |
 
-A natív gombeseményekre is feliratkozhat, például a `click`, a `focus`, a `blur` és a `keydown` eseményre.
+A natív gombeseményekre is feliratkozhatsz, például a `click`, a `focus`, a `blur` és a `keydown` eseményre.
 
 ### Slotok {#slots}
 

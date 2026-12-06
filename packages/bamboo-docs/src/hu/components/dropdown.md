@@ -122,7 +122,7 @@ const controlledExample = `<bo-button @click="controlledOpen = !controlledOpen">
 
 # Dropdown
 
-A `bo-dropdown` komponenst egymáshoz kapcsolódó parancsok tömör készletéhez használja, amelynek nincs szüksége állandó helyre az oldalon. A gyökérkomponens kezeli a kiváltó elemet és a menüfelületet; a kiváltó elem tartalmához a `trigger` slotot, a menü gyermekelemeihez az alapértelmezett slotot használja.
+A `bo-dropdown` komponenst egymáshoz kapcsolódó parancsok tömör készletéhez használd, amelynek nincs szüksége állandó helyre az oldalon. A gyökérkomponens kezeli a kiváltó elemet és a menüfelületet; a kiváltó elem tartalmához a `trigger` slotot, a menü gyermekelemeihez az alapértelmezett slotot használd.
 
 ## Alapvető használat {#basic-usage}
 
@@ -144,7 +144,7 @@ A `bo-dropdown-item` aktiváláskor kibocsátja a `select` eseményt, majd bezá
 
 ## Ikonok az elemek előtt {#icons-before-items}
 
-A `BoDropdownItem` komponensnek nincs külön ikon propja. Ha ikont szeretne megjeleníteni a tartalom előtt, helyezze a `bo-icon` komponenst és az elem címkéjét az alapértelmezett slotba.
+A `BoDropdownItem` komponensnek nincs külön ikon propja. Ha ikont szeretnél megjeleníteni a tartalom előtt, helyezd a `bo-icon` komponenst és az elem címkéjét az alapértelmezett slotba.
 
 <ExampleFrame :code="iconsExample">
   <div class="grid justify-items-start gap-3">
@@ -164,7 +164,7 @@ A `BoDropdownItem` komponensnek nincs külön ikon propja. Ha ikont szeretne meg
 
 ## Letiltott és destruktív elemek {#disabled-and-destructive-items}
 
-Ha egy művelet átmenetileg nem érhető el, állítsa be a `disabled` propot. A billentyűzetes navigáció átugorja a letiltott elemeket. Az adatokat eltávolító vagy más módon súlyos következményekkel járó műveleteken állítsa be a `destructive` propot.
+Ha egy művelet átmenetileg nem érhető el, állítsd be a `disabled` propot. A billentyűzetes navigáció átugorja a letiltott elemeket. Az adatokat eltávolító vagy más módon súlyos következményekkel járó műveleteken állítsd be a `destructive` propot.
 
 <ExampleFrame :code="statesExample">
   <bo-dropdown>
@@ -177,7 +177,7 @@ Ha egy művelet átmenetileg nem érhető el, állítsa be a `disabled` propot. 
 
 ## Csoportok és elválasztók {#groups-and-separators}
 
-Nem interaktív csoportcímkéhez a `bo-dropdown-label`, a csoportok közé pedig a `bo-dropdown-separator` komponenst használja. Mindkettő tartalmi alapelem, és nem bocsát ki eseményt.
+Nem interaktív csoportcímkéhez a `bo-dropdown-label`, a csoportok közé pedig a `bo-dropdown-separator` komponenst használd. Mindkettő tartalmi alapelem, és nem bocsát ki eseményt.
 
 <ExampleFrame :code="groupsExample">
   <bo-dropdown>
@@ -193,7 +193,7 @@ Nem interaktív csoportcímkéhez a `bo-dropdown-label`, a csoportok közé pedi
 
 ## Billentyűparancsok és almenük {#shortcuts-and-submenus}
 
-Egy elem billentyűparancsának megjelenítéséhez állítsa be a `shortcut` propot. A menü csak a szöveget jeleníti meg: a billentyűket az alkalmazásnak kell figyelnie. Az első menü rövid tartásához helyezze az összetartozó elemeket egy `bo-dropdown-sub` komponensbe. Legfeljebb egy szintnyi almenüt használjon.
+Egy elem billentyűparancsának megjelenítéséhez állítsd be a `shortcut` propot. A menü csak a szöveget jeleníti meg: a billentyűket az alkalmazásnak kell figyelnie. Az első menü rövid tartásához helyezd az összetartozó elemeket egy `bo-dropdown-sub` komponensbe. Legfeljebb egy szintnyi almenüt használj.
 
 <ExampleFrame :code="submenuExample">
   <bo-dropdown>
@@ -208,7 +208,7 @@ Egy elem billentyűparancsának megjelenítéséhez állítsa be a `shortcut` pr
 
 ## Jelölőnégyzetes és választógombos elemek {#checkbox-and-radio-items}
 
-Be- vagy kikapcsolható beállításhoz a `bo-dropdown-checkbox-item`, néhány lehetőség közül egyetlen választáshoz a `bo-dropdown-radio-group` komponenst használja. A menü minden választás után bezárul.
+Be- vagy kikapcsolható beállításhoz a `bo-dropdown-checkbox-item`, néhány lehetőség közül egyetlen választáshoz a `bo-dropdown-radio-group` komponenst használd. A menü minden választás után bezárul.
 
 <ExampleFrame :code="choicesExample">
   <div class="grid justify-items-start gap-3">
@@ -230,7 +230,7 @@ Be- vagy kikapcsolható beállításhoz a `bo-dropdown-checkbox-item`, néhány 
 
 ## Változó tartalom {#variable-content}
 
-Az alapértelmezett slot szokásos Vue-tartalom, így az elemek reaktívan hozzáadhatók, eltávolíthatók vagy letilthatók. Gondoskodjon arról, hogy a menü a tartalma változásakor is használható maradjon, és ne változtassa meg egy elem jelentését, amíg az fókuszban van.
+Az alapértelmezett slot szokásos Vue-tartalom, így az elemek reaktívan hozzáadhatók, eltávolíthatók vagy letilthatók. Gondoskodj arról, hogy a menü a tartalma változásakor is használható maradjon, és ne változtassa meg egy elem jelentését, amíg az fókuszban van.
 
 <ExampleFrame :code="variableExample">
   <div class="grid justify-items-start gap-3">
@@ -248,7 +248,7 @@ Az alapértelmezett slot szokásos Vue-tartalom, így az elemek reaktívan hozz�
 
 ## Vezérelt láthatóság {#controlled-visibility}
 
-Ha egy másik vezérlőnek kell irányítania a menü láthatóságát, használja a `v-model:open` kötést. A gyökérkomponens ekkor is bezárja a menüt egy elem kiválasztása után, a menün kívüli mutatóművelet hatására, illetve az Esc billentyű lenyomására.
+Ha egy másik vezérlőnek kell irányítania a menü láthatóságát, használd a `v-model:open` kötést. A gyökérkomponens ekkor is bezárja a menüt egy elem kiválasztása után, a menün kívüli mutatóművelet hatására, illetve az Esc billentyű lenyomására.
 
 <ExampleFrame :code="controlledExample">
   <div class="flex flex-wrap items-center gap-2">
@@ -285,17 +285,17 @@ A kiváltó elem és a menü támogatja a billentyűzetes navigációt:
 
 ## Használati útmutató {#usage-guidance}
 
-- Használjon olyan látható címkét a kiváltó elemen, amely leírja az elérhető parancsokat.
-- A `destructive` propot csak olyan műveletekhez használja, amelyeknek erős vizuális hangsúlyra van szükségük.
-- A letiltott elemeket csak akkor hagyja a menüben, ha hasznos megmutatni, hogy milyen környezetben nem érhetők el.
-- A menüt parancsokhoz használja, ne hosszú tartalomhoz vagy állandó navigációs listához.
+- Használj olyan látható címkét a kiváltó elemen, amely leírja az elérhető parancsokat.
+- A `destructive` propot csak olyan műveletekhez használd, amelyeknek erős vizuális hangsúlyra van szükségük.
+- A letiltott elemeket csak akkor hagyd a menüben, ha hasznos megmutatni, hogy milyen környezetben nem érhetők el.
+- A menüt parancsokhoz használd, ne hosszú tartalomhoz vagy állandó navigációs listához.
 
 ## Akadálymentesség {#accessibility}
 
-- A tartalom egy menü. Műveletekhez használja, ne navigációhoz vagy űrlapmezőkhöz.
+- A tartalom egy menü. Műveletekhez használd, ne navigációhoz vagy űrlapmezőkhöz.
 - A menü egyetlen tabulátorállomás. A <kbd>Tab</kbd> bezárja, és a fókuszt a kiváltó elemről továbbviszi.
 - A kiváltó elem rendelkezik `aria-haspopup`, `aria-expanded` és `aria-controls` attribútummal, és ez adja a menü nevét.
-- A csak ikont tartalmazó kiváltó elemnek adjon `aria-label` attribútumot.
+- A csak ikont tartalmazó kiváltó elemnek adj `aria-label` attribútumot.
 
 ## API-referencia {#api-reference}
 

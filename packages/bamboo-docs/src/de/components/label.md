@@ -1,6 +1,6 @@
 ---
 title: Label
-description: Benennen Sie ein Formularelement mit einer barrierefreien Beschriftung.
+description: Benenne ein Formularelement mit einer barrierefreien Beschriftung.
 category: form
 tags: [label, form, accessibility]
 ---
@@ -26,11 +26,11 @@ const iconExample = `<bo-label>
 
 # Label
 
-Verwenden Sie `bo-label`, um ein Formularelement zu benennen. Die Komponente rendert ein natives `<label>` mit Text in 14 px und mittlerer Schriftstärke, einer Zeilenhöhe von 1 und einem Abstand von 8 px zwischen einem Symbol und dem Text. Die anderen Bamboo-Formularelemente verwenden sie für ihre Prop `label`, sodass eigenständige Beschriftungen mit ihnen übereinstimmen.
+Verwende `bo-label`, um ein Formularelement zu benennen. Die Komponente rendert ein natives `<label>` mit Text in 14 px und mittlerer Schriftstärke, einer Zeilenhöhe von 1 und einem Abstand von 8 px zwischen einem Symbol und dem Text. Die anderen Bamboo-Formularelemente verwenden sie für ihre Prop `label`, sodass eigenständige Beschriftungen mit ihnen übereinstimmen.
 
 ## Verwendung {#usage}
 
-Setzen Sie `for` auf die ID des Bedienelements. Wenn Sie `required` setzen, folgt ein Sternchen in der Farbe `destructive` direkt auf den Text. Das Sternchen ist für assistive Technologien ausgeblendet. Setzen Sie daher `required` auch auf dem Bedienelement.
+Setze `for` auf die ID des Bedienelements. Wenn du `required` setzt, folgt ein Sternchen in der Farbe `destructive` direkt auf den Text. Das Sternchen ist für assistive Technologien ausgeblendet. Setze daher `required` auch auf dem Bedienelement.
 
 <ExampleFrame :code="example">
   <div class="grid w-full max-w-sm gap-2">
@@ -41,7 +41,7 @@ Setzen Sie `for` auf die ID des Bedienelements. Wenn Sie `required` setzen, folg
 
 ## Größen und deaktivierter Zustand {#sizes-and-disabled-state}
 
-Wenn Sie `disabled` setzen, wird die Beschriftung abgeblendet, passend zu einem deaktivierten Bedienelement.
+Wenn du `disabled` setzt, wird die Beschriftung abgeblendet, passend zu einem deaktivierten Bedienelement.
 
 <ExampleFrame :code="sizeExample">
   <div class="flex flex-wrap items-center gap-4">

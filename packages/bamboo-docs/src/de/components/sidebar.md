@@ -1,6 +1,6 @@
 ---
 title: Sidebar
-description: Erstellen Sie eine Anwendungs-Sidebar aus Gruppen, Menüs und Aktionen.
+description: Erstelle eine Anwendungs-Sidebar aus Gruppen, Menüs und Aktionen.
 category: navigation
 tags:
   - sidebar
@@ -128,11 +128,11 @@ const sideExample = `<bo-sidebar-inset class="p-4">Page content</bo-sidebar-inse
 
 # Sidebar
 
-Verwenden Sie `bo-sidebar` für die Hauptnavigation einer Anwendung. Die Komponente besteht aus Teilen, die Sie kombinieren: einem Header, scrollbarem Inhalt mit Gruppen und Menüs, einem Footer und einem Inset für die Seite daneben.
+Verwende `bo-sidebar` für die Hauptnavigation einer Anwendung. Die Komponente besteht aus Teilen, die du kombinierst: einem Header, scrollbarem Inhalt mit Gruppen und Menüs, einem Footer und einem Inset für die Seite daneben.
 
 ## Grundlegende Verwendung {#basic-usage}
 
-Platzieren Sie die Sidebar und das Inset nebeneinander in einem Flex-Container, der die Höhe festlegt.
+Platziere die Sidebar und das Inset nebeneinander in einem Flex-Container, der die Höhe festlegt.
 
 <ExampleFrame :code="basicExample">
   <div class="flex h-96 w-full overflow-hidden rounded-lg border border-bo-border">
@@ -162,11 +162,11 @@ Platzieren Sie die Sidebar und das Inset nebeneinander in einem Flex-Container, 
   </div>
 </ExampleFrame>
 
-Verwenden Sie `bo-sidebar-menu-item` für einen Link und `bo-sidebar-menu-button` für eine Aktion.
+Verwende `bo-sidebar-menu-item` für einen Link und `bo-sidebar-menu-button` für eine Aktion.
 
 ## Gruppen und Untermenüs {#groups-and-sub-menus}
 
-Eine Gruppe hat eine Beschriftung und ein eigenes Menü. Setzen Sie `collapsible`, damit Nutzer die Gruppe schließen können, und binden Sie `v-model:open`, um sie zu steuern. Verschachteln Sie `bo-sidebar-menu-sub` in einem Menü für eine zweite Ebene.
+Eine Gruppe hat eine Beschriftung und ein eigenes Menü. Setze `collapsible`, damit Nutzer die Gruppe schließen können, und binde `v-model:open`, um sie zu steuern. Verschachtle `bo-sidebar-menu-sub` in einem Menü für eine zweite Ebene.
 
 <ExampleFrame :code="groupExample">
   <div class="flex h-80 w-full overflow-hidden rounded-lg border border-bo-border">
@@ -193,7 +193,7 @@ Eine Gruppe hat eine Beschriftung und ein eigenes Menü. Setzen Sie `collapsible
 
 ## Menüaktionen {#menu-actions}
 
-Verwenden Sie den Slot `action` von `bo-sidebar-menu-item` oder `bo-sidebar-menu-button` für ein zweites Bedienelement in derselben Zeile. Der Slot wird neben dem Link oder der Schaltfläche gerendert, nicht darin. Setzen Sie `show-on-hover`, um die Aktion auszublenden, bis der Mauszeiger über der Zeile steht oder die Zeile den Fokus erhält. Auf Touchscreens ist sie immer sichtbar.
+Verwende den Slot `action` von `bo-sidebar-menu-item` oder `bo-sidebar-menu-button` für ein zweites Bedienelement in derselben Zeile. Der Slot wird neben dem Link oder der Schaltfläche gerendert, nicht darin. Setze `show-on-hover`, um die Aktion auszublenden, bis der Mauszeiger über der Zeile steht oder die Zeile den Fokus erhält. Auf Touchscreens ist sie immer sichtbar.
 
 <ExampleFrame :code="actionExample">
   <div class="flex h-32 w-64 overflow-hidden rounded-lg border border-bo-border p-2">
@@ -209,7 +209,7 @@ Verwenden Sie den Slot `action` von `bo-sidebar-menu-item` oder `bo-sidebar-menu
 
 ## Sidebar einklappen {#collapse-the-sidebar}
 
-Platzieren Sie die Sidebar und die Seite in einem `bo-sidebar-provider`, und setzen Sie `collapsible` auf der Sidebar. Der Provider hält den Zustand, sodass `bo-sidebar-trigger` und `useSidebar()` überall darin funktionieren. Binden Sie `v-model:collapsed` am Provider, um den Zustand zu lesen oder festzulegen.
+Platziere die Sidebar und die Seite in einem `bo-sidebar-provider`, und setze `collapsible` auf der Sidebar. Der Provider hält den Zustand, sodass `bo-sidebar-trigger` und `useSidebar()` überall darin funktionieren. Binde `v-model:collapsed` am Provider, um den Zustand zu lesen oder festzulegen.
 
 <ExampleFrame :code="collapseExample">
   <bo-sidebar-provider v-model:collapsed="collapsed" class="h-64 overflow-hidden rounded-lg border border-bo-border">
@@ -226,13 +226,13 @@ Platzieren Sie die Sidebar und die Seite in einem `bo-sidebar-provider`, und set
   </bo-sidebar-provider>
 </ExampleFrame>
 
-Platzieren Sie den Auslöser außerhalb der Sidebar. Eine eingeklappte Sidebar blendet alles darin aus, außer `bo-sidebar-rail`, einem schmalen Streifen am Rand, der die Sidebar per Klick öffnet und schließt. Die Rail muss ein direktes Kind von `bo-sidebar` sein. Sie wird auf kleinen Bildschirmen und in einer `top`-Sidebar nicht angezeigt.
+Platziere den Auslöser außerhalb der Sidebar. Eine eingeklappte Sidebar blendet alles darin aus, außer `bo-sidebar-rail`, einem schmalen Streifen am Rand, der die Sidebar per Klick öffnet und schließt. Die Rail muss ein direktes Kind von `bo-sidebar` sein. Sie wird auf kleinen Bildschirmen und in einer `top`-Sidebar nicht angezeigt.
 
-Ohne Provider binden Sie `v-model:collapsed` direkt an `bo-sidebar` und schalten den Wert mit Ihrem eigenen Bedienelement um. Innerhalb eines Providers hat `collapsed` auf `bo-sidebar` keine Wirkung.
+Ohne Provider bindest du `v-model:collapsed` direkt an `bo-sidebar` und schalten den Wert mit deinem eigenen Bedienelement um. Innerhalb eines Providers hat `collapsed` auf `bo-sidebar` keine Wirkung.
 
 ### Auf Symbole einklappen {#collapse-to-icons}
 
-Setzen Sie `collapse-mode="icon"`, um einen Streifen mit den Symbolen des Menüs beizubehalten. Gruppenbeschriftungen, Badges, Aktionen und Untermenüs sind im Streifen ausgeblendet. Jedes Element zeigt seine Beschriftung in einem Tooltip an, wenn der Mauszeiger darüber steht oder es den Tastaturfokus erhält. Setzen Sie `tooltip` auf dem Element, um einen anderen Text anzuzeigen. Geben Sie jedem Element ein Symbol.
+Setze `collapse-mode="icon"`, um einen Streifen mit den Symbolen des Menüs beizubehalten. Gruppenbeschriftungen, Badges, Aktionen und Untermenüs sind im Streifen ausgeblendet. Jedes Element zeigt seine Beschriftung in einem Tooltip an, wenn der Mauszeiger darüber steht oder es den Tastaturfokus erhält. Setze `tooltip` auf dem Element, um einen anderen Text anzuzeigen. Gib jedem Element ein Symbol.
 
 <ExampleFrame :code="iconExample">
   <bo-sidebar-provider v-model:collapsed="iconCollapsed" class="h-64 overflow-hidden rounded-lg border border-bo-border">
@@ -256,17 +256,17 @@ Eine `top`-Sidebar hat keinen Streifen und wird ausgeblendet, wenn sie eingeklap
 
 ### Kleine Bildschirme {#small-screens}
 
-Innerhalb eines Providers öffnet sich eine einklappbare Sidebar als Sheet über der Seite, wenn der Viewport schmaler als 768 Pixel ist. Der Auslöser öffnet das Sheet. Die Esc-Taste, ein Klick außerhalb des Sheets und ein Link im Sheet schließen es. Setzen Sie `mobile-breakpoint` am Provider auf eine andere Breite oder auf `0`, um die Sidebar neben der Seite zu belassen. Setzen Sie `mobile-width` auf der Sidebar, um die Breite des Sheets zu ändern.
+Innerhalb eines Providers öffnet sich eine einklappbare Sidebar als Sheet über der Seite, wenn der Viewport schmaler als 768 Pixel ist. Der Auslöser öffnet das Sheet. Die Esc-Taste, ein Klick außerhalb des Sheets und ein Link im Sheet schließen es. Setze `mobile-breakpoint` am Provider auf eine andere Breite oder auf `0`, um die Sidebar neben der Seite zu belassen. Setze `mobile-width` auf der Sidebar, um die Breite des Sheets zu ändern.
 
 Das Sheet hat einen eigenen Zustand, daher ändert das Schließen `collapsed` nicht.
 
 ### Tastenkürzel {#keyboard-shortcut}
 
-Setzen Sie `shortcut` am Provider auf eine Taste, zum Beispiel `b`. Strg oder Befehlstaste zusammen mit dieser Taste schaltet die Sidebar dann um. Der Provider ignoriert die Taste, während jemand Rich Text bearbeitet, und reagiert standardmäßig auf keine Taste.
+Setze `shortcut` am Provider auf eine Taste, zum Beispiel `b`. Strg oder Befehlstaste zusammen mit dieser Taste schaltet die Sidebar dann um. Der Provider ignoriert die Taste, während jemand Rich Text bearbeitet, und reagiert standardmäßig auf keine Taste.
 
 ## Seite und Breite {#side-and-width}
 
-Setzen Sie `side` auf `left`, `right` oder `top` und `width` auf eine beliebige CSS-Länge. `width` hat bei einer `top`-Sidebar keine Wirkung.
+Setze `side` auf `left`, `right` oder `top` und `width` auf eine beliebige CSS-Länge. `width` hat bei einer `top`-Sidebar keine Wirkung.
 
 <ExampleFrame :code="sideExample">
   <div class="flex h-64 w-full overflow-hidden rounded-lg border border-bo-border">
@@ -284,16 +284,16 @@ Setzen Sie `side` auf `left`, `right` oder `top` und `width` auf eine beliebige 
 
 ## Barrierefreiheit {#accessibility}
 
-- `bo-sidebar` rendert ein `aside`-Element und `bo-sidebar-menu` ein `nav`-Element. Geben Sie jeder Sidebar ein eindeutiges `aria-label`.
-- `bo-sidebar-inset` rendert die `main`-Landmark. Verwenden Sie nur eine pro Seite.
-- Ein aktiver Link hat `aria-current="page"`. Ein aktiver `bo-sidebar-menu-button` sieht nur aktiv aus. Setzen Sie daher `aria-pressed` oder `aria-current` selbst darauf.
-- Bedienelemente ohne sichtbaren Text haben standardmäßig einen englischen zugänglichen Namen. Setzen Sie `label` auf `bo-sidebar-menu-action`, `bo-sidebar-group-action`, `bo-sidebar-trigger` und `bo-sidebar-rail`, um ihn zu ersetzen.
-- Die Schaltfläche einer einklappbaren Gruppe übernimmt ihren Namen aus der Gruppenbeschriftung. Setzen Sie `toggle-label`, um einen anderen Namen zu verwenden. Sie hat `aria-expanded` und `aria-controls`.
+- `bo-sidebar` rendert ein `aside`-Element und `bo-sidebar-menu` ein `nav`-Element. Gib jeder Sidebar ein eindeutiges `aria-label`.
+- `bo-sidebar-inset` rendert die `main`-Landmark. Verwende nur eine pro Seite.
+- Ein aktiver Link hat `aria-current="page"`. Ein aktiver `bo-sidebar-menu-button` sieht nur aktiv aus. Setze daher `aria-pressed` oder `aria-current` selbst darauf.
+- Bedienelemente ohne sichtbaren Text haben standardmäßig einen englischen zugänglichen Namen. Setze `label` auf `bo-sidebar-menu-action`, `bo-sidebar-group-action`, `bo-sidebar-trigger` und `bo-sidebar-rail`, um ihn zu ersetzen.
+- Die Schaltfläche einer einklappbaren Gruppe übernimmt ihren Namen aus der Gruppenbeschriftung. Setze `toggle-label`, um einen anderen Namen zu verwenden. Sie hat `aria-expanded` und `aria-controls`.
 - Der Inhalt einer geschlossenen Gruppe ist `inert` und kann daher keinen Fokus erhalten.
 - `bo-sidebar-trigger` und `bo-sidebar-rail` haben `aria-expanded` und verweisen mit `aria-controls` auf die Sidebar.
 - Auf einem kleinen Bildschirm hat das Sheet die Rolle `dialog`, hält den Fokus darin, solange es geöffnet ist, und gibt den Fokus beim Schließen an den Auslöser zurück. Der Auslöser hat kein `aria-controls`, solange das Sheet geschlossen ist, weil das Sheet dann nicht auf der Seite ist.
 - Eine auf Symbole eingeklappte Sidebar behält die Beschriftungen für assistive Technologien bei und verbirgt die Tooltips vor ihnen.
-- `bo-sidebar-menu-sub` rendert ein `ul`-Element. Platzieren Sie darin nur `bo-sidebar-menu-sub-item`.
+- `bo-sidebar-menu-sub` rendert ein `ul`-Element. Platziere darin nur `bo-sidebar-menu-sub-item`.
 
 ## API-Referenz {#api-reference}
 
@@ -384,7 +384,7 @@ Jeder Teil hat einen `default`-Slot, außer `BoSidebarTrigger` und `BoSidebarRai
 
 ### useSidebar {#usesidebar}
 
-Rufen Sie `useSidebar()` in einer Komponente innerhalb von `BoSidebarProvider` oder `BoSidebar` auf.
+Rufe `useSidebar()` in einer Komponente innerhalb von `BoSidebarProvider` oder `BoSidebar` auf.
 
 | Eigenschaft     | Typ                        | Beschreibung                                                         |
 | --------------- | -------------------------- | -------------------------------------------------------------------- |

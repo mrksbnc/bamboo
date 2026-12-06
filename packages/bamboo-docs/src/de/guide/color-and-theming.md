@@ -1,18 +1,18 @@
 ---
 title: Farben und Theming
-description: Verwenden Sie semantische Farb-Token, den dunklen Modus und überschriebene Token, um Bamboo-Komponenten anzupassen.
+description: Verwende semantische Farb-Token, den dunklen Modus und überschriebene Token, um Bamboo-Komponenten anzupassen.
 order: 3
 ---
 
 # Farben und Theming
 
-Bamboo-Komponenten verwenden keine rohen Palettenfarben. Sie lesen eine kleine Gruppe semantischer Design-Token. Das sind CSS-Variablen, die `lib.css` für den hellen und den dunklen Modus definiert. Um das Aussehen aller Komponenten zu ändern, überschreiben Sie diese Variablen. Sie müssen keine Komponentenstile ändern.
+Bamboo-Komponenten verwenden keine rohen Palettenfarben. Sie lesen eine kleine Gruppe semantischer Design-Token. Das sind CSS-Variablen, die `lib.css` für den hellen und den dunklen Modus definiert. Um das Aussehen aller Komponenten zu ändern, überschreibe diese Variablen. Du musst keine Komponentenstile ändern.
 
 ## So funktionieren Token {#how-tokens-work}
 
 Jedes Token beschreibt eine Rolle, keine Farbe. Zum Beispiel ist `--bo-primary` die Farbe der Hauptaktion und `--bo-muted-foreground` die Farbe von sekundärem Text. Token, die als Fläche dienen, haben ein passendes `-foreground`-Token für den Text auf dieser Fläche.
 
-Wenn Ihre App Tailwind CSS v4 verwendet, importieren Sie `theme.css` nach Tailwind. Die Datei ordnet jedes Token einer Tailwind-Theme-Farbe oder einem Tailwind-Radius mit dem Präfix `bo-` zu, sodass Sie dieselben Token in Ihrem eigenen Markup verwenden können:
+Wenn deine App Tailwind CSS v4 verwendet, importiere `theme.css` nach Tailwind. Die Datei ordnet jedes Token einer Tailwind-Theme-Farbe oder einem Tailwind-Radius mit dem Präfix `bo-` zu, sodass du dieselben Token in deinem eigenen Markup verwenden kannst:
 
 ```css [app.css]
 @import 'tailwindcss';
@@ -25,7 +25,7 @@ Wenn Ihre App Tailwind CSS v4 verwendet, importieren Sie `theme.css` nach Tailwi
 </div>
 ```
 
-Ohne Tailwind verwenden Sie die Variablen direkt, zum Beispiel `background: var(--bo-card)`.
+Ohne Tailwind verwendest du die Variablen direkt, zum Beispiel `background: var(--bo-card)`.
 
 ## Farb-Token {#color-tokens}
 
@@ -48,9 +48,9 @@ Ohne Tailwind verwenden Sie die Variablen direkt, zum Beispiel `background: var(
 | `--bo-chart-1` bis `--bo-chart-5`                 | `bo-chart-1` bis `bo-chart-5`                 | Die Farben der Datenreihen in einem Diagramm, in dieser Reihenfolge.    |
 | `--bo-sidebar`                                    | `bo-sidebar`                                  | Die Fläche einer Sidebar.                                               |
 
-Jedes Foreground-Token erreicht auf seiner Fläche ein WCAG-Kontrastverhältnis von mindestens 4,5:1, sowohl im hellen als auch im dunklen Modus. Im dunklen Modus ist die Primärfarbe ein helleres Blau, daher ist `--bo-primary-foreground` dort nahezu schwarz. Wenn Sie ein Token überschreiben, halten Sie für sein Paar ein Verhältnis von mindestens 4,5:1 ein.
+Jedes Foreground-Token erreicht auf seiner Fläche ein WCAG-Kontrastverhältnis von mindestens 4,5:1, sowohl im hellen als auch im dunklen Modus. Im dunklen Modus sind `--bo-primary`, `--bo-success` und `--bo-destructive` heller, damit Text in diesen Farben auf dunklen Flächen lesbar bleibt. Gefüllte Komponenten wie Schaltflächen und Badges zeichnen `--bo-primary` dort mit 80 % Deckkraft und die anderen beiden mit 60 %, damit ihre weißen Beschriftungen dieses Verhältnis behalten. Wenn du ein Token überschreibst, halte für sein Paar ein Verhältnis von mindestens 4,5:1 ein.
 
-Die Sidebar liest außerdem `--bo-sidebar-foreground`, `--bo-sidebar-primary`, `--bo-sidebar-primary-foreground`, `--bo-sidebar-accent`, `--bo-sidebar-accent-foreground`, `--bo-sidebar-border` und `--bo-sidebar-ring`. Bamboo setzt diese Token nicht: Jedes fällt auf das Token ohne `sidebar` im Namen zurück. Setzen Sie eines davon nur, wenn sich die Sidebar vom Rest der Seite unterscheiden muss.
+Die Sidebar liest außerdem `--bo-sidebar-foreground`, `--bo-sidebar-primary`, `--bo-sidebar-primary-foreground`, `--bo-sidebar-accent`, `--bo-sidebar-accent-foreground`, `--bo-sidebar-border` und `--bo-sidebar-ring`. Bamboo setzt diese Token nicht: Jedes fällt auf das Token ohne `sidebar` im Namen zurück. Setze eines davon nur, wenn sich die Sidebar vom Rest der Seite unterscheiden muss.
 
 ## Radius {#radius}
 
@@ -63,7 +63,7 @@ Die Sidebar liest außerdem `--bo-sidebar-foreground`, `--bo-sidebar-primary`, `
 | `rounded-bo-lg` | `var(--bo-radius)`             | 10 px        |
 | `rounded-bo-xl` | `calc(var(--bo-radius) + 4px)` | 14 px        |
 
-Um alle Komponenten eckig zu machen, setzen Sie `--bo-radius: 0.25rem`. Für stärker abgerundete Ecken setzen Sie einen größeren Wert.
+Um alle Komponenten eckig zu machen, setze `--bo-radius: 0.25rem`. Für stärker abgerundete Ecken setzt du einen größeren Wert.
 
 ## Dunkler Modus {#dark-mode}
 
@@ -73,7 +73,7 @@ Bamboo wechselt zu den dunklen Werten, wenn ein Vorfahrenelement, in der Regel `
 document.documentElement.classList.toggle('dark', isDark);
 ```
 
-Um der Einstellung des Betriebssystems zu folgen, lesen Sie `prefers-color-scheme` aus, und schalten Sie die Klasse um, wenn sich die Einstellung ändert:
+Um der Einstellung des Betriebssystems zu folgen, lies `prefers-color-scheme` aus, und schalte die Klasse um, wenn sich die Einstellung ändert:
 
 ```ts
 const query = window.matchMedia('(prefers-color-scheme: dark)');
@@ -84,7 +84,7 @@ query.addEventListener('change', apply);
 
 ## Token für eine Marke überschreiben {#override-tokens-for-a-brand}
 
-Importieren Sie zuerst Bamboo, und überschreiben Sie die Variablen dann in einem Stylesheet, das danach geladen wird. Überschreiben Sie die hellen Werte in `:root` und die dunklen Werte in `.dark`.
+Importiere zuerst Bamboo, und überschreibe die Variablen dann in einem Stylesheet, das danach geladen wird. Überschreibe die hellen Werte in `:root` und die dunklen Werte in `.dark`.
 
 ```css [app.css]
 @import '@mrksbnc/bamboo-vue/lib.css';
@@ -101,7 +101,7 @@ Importieren Sie zuerst Bamboo, und überschreiben Sie die Variablen dann in eine
 }
 ```
 
-Wenn eine Anwendung mehr als ein Theme verwendet, beschränken Sie die Überschreibungen auf ein Attribut:
+Wenn eine Anwendung mehr als ein Theme verwendet, beschränke die Überschreibungen auf ein Attribut:
 
 ```css
 [data-theme='forest'] {
@@ -116,11 +116,11 @@ Wenn eine Anwendung mehr als ein Theme verwendet, beschränken Sie die Überschr
 </div>
 ```
 
-Prüfen Sie nach jeder Überschreibung den Kontrast. Jedes Flächen-Token und sein `-foreground`-Token müssen für Fließtext ein Kontrastverhältnis von mindestens 4,5:1 haben.
+Prüfe nach jeder Überschreibung den Kontrast. Jedes Flächen-Token und sein `-foreground`-Token müssen für Fließtext ein Kontrastverhältnis von mindestens 4,5:1 haben.
 
 ## Eigene Komponentenfarben {#custom-component-colors}
 
-Komponenten mit einer Prop `customColor` akzeptieren jede CSS-Farbe, auch eine Variable. Verwenden Sie sie für Datenvisualisierung, benutzerdefinierte Labels oder einen einzelnen produktspezifischen Akzent.
+Komponenten mit einer Prop `customColor` akzeptieren jede CSS-Farbe, auch eine Variable. Verwende sie für Datenvisualisierung, benutzerdefinierte Labels oder einen einzelnen produktspezifischen Akzent.
 
 ```vue
 <bo-text custom-color="var(--bo-primary)">Custom accent</bo-text>
@@ -128,17 +128,17 @@ Komponenten mit einer Prop `customColor` akzeptieren jede CSS-Farbe, auch eine V
 <bo-loading-spinner custom-color="rgb(14 116 144)" aria-label="Loading" />
 ```
 
-Verwenden Sie keine eigene Farbe, um einen Zustand darzustellen, für den es bereits eine Variante gibt, zum Beispiel einen Fehler. Varianten folgen dem Theme und lassen sich leichter prüfen.
+Verwende keine eigene Farbe, um einen Zustand darzustellen, für den es bereits eine Variante gibt, zum Beispiel einen Fehler. Varianten folgen dem Theme und lassen sich leichter prüfen.
 
 ## Kontrast und Hinweise jenseits von Farbe {#contrast-and-non-color-cues}
 
-- Verwenden Sie Farbe nicht als einziges Mittel, um einen Fehler, einen Erfolg oder eine Auswahl anzuzeigen. Ergänzen Sie Text, ein Symbol oder einen Rahmen.
-- Halten Sie Fokusrahmen auf jeder Fläche in beiden Themes sichtbar.
-- Testen Sie deaktivierte Bedienelemente separat. Eine reduzierte Deckkraft kann den Kontrasttest nicht bestehen, selbst wenn die Grundfarbe ihn besteht.
+- Verwende Farbe nicht als einziges Mittel, um einen Fehler, einen Erfolg oder eine Auswahl anzuzeigen. Ergänze Text, ein Symbol oder einen Rahmen.
+- Halte Fokusrahmen auf jeder Fläche in beiden Themes sichtbar.
+- Teste deaktivierte Bedienelemente separat. Eine reduzierte Deckkraft kann den Kontrasttest nicht bestehen, selbst wenn die Grundfarbe ihn besteht.
 
 ## Checkliste für den dunklen Modus {#dark-mode-checklist}
 
-- Testen Sie Text, Flächen, Rahmen, Fokusrahmen, Platzhalter und Hilfetexte.
-- Prüfen Sie Bilder, Diagramme und eigene SVG-Farben, nicht nur Text.
-- Codieren Sie `white` oder `black` nicht fest. Verwenden Sie stattdessen `bo-background` und `bo-foreground`.
-- Folgen Sie standardmäßig der Systemeinstellung, und lassen Sie Nutzer explizit ein Theme wählen.
+- Teste Text, Flächen, Rahmen, Fokusrahmen, Platzhalter und Hilfetexte.
+- Prüfe Bilder, Diagramme und eigene SVG-Farben, nicht nur Text.
+- Codiere `white` oder `black` nicht fest. Verwende stattdessen `bo-background` und `bo-foreground`.
+- Folge standardmäßig der Systemeinstellung, und lass Nutzer explizit ein Theme wählen.

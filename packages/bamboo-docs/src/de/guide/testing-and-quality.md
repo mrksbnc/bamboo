@@ -1,12 +1,12 @@
 ---
 title: Testen und Qualität
-description: Führen Sie die Prüfungen aus, die Verhalten, Barrierefreiheit, Dokumentation und Release-Qualität absichern.
+description: Führe die Prüfungen aus, die Verhalten, Barrierefreiheit, Dokumentation und Release-Qualität absichern.
 order: 6
 ---
 
 # Testen und Qualität
 
-Verwenden Sie lokal und in der CI dieselben Prüfungen. Ein erfolgreicher Durchlauf der Unit-Tests ist notwendig, aber nicht ausreichend: Änderungen an der Bibliothek erfordern außerdem Typprüfung, Produktions-Builds, das Rendern der Dokumentation, Linting, Rechtschreibprüfung, Formatierung und eine Überprüfung der Barrierefreiheit.
+Verwende lokal und in der CI dieselben Prüfungen. Ein erfolgreicher Durchlauf der Unit-Tests ist notwendig, aber nicht ausreichend: Änderungen an der Bibliothek erfordern außerdem Typprüfung, Produktions-Builds, das Rendern der Dokumentation, Linting, Rechtschreibprüfung, Formatierung und eine Überprüfung der Barrierefreiheit.
 
 ## Lokale Prüfreihenfolge {#local-verification-sequence}
 
@@ -21,15 +21,15 @@ pnpm build
 pnpm size
 ```
 
-`pnpm size` misst die Dateien in `packages/bamboo-vue/dist`. Bauen Sie das Paket daher zuerst. Der Befehl bündelt außerdem einige Beispielimporte, zum Beispiel eine Komponente aus dem Einstiegspunkt `slim`, um zu prüfen, dass Apps nur den Code erhalten, den sie importieren. Die Grenzwerte stehen in `packages/bamboo-vue/.size-limit.json`. Wenn eine Änderung mehr Platz benötigt, erhöhen Sie den Grenzwert im selben Pull Request, und begründen Sie dies.
+`pnpm size` misst die Dateien in `packages/bamboo-vue/dist`. Baue das Paket daher zuerst. Der Befehl bündelt außerdem einige Beispielimporte, zum Beispiel eine Komponente aus dem Einstiegspunkt `slim`, um zu prüfen, dass Apps nur den Code erhalten, den sie importieren. Die Grenzwerte stehen in `packages/bamboo-vue/.size-limit.json`. Wenn eine Änderung mehr Platz benötigt, erhöhe den Grenzwert im selben Pull Request, und begründe dies.
 
-Um zu prüfen, wie Komponenten tatsächlich gerendert werden, führen Sie die Screenshot-Tests aus. Sie benötigen Docker:
+Um zu prüfen, wie Komponenten tatsächlich gerendert werden, führe die Screenshot-Tests aus. Du benötigst dafür Docker:
 
 ```bash
 pnpm --filter @mrksbnc/bamboo-vue test:visual
 ```
 
-Führen Sie während der Entwicklung die gezielten Paketprüfungen aus:
+Führe während der Entwicklung die gezielten Paketprüfungen aus:
 
 ```bash
 pnpm --filter @mrksbnc/bamboo-vue type-check
@@ -52,7 +52,7 @@ pnpm --filter @workspace/bamboo-docs build
 
 ## Testmatrix für Komponenten {#component-test-matrix}
 
-Decken Sie für eine neue oder geänderte Komponente Folgendes ab:
+Decke für eine neue oder geänderte Komponente Folgendes ab:
 
 - Standard-Rendering und erzeugte Identität.
 - Gesteuerten und ungesteuerten Zustand, sofern beides unterstützt wird.
@@ -77,4 +77,4 @@ Beispiele sollten echte Beschriftungen, zugängliche Namen, responsive Wrapper u
 
 ## Hinweise zur Überprüfung {#audit-notes}
 
-Warnungen in Tests sind Befunde, die Sie überprüfen sollten, keine automatischen Fehlschläge. Warnungen über fehlende Provider bedeuten in der Regel, dass ein Viewport-Test seinen State-Provider installieren sollte. Warnungen über fehlende erforderliche Props bedeuten in der Regel, dass eine SSR-Fixture die kleinsten gültigen Props verwenden sollte. Warnungen, die nur den Browser betreffen, sollten von echten Regressionen der Komponenten getrennt werden.
+Warnungen in Tests sind Befunde, die du überprüfen solltest, keine automatischen Fehlschläge. Warnungen über fehlende Provider bedeuten in der Regel, dass ein Viewport-Test seinen State-Provider installieren sollte. Warnungen über fehlende erforderliche Props bedeuten in der Regel, dass eine SSR-Fixture die kleinsten gültigen Props verwenden sollte. Warnungen, die nur den Browser betreffen, sollten von echten Regressionen der Komponenten getrennt werden.

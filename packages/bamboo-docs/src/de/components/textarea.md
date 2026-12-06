@@ -1,6 +1,6 @@
 ---
 title: Textarea
-description: Erfassen Sie mehrzeiligen Text mit Formularzuständen.
+description: Erfasse mehrzeiligen Text mit Formularzuständen.
 category: form
 tags: [textarea, form, validation]
 ---
@@ -26,7 +26,7 @@ const sizingExample = `<div class="grid w-full max-w-md gap-3">
 
 # Textarea
 
-Verwenden Sie `bo-textarea` für mehrzeilige Werte. Die Textarea ist mindestens 64px hoch und hat einen horizontalen Innenabstand von 12px, einen vertikalen Innenabstand von 8px, einen Radius von 8px und einen 2px breiten Fokusrahmen.
+Verwende `bo-textarea` für mehrzeilige Werte. Die Textarea ist mindestens 64px hoch und hat einen horizontalen Innenabstand von 12px, einen vertikalen Innenabstand von 8px, einen Radius von 8px und einen 2px breiten Fokusrahmen.
 
 ## Verwendung {#usage}
 
@@ -38,7 +38,7 @@ Verwenden Sie `bo-textarea` für mehrzeilige Werte. Die Textarea ist mindestens 
 
 ## Meldungen und Validierung {#messages-and-validation}
 
-Der Text aus `description`, `error` und `hint` erscheint unter der Textarea. Wenn Sie `error` setzen, rendert die Textarea den Rahmen für ungültige Werte und setzt `aria-invalid="true"`, auch wenn `state` nicht `invalid` ist.
+Der Text aus `description`, `error` und `hint` erscheint unter der Textarea. Wenn du `error` setzt, rendert die Textarea den Rahmen für ungültige Werte und setzt `aria-invalid="true"`, auch wenn `state` nicht `invalid` ist.
 
 <ExampleFrame :code="stateExample">
   <div class="grid w-full max-w-md gap-3">
@@ -49,7 +49,7 @@ Der Text aus `description`, `error` und `hint` erscheint unter der Textarea. Wen
 
 ## Größe {#sizing}
 
-Wenn Sie `rows` setzen, ist die Textarea genau so viele Zeilen hoch; andernfalls ist sie mindestens 64px hoch. Wenn Sie `auto-resize` setzen, wächst sie stattdessen mit ihrem Inhalt. Verwenden Sie `resizable`, damit der Benutzer die Höhe ziehen kann, und `height`, `max-height` oder `expand` für feste Layouts.
+Wenn du `rows` setzt, ist die Textarea genau so viele Zeilen hoch; andernfalls ist sie mindestens 64px hoch. Wenn du `auto-resize` setzt, wächst sie stattdessen mit ihrem Inhalt. Verwende `resizable`, damit der Benutzer die Höhe ziehen kann, und `height`, `max-height` oder `expand` für feste Layouts.
 
 <ExampleFrame :code="sizingExample">
   <div class="grid w-full max-w-md gap-3">
@@ -68,11 +68,11 @@ Wenn Sie `rows` setzen, ist die Textarea genau so viele Zeilen hoch; andernfalls
 | `modelValue`                             | `string`                      | `''`                | Der mit `v-model` gebundene Text.                                                                    |
 | `label`                                  | `string`                      | -                   | Die sichtbare Beschriftung.                                                                          |
 | `description` / `hint`                   | `string`                      | -                   | Der ergänzende Text unter der Textarea.                                                              |
-| `error`                                  | `string`                      | -                   | Die Fehlermeldung. Wenn Sie sie setzen, ist die Textarea ungültig, und die Meldung ersetzt `hint`.   |
+| `error`                                  | `string`                      | -                   | Die Fehlermeldung. Wenn du sie setzt, ist die Textarea ungültig, und die Meldung ersetzt `hint`.     |
 | `state`                                  | `default \| valid \| invalid` | `'default'`         | Das Erscheinungsbild der Validierung.                                                                |
 | `variant`                                | `default \| filled`           | `'default'`         | Die Oberfläche: transparent oder mit gedämpfter Füllung.                                             |
 | `placeholder` / `name`                   | `string`                      | -                   | Der native Platzhalter und der Formularname.                                                         |
-| `rows`                                   | `number`                      | -                   | Die Anzahl der sichtbaren Zeilen. Wenn Sie sie nicht setzen, ist die Textarea mindestens 64px hoch.  |
+| `rows`                                   | `number`                      | -                   | Die Anzahl der sichtbaren Zeilen. Wenn du sie nicht setzt, ist die Textarea mindestens 64px hoch.    |
 | `maxLength`                              | `number`                      | -                   | Die maximale Anzahl an Zeichen.                                                                      |
 | `autoResize`                             | `boolean`                     | `false`             | Bei `true` wächst die Textarea mit ihrem Inhalt.                                                     |
 | `resizable`                              | `boolean`                     | `false`             | Bei `true` kann der Benutzer die Höhe ziehen.                                                        |

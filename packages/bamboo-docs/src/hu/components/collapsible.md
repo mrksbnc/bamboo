@@ -10,10 +10,11 @@ import { ref } from 'vue';
 import { BoCollapsible } from '@mrksbnc/bamboo-vue';
 
 const open = ref(false);
+const customOpen = ref(false);
 const basicExample = `<bo-collapsible v-model:open="open" label="Account details">
   <p>Additional account information.</p>
 </bo-collapsible>`;
-const customExample = `<bo-collapsible v-model:open="open">
+const customExample = `<bo-collapsible v-model:open="customOpen">
   <template #trigger>Advanced settings</template>
   <p>Optional settings.</p>
 </bo-collapsible>`;
@@ -21,11 +22,11 @@ const customExample = `<bo-collapsible v-model:open="open">
 
 # Collapsible
 
-A `bo-collapsible` komponenst egyetlen, önálló kinyitható területhez használja. Több elemből álló gyűjteményhez az [`Accordion`](./accordion) komponenst használja.
+A `bo-collapsible` komponenst egyetlen, önálló kinyitható területhez használd. Több elemből álló gyűjteményhez az [`Accordion`](./accordion) komponenst használd.
 
 ## Alapvető használat {#basic-usage}
 
-<ExampleFrame :code="basicExample">
+<ExampleFrame align="start" :code="basicExample">
   <bo-collapsible v-model:open="open" label="Account details">
     <p>Additional account information.</p>
   </bo-collapsible>
@@ -33,10 +34,10 @@ A `bo-collapsible` komponenst egyetlen, önálló kinyitható területhez haszn�
 
 ## Egyéni kiváltó elem {#custom-trigger}
 
-Az alapértelmezett címkét a `trigger` slottal cserélheti le. A nyitás és a zárás megakadályozásához használja a `disabled` propot.
+Az alapértelmezett címkét a `trigger` slottal cserélheted le. A nyitás és a zárás megakadályozásához használd a `disabled` propot.
 
-<ExampleFrame :code="customExample">
-  <bo-collapsible v-model:open="open">
+<ExampleFrame align="start" :code="customExample">
+  <bo-collapsible v-model:open="customOpen">
     <template #trigger>Advanced settings</template>
     <p>Optional settings.</p>
   </bo-collapsible>
@@ -44,9 +45,9 @@ Az alapértelmezett címkét a `trigger` slottal cserélheti le. A nyitás és a
 
 ## Akadálymentesség {#accessibility}
 
-- A kiváltó elem egy `aria-expanded` és `aria-controls` attribútummal ellátott gomb. Az <kbd>Enter</kbd> és a <kbd>Szóköz</kbd> billentyű nyitja és zárja.
+- A kiváltó elem egy `aria-expanded` és `aria-controls` attribútummal ellátott gomb. Az <kbd>Enter</kbd> és a <kbd>Szóköz</kbd> billentyű nyitja és zárd.
 - A zárt tartalmat `display: none` rejti el, így nem kerülhet fókuszba.
-- A tartalom név nélküli `role="region"` szerepkört kap. Rövid tartalomnál állítsa be a `role="group"` értéket, hogy a tartalom ne váljon tájékozódási ponttá (landmark).
+- A tartalom név nélküli `role="region"` szerepkört kap. Rövid tartalomnál állítsd be a `role="group"` értéket, hogy a tartalom ne váljon tájékozódási ponttá (landmark).
 
 ## API-referencia {#api-reference}
 

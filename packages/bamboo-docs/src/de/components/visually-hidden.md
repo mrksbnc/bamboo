@@ -10,7 +10,7 @@ outline: deep
 import { BoIcon, BoVisuallyHidden } from '@mrksbnc/bamboo-vue';
 
 const basicExample = `<bo-visually-hidden>Additional context for screen readers.</bo-visually-hidden>`;
-const labelExample = `<button type="button" class="inline-flex size-9 items-center justify-center rounded-md border border-bo-border">
+const labelExample = `<button type="button" class="inline-flex size-9 cursor-pointer items-center justify-center rounded-md border border-bo-border">
   <bo-visually-hidden>Close dialog</bo-visually-hidden>
   <bo-icon icon="x" aria-hidden="true" />
 </button>`;
@@ -18,7 +18,7 @@ const labelExample = `<button type="button" class="inline-flex size-9 items-cent
 
 # Visually Hidden
 
-Verwenden Sie `bo-visually-hidden` für Text, der für assistive Technologien verfügbar bleiben soll, ohne visuell Platz einzunehmen.
+Verwende `bo-visually-hidden` für Text, der für assistive Technologien verfügbar bleiben soll, ohne visuell Platz einzunehmen.
 
 ## Zusätzlicher Kontext {#additional-context}
 
@@ -26,15 +26,15 @@ Verwenden Sie `bo-visually-hidden` für Text, der für assistive Technologien ve
 
 ## Steuerelemente nur mit Icon {#icon-only-controls}
 
-<ExampleFrame :code="labelExample"><button type="button" class="inline-flex size-9 items-center justify-center rounded-md border border-bo-border"><bo-visually-hidden>Close dialog</bo-visually-hidden><bo-icon icon="x" aria-hidden="true" /></button></ExampleFrame>
+<ExampleFrame :code="labelExample"><button type="button" class="inline-flex size-9 cursor-pointer items-center justify-center rounded-md border border-bo-border"><bo-visually-hidden>Close dialog</bo-visually-hidden><bo-icon icon="x" aria-hidden="true" /></button></ExampleFrame>
 
-Verwenden Sie visuell ausgeblendeten Text nicht als Ersatz für sichtbare Anweisungen, wenn alle Benutzer die Information benötigen.
+Verwende visuell ausgeblendeten Text nicht als Ersatz für sichtbare Anweisungen, wenn alle Benutzer die Information benötigen.
 
 ## Barrierefreiheit {#accessibility}
 
 - Der Text bleibt im Barrierefreiheitsbaum und in der Lesereihenfolge.
-- Kombinieren Sie ihn nicht mit `aria-label` auf demselben Steuerelement. `aria-label` ersetzt den Text.
-- Platzieren Sie keine fokussierbaren Elemente darin, da der Fokus nicht sichtbar ist.
+- Kombiniere ihn nicht mit `aria-label` auf demselben Steuerelement. `aria-label` ersetzt den Text.
+- Platziere keine fokussierbaren Elemente darin, da der Fokus nicht sichtbar ist.
 
 ## API-Referenz {#api-reference}
 

@@ -21,7 +21,7 @@ const horizontalExample = `<bo-scroll-area :max-height="120" masked class="w-ful
 
 # Scroll Area
 
-A `bo-scroll-area` komponenst akkor használja, ha a tartalomnak egyéni görgetősávokkal ellátott, korlátozott méretű nézetablakra van szüksége.
+A `bo-scroll-area` komponenst akkor használd, ha a tartalomnak egyéni görgetősávokkal ellátott, korlátozott méretű nézetablakra van szükséged.
 
 ## Alapvető használat {#basic-usage}
 
@@ -35,7 +35,7 @@ A `bo-scroll-area` komponenst akkor használja, ha a tartalomnak egyéni görget
 
 ## Vízszintes tartalom {#horizontal-content}
 
-A maszkolt stílushoz állítsa be a `masked` propot. A nézetablak a függőleges és a vízszintes túlcsordulást is támogatja.
+A maszkolt stílushoz állítsd be a `masked` propot. A nézetablak a függőleges és a vízszintes túlcsordulást is támogatja.
 
 <ExampleFrame :code="horizontalExample">
   <bo-scroll-area :max-height="120" masked class="w-full max-w-md rounded-md border border-bo-border" aria-label="Wide content">
@@ -46,7 +46,7 @@ A maszkolt stílushoz állítsa be a `masked` propot. A nézetablak a függőleg
 ## Akadálymentesség {#accessibility}
 
 - A nézetablak fókuszálható, így billentyűzettel is görgethető.
-- A terület elnevezéséhez állítsa be az `aria-label` attribútumot. Ez a `role="region"` értéket is beállítja.
+- A terület elnevezéséhez állítsd be az `aria-label` attribútumot. Ez a `role="region"` értéket is beállítja.
 - A görgetősávok csak mutatóeszközökhöz készültek. A billentyűzetes görgetés a natív nézetablakot használja.
 
 ## API-referencia {#api-reference}

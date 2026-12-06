@@ -119,7 +119,7 @@ Az elemek a kiválasztás után bezárják a menüt. A jelölőnégyzet-elemek a
 
 ## Billentyűparancsok és almenük {#shortcuts-and-submenus}
 
-Egy elem billentyűparancsának megjelenítéséhez állítsa be a `shortcut` propot. A menü csak a szöveget jeleníti meg: a billentyűket az alkalmazásnak kell figyelnie. Az egymáshoz kapcsolódó elemeket helyezze egy `bo-context-menu-sub` elembe. Legfeljebb egy szintnyi almenüt használjon.
+Egy elem billentyűparancsának megjelenítéséhez állítsd be a `shortcut` propot. A menü csak a szöveget jeleníti meg: a billentyűket az alkalmazásnak kell figyelnie. Az egymáshoz kapcsolódó elemeket helyezd egy `bo-context-menu-sub` elembe. Legfeljebb egy szintnyi almenüt használj.
 
 <ExampleFrame :code="submenuExample">
   <bo-context-menu>
@@ -142,7 +142,7 @@ Egy elem billentyűparancsának megjelenítéséhez állítsa be a `shortcut` pr
 - A <kbd>Jobbra nyíl</kbd> megnyit egy almenüt, és az első elemére helyezi a fókuszt. A <kbd>Balra nyíl</kbd> vagy az <kbd>Esc</kbd> bezárja. Jobbról balra (RTL) írt szövegben a nyílbillentyűk szerepe felcserélődik.
 - A menü megnyitásakor a fókusz a menübe kerül. Bezáráskor a fókusz visszakerül arra az elemre, amelyen korábban volt.
 - Ha a menü átlépné a nézetablak valamelyik szélét, visszakerül a látható területre.
-- Minden műveletet máshol is tegyen elérhetővé, mert a helyi menü addig nem látható, amíg valaki meg nem nyitja.
+- Minden műveletet máshol is tégy elérhetővé, mert a helyi menü addig nem látható, amíg valaki meg nem nyitja.
 
 ## API-referencia {#api-reference}
 
@@ -160,7 +160,7 @@ Egy elem billentyűparancsának megjelenítéséhez állítsa be a `shortcut` pr
 | `variant`                   | `'default' \| 'destructive'` | `default`       | Az elem vizuális változata.                                                                                        |
 | `shortcut`                  | `string`                     | -               | Az elemen megjelenő billentyűparancs.                                                                              |
 | `BoContextMenuCheckboxItem` | komponens                    | -               | Átváltható elem `v-model:checked` direktívával.                                                                    |
-| `BoContextMenuRadioGroup`   | komponens                    | -               | Karakterlánc vagy szám értéket biztosít a választógomb-elemeknek. Nevezze meg az `ariaLabel` proppal.              |
+| `BoContextMenuRadioGroup`   | komponens                    | -               | Karakterlánc vagy szám értéket biztosít a választógomb-elemeknek. Nevezd meg az `ariaLabel` proppal.               |
 | `BoContextMenuRadioItem`    | komponens                    | -               | Választógomb-elem kötelező `value` értékkel.                                                                       |
 | `BoContextMenuSub`          | komponens                    | -               | Almenü `label` proppal vagy `trigger` slottal; támogatja a `disabled`, az `inset` és a `v-model:open` használatát. |
 | `BoContextMenuLabel`        | komponens                    | -               | Nem interaktív címke; támogatja az `inset` propot.                                                                 |

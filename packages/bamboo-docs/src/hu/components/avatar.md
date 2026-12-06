@@ -58,10 +58,10 @@ const cursorExample = `<bo-avatar label="cursor-auto" cursor="cursor-auto" />
 <bo-avatar label="cursor-not-allowed" cursor="cursor-not-allowed" />`;
 
 const groupExample = `<bo-avatar-group aria-label="Members">
-  <bo-avatar label="AL" aria-label="Ada Lovelace" />
-  <bo-avatar label="GH" aria-label="Grace Hopper" />
-  <bo-avatar label="KJ" aria-label="Katherine Johnson" />
-  <bo-avatar-group-count aria-label="3 more members">+3</bo-avatar-group-count>
+  <bo-avatar label="AL" size="lg" aria-label="Ada Lovelace" />
+  <bo-avatar label="GH" size="lg" aria-label="Grace Hopper" />
+  <bo-avatar label="KJ" size="lg" aria-label="Katherine Johnson" />
+  <bo-avatar-group-count size="lg" aria-label="3 more members">+3</bo-avatar-group-count>
 </bo-avatar-group>`;
 </script>
 
@@ -110,7 +110,7 @@ Ha sem az `src`, sem a `label` nincs megadva, egy alapértelmezett tartalékkép
 
 ## Formák {#shapes}
 
-Az avatar alakját a `kind` proppal szabályozhatja.
+Az avatar alakját a `kind` proppal szabályozhatod.
 
 <ExampleFrame :code="shapesExample">
   <div class="flex gap-4 items-center">
@@ -125,7 +125,7 @@ Az avatar alakját a `kind` proppal szabályozhatja.
 
 ## Jelzők {#indicators}
 
-Az `indicatorKind` proppal állapotjelzőt jeleníthet meg az avataron.
+Az `indicatorKind` proppal állapotjelzőt jeleníthetsz meg az avataron.
 
 <ExampleFrame :code="indicatorsExample">
   <div class="flex gap-4 items-center">
@@ -138,7 +138,7 @@ Az `indicatorKind` proppal állapotjelzőt jeleníthet meg az avataron.
 
 ## A jelző helyzete {#indicator-position}
 
-A jelző elhelyezéséhez használja az `indicatorPosition` propot. Alapértelmezett értéke `top-right`.
+A jelző elhelyezéséhez használd az `indicatorPosition` propot. Alapértelmezett értéke `top-right`.
 
 <ExampleFrame :code="indicatorPositionExample">
   <div class="flex gap-4 items-center">
@@ -151,20 +151,20 @@ A jelző elhelyezéséhez használja az `indicatorPosition` propot. Alapértelme
 
 ## Csoport {#group}
 
-Az avatarokat helyezze egy `bo-avatar-group` elembe, hogy átfedjék egymást. Az el nem férő avatarokhoz adjon hozzá egy `bo-avatar-group-count` elemet. A számlálónak ugyanazt a `size` értéket adja, mint az avataroknak.
+Az avatarokat helyezd egy `bo-avatar-group` elembe, hogy átfedjék egymást. Az el nem férő avatarokhoz adj hozzá egy `bo-avatar-group-count` elemet. A számlálónak ugyanazt a `size` értéket add, mint az avataroknak.
 
 <ExampleFrame :code="groupExample">
   <bo-avatar-group aria-label="Members">
-    <bo-avatar label="AL" aria-label="Ada Lovelace" />
-    <bo-avatar label="GH" aria-label="Grace Hopper" />
-    <bo-avatar label="KJ" aria-label="Katherine Johnson" />
-    <bo-avatar-group-count aria-label="3 more members">+3</bo-avatar-group-count>
+    <bo-avatar label="AL" size="lg" aria-label="Ada Lovelace" />
+    <bo-avatar label="GH" size="lg" aria-label="Grace Hopper" />
+    <bo-avatar label="KJ" size="lg" aria-label="Katherine Johnson" />
+    <bo-avatar-group-count size="lg" aria-label="3 more members">+3</bo-avatar-group-count>
   </bo-avatar-group>
 </ExampleFrame>
 
 ## Egyéni színek {#custom-colors}
 
-Tetszőleges színekhez használja a `customColor` és a `customTextColor` propot. Hexadecimális, RGB/RGBA és OKLCH értékeket, valamint CSS-változókat fogad el.
+Tetszőleges színekhez használd a `customColor` és a `customTextColor` propot. Hexadecimális, RGB/RGBA és OKLCH értékeket, valamint CSS-változókat fogad el.
 
 <ExampleFrame :code="customColorsExample">
   <div class="flex gap-4 items-center">
@@ -188,9 +188,9 @@ Tetszőleges színekhez használja a `customColor` és a `customTextColor` propo
 ## Akadálymentesség {#accessibility}
 
 - Ha nincs megadva sem `src`, sem `label`, vagy a kép nem töltődik be, és nincs `label`, az avatar egy felhasználóikont jelenít meg.
-- Az avatar `role="img"` attribútummal rendelkezik. Az `aria-label` értékét állítsa a személy nevére.
-- A jelzőnek nincs szövege. Az állapotot a címkében nevezze meg, például: `aria-label="Ada Lovelace, online"`.
-- A csoportot az `aria-label` attribútummal nevezze meg, a számláló címkéjében pedig adja meg, hogy mit számlál.
+- Az avatar `role="img"` attribútummal rendelkezik. Az `aria-label` értékét állítsd a személy nevére.
+- A jelzőnek nincs szövege. Az állapotot a címkében nevezd meg, például: `aria-label="Ada Lovelace, online"`.
+- A csoportot az `aria-label` attribútummal nevezd meg, a számláló címkéjében pedig add meg, hogy mit számlál.
 
 ## API-referencia {#api-reference}
 

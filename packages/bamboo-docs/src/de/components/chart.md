@@ -54,7 +54,7 @@ const formatExample = `<bo-chart
 
 ## Linien und Flächen {#line-and-area}
 
-Übergeben Sie Kategorienamen über `labels` und eine oder mehrere benannte Datenreihen über `series`. Flächendiagramme verwenden dasselbe Datenmodell wie Liniendiagramme.
+Übergib Kategorienamen über `labels` und eine oder mehrere benannte Datenreihen über `series`. Flächendiagramme verwenden dasselbe Datenmodell wie Liniendiagramme.
 
 <ExampleFrame :code="lineExample">
   <BoChart
@@ -67,7 +67,7 @@ const formatExample = `<bo-chart
 
 ## Balken {#bars}
 
-Die Balken einer Kategorie stehen nebeneinander. Setzen Sie `stacked`, um sie zu stapeln. Die Achse endet dann oberhalb des höchsten Stapels.
+Die Balken einer Kategorie stehen nebeneinander. Setze `stacked`, um sie zu stapeln. Die Achse endet dann oberhalb des höchsten Stapels.
 
 <ExampleFrame :code="comparisonExample">
   <BoChart
@@ -83,7 +83,7 @@ Die Balken einer Kategorie stehen nebeneinander. Setzen Sie `stacked`, um sie zu
 
 ## Kreis und Ring {#pie-and-donut}
 
-Kreis- und Ringdiagramme verwenden die erste Datenreihe und ordnen jeden Wert der entsprechenden Beschriftung zu. Verwenden Sie sie für Teil-Ganzes-Beziehungen mit wenigen Kategorien.
+Kreis- und Ringdiagramme verwenden die erste Datenreihe und ordnen jeden Wert der entsprechenden Beschriftung zu. Verwende sie für Teil-Ganzes-Beziehungen mit wenigen Kategorien.
 
 <ExampleFrame :code="shareExample">
   <BoChart
@@ -96,9 +96,9 @@ Kreis- und Ringdiagramme verwenden die erste Datenreihe und ordnen jeden Wert de
 
 ## Tooltip {#tooltip}
 
-Bewegen Sie den Zeiger über ein Diagramm, um die Werte einer Kategorie abzulesen. Linien- und Flächendiagramme markieren die nächstgelegene Kategorie, sodass Sie die Linie nicht genau treffen müssen. Setzen Sie `show-tooltip` auf `false`, um den Tooltip auszuschalten.
+Bewege den Zeiger über ein Diagramm, um die Werte einer Kategorie abzulesen. Linien- und Flächendiagramme markieren die nächstgelegene Kategorie, sodass du die Linie nicht genau treffen musst. Setze `show-tooltip` auf `false`, um den Tooltip auszuschalten.
 
-Verwenden Sie `format-value`, um eine Einheit hinzuzufügen oder große Zahlen zu kürzen. Die Funktion gilt für die Achse, den Tooltip und die Tabelle für Screenreader.
+Verwende `format-value`, um eine Einheit hinzuzufügen oder große Zahlen zu kürzen. Die Funktion gilt für die Achse, den Tooltip und die Tabelle für Screenreader.
 
 <ExampleFrame :code="formatExample">
   <BoChart
@@ -118,7 +118,7 @@ Verwenden Sie `format-value`, um eine Einheit hinzuzufügen oder große Zahlen z
 - Das Diagramm ist eine Abbildung (Figure). Sein Name ist `aria-label`, andernfalls der Titel, andernfalls der Diagrammtyp.
 - Eine visuell verborgene Tabelle enthält alle Werte, sodass ein Screenreader den Tooltip nicht benötigt.
 - Der Plotbereich erhält den Fokus, wenn er einen Tooltip hat. Die Pfeiltasten, <kbd>Home</kbd> und <kbd>End</kbd> wechseln zwischen den Kategorien, und die Werte werden angekündigt. <kbd>Esc</kbd> schließt den Tooltip.
-- Die Legende unterscheidet die Datenreihen nur anhand der Farbe. Nennen Sie die Werte, die Leser nicht übersehen dürfen, in nahe gelegenem Text.
+- Die Legende unterscheidet die Datenreihen nur anhand der Farbe. Nenne die Werte, die Leser nicht übersehen dürfen, in nahe gelegenem Text.
 
 ## API-Referenz {#api-reference}
 

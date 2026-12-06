@@ -19,7 +19,7 @@ const sizesExample = `<div class="flex items-center gap-3">
 
 # Loading Spinner
 
-A `bo-loading-spinner` komponenst kompakt, forgó folyamatjelzőként használja.
+A `bo-loading-spinner` komponenst kompakt, forgó folyamatjelzőként használd.
 
 ## Alapvető használat {#basic-usage}
 
@@ -43,8 +43,8 @@ A `bo-loading-spinner` komponenst kompakt, forgó folyamatjelzőként használja
 
 ## Akadálymentesség {#accessibility}
 
-- A töltésjelző egy `status` régió. Ha nincs látható szöveg, állítsa be az `aria-label` attribútumot.
-- Az `aria-busy="true"` attribútumot a betöltés alatt álló területen állítsa be, ne csak a töltésjelzőn.
+- A töltésjelző egy `status` régió. Ha nincs látható szöveg, állítsd be az `aria-label` attribútumot.
+- Az `aria-busy="true"` attribútumot a betöltés alatt álló területen állítsd be, ne csak a töltésjelzőn.
 
 ## API-referencia {#api-reference}
 

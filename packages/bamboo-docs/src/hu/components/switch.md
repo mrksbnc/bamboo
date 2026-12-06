@@ -31,11 +31,11 @@ const statesExample = `<bo-switch v-model="enabled" label="Vertical" orientation
 
 # Switch
 
-A `bo-switch` komponenst azonnal érvénybe lépő beállításokhoz használja, opcionális címkével és leírással.
+A `bo-switch` komponenst azonnal érvénybe lépő beállításokhoz használd, opcionális címkével és leírással.
 
 ## Használat {#usage}
 
-Az állapotot a `v-model` direktívával kötheti. A címkére kattintva a kapcsoló átvált.
+Az állapotot a `v-model` direktívával kötheted. A címkére kattintva a kapcsoló átvált.
 
 <ExampleFrame :code="example">
   <bo-switch
@@ -47,7 +47,7 @@ Az állapotot a `v-model` direktívával kötheti. A címkére kattintva a kapcs
 
 ## Vezérelt és nem vezérelt használat {#controlled-and-uncontrolled}
 
-Ha átadja a `modelValue` értékét, akár `v-model` direktívával, akár egyirányú `:model-value` kötéssel, a kapcsolót a szülőkomponens vezérli: egy kattintás kibocsátja az `update:modelValue` eseményt, és a kapcsoló csak akkor jeleníti meg az új állapotot, amikor a szülőkomponens visszaadja azt. Ha nem adja át a `modelValue` értékét, a kapcsoló saját állapotot tart fenn, amely a `defaultValue` értékéből indul.
+Ha átadod a `modelValue` értékét, akár `v-model` direktívával, akár egyirányú `:model-value` kötéssel, a kapcsolót a szülőkomponens vezérli: egy kattintás kibocsátja az `update:modelValue` eseményt, és a kapcsoló csak akkor jeleníti meg az új állapotot, amikor a szülőkomponens visszaadja azt. Ha nem adod át a `modelValue` értékét, a kapcsoló saját állapotot tart fenn, amely a `defaultValue` értékéből indul.
 
 <ExampleFrame :code="controlledExample">
   <div class="grid gap-3">
@@ -58,7 +58,7 @@ Ha átadja a `modelValue` értékét, akár `v-model` direktívával, akár egyi
 
 ## Méretek {#sizes}
 
-Sűrű elrendezésekhez, például egy felugró panelen belüli beállításlistához, állítsa be a `size="sm"` attribútumot.
+Sűrű elrendezésekhez, például egy felugró panelen belüli beállításlistához, állítsd be a `size="sm"` attribútumot.
 
 <ExampleFrame :code="sizesExample">
   <div class="grid gap-3">
@@ -69,7 +69,7 @@ Sűrű elrendezésekhez, például egy felugró panelen belüli beállításlist
 
 ## Tájolás és állapotok {#orientation-and-states}
 
-Ha a címkét a vezérlő alá szeretné helyezni, állítsa be az `orientation="vertical"` attribútumot. Ha beállítja a `disabled` propot, a vezérlő és a címkéje halványabban jelenik meg. A bekapcsolt sáv színének lecseréléséhez adjon meg egy színt a `custom-color` propban, vagy adjon meg egy objektumot, ha részenként és állapotonként szeretné beállítani a színeket.
+Ha a címkét a vezérlő alá szeretnéd helyezni, állítsd be az `orientation="vertical"` attribútumot. Ha beállítod a `disabled` propot, a vezérlő és a címkéje halványabban jelenik meg. A bekapcsolt sáv színének lecseréléséhez adj meg egy színt a `custom-color` propban, vagy adj meg egy objektumot, ha részenként és állapotonként szeretnéd beállítani a színeket.
 
 <ExampleFrame :code="statesExample">
   <div class="grid gap-4">
@@ -83,7 +83,7 @@ Ha a címkét a vezérlő alá szeretné helyezni, állítsa be az `orientation=
 
 - A vezérlő egy `switch` szerepkörű, `aria-checked` attribútummal rendelkező gomb. A Szóköz és az Enter billentyű átváltja.
 - A `label` a gombhoz tartozó natív `label` elem, a `description` pedig az `aria-describedby` attribútumon keresztül kapcsolódik.
-- Ha nincs látható címke, állítsa be az `aria-label` attribútumot.
+- Ha nincs látható címke, állítsd be az `aria-label` attribútumot.
 
 ## API-referencia {#api-reference}
 
@@ -93,8 +93,8 @@ Ha a címkét a vezérlő alá szeretné helyezni, állítsa be az `orientation=
 | ------------------ | -------------------------------- | ---------------------- | ------------------------------------------------------------------------- |
 | `id`               | `string`                         | Automatikusan generált | A kapcsológomb azonosítója.                                               |
 | `dataTestId`       | `string`                         | Automatikusan generált | A gyökérelem teszt azonosítója.                                           |
-| `modelValue`       | `boolean`                        | -                      | A bekapcsolt állapot. Ha átadja, a kapcsolót a szülőkomponens vezérli.    |
-| `defaultValue`     | `boolean`                        | `false`                | A kezdeti állapot, ha nem adja át a `modelValue` értékét.                 |
+| `modelValue`       | `boolean`                        | -                      | A bekapcsolt állapot. Ha átadod, a kapcsolót a szülőkomponens vezérli.    |
+| `defaultValue`     | `boolean`                        | `false`                | A kezdeti állapot, ha nem adod át a `modelValue` értékét.                 |
 | `orientation`      | `'horizontal' \| 'vertical'`     | `'horizontal'`         | A vezérlő és a címkéje elrendezésének iránya.                             |
 | `size`             | `'sm' \| 'default'`              | `'default'`            | A sáv és a fogantyú mérete.                                               |
 | `label`            | `string`                         | -                      | A látható címke. A rá való kattintás átváltja a kapcsolót.                |
@@ -106,7 +106,7 @@ Ha a címkét a vezérlő alá szeretné helyezni, állítsa be az `orientation=
 | `customColor`      | `string \| BoSwitchCustomColors` | -                      | A bekapcsolt sáv egyéni színe, vagy részenkénti és állapotonkénti színek. |
 | `customThumbColor` | `string`                         | -                      | A fogantyú színe mindkét állapotban.                                      |
 | `role`             | `string`                         | `'switch'`             | A gomb ARIA-szerepköre.                                                   |
-| `ariaLabel`        | `string`                         | -                      | A kapcsoló akadálymentes neve. Akkor használja, ha nincs látható címke.   |
+| `ariaLabel`        | `string`                         | -                      | A kapcsoló akadálymentes neve. Akkor használd, ha nincs látható címke.    |
 | `ariaLabelledBy`   | `string`                         | -                      | A kapcsolót megnevező elemek azonosítói.                                  |
 | `ariaDescribedBy`  | `string`                         | -                      | A kapcsolót leíró további elemek azonosítói.                              |
 | `ariaInvalid`      | `boolean \| string`              | -                      | Hibaüzenet nélkül érvénytelenként jelöli meg a kapcsolót.                 |

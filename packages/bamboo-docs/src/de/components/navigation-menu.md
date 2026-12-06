@@ -1,6 +1,6 @@
 ---
 title: Navigation Menu
-description: Gruppieren Sie Website-Links und zeigen Sie zusammengehörige Links in einem Panel an.
+description: Gruppiere Website-Links und zeige zusammengehörige Links in einem Panel an.
 category: navigation
 tags:
   - navigation
@@ -30,11 +30,11 @@ const panelExample = `<bo-navigation-menu aria-label="Products">
 
 # Navigation Menu
 
-Verwenden Sie `bo-navigation-menu` für die Hauptlinks einer Website oder eines Bereichs. Fügen Sie einen Auslöser hinzu, wenn eine Gruppe zusammengehöriger Links ein eigenes Panel benötigt. Für ein Menü mit Aktionen verwenden Sie [Dropdown](./dropdown) oder [Menubar](./menubar).
+Verwende `bo-navigation-menu` für die Hauptlinks einer Website oder eines Bereichs. Füge einen Auslöser hinzu, wenn eine Gruppe zusammengehöriger Links ein eigenes Panel benötigt. Für ein Menü mit Aktionen verwendest du [Dropdown](./dropdown) oder [Menubar](./menubar).
 
 ## Grundlegende Verwendung {#basic-usage}
 
-Geben Sie jedem Menü ein `aria-label` und setzen Sie `active` für den Link zur aktuellen Seite.
+Gib jedem Menü ein `aria-label` und setze `active` für den Link zur aktuellen Seite.
 
 <ExampleFrame :code="basicExample">
   <bo-navigation-menu aria-label="Main">
@@ -73,7 +73,7 @@ Innerhalb eines Panels behalten die Pfeiltasten, <kbd>Home</kbd> und <kbd>End</k
 
 ## Barrierefreiheit {#accessibility}
 
-- Das Menü rendert eine `nav`-Landmark. Verwenden Sie für jedes Menü auf einer Seite ein eindeutiges `aria-label`.
+- Das Menü rendert eine `nav`-Landmark. Verwende für jedes Menü auf einer Seite ein eindeutiges `aria-label`.
 - Ein aktiver Link hat `aria-current="page"`.
 - Der Auslöser hat `aria-expanded` und, solange sein Panel geöffnet ist, `aria-controls`. Das Panel hat keine Menürolle, da es Links enthält.
 - Ein Klick außerhalb des Menüs oder ein Fokus, der das Menü verlässt, schließt ein geöffnetes Panel.
@@ -109,7 +109,7 @@ Innerhalb eines Panels behalten die Pfeiltasten, <kbd>Home</kbd> und <kbd>End</k
 
 ### Props von BoNavigationMenuContent {#bonavigationmenucontent-props}
 
-`BoNavigationMenuContent` rendert die Panel-Fläche eigenständig. Innerhalb eines Auslösers benötigen Sie die Komponente nicht, da dieser sein eigenes Panel rendert.
+`BoNavigationMenuContent` rendert die Panel-Fläche eigenständig. Innerhalb eines Auslösers benötigst du die Komponente nicht, da dieser sein eigenes Panel rendert.
 
 | Prop         | Typ      | Standardwert        | Beschreibung      |
 | ------------ | -------- | ------------------- | ----------------- |

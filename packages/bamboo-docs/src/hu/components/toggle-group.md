@@ -12,20 +12,20 @@ import { BoIcon, BoToggleGroup, BoToggleGroupItem } from '@mrksbnc/bamboo-vue';
 const format = ref('list');
 const filters = ref<string[]>(['open']);
 
-const singleExample = `<div class="grid gap-2">
+const singleExample = `<div class="grid w-48 justify-items-start gap-2">
   <bo-toggle-group v-model="format" variant="outline" aria-label="View format">
     <bo-toggle-group-item value="list">List</bo-toggle-group-item>
     <bo-toggle-group-item value="grid">Grid</bo-toggle-group-item>
   </bo-toggle-group>
-  <span class="text-sm text-bo-muted-foreground">{{ format || 'No format selected' }}</span>
+  <span class="min-h-5 text-sm text-bo-muted-foreground">{{ format || 'No format selected' }}</span>
 </div>`;
 
-const multipleExample = `<div class="grid gap-2">
+const multipleExample = `<div class="grid w-48 justify-items-start gap-2">
   <bo-toggle-group v-model="filters" multiple aria-label="Filters">
     <bo-toggle-group-item value="open">Open</bo-toggle-group-item>
     <bo-toggle-group-item value="assigned">Assigned</bo-toggle-group-item>
   </bo-toggle-group>
-  <span class="text-sm text-bo-muted-foreground">{{ filters.join(', ') }}</span>
+  <span class="min-h-5 text-sm text-bo-muted-foreground">{{ filters.join(', ') }}</span>
 </div>`;
 
 const iconExample = `<bo-toggle-group size="sm" variant="outline" default-value="center" aria-label="Text alignment">
@@ -49,39 +49,39 @@ const verticalExample = `<bo-toggle-group orientation="vertical" variant="outlin
 
 # Toggle Group
 
-A `bo-toggle-group` komponenst akkor használja, ha egymáshoz kapcsolódó váltógombok egyetlen kijelölésen osztoznak. Minden lehetőséghez használjon egy `bo-toggle-group-item` elemet. Az elemek összekapcsolódnak: közös szegélyük van, és csak a külső sarkaik lekerekítettek.
+A `bo-toggle-group` komponenst akkor használd, ha egymáshoz kapcsolódó váltógombok egyetlen kijelölésen osztoznak. Minden lehetőséghez használj egy `bo-toggle-group-item` elemet. Az elemek összekapcsolódnak: közös szegélyük van, és csak a külső sarkaik lekerekítettek.
 
 ## Használat {#usage}
 
-A kijelölt értéket a `v-model` direktívával kötheti. Ha átadja a `modelValue` értékét, akár `v-model`, akár egyirányú `:model-value` kötéssel, a kijelölés a szülőkomponenshez tartozik. Ellenkező esetben a kezdeti kijelölést a `defaultValue` proppal állíthatja be.
+A kijelölt értéket a `v-model` direktívával kötheted. Ha átadod a `modelValue` értékét, akár `v-model`, akár egyirányú `:model-value` kötéssel, a kijelölés a szülőkomponenshez tartozik. Ellenkező esetben a kezdeti kijelölést a `defaultValue` proppal állíthatod be.
 
 <ExampleFrame :code="singleExample">
-  <div class="grid gap-2">
+  <div class="grid w-48 justify-items-start gap-2">
     <bo-toggle-group v-model="format" variant="outline" aria-label="View format">
       <bo-toggle-group-item value="list">List</bo-toggle-group-item>
       <bo-toggle-group-item value="grid">Grid</bo-toggle-group-item>
     </bo-toggle-group>
-    <span class="text-sm text-bo-muted-foreground">{{ format || 'No format selected' }}</span>
+    <span class="min-h-5 text-sm text-bo-muted-foreground">{{ format || 'No format selected' }}</span>
   </div>
 </ExampleFrame>
 
 ## Többszörös kijelölés {#multiple-selection}
 
-Ha beállítja a `multiple` propot, a `v-model` egy `string[]` tömböt tartalmaz.
+Ha beállítod a `multiple` propot, a `v-model` egy `string[]` tömböt tartalmaz.
 
 <ExampleFrame :code="multipleExample">
-  <div class="grid gap-2">
+  <div class="grid w-48 justify-items-start gap-2">
     <bo-toggle-group v-model="filters" multiple aria-label="Filters">
       <bo-toggle-group-item value="open">Open</bo-toggle-group-item>
       <bo-toggle-group-item value="assigned">Assigned</bo-toggle-group-item>
     </bo-toggle-group>
-    <span class="text-sm text-bo-muted-foreground">{{ filters.join(', ') }}</span>
+    <span class="min-h-5 text-sm text-bo-muted-foreground">{{ filters.join(', ') }}</span>
   </div>
 </ExampleFrame>
 
 ## Ikonelemek {#icon-items}
 
-Egy elem tartalmazhat csak ikont is. Mindegyiknek adjon akadálymentes nevet az `ariaLabel` proppal.
+Egy elem tartalmazhat csak ikont is. Mindegyiknek adj akadálymentes nevet az `ariaLabel` proppal.
 
 <ExampleFrame :code="iconExample">
   <bo-toggle-group size="sm" variant="outline" default-value="center" aria-label="Text alignment">
@@ -116,8 +116,8 @@ Függőleges csoportban minden elem a legszélesebb elem szélességét veszi fe
 | Prop                | Típus                        | Alapértelmezett        | Leírás                                                                   |
 | ------------------- | ---------------------------- | ---------------------- | ------------------------------------------------------------------------ |
 | `id` / `dataTestId` | `string`                     | Automatikusan generált | A csoport azonosítója és teszt azonosítója.                              |
-| `modelValue`        | `string \| string[]`         | -                      | A kijelölt érték vagy értékek. Ha átadja, a szülőkomponenshez tartoznak. |
-| `defaultValue`      | `string \| string[]`         | -                      | A kezdeti kijelölés, ha nem adja át a `modelValue` értékét.              |
+| `modelValue`        | `string \| string[]`         | -                      | A kijelölt érték vagy értékek. Ha átadod, a szülőkomponenshez tartoznak. |
+| `defaultValue`      | `string \| string[]`         | -                      | A kezdeti kijelölés, ha nem adod át a `modelValue` értékét.              |
 | `multiple`          | `boolean`                    | `false`                | Ha `true`, több elem is kijelölhető.                                     |
 | `disabled`          | `boolean`                    | `false`                | Ha `true`, egyik elem sem jelölhető ki.                                  |
 | `variant`           | `BoToggleVariant`            | `default`              | Az elemek felülete: `default` vagy `outline`.                            |
@@ -134,7 +134,7 @@ Függőleges csoportban minden elem a legszélesebb elem szélességét veszi fe
 | `id` / `dataTestId` | `string`  | Automatikusan generált | Az elem azonosítója és teszt azonosítója.                          |
 | `value`             | `string`  | Kötelező               | Az érték, amelyet az elem képvisel.                                |
 | `disabled`          | `boolean` | `false`                | Ha `true`, az elem nem jelölhető ki.                               |
-| `ariaLabel`         | `string`  | -                      | Az akadálymentes név. A csak ikont tartalmazó elemeken állítsa be. |
+| `ariaLabel`         | `string`  | -                      | Az akadálymentes név. A csak ikont tartalmazó elemeken állítsd be. |
 
 ### Események és slotok {#events-and-slots}
 

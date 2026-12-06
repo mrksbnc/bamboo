@@ -1,6 +1,6 @@
 ---
 title: Form
-description: Bauen Sie native Formulare mit gemeinsamer Meldungslogik für Felder auf.
+description: Baue native Formulare mit gemeinsamer Meldungslogik für Felder auf.
 category: form
 tags: [form, validation]
 ---
@@ -63,11 +63,11 @@ const errorExample = `<div class="w-full max-w-md">
 
 # Form
 
-Verwenden Sie `bo-form` als Formularelement und `bo-form-field`, um eine Beschriftung, ein Steuerelement, eine Beschreibung und einen Fehler in dieser Reihenfolge zu gruppieren.
+Verwende `bo-form` als Formularelement und `bo-form-field`, um eine Beschriftung, ein Steuerelement, eine Beschreibung und einen Fehler in dieser Reihenfolge zu gruppieren.
 
 ## Verwendung {#usage}
 
-`bo-form-field` übergibt `id`, `ariaDescribedBy` und `ariaInvalid` an seinen Standard-Slot. Binden Sie diese Werte an das Steuerelement, damit die Beschriftung darauf verweist und Screenreader seine Beschreibung und seinen Fehler ankündigen. Bamboo-Steuerelemente, die mehrere Eingabefelder rendern, etwa `bo-input-otp`, setzen `id` auf das erste Eingabefeld, sodass die Beschriftung weiterhin darauf verweist.
+`bo-form-field` übergibt `id`, `ariaDescribedBy` und `ariaInvalid` an seinen Standard-Slot. Binde diese Werte an das Steuerelement, damit die Beschriftung darauf verweist und Screenreader seine Beschreibung und seinen Fehler ankündigen. Bamboo-Steuerelemente, die mehrere Eingabefelder rendern, etwa `bo-input-otp`, setzen `id` auf das erste Eingabefeld, sodass die Beschriftung weiterhin darauf verweist.
 
 <ExampleFrame :code="example">
   <div class="grid w-full max-w-md gap-3">
@@ -88,7 +88,7 @@ Verwenden Sie `bo-form` als Formularelement und `bo-form-field`, um eine Beschri
 
 ## Fehlerzustand {#error-state}
 
-Wenn Sie `error` setzen, zeigt das Feld die Meldung unter dem Steuerelement, färbt die Beschriftung in der Destructive-Farbe und übergibt `ariaInvalid: 'true'` an den Slot. Bamboo-Steuerelemente, die diesen Wert erhalten, rendern den Rahmen für ungültige Werte.
+Wenn du `error` setzt, zeigt das Feld die Meldung unter dem Steuerelement, färbt die Beschriftung in der Destructive-Farbe und übergibt `ariaInvalid: 'true'` an den Slot. Bamboo-Steuerelemente, die diesen Wert erhalten, rendern den Rahmen für ungültige Werte.
 
 <ExampleFrame :code="errorExample">
   <div class="w-full max-w-md">
@@ -113,12 +113,12 @@ Wenn Sie `error` setzen, zeigt das Feld die Meldung unter dem Steuerelement, fä
 
 ### Props und Slot von `BoFormField` {#boformfield-props-and-slot}
 
-| Name                | Art         | Standardwert                           | Beschreibung                                                                                                                |
-| ------------------- | ----------- | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `id` / `dataTestId` | `string`    | Automatisch erzeugt                    | Die ID und die Test-ID des Felds. Die ID des Steuerelements lautet `<id>-control`.                                          |
-| `label`             | `string`    | -                                      | Die sichtbare Beschriftung.                                                                                                 |
-| `description`       | `string`    | -                                      | Der ergänzende Text unter dem Steuerelement.                                                                                |
-| `error`             | `string`    | -                                      | Die Fehlermeldung unter dem Steuerelement. Wenn Sie sie setzen, wird die Beschriftung in der Destructive-Farbe dargestellt. |
-| `required`          | `boolean`   | `false`                                | Bei `true` zeigt die Beschriftung eine Pflichtfeldmarkierung.                                                               |
-| `disabled`          | `boolean`   | `false`                                | Bei `true` ist jedes Steuerelement im Feld deaktiviert, und die Beschriftung wird abgeblendet.                              |
-| `default`           | Scoped Slot | `{ id, ariaDescribedBy, ariaInvalid }` | Das Steuerelement. Binden Sie die Slot-Werte daran.                                                                         |
+| Name                | Art         | Standardwert                           | Beschreibung                                                                                                              |
+| ------------------- | ----------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `id` / `dataTestId` | `string`    | Automatisch erzeugt                    | Die ID und die Test-ID des Felds. Die ID des Steuerelements lautet `<id>-control`.                                        |
+| `label`             | `string`    | -                                      | Die sichtbare Beschriftung.                                                                                               |
+| `description`       | `string`    | -                                      | Der ergänzende Text unter dem Steuerelement.                                                                              |
+| `error`             | `string`    | -                                      | Die Fehlermeldung unter dem Steuerelement. Wenn du sie setzt, wird die Beschriftung in der Destructive-Farbe dargestellt. |
+| `required`          | `boolean`   | `false`                                | Bei `true` zeigt die Beschriftung eine Pflichtfeldmarkierung.                                                             |
+| `disabled`          | `boolean`   | `false`                                | Bei `true` ist jedes Steuerelement im Feld deaktiviert, und die Beschriftung wird abgeblendet.                            |
+| `default`           | Scoped Slot | `{ id, ariaDescribedBy, ariaInvalid }` | Das Steuerelement. Binde die Slot-Werte daran.                                                                            |

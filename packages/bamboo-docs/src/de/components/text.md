@@ -1,6 +1,6 @@
 ---
 title: Text
-description: Wenden Sie eine einheitliche Typografie auf Inline-Inhalte an.
+description: Wende eine einheitliche Typografie auf Inline-Inhalte an.
 category: display
 tags: [text, typography]
 ---
@@ -16,14 +16,14 @@ const fontFamilies = ['sans', 'serif', 'mono'] as const;
 
 const basicExample = `<bo-text>Project overview</bo-text>`;
 
-const sizesExample = `<div class="grid w-full gap-3">
+const sizesExample = `<div class="grid w-full grid-cols-1 gap-3">
   <div
     v-for="size in fontSizes"
     :key="size"
     class="flex items-baseline gap-4 border-b border-bo-border pb-2 last:border-0"
   >
     <bo-text class="w-16 shrink-0 text-xs text-bo-muted-foreground" font-family="mono">{{ size }}</bo-text>
-    <bo-text :font-size="size">The quick brown fox</bo-text>
+    <bo-text class="min-w-0 truncate" :font-size="size">The quick brown fox</bo-text>
   </div>
 </div>`;
 
@@ -31,7 +31,7 @@ const variantsExample = `<div class="grid w-full grid-cols-2 gap-x-6 gap-y-3 sm:
   <bo-text v-for="variant in variants" :key="variant" :variant="variant">{{ variant }}</bo-text>
 </div>`;
 
-const familiesExample = `<div class="grid w-full gap-3">
+const familiesExample = `<div class="grid w-full grid-cols-1 gap-3">
   <div v-for="family in fontFamilies" :key="family" class="flex flex-wrap items-baseline gap-4">
     <bo-text class="w-16 shrink-0 text-xs text-bo-muted-foreground" font-family="mono">
       {{ family }}
@@ -70,7 +70,7 @@ const behaviorExample = `<div class="grid w-full gap-4 sm:grid-cols-2">
     </bo-text>
   </div>
   <bo-text line-clamp="2" class="max-w-sm">
-    Long content can be limited to two lines without changing the source text.
+    Long content can be limited to two lines without changing the source text. The hidden lines stay in the document, so assistive technology and search still read them.
   </bo-text>
   <bo-text white-space="nowrap" class="max-w-full overflow-hidden text-ellipsis">
     This single line stays truncated when its container is narrow.
@@ -80,7 +80,7 @@ const behaviorExample = `<div class="grid w-full gap-4 sm:grid-cols-2">
 
 # Text
 
-Verwenden Sie `bo-text` für Text, dessen Größe, Schriftstärke, Farbe oder Groß-/Kleinschreibung aus dem Designsystem stammen soll. Die Komponente rendert standardmäßig ein barrierefreies `span` und macht typografische Entscheidungen direkt an der Verwendungsstelle sichtbar.
+Verwende `bo-text` für Text, dessen Größe, Schriftstärke, Farbe oder Groß-/Kleinschreibung aus dem Designsystem stammen soll. Die Komponente rendert standardmäßig ein barrierefreies `span` und macht typografische Entscheidungen direkt an der Verwendungsstelle sichtbar.
 
 ## Grundlegende Verwendung {#basic-usage}
 
@@ -90,13 +90,13 @@ Verwenden Sie `bo-text` für Text, dessen Größe, Schriftstärke, Farbe oder Gr
 
 ## Größen {#sizes}
 
-`font-size` reicht von `xs` bis `9xl`. Der Standardwert ist `sm`. Verwenden Sie die größeren Größen für die Hierarchie, statt beliebige Überschriften mit Utility-Klassen zu gestalten.
+`font-size` reicht von `xs` bis `9xl`. Der Standardwert ist `sm`. Verwende die größeren Größen für die Hierarchie, statt beliebige Überschriften mit Utility-Klassen zu gestalten.
 
 <ExampleFrame :code="sizesExample" align="start">
-  <div class="grid w-full gap-3">
+  <div class="grid w-full grid-cols-1 gap-3">
     <div v-for="size in fontSizes" :key="size" class="flex items-baseline gap-4 border-b border-bo-border pb-2 last:border-0">
       <bo-text class="w-16 shrink-0 text-xs text-bo-muted-foreground" font-family="mono">{{ size }}</bo-text>
-      <bo-text :font-size="size">The quick brown fox</bo-text>
+      <bo-text class="min-w-0 truncate" :font-size="size">The quick brown fox</bo-text>
     </div>
   </div>
 </ExampleFrame>
@@ -113,10 +113,10 @@ Die Varianten liefern die standardmäßigen semantischen Textfarben. Deaktiviert
 
 ## Schriftfamilien {#font-families}
 
-Standardmäßig verwendet der Text die Schriftart seines übergeordneten Elements (`inherit`). Verwenden Sie `sans` für die serifenlose Schriftart des Themes, `serif` für redaktionelle Hervorhebung und `mono` für Code, Bezeichner oder tabellarische Werte.
+Standardmäßig verwendet der Text die Schriftart seines übergeordneten Elements (`inherit`). Verwende `sans` für die serifenlose Schriftart des Themes, `serif` für redaktionelle Hervorhebung und `mono` für Code, Bezeichner oder tabellarische Werte.
 
 <ExampleFrame :code="familiesExample" align="start">
-  <div class="grid w-full gap-3">
+  <div class="grid w-full grid-cols-1 gap-3">
     <div v-for="family in fontFamilies" :key="family" class="flex flex-wrap items-baseline gap-4">
       <bo-text class="w-16 shrink-0 text-xs text-bo-muted-foreground" font-family="mono">{{ family }}</bo-text>
       <bo-text :font-family="family" font-size="lg">A considered type choice</bo-text>
@@ -126,9 +126,9 @@ Standardmäßig verwendet der Text die Schriftart seines übergeordneten Element
 
 ## Schriftstärke, Ausrichtung und Transformation {#weight-alignment-and-transform}
 
-Sie können `font-weight`, `text-align` und `text-transform` mit jeder Größe und Variante kombinieren. Bevorzugen Sie eine semantische Schriftstärke und Transformation, die den Inhalt lesbar hält, wenn sich das Theme ändert.
+Du kannst `font-weight`, `text-align` und `text-transform` mit jeder Größe und Variante kombinieren. Bevorzuge eine semantische Schriftstärke und Transformation, die den Inhalt lesbar hält, wenn sich das Theme ändert.
 
-Text wird standardmäßig an `start` ausgerichtet. Das ist bei Text von links nach rechts der linke Rand und bei Text von rechts nach links der rechte Rand. Verwenden Sie `start` und `end` für Layouts, die sich spiegeln sollen, und `left` oder `right` nur, wenn die Seite in beiden Richtungen gleich bleiben muss.
+Text wird standardmäßig an `start` ausgerichtet. Das ist bei Text von links nach rechts der linke Rand und bei Text von rechts nach links der rechte Rand. Verwende `start` und `end` für Layouts, die sich spiegeln sollen, und `left` oder `right` nur, wenn die Seite in beiden Richtungen gleich bleiben muss.
 
 <ExampleFrame :code="stylesExample" align="start">
   <div class="grid w-full gap-4 sm:grid-cols-2">
@@ -141,7 +141,7 @@ Text wird standardmäßig an `start` ausgerichtet. Das ist bei Text von links na
 
 ## Benutzerdefinierte Farbe {#custom-color}
 
-Verwenden Sie `custom-color`, wenn ein Design-Token oder eine Produktfarbe nicht durch eine semantische Variante abgebildet wird. Die Prop akzeptiert CSS-Variablen, benannte Farben, Hex, RGB/RGBA und andere gültige CSS-Farbwerte.
+Verwende `custom-color`, wenn ein Design-Token oder eine Produktfarbe nicht durch eine semantische Variante abgebildet wird. Die Prop akzeptiert CSS-Variablen, benannte Farben, Hex, RGB/RGBA und andere gültige CSS-Farbwerte.
 
 <ExampleFrame :code="colorExample">
   <div class="flex flex-wrap items-center gap-3">
@@ -153,7 +153,7 @@ Verwenden Sie `custom-color`, wenn ein Design-Token oder eine Produktfarbe nicht
 
 ## Hover-Zustände {#hover-states}
 
-`bo-text` erzwingt keine Hover-Farbe. Kombinieren Sie `clickable` mit einer `hover:`-Utility, wenn der Text selbst interaktiv ist, und fügen Sie einen Übergang hinzu, wenn sich die Farbe sanft ändern soll.
+`bo-text` erzwingt keine Hover-Farbe. Kombiniere `clickable` mit einer `hover:`-Utility, wenn der Text selbst interaktiv ist, und füge einen Übergang hinzu, wenn sich die Farbe sanft ändern soll.
 
 <ExampleFrame :code="hoverExample">
   <div class="flex flex-wrap items-center gap-3">
@@ -164,7 +164,7 @@ Verwenden Sie `custom-color`, wenn ein Design-Token oder eine Produktfarbe nicht
 
 ## Interaktion und Überlauf {#interaction-and-overflow}
 
-Setzen Sie `clickable`, um eine Zeigerinteraktion zu signalisieren, oder geben Sie einen expliziten `cursor` an. `line-clamp` begrenzt die sichtbaren Zeilen, während `white-space` das Umbruchverhalten steuert.
+Setze `clickable`, um eine Zeigerinteraktion zu signalisieren, oder gib einen expliziten `cursor` an. `line-clamp` begrenzt die sichtbaren Zeilen, während `white-space` das Umbruchverhalten steuert.
 
 <ExampleFrame :code="behaviorExample" align="start">
   <div class="grid w-full gap-4 sm:grid-cols-2">
@@ -172,7 +172,7 @@ Setzen Sie `clickable`, um eine Zeigerinteraktion zu signalisieren, oder geben S
       <bo-text font-weight="semibold">Clickable</bo-text>
       <bo-text clickable cursor="cursor-pointer" @click="selected = 'Text selected'">{{ selected }}</bo-text>
     </div>
-    <bo-text line-clamp="2" class="max-w-sm">Long content can be limited to two lines without changing the source text.</bo-text>
+    <bo-text line-clamp="2" class="max-w-sm">Long content can be limited to two lines without changing the source text. The hidden lines stay in the document, so assistive technology and search still read them.</bo-text>
     <bo-text white-space="nowrap" class="max-w-full overflow-hidden text-ellipsis">This single line stays truncated when its container is narrow.</bo-text>
   </div>
 </ExampleFrame>

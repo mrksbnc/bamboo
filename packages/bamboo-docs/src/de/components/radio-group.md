@@ -1,6 +1,6 @@
 ---
 title: Radio Group
-description: Wählen Sie genau eine Option aus einer kurzen Liste.
+description: Wähle genau eine Option aus einer kurzen Liste.
 category: form
 tags: [radio-group, radio, form]
 ---
@@ -31,7 +31,7 @@ const horizontalExample = `<bo-radio-group v-model="theme" orientation="horizont
 
 ## Verwendung {#usage}
 
-Binden Sie den ausgewählten Wert mit `v-model` an die Gruppe und geben Sie jedem Element einen `value`. Wenn Sie `description` setzen, wird die Beschreibung unter der Beschriftung angezeigt und mit dem Eingabefeld verknüpft.
+Binde den ausgewählten Wert mit `v-model` an die Gruppe und gib jedem Element einen `value`. Wenn du `description` setzt, wird die Beschreibung unter der Beschriftung angezeigt und mit dem Eingabefeld verknüpft.
 
 <ExampleFrame :code="basicExample">
   <bo-radio-group v-model="plan" aria-label="Plan">
@@ -43,7 +43,7 @@ Binden Sie den ausgewählten Wert mit `v-model` an die Gruppe und geben Sie jede
 
 ## Ausrichtung und Zustände {#orientation-and-states}
 
-Setzen Sie `orientation="horizontal"`, um die Elemente in einer Reihe anzuordnen. Wenn Sie `disabled` für die Gruppe setzen, ist jedes Element deaktiviert; Sie können auch ein einzelnes Element deaktivieren.
+Setze `orientation="horizontal"`, um die Elemente in einer Reihe anzuordnen. Wenn du `disabled` für die Gruppe setzt, ist jedes Element deaktiviert; du kannst auch ein einzelnes Element deaktivieren.
 
 <ExampleFrame :code="horizontalExample">
   <bo-radio-group v-model="theme" orientation="horizontal" aria-label="Theme">
@@ -55,9 +55,9 @@ Setzen Sie `orientation="horizontal"`, um die Elemente in einer Reihe anzuordnen
 
 ## Barrierefreiheit {#accessibility}
 
-- Die Gruppe hat die Rolle `radiogroup`. Benennen Sie sie mit `aria-label` oder `aria-labelledby`.
+- Die Gruppe hat die Rolle `radiogroup`. Benenne sie mit `aria-label` oder `aria-labelledby`.
 - Die Elemente teilen sich einen `name`, sodass die Tabulatortaste einmal in die Gruppe wechselt und die Pfeiltasten die Auswahl verschieben.
-- Wenn ein Element keine sichtbare Beschriftung hat, setzen Sie `aria-label` dafür.
+- Wenn ein Element keine sichtbare Beschriftung hat, setze `aria-label` dafür.
 
 ## API-Referenz {#api-reference}
 
@@ -67,7 +67,7 @@ Setzen Sie `orientation="horizontal"`, um die Elemente in einer Reihe anzuordnen
 | ----------------- | ---------------------------- | ------------------- | --------------------------------------------------------------------------- |
 | `id`              | `string`                     | Automatisch erzeugt | Die ID der Gruppe.                                                          |
 | `dataTestId`      | `string`                     | Automatisch erzeugt | Die Test-ID der Gruppe.                                                     |
-| `modelValue`      | `string \| number`           | -                   | Der ausgewählte Wert. Binden Sie ihn mit `v-model`.                         |
+| `modelValue`      | `string \| number`           | -                   | Der ausgewählte Wert. Binde ihn mit `v-model`.                              |
 | `orientation`     | `'horizontal' \| 'vertical'` | `'vertical'`        | Die Ausrichtung der Elemente.                                               |
 | `disabled`        | `boolean`                    | `false`             | Bei `true` ist jedes Element deaktiviert.                                   |
 | `required`        | `boolean`                    | `false`             | Bei `true` wird die Gruppe so markiert, dass eine Auswahl erforderlich ist. |
@@ -80,17 +80,17 @@ Setzen Sie `orientation="horizontal"`, um die Elemente in einer Reihe anzuordnen
 
 ### Props von BoRadioGroupItem {#boradiogroupitem-props}
 
-| Prop              | Typ                | Standardwert        | Beschreibung                                                                                     |
-| ----------------- | ------------------ | ------------------- | ------------------------------------------------------------------------------------------------ |
-| `id`              | `string`           | Automatisch erzeugt | Die ID des Radio-Eingabefelds.                                                                   |
-| `dataTestId`      | `string`           | Automatisch erzeugt | Die Test-ID des Radio-Eingabefelds.                                                              |
-| `value`           | `string \| number` | Erforderlich        | Der Wert, den die Gruppe annimmt, wenn Sie das Element auswählen.                                |
-| `label`           | `string`           | -                   | Die sichtbare Beschriftung.                                                                      |
-| `description`     | `string`           | -                   | Der ergänzende Text unter der Beschriftung. Er beschreibt das Eingabefeld.                       |
-| `disabled`        | `boolean`          | `false`             | Bei `true` kann das Element nicht ausgewählt werden.                                             |
-| `role`            | `string`           | -                   | Die ARIA-Rolle des Radio-Eingabefelds.                                                           |
-| `ariaLabel`       | `string`           | -                   | Der zugängliche Name des Elements. Verwenden Sie ihn, wenn es keine sichtbare Beschriftung gibt. |
-| `ariaDescribedBy` | `string`           | -                   | Die IDs weiterer Elemente, die das Element beschreiben.                                          |
+| Prop              | Typ                | Standardwert        | Beschreibung                                                                                |
+| ----------------- | ------------------ | ------------------- | ------------------------------------------------------------------------------------------- |
+| `id`              | `string`           | Automatisch erzeugt | Die ID des Radio-Eingabefelds.                                                              |
+| `dataTestId`      | `string`           | Automatisch erzeugt | Die Test-ID des Radio-Eingabefelds.                                                         |
+| `value`           | `string \| number` | Erforderlich        | Der Wert, den die Gruppe annimmt, wenn du das Element auswählst.                            |
+| `label`           | `string`           | -                   | Die sichtbare Beschriftung.                                                                 |
+| `description`     | `string`           | -                   | Der ergänzende Text unter der Beschriftung. Er beschreibt das Eingabefeld.                  |
+| `disabled`        | `boolean`          | `false`             | Bei `true` kann das Element nicht ausgewählt werden.                                        |
+| `role`            | `string`           | -                   | Die ARIA-Rolle des Radio-Eingabefelds.                                                      |
+| `ariaLabel`       | `string`           | -                   | Der zugängliche Name des Elements. Verwende ihn, wenn es keine sichtbare Beschriftung gibt. |
+| `ariaDescribedBy` | `string`           | -                   | Die IDs weiterer Elemente, die das Element beschreiben.                                     |
 
 ### Events {#events}
 

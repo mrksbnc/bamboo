@@ -19,7 +19,7 @@ const sizesExample = `<div class="flex items-center gap-3">
 
 # Loading Pulse
 
-A `bo-loading-pulse` komponenst egyszerű, könnyű várakozásjelzőként használhatja.
+A `bo-loading-pulse` komponenst egyszerű, könnyű várakozásjelzőként használhatod.
 
 ## Alapvető használat {#basic-usage}
 
@@ -43,8 +43,8 @@ A `bo-loading-pulse` komponenst egyszerű, könnyű várakozásjelzőként haszn
 
 ## Akadálymentesség {#accessibility}
 
-- A betöltésjelző egy `status` régió. Ha nincs látható szöveg, állítsa be az `aria-label` attribútumot.
-- Az `aria-busy="true"` attribútumot a betöltődő területen állítsa be, ne csak a betöltésjelzőn.
+- A betöltésjelző egy `status` régió. Ha nincs látható szöveg, állítsd be az `aria-label` attribútumot.
+- Az `aria-busy="true"` attribútumot a betöltődő területen állítsd be, ne csak a betöltésjelzőn.
 
 ## API-referencia {#api-reference}
 

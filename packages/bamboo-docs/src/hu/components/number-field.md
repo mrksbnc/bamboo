@@ -47,7 +47,7 @@ A `bo-number-field` egy natív számbeviteli mezőt egyesít csökkentő és nö
 
 ## Határok és állapotok {#bounds-and-states}
 
-A `min`, a `max` és a `step` prop korlátozza a gombokat, és egy gomb letiltott állapotba kerül, ha a következő lépés kivezetne a tartományból. Ha beállítja az `error` propot, a mező az érvénytelen állapot szegélyével jelenik meg, és beállítja az `aria-invalid="true"` attribútumot.
+A `min`, a `max` és a `step` prop korlátozza a gombokat, és egy gomb letiltott állapotba kerül, ha a következő lépés kivezetne a tartományból. Ha beállítod az `error` propot, a mező az érvénytelen állapot szegélyével jelenik meg, és beállítja az `aria-invalid="true"` attribútumot.
 
 <ExampleFrame :code="statesExample">
   <div class="grid w-full max-w-xs gap-4">
@@ -72,7 +72,7 @@ A `min`, a `max` és a `step` prop korlátozza a gombokat, és egy gomb letiltot
 | `inputMode`                                        | natív beviteli mód    | `'decimal'`            | Javaslat a virtuális billentyűzet típusára.                                                                             |
 | `label`                                            | `string`              | -                      | A látható címke.                                                                                                        |
 | `description` / `hint`                             | `string`              | -                      | A mező alatti kiegészítő szöveg.                                                                                        |
-| `error`                                            | `string`              | -                      | A hibaüzenet. Ha beállítja, a mező érvénytelen lesz, és az üzenet felváltja a többi szöveget.                           |
+| `error`                                            | `string`              | -                      | A hibaüzenet. Ha beállítod, a mező érvénytelen lesz, és az üzenet felváltja a többi szöveget.                           |
 | `required`                                         | `boolean`             | `false`                | Ha `true`, a mező kitöltése kötelező, és a címke jelölőt jelenít meg.                                                   |
 | `disabled`                                         | `boolean`             | `false`                | Ha `true`, a mező és a gombok letiltott állapotba kerülnek, és a mező halványan jelenik meg.                            |
 | `readOnly`                                         | `boolean`             | `false`                | Ha `true`, a felhasználó nem szerkesztheti és nem léptetheti az értéket.                                                |

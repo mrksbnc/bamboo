@@ -1,6 +1,6 @@
 ---
 title: Menubar
-description: Ordnen Sie Anwendungsmenüs in einer schwebenden, responsiven Leiste an.
+description: Ordne Anwendungsmenüs in einer schwebenden, responsiven Leiste an.
 category: navigation
 tags:
   - menubar
@@ -25,7 +25,7 @@ import {
 const selected = ref('No item selected');
 
 const basicExample = `<bo-menubar aria-label="Workspace menu">
-  <template #start><strong>Bamboo</strong></template>
+  <template #start><strong class="px-2 text-sm">Bamboo</strong></template>
   <template #main>
     <bo-menubar-trigger label="Workspace">
       <bo-menubar-item value="overview" @select="selected = 'Overview'">Overview</bo-menubar-item>
@@ -39,14 +39,14 @@ const basicExample = `<bo-menubar aria-label="Workspace menu">
 </bo-menubar>`;
 
 const slotsExample = `<bo-menubar aria-label="Workspace">
-  <template #start>Workspace</template>
+  <template #start><span class="px-2 text-sm">Workspace</span></template>
   <template #main>
     <bo-menubar-trigger>
       <template #trigger>Projects</template>
       <bo-menubar-item value="all">All projects</bo-menubar-item>
     </bo-menubar-trigger>
   </template>
-  <template #end><span>Online</span></template>
+  <template #end><span class="px-2 text-sm">Online</span></template>
 </bo-menubar>`;
 
 const submenuExample = `<bo-menubar aria-label="View menu">
@@ -84,12 +84,24 @@ const placementExample = `<bo-menubar placement="bottom" aria-label="Bottom menu
 </bo-menubar>`;
 
 const responsiveExample = `<bo-menubar class="w-[calc(100vw-2rem)]" aria-label="Responsive menu">
-  <template #start><strong>Brand</strong></template>
+  <template #start><strong class="px-2 text-sm">Brand</strong></template>
   <template #main>
-    <bo-menubar-trigger label="Overview" />
-    <bo-menubar-trigger label="Projects" />
-    <bo-menubar-trigger label="Reports" />
-    <bo-menubar-trigger label="Settings" />
+    <bo-menubar-trigger label="Overview">
+      <bo-menubar-item value="dashboard">Dashboard</bo-menubar-item>
+      <bo-menubar-item value="activity">Activity</bo-menubar-item>
+    </bo-menubar-trigger>
+    <bo-menubar-trigger label="Projects">
+      <bo-menubar-item value="all-projects">All projects</bo-menubar-item>
+      <bo-menubar-item value="new-project">New project</bo-menubar-item>
+    </bo-menubar-trigger>
+    <bo-menubar-trigger label="Reports">
+      <bo-menubar-item value="monthly">Monthly</bo-menubar-item>
+      <bo-menubar-item value="yearly">Yearly</bo-menubar-item>
+    </bo-menubar-trigger>
+    <bo-menubar-trigger label="Settings">
+      <bo-menubar-item value="profile">Profile</bo-menubar-item>
+      <bo-menubar-item value="billing">Billing</bo-menubar-item>
+    </bo-menubar-trigger>
   </template>
 </bo-menubar>`;
 
@@ -108,16 +120,16 @@ const keyboardExample = `<bo-menubar aria-label="Keyboard menu">
 
 # Menubar
 
-`bo-menubar` ist die Menüimplementierung auf Anwendungsebene. Standardmäßig wird sie als schwebende, zentrierte obere Leiste gerendert, deren Menüs sich unter dem jeweiligen Auslöser der obersten Ebene öffnen. Verwenden Sie sie für Befehle in Editoren, Arbeitsbereichen oder der Produktnavigation, nicht für gewöhnliche Seitenlinks.
+`bo-menubar` ist die Menüimplementierung auf Anwendungsebene. Standardmäßig wird sie als schwebende, zentrierte obere Leiste gerendert, deren Menüs sich unter dem jeweiligen Auslöser der obersten Ebene öffnen. Verwende sie für Befehle in Editoren, Arbeitsbereichen oder der Produktnavigation, nicht für gewöhnliche Seitenlinks.
 
 ## Grundlegende Verwendung {#basic-usage}
 
-Platzieren Sie die Menüs der obersten Ebene in `bo-menubar-trigger`. Jeder Auslöser besitzt seine eigenen Menüelemente, und das Öffnen eines Auslösers schließt einen anderen.
+Platziere die Menüs der obersten Ebene in `bo-menubar-trigger`. Jeder Auslöser besitzt seine eigenen Menüelemente, und das Öffnen eines Auslösers schließt einen anderen.
 
 <ExampleFrame :code="basicExample">
-  <div class="min-h-24 w-full">
+  <div class="flex min-h-24 w-full flex-col gap-4">
     <bo-menubar aria-label="Workspace menu">
-      <template #start><strong>Bamboo</strong></template>
+      <template #start><strong class="px-2 text-sm">Bamboo</strong></template>
       <template #main>
         <bo-menubar-trigger label="Workspace">
           <bo-menubar-item value="overview" @select="selected = 'Overview'">Overview</bo-menubar-item>
@@ -129,13 +141,13 @@ Platzieren Sie die Menüs der obersten Ebene in `bo-menubar-trigger`. Jeder Ausl
       </template>
       <template #end><bo-button size="sm" kind="outline">Account</bo-button></template>
     </bo-menubar>
+    <span class="text-sm text-bo-muted-foreground">{{ selected }}</span>
   </div>
-  <span class="text-sm text-bo-muted-foreground">{{ selected }}</span>
 </ExampleFrame>
 
 ## Schwebende Platzierung {#floating-placement}
 
-Der Standardstil `placement="top"` fixiert die Leiste vier Abstandseinheiten unterhalb des oberen Viewport-Rands. Setzen Sie `placement="bottom"`, um sie stattdessen über dem unteren Rand schweben zu lassen. Der Menüinhalt folgt dem gewählten Rand.
+Der Standardstil `placement="top"` fixiert die Leiste vier Abstandseinheiten unterhalb des oberen Viewport-Rands. Setze `placement="bottom"`, um sie stattdessen über dem unteren Rand schweben zu lassen. Der Menüinhalt folgt dem gewählten Rand.
 
 <ExampleFrame :code="placementExample">
   <div class="min-h-24 w-full">
@@ -151,26 +163,26 @@ Der Standardstil `placement="top"` fixiert die Leiste vier Abstandseinheiten unt
 
 ## Slots {#slots}
 
-Verwenden Sie `start`, `main` und `end`, um die Leiste in Bereiche für Marke, Menü und abschließende Aktionen aufzuteilen. `left` und `right` sind Aliasse für `start` und `end`; der Default-Slot ist der Fallback für `main`. Der Auslöser hat außerdem einen Slot `trigger` für eigene Inhalte.
+Verwende `start`, `main` und `end`, um die Leiste in Bereiche für Marke, Menü und abschließende Aktionen aufzuteilen. `left` und `right` sind Aliasse für `start` und `end`; der Default-Slot ist der Fallback für `main`. Der Auslöser hat außerdem einen Slot `trigger` für eigene Inhalte.
 
 <ExampleFrame :code="slotsExample">
   <div class="min-h-24 w-full">
     <bo-menubar aria-label="Workspace">
-      <template #start>Workspace</template>
+      <template #start><span class="px-2 text-sm">Workspace</span></template>
       <template #main>
         <bo-menubar-trigger>
           <template #trigger>Projects</template>
           <bo-menubar-item value="all">All projects</bo-menubar-item>
         </bo-menubar-trigger>
       </template>
-      <template #end><span>Online</span></template>
+      <template #end><span class="px-2 text-sm">Online</span></template>
     </bo-menubar>
   </div>
 </ExampleFrame>
 
 ## Untermenüs, Beschriftungen und Trennlinien {#submenus-labels-and-separators}
 
-Verwenden Sie `bo-menubar-label` und `bo-menubar-separator`, um ein Menü zu gliedern. `bo-menubar-sub-trigger` öffnet ein verschachteltes Menü; sein Default-Slot enthält die verschachtelten Elemente, und sein Slot `trigger` steuert die sichtbare Beschriftung.
+Verwende `bo-menubar-label` und `bo-menubar-separator`, um ein Menü zu gliedern. `bo-menubar-sub-trigger` öffnet ein verschachteltes Menü; sein Default-Slot enthält die verschachtelten Elemente, und sein Slot `trigger` steuert die sichtbare Beschriftung.
 
 <ExampleFrame :code="submenuExample">
   <div class="min-h-32 w-full">
@@ -212,17 +224,29 @@ Elemente unterstützen Symbole, Tastenkürzel, eingerückte Ausrichtung, den dea
 
 ## Responsives Verhalten {#responsive-behavior}
 
-Die schwebende Leiste ist auf den Viewport begrenzt. Ihr Bereich `main` scrollt horizontal, wenn die Auslöser nicht hineinpassen; die Bereiche `start` und `end` bleiben kompakt. Fügen Sie bei Bedarf eine eigene Klasse hinzu, um eine breitere, begrenzte Leiste festzulegen.
+Die schwebende Leiste ist auf den Viewport begrenzt. Ihr Bereich `main` scrollt horizontal, wenn die Auslöser nicht hineinpassen; die Bereiche `start` und `end` bleiben kompakt. Füge bei Bedarf eine eigene Klasse hinzu, um eine breitere, begrenzte Leiste festzulegen.
 
 <ExampleFrame :code="responsiveExample">
   <div class="min-h-24 w-full">
     <bo-menubar class="w-[calc(100vw-2rem)]" aria-label="Responsive menu">
-      <template #start><strong>Brand</strong></template>
+      <template #start><strong class="px-2 text-sm">Brand</strong></template>
       <template #main>
-        <bo-menubar-trigger label="Overview" />
-        <bo-menubar-trigger label="Projects" />
-        <bo-menubar-trigger label="Reports" />
-        <bo-menubar-trigger label="Settings" />
+        <bo-menubar-trigger label="Overview">
+          <bo-menubar-item value="dashboard">Dashboard</bo-menubar-item>
+          <bo-menubar-item value="activity">Activity</bo-menubar-item>
+        </bo-menubar-trigger>
+        <bo-menubar-trigger label="Projects">
+          <bo-menubar-item value="all-projects">All projects</bo-menubar-item>
+          <bo-menubar-item value="new-project">New project</bo-menubar-item>
+        </bo-menubar-trigger>
+        <bo-menubar-trigger label="Reports">
+          <bo-menubar-item value="monthly">Monthly</bo-menubar-item>
+          <bo-menubar-item value="yearly">Yearly</bo-menubar-item>
+        </bo-menubar-trigger>
+        <bo-menubar-trigger label="Settings">
+          <bo-menubar-item value="profile">Profile</bo-menubar-item>
+          <bo-menubar-item value="billing">Billing</bo-menubar-item>
+        </bo-menubar-trigger>
       </template>
     </bo-menubar>
   </div>
@@ -255,10 +279,10 @@ Die schwebende Leiste ist auf den Viewport begrenzt. Ihr Bereich `main` scrollt 
 
 ## Hinweise zur Verwendung {#usage-guidance}
 
-- Geben Sie der Menubar ein aussagekräftiges `aria-label`, wenn die Seite weitere Navigations-Landmarks enthält.
-- Verwenden Sie Menüelemente für Befehle und Untermenüs für zusammengehörige Befehlsgruppen.
-- Halten Sie Beschriftungen kurz, damit die schwebende Leiste auch bei geringer Breite bedienbar bleibt.
-- Verwenden Sie eine Menubar nicht als Ersatz für eine responsive Seitennavigation.
+- Gib der Menubar ein aussagekräftiges `aria-label`, wenn die Seite weitere Navigations-Landmarks enthält.
+- Verwende Menüelemente für Befehle und Untermenüs für zusammengehörige Befehlsgruppen.
+- Halte Beschriftungen kurz, damit die schwebende Leiste auch bei geringer Breite bedienbar bleibt.
+- Verwende eine Menubar nicht als Ersatz für eine responsive Seitennavigation.
 
 ## API-Referenz {#api-reference}
 

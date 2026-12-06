@@ -49,7 +49,7 @@ const regionsExample = `<bo-navbar class="h-full shrink-0">
 
 # Navbar
 
-A `bo-navbar` komponenst függőleges keretként használja a termék arculati elemeihez, a navigációs hivatkozásokhoz és a fiókműveletekhez. A menükapcsolója a reszponzív nyitott állapotot kezeli.
+A `bo-navbar` komponenst függőleges keretként használd a termék arculati elemeihez, a navigációs hivatkozásokhoz és a fiókműveletekhez. A menükapcsolója a reszponzív nyitott állapotot kezeli.
 
 ## Alapvető használat {#basic-usage}
 
@@ -77,7 +77,7 @@ A `bo-navbar` komponenst függőleges keretként használja a termék arculati e
 
 ## Területek {#regions}
 
-Az elsődleges `content` terület körüli tartalomhoz használja a `top`, a `middle` és a `bottom` slotot.
+Az elsődleges `content` terület körüli tartalomhoz használd a `top`, a `middle` és a `bottom` slotot.
 
 <ExampleFrame :code="regionsExample">
   <div class="flex h-[32rem] w-full max-w-3xl overflow-hidden rounded-lg border border-bo-border bg-bo-background">
@@ -96,7 +96,7 @@ Az elsődleges `content` terület körüli tartalomhoz használja a `top`, a `mi
 
 ## Akadálymentesség {#accessibility}
 
-- A komponens egy `nav` tájékozódási pontot (landmark) renderel. Egy oldalon mindegyikhez állítson be egyedi `aria-label` értéket.
+- A komponens egy `nav` tájékozódási pontot (landmark) renderel. Egy oldalon mindegyikhez állíts be egyedi `aria-label` értéket.
 - A menügomb `aria-expanded` és `aria-controls` attribútummal rendelkezik. Az <kbd>Esc</kbd> billentyű bezárja a nyitott menüt.
 
 ## API-referencia {#api-reference}

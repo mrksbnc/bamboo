@@ -1,6 +1,6 @@
 ---
 title: Loading Pulse
-description: Zeigen Sie mit animierten Punkten an, dass ein Vorgang läuft.
+description: Zeige mit animierten Punkten an, dass ein Vorgang läuft.
 category: feedback
 tags: [loading, pulse, feedback]
 ---
@@ -19,7 +19,7 @@ const sizesExample = `<div class="flex items-center gap-3">
 
 # Loading Pulse
 
-Verwenden Sie `bo-loading-pulse` für eine schlanke Anzeige laufender Vorgänge.
+Verwende `bo-loading-pulse` für eine schlanke Anzeige laufender Vorgänge.
 
 ## Grundlegende Verwendung {#basic-usage}
 
@@ -43,8 +43,8 @@ Verwenden Sie `bo-loading-pulse` für eine schlanke Anzeige laufender Vorgänge.
 
 ## Barrierefreiheit {#accessibility}
 
-- Der Loader ist eine `status`-Region. Setzen Sie `aria-label`, wenn kein sichtbarer Text vorhanden ist.
-- Setzen Sie `aria-busy="true"` für den Bereich, der geladen wird, nicht nur für den Loader.
+- Der Loader ist eine `status`-Region. Setze `aria-label`, wenn kein sichtbarer Text vorhanden ist.
+- Setze `aria-busy="true"` für den Bereich, der geladen wird, nicht nur für den Loader.
 
 ## API-Referenz {#api-reference}
 

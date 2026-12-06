@@ -6,7 +6,7 @@ order: 2
 
 # Elrendezés és térközök
 
-A Bamboo komponensek gondoskodnak a saját belső térközeikről, az alkalmazás elrendezése azonban a komponensen kívülre tartozik. Néhány oldalszintű alapelemet használjon következetesen: egy középre igazított tárolót, olvasható tartalomszélességet, egységes térközritmust és explicit reszponzív töréspontokat.
+A Bamboo komponensek gondoskodnak a saját belső térközeikről, az alkalmazás elrendezése azonban a komponensen kívülre tartozik. Néhány oldalszintű alapelemet használj következetesen: egy középre igazított tárolót, olvasható tartalomszélességet, egységes térközritmust és explicit reszponzív töréspontokat.
 
 ## A térközritmus {#the-spacing-rhythm}
 
@@ -22,7 +22,7 @@ A Tailwind alapértelmezett térközskálája `0.25rem` lépésközökre épül:
 | `8`           |    `2rem` |                 `32px` | Oldalszakaszok elválasztása                                |
 | `12`          |    `3rem` |                 `48px` | Hero szakasz és nagyobb elrendezési törések                |
 
-Testvérelemek közötti távolsághoz lehetőleg a `gap`, a tároló belső levegősségéhez a `p-*` osztályt használja. Kerülje a minden gyermekelemen alkalmazott kiegyenlítő margókat; ezek megnehezítik a reszponzív változtatások és a slottartalom átlátását.
+Testvérelemek közötti távolsághoz lehetőleg a `gap`, a tároló belső levegősségéhez a `p-*` osztályt használd. Kerüld a minden gyermekelemen alkalmazott kiegyenlítő margókat; ezek megnehezítik a reszponzív változtatások és a slottartalom átlátását.
 
 ## Oldaltároló {#a-page-container}
 
@@ -43,11 +43,11 @@ Testvérelemek közötti távolsághoz lehetőleg a `gap`, a tároló belső lev
 </template>
 ```
 
-A `minmax(0, ...)` sávok megakadályozzák, hogy a hosszú tartalom a tárolójánál szélesebbre kényszerítse a rácsot. A `w-full max-w-*` rugalmasan tartja az elrendezést, miközben korlátozza az olvasási és interakciós szélességet.
+A `minmax(0, ...)` sávok megakadályozzák, hogy a hosszú tartalom a tárolójánál szélesebbre kényszerítse a rácsot. A `w-full max-w-*` rugalmasan tartja az elrendezést, miközben korlátozd az olvasási és interakciós szélességet.
 
 ## Belső margó és érintési célterületek {#padding-and-touch-targets}
 
-A belső margó célja, hogy kényelmesen használható célterületet hozzon létre, ne csupán eltávolítsa a szöveget a szegélytől. Ha megoldható, az interaktív vezérlők legalább `44px` magasak vagy szélesek legyenek, és ne csökkentse egy gomb kattintható területét csak azért, hogy elférjen egy sűrű sorban.
+A belső margó célja, hogy kényelmesen használható célterületet hozz létre, ne csupán eltávolítsd a szöveget a szegélytől. Ha megoldható, az interaktív vezérlők legalább `44px` magasak vagy szélesek legyenek, és ne csökkentsd egy gomb kattintható területét csak azért, hogy elférjen egy sűrű sorban.
 
 ```html
 <div class="grid gap-4 rounded-lg border border-bo-border p-4 sm:p-6">
@@ -62,11 +62,11 @@ A belső margó célja, hogy kényelmesen használható célterületet hozzon l�
 </div>
 ```
 
-Ha egy kártyának nagyobb képernyőn több helyre van szüksége, használja a `p-4 sm:p-6` osztályokat. Ha a vízszintes és a függőleges ritmus más-más célt szolgál, használja egymástól függetlenül a `px-*` és a `py-*` osztályokat.
+Ha egy kártyának nagyobb képernyőn több helyre van szüksége, használd a `p-4 sm:p-6` osztályokat. Ha a vízszintes és a függőleges ritmus más-más célt szolgál, használd egymástól függetlenül a `px-*` és a `py-*` osztályokat.
 
 ## Űrlap-elrendezések {#form-layouts}
 
-Az űrlapok általában egy oszlopban olvashatók a legjobban. Független mezőket csak akkor helyezzen oszlopokba, ha a címkéknek és a hibaüzeneteknek továbbra is van helyük a tördeléshez.
+Az űrlapok általában egy oszlopban olvashatók a legjobban. Független mezőket csak akkor helyezz oszlopokba, ha a címkéknek és a hibaüzeneteknek továbbra is van helyük a tördeléshez.
 
 ```html
 <form class="grid w-full max-w-2xl gap-4">
@@ -83,15 +83,15 @@ Az űrlapok általában egy oszlopban olvashatók a legjobban. Független mezők
 </form>
 ```
 
-Ne helyezzen két mezőt egy sorba, ha az egyik mező hibaállapota a másiknál magasabbá teheti a sort. Az elrendezésnek akkor is érthetőnek kell maradnia, ha a hibák, a fordítások és a nagyítás megváltoztatják a magasságát.
+Ne helyezz két mezőt egy sorba, ha az egyik mező hibaállapota a másiknál magasabbá teheti a sort. Az elrendezésnek akkor is érthetőnek kell maradnia, ha a hibák, a fordítások és a nagyítás megváltoztatják a magasságát.
 
 ## Reszponzív szabályok {#responsive-rules}
 
-- Kezdjen egy oszloppal, és csak akkor adjon hozzá oszlopokat az `sm`, `md` vagy `lg` töréspontnál, ha a tartalom ezt lehetővé teszi.
-- A bővülő vagy fordításra kerülő műveletsorokhoz lehetőleg a `flex-wrap` osztályt használja.
-- A hosszú szöveget tartalmazó grid- és flex-gyermekelemeken használja a `min-w-0` osztályt.
-- A vízszintes görgetést a legkisebb értelmes területre korlátozza, például egy adattáblára, ne az egész oldalra.
-- A rögzített fedőrétegeket `w-[calc(100%-2rem)]` típusú korlátozásokkal és biztonságos szélső belső margóval tartsa a nézetablakon belül.
+- Kezdj egy oszloppal, és csak akkor adj hozzá oszlopokat az `sm`, `md` vagy `lg` töréspontnál, ha a tartalom ezt lehetővé teszi.
+- A bővülő vagy fordításra kerülő műveletsorokhoz lehetőleg a `flex-wrap` osztályt használd.
+- A hosszú szöveget tartalmazó grid- és flex-gyermekelemeken használd a `min-w-0` osztályt.
+- A vízszintes görgetést a legkisebb értelmes területre korlátozd, például egy adattáblára, ne az egész oldalra.
+- A rögzített fedőrétegeket `w-[calc(100%-2rem)]` típusú korlátozásokkal és biztonságos szélső belső margóval tartsd a nézetablakon belül.
 
 ## Túlcsordulás és csonkolás {#overflow-and-truncation}
 
@@ -106,7 +106,7 @@ A csonkolás másodlagos címkéknél megfelelő, a kötelező utasításoknál 
 </div>
 ```
 
-Ha a teljes érték fontos, tegye elérhetővé elemleírásban, akadálymentes címkében, részletes nézetben vagy másolási művelettel. A lényeges információk megjelenítése ne csak a rámutatáson múljon.
+Ha a teljes érték fontos, tedd elérhetővé elemleírásban, akadálymentes címkében, részletes nézetben vagy másolási művelettel. A lényeges információk megjelenítése ne csak a rámutatáson múljon.
 
 ## Jobbról balra írt szöveg {#right-to-left-text}
 
@@ -114,12 +114,12 @@ A Bamboo komponensek tükröződnek, ha egy szülőelem – általában a `<html
 
 Néhány érték szándékosan megtartja a fizikai oldalát:
 
-- A `BoText` komponens `text-align` beállításának `left` és `right` értéke. A szövegirány követéséhez használja a `start` vagy az `end` értéket.
+- A `BoText` komponens `text-align` beállításának `left` és `right` értéke. A szövegirány követéséhez használd a `start` vagy az `end` értéket.
 - Az oldalpanel (sheet), a fiókpanel vagy az oldalsáv `left` és `right` oldala.
 - A figyelmeztetések és a toast értesítések tárolóinak `left` és `right` pozíciója.
 - A felugró panel vagy az elemleírás `left` és `right` elhelyezése. A felső és az alsó oldalon alkalmazott `start` és `end` igazításuk viszont követi a szövegirányt.
 
-Saját elrendezéseiben a fizikai változatok helyett lehetőleg logikai utility osztályokat használjon, például `ms-*`, `pe-*`, `start-*`, `text-start` és `rounded-s-*`.
+Saját elrendezéseiben a fizikai változatok helyett lehetőleg logikai utility osztályokat használj, például `ms-*`, `pe-*`, `start-*`, `text-start` és `rounded-s-*`.
 
 ## Elrendezés-ellenőrzőlista {#layout-audit-checklist}
 

@@ -45,7 +45,7 @@ A `bo-sheet` az oldalt kiegészítő tartalmat, például egy beállítási űrl
 
 ## Használat {#usage}
 
-A kicsúszó panelt a `v-model:open` direktívával vezérelheti. A `title` és a `description` prop a fejlécet jeleníti meg, az alapértelmezett slot a törzs, a `footer` slot pedig a műveleteket tartalmazza. A fejléc, a törzs és a lábléc egyaránt 16 px-es belső margóval rendelkezik.
+A kicsúszó panelt a `v-model:open` direktívával vezérelheted. A `title` és a `description` prop a fejlécet jeleníti meg, az alapértelmezett slot a törzs, a `footer` slot pedig a műveleteket tartalmazza. A fejléc, a törzs és a lábléc egyaránt 16 px-es belső margóval rendelkezik.
 
 <ExampleFrame :code="example">
   <bo-button kind="outline" @click="open = true">Edit profile</bo-button>
@@ -82,8 +82,8 @@ A `size` prop a bal vagy jobb oldali panel maximális szélességét adja meg az
 
 ## Akadálymentesség {#accessibility}
 
-- A panel `role="dialog"` és `aria-modal="true"` attribútummal rendelkezik. Ha beállítja a `title` vagy a `description` propot, a panel az `aria-labelledby` és az `aria-describedby` attribútummal hivatkozik rájuk.
-- Ha a címet a `header` slottal helyettesíti, állítsa be az `ariaLabel` propot, hogy a kicsúszó panelnek megmaradjon az akadálymentes neve.
+- A panel `role="dialog"` és `aria-modal="true"` attribútummal rendelkezik. Ha beállítod a `title` vagy a `description` propot, a panel az `aria-labelledby` és az `aria-describedby` attribútummal hivatkozik rájuk.
+- Ha a címet a `header` slottal helyettesíti, állítsd be az `ariaLabel` propot, hogy a kicsúszó panelnek megmaradjon az akadálymentes neve.
 - A Tab és a Shift+Tab a panelen belüli fókuszálható elemek között lépked körbe.
 
 ## API {#api}
@@ -94,7 +94,7 @@ A `size` prop a bal vagy jobb oldali panel maximális szélességét adja meg az
 | ----------------- | ------------------------------------ | ---------------------- | --------------------------------------------------------------------------------------------------- |
 | `id`              | `string`                             | Automatikusan generált | A kicsúszó panel azonosítója.                                                                       |
 | `dataTestId`      | `string`                             | Automatikusan generált | A kicsúszó panel `data-testid` értéke.                                                              |
-| `open`            | `boolean`                            | `false`                | Ha `true`, a kicsúszó panel nyitva van. A `v-model:open` direktívával használja.                    |
+| `open`            | `boolean`                            | `false`                | Ha `true`, a kicsúszó panel nyitva van. A `v-model:open` direktívával használd.                     |
 | `title`           | `string`                             | -                      | A generált fejlécben megjelenő cím.                                                                 |
 | `description`     | `string`                             | -                      | A cím alatti leírás.                                                                                |
 | `side`            | `top \| right \| bottom \| left`     | `right`                | A képernyő széle, ahonnan a panel becsúszik.                                                        |

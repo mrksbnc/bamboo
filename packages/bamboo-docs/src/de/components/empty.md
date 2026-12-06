@@ -1,6 +1,6 @@
 ---
 title: Empty
-description: Weisen Sie darauf hin, dass eine Sammlung noch keine Inhalte hat.
+description: Weise darauf hin, dass eine Sammlung noch keine Inhalte hat.
 category: feedback
 tags: [empty, placeholder, state]
 ---
@@ -30,7 +30,7 @@ const customExample = `<bo-empty>
 
 # Empty
 
-Verwenden Sie `bo-empty` für eine Sammlung, eine Suche oder eine Ansicht ohne aktuelle Inhalte.
+Verwende `bo-empty` für eine Sammlung, eine Suche oder eine Ansicht ohne aktuelle Inhalte.
 
 ## Grundlegende Verwendung {#basic-usage}
 
@@ -43,7 +43,7 @@ Verwenden Sie `bo-empty` für eine Sammlung, eine Suche oder eine Ansicht ohne a
 
 ## Icon-Kachel {#icon-tile}
 
-Setzen Sie `mediaVariant` auf `icon`, um das Icon auf einer kleinen, abgeschwächten Kachel zu platzieren.
+Setze `mediaVariant` auf `icon`, um das Icon auf einer kleinen, abgeschwächten Kachel zu platzieren.
 
 <ExampleFrame :code="iconExample">
   <bo-empty
@@ -71,9 +71,9 @@ Der Standard-Slot ersetzt den erzeugten Titel und die Beschreibung.
 
 ## Barrierefreiheit {#accessibility}
 
-- Der Titel wird als Text gerendert, nicht als Überschrift. Verwenden Sie den Standard-Slot, wenn die Gliederung der Seite eine Überschrift benötigt.
-- Setzen Sie `role="status"`, wenn der leere Zustand nach einer Suche die Ergebnisse ersetzt, damit assistive Technologien ihn ansagen.
-- Blenden Sie ein dekoratives Icon im Slot `media` mit `aria-hidden="true"` aus.
+- Der Titel wird als Text gerendert, nicht als Überschrift. Verwende den Standard-Slot, wenn die Gliederung der Seite eine Überschrift benötigt.
+- Setze `role="status"`, wenn der leere Zustand nach einer Suche die Ergebnisse ersetzt, damit assistive Technologien ihn ansagen.
+- Blende ein dekoratives Icon im Slot `media` mit `aria-hidden="true"` aus.
 
 ## API-Referenz {#api-reference}
 

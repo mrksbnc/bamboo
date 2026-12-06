@@ -26,11 +26,11 @@ const iconExample = `<bo-label>
 
 # Label
 
-A `bo-label` komponenssel űrlapvezérlőket nevezhet meg. Egy natív `<label>` elemet jelenít meg 14 px-es, közepes vastagságú szöveggel, 1-es sormagassággal, valamint 8 px-es térközzel az ikon és a szöveg között. A többi Bamboo űrlapvezérlő is ezt használja a `label` propjához, így az önálló címkék igazodnak hozzájuk.
+A `bo-label` komponenssel űrlapvezérlőket nevezhetsz meg. Egy natív `<label>` elemet jelenít meg 14 px-es, közepes vastagságú szöveggel, 1-es sormagassággal, valamint 8 px-es térközzel az ikon és a szöveg között. A többi Bamboo űrlapvezérlő is ezt használja a `label` propjához, így az önálló címkék igazodnak hozzájuk.
 
 ## Használat {#usage}
 
-A `for` értékét állítsa a vezérlő azonosítójára. Ha beállítja a `required` propot, a szöveget közvetlenül egy destruktív színű csillag követi. A csillag rejtve marad a kisegítő technológiák elől, ezért a vezérlőn is állítsa be a `required` attribútumot.
+A `for` értékét állítsd a vezérlő azonosítójára. Ha beállítod a `required` propot, a szöveget közvetlenül egy destruktív színű csillag követi. A csillag rejtve marad a kisegítő technológiák elől, ezért a vezérlőn is állítsd be a `required` attribútumot.
 
 <ExampleFrame :code="example">
   <div class="grid w-full max-w-sm gap-2">
@@ -41,7 +41,7 @@ A `for` értékét állítsa a vezérlő azonosítójára. Ha beállítja a `req
 
 ## Méretek és letiltott állapot {#sizes-and-disabled-state}
 
-Ha beállítja a `disabled` propot, a címke halványabban jelenik meg, hogy illeszkedjen a letiltott vezérlőhöz.
+Ha beállítod a `disabled` propot, a címke halványabban jelenik meg, hogy illeszkedjen a letiltott vezérlőhöz.
 
 <ExampleFrame :code="sizeExample">
   <div class="flex flex-wrap items-center gap-4">

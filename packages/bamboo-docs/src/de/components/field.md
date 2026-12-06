@@ -1,6 +1,6 @@
 ---
 title: Field
-description: Ordnen Sie ein Steuerelement mit seiner Beschriftung, Beschreibung und seinen Fehlern an.
+description: Ordne ein Steuerelement mit seiner Beschriftung, Beschreibung und seinen Fehlern an.
 category: form
 tags:
   - field
@@ -73,13 +73,13 @@ const setExample = `<bo-field-set
 
 # Field
 
-Verwenden Sie `bo-field`, um ein Steuerelement mit seiner Beschriftung, Beschreibung und seinen Fehlern anzuordnen. Kombinieren Sie Felder mit `bo-field-group`, `bo-field-set` und `bo-field-separator`.
+Verwende `bo-field`, um ein Steuerelement mit seiner Beschriftung, Beschreibung und seinen Fehlern anzuordnen. Kombiniere Felder mit `bo-field-group`, `bo-field-set` und `bo-field-separator`.
 
-[`bo-form-field`](./form) ist die Kurzform für einen Stapel vertikaler Felder. Verwenden Sie `bo-field` für horizontale und responsive Layouts, mehrere Fehler und Gruppen mit einer Legende.
+[`bo-form-field`](./form) ist die Kurzform für einen Stapel vertikaler Felder. Verwende `bo-field` für horizontale und responsive Layouts, mehrere Fehler und Gruppen mit einer Legende.
 
 ## Grundlegende Verwendung {#basic-usage}
 
-Der Standard-Slot erhält `id`, `ariaDescribedBy`, `ariaInvalid` und `disabled`. Binden Sie diese Werte mit `v-bind` an das Steuerelement, damit die Beschriftung darauf verweist und assistive Technologien seine Beschreibung und seine Fehler ansagen.
+Der Standard-Slot erhält `id`, `ariaDescribedBy`, `ariaInvalid` und `disabled`. Binde diese Werte mit `v-bind` an das Steuerelement, damit die Beschriftung darauf verweist und assistive Technologien seine Beschreibung und seine Fehler ansagen.
 
 <ExampleFrame :code="basicExample">
   <bo-field v-slot="field" class="max-w-sm" label="Display name" description="Other members see this name.">
@@ -89,7 +89,7 @@ Der Standard-Slot erhält `id`, `ariaDescribedBy`, `ariaInvalid` und `disabled`.
 
 ## Fehler {#errors}
 
-Setzen Sie `error` auf eine Meldung oder eine Liste von Meldungen. Mehrere Meldungen werden als Liste gerendert. Leere Meldungen und Duplikate werden ignoriert.
+Setze `error` auf eine Meldung oder eine Liste von Meldungen. Mehrere Meldungen werden als Liste gerendert. Leere Meldungen und Duplikate werden ignoriert.
 
 <ExampleFrame :code="errorExample">
   <bo-field v-slot="field" class="max-w-sm" label="Password" :error="errors">
@@ -99,7 +99,7 @@ Setzen Sie `error` auf eine Meldung oder eine Liste von Meldungen. Mehrere Meldu
 
 ## Ausrichtung {#orientation}
 
-Setzen Sie `orientation="horizontal"`, um das Steuerelement neben seine Beschriftung zu setzen, und `control-position="start"`, um es davor zu platzieren. Mit `orientation="responsive"` rückt das Steuerelement neben die Beschriftung, wenn die umgebende `bo-field-group` mindestens 28 rem breit ist.
+Setze `orientation="horizontal"`, um das Steuerelement neben seine Beschriftung zu setzen, und `control-position="start"`, um es davor zu platzieren. Mit `orientation="responsive"` rückt das Steuerelement neben die Beschriftung, wenn die umgebende `bo-field-group` mindestens 28 rem breit ist.
 
 <ExampleFrame :code="horizontalExample">
   <bo-field-group class="max-w-sm">
@@ -114,7 +114,7 @@ Setzen Sie `orientation="horizontal"`, um das Steuerelement neben seine Beschrif
 
 ## Feldgruppe mit Legende {#field-set}
 
-Verwenden Sie `bo-field-set` für zusammengehörige Steuerelemente, zum Beispiel eine Adresse oder eine Liste von Checkboxen. Die Legende benennt die Gruppe. Setzen Sie für eine kleine Gruppe `legend-variant="label"`.
+Verwende `bo-field-set` für zusammengehörige Steuerelemente, zum Beispiel eine Adresse oder eine Liste von Checkboxen. Die Legende benennt die Gruppe. Setze für eine kleine Gruppe `legend-variant="label"`.
 
 <ExampleFrame :code="setExample">
   <bo-field-set class="max-w-sm" legend="Delivery address" description="Where the order goes.">
@@ -135,7 +135,7 @@ Verwenden Sie `bo-field-set` für zusammengehörige Steuerelemente, zum Beispiel
 - Die Beschriftung verweist mit `for` auf das Steuerelement, und das Steuerelement erhält die ID `<id>-control`.
 - Die Beschreibung und die Fehler stehen im Dokument vor dem Steuerelement und beschreiben es über `aria-describedby`.
 - Fehler haben die Rolle `alert`, sodass assistive Technologien einen neu erscheinenden Fehler ansagen.
-- `bo-field-set` rendert ein `fieldset` mit einer `legend`. Setzen Sie darauf `disabled`, um alle enthaltenen Steuerelemente zu deaktivieren.
+- `bo-field-set` rendert ein `fieldset` mit einer `legend`. Setze darauf `disabled`, um alle enthaltenen Steuerelemente zu deaktivieren.
 - `disabled` auf `bo-field` blendet die Beschriftung ab und erreicht das Steuerelement über die Slot-Props. Ein Steuerelement, das diese nicht bindet, wird dadurch nicht deaktiviert.
 
 ## API-Referenz {#api-reference}

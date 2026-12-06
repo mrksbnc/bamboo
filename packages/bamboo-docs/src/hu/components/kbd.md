@@ -26,7 +26,7 @@ const buttonExample = `<bo-button kind="outline">
 
 # Kbd
 
-A `bo-kbd` komponenssel megjelenítheti a lenyomandó billentyűt. A komponens csak megjeleníti a billentyűt: a billentyűparancsot az alkalmazásnak kell kezelnie.
+A `bo-kbd` komponenssel megjelenítheted a lenyomandó billentyűt. A komponens csak megjeleníti a billentyűt: a billentyűparancsot az alkalmazásnak kell kezelnie.
 
 ## Alapvető használat {#basic-usage}
 
@@ -36,7 +36,7 @@ A `bo-kbd` komponenssel megjelenítheti a lenyomandó billentyűt. A komponens c
 
 ## Billentyűparancs {#shortcut}
 
-Egy billentyűparancs billentyűit foglalja egy `bo-kbd-group` elembe.
+Egy billentyűparancs billentyűit foglald egy `bo-kbd-group` elembe.
 
 <ExampleFrame :code="groupExample">
   <bo-kbd-group>
@@ -54,7 +54,7 @@ Egy billentyűparancs billentyűit foglalja egy `bo-kbd-group` elembe.
 ## Akadálymentesség {#accessibility}
 
 - Mindkét komponens `kbd` elemet renderel, így a csoport egy olyan `kbd` elem, amely minden billentyűhöz egy-egy `kbd` elemet tartalmaz.
-- Az olyan szimbólumokat, mint a `⌘`, nem minden képernyőolvasó olvassa fel ugyanúgy. Ha a billentyűparancsot máshol nem magyarázza el, adja hozzá a billentyű nevét rejtett szövegként a [`bo-visually-hidden`](./visually-hidden) komponenssel.
+- Az olyan szimbólumokat, mint a `⌘`, nem minden képernyőolvasó olvassa fel ugyanúgy. Ha a billentyűparancsot máshol nem magyarázza el, add hozzá a billentyű nevét rejtett szövegként a [`bo-visually-hidden`](./visually-hidden) komponenssel.
 
 ## API-referencia {#api-reference}
 

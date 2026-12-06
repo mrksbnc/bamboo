@@ -63,11 +63,11 @@ const errorExample = `<div class="w-full max-w-md">
 
 # Form
 
-Használja a `bo-form` komponenst űrlapelemként, a `bo-form-field` komponenst pedig egy címke, egy vezérlő, egy leírás és egy hibaüzenet csoportosítására, ebben a sorrendben.
+Használd a `bo-form` komponenst űrlapelemként, a `bo-form-field` komponenst pedig egy címke, egy vezérlő, egy leírás és egy hibaüzenet csoportosítására, ebben a sorrendben.
 
 ## Használat {#usage}
 
-A `bo-form-field` az `id`, az `ariaDescribedBy` és az `ariaInvalid` értéket adja át az alapértelmezett slotjának. Kösse ezeket a vezérlőhöz, hogy a címke rá mutasson, a képernyőolvasók pedig bejelentsék a leírását és a hibaüzenetét. A több beviteli mezőt renderelő Bamboo-vezérlők, például a `bo-input-otp`, az `id` értéket az első beviteli mezőre teszik, így a címke továbbra is arra mutat.
+A `bo-form-field` az `id`, az `ariaDescribedBy` és az `ariaInvalid` értéket adja át az alapértelmezett slotjának. Kösd ezeket a vezérlőhöz, hogy a címke rá mutasson, a képernyőolvasók pedig bejelentsék a leírását és a hibaüzenetét. A több beviteli mezőt renderelő Bamboo-vezérlők, például a `bo-input-otp`, az `id` értéket az első beviteli mezőre teszik, így a címke továbbra is arra mutat.
 
 <ExampleFrame :code="example">
   <div class="grid w-full max-w-md gap-3">
@@ -88,7 +88,7 @@ A `bo-form-field` az `id`, az `ariaDescribedBy` és az `ariaInvalid` értéket a
 
 ## Hibaállapot {#error-state}
 
-Ha beállítja az `error` propot, a mező a vezérlő alatt megjeleníti az üzenetet, a címkét destruktív színűre váltja, és az `ariaInvalid: 'true'` értéket adja át a slotnak. Az ezt megkapó Bamboo-vezérlők az érvénytelen állapot szegélyével jelennek meg.
+Ha beállítod az `error` propot, a mező a vezérlő alatt megjeleníti az üzenetet, a címkét destruktív színűre váltja, és az `ariaInvalid: 'true'` értéket adja át a slotnak. Az ezt megkapó Bamboo-vezérlők az érvénytelen állapot szegélyével jelennek meg.
 
 <ExampleFrame :code="errorExample">
   <div class="w-full max-w-md">
@@ -118,7 +118,7 @@ Ha beállítja az `error` propot, a mező a vezérlő alatt megjeleníti az üze
 | `id` / `dataTestId` | `string`    | Automatikusan generált                 | A mező azonosítója és teszt azonosítója. A vezérlő azonosítója `<id>-control`.  |
 | `label`             | `string`    | -                                      | A látható címke.                                                                |
 | `description`       | `string`    | -                                      | A vezérlő alatti kiegészítő szöveg.                                             |
-| `error`             | `string`    | -                                      | A vezérlő alatti hibaüzenet. Ha beállítja, a címke destruktív színűre vált.     |
+| `error`             | `string`    | -                                      | A vezérlő alatti hibaüzenet. Ha beállítod, a címke destruktív színűre vált.     |
 | `required`          | `boolean`   | `false`                                | Ha `true`, a címke a kötelező mező jelölőjét jeleníti meg.                      |
 | `disabled`          | `boolean`   | `false`                                | Ha `true`, a mező minden vezérlője letiltott, és a címke halványan jelenik meg. |
-| `default`           | scoped slot | `{ id, ariaDescribedBy, ariaInvalid }` | A vezérlő. Kösse hozzá a slot értékeit.                                         |
+| `default`           | scoped slot | `{ id, ariaDescribedBy, ariaInvalid }` | A vezérlő. Kösd hozzá a slot értékeit.                                          |

@@ -40,8 +40,8 @@ Az `orientation` a `horizontal` és a `vertical` értéket fogadja el. A `label`
 
 ## Akadálymentesség {#accessibility}
 
-- A dekoratív elválasztó `role="none"` attribútummal rendelkezik. Ha a határnak jelentése van, állítsa be a `:decorative="false"` értéket, amely a `role="separator"` és az `aria-orientation` attribútumot állítja be.
-- A nem dekoratív elválasztó akadálymentes neve is a `label`. Felülírásához állítsa be az `aria-label` attribútumot.
+- A dekoratív elválasztó `role="none"` attribútummal rendelkezik. Ha a határnak jelentése van, állítsd be a `:decorative="false"` értéket, amely a `role="separator"` és az `aria-orientation` attribútumot állítja be.
+- A nem dekoratív elválasztó akadálymentes neve is a `label`. Felülírásához állítsd be az `aria-label` attribútumot.
 
 ## API-referencia {#api-reference}
 

@@ -92,7 +92,7 @@ const statesExample = `<div class="flex flex-wrap items-center gap-2">
   </bo-button>
 </div>`;
 
-const pressedExample = `<bo-button kind="outline" variant="secondary" :pressed="pressed" @click="pressed = !pressed">
+const pressedExample = `<bo-button kind="outline" variant="secondary" class="min-w-28" :pressed="pressed" @click="pressed = !pressed">
   {{ pressed ? 'Following' : 'Follow' }}
 </bo-button>`;
 
@@ -117,7 +117,7 @@ const customColorExample = `<bo-button
 
 # Button
 
-A `bo-button` komponenst műveletekhez, űrlapok elküldéséhez, navigációt indító elemekhez és más egyértelmű parancsokhoz használja. A `variant` prop a színt, a `kind` prop a felületet határozza meg.
+A `bo-button` komponenst műveletekhez, űrlapok elküldéséhez, navigációt indító elemekhez és más egyértelmű parancsokhoz használd. A `variant` prop a színt, a `kind` prop a felületet határozza meg.
 
 ## Alapvető használat {#basic-usage}
 
@@ -129,7 +129,7 @@ A gomb alapértelmezés szerint `type="button"` attribútummal renderelődik, í
 
 ## Körvonalas gombok {#outline-buttons}
 
-A `kind="outline"` beállítással a lap hátterén látható szegélyű gombot kap. Ha a `variant="secondary"` értéket is beállítja, a legtöbb eszköztárban és párbeszédablakban használt semleges, körvonalas gombot kapja. A többi változat a szegélyt és a szöveget színezi.
+A `kind="outline"` beállítással a lap hátterén látható szegélyű gombot kap. Ha a `variant="secondary"` értéket is beállítod, a legtöbb eszköztárban és párbeszédablakban használt semleges, körvonalas gombot kapja. A többi változat a szegélyt és a szöveget színezi.
 
 <ExampleFrame :code="outlineExample">
   <div class="flex flex-wrap gap-2">
@@ -182,7 +182,7 @@ A fajták a változat módosítása nélkül változtatják meg a felületet. Mi
 
 ## Változatok és fajták mátrixa {#variant-and-kind-matrix}
 
-Minden változat minden fajtával működik. Ebben a mátrixban összehasonlíthatja a kombinációkat világos és sötét témában.
+Minden változat minden fajtával működik. Ebben a mátrixban összehasonlíthatod a kombinációkat világos és sötét témában.
 
 <ExampleFrame :code="matrixExample" align="start">
   <div class="w-full space-y-3">
@@ -199,7 +199,7 @@ Minden változat minden fajtával működik. Ebben a mátrixban összehasonlíth
 
 ## Méretek {#sizes}
 
-A `default` méret 36 px magas. A kisebb méreteket sűrű eszköztárakhoz, a nagyobbakat kiemelt műveletekhez használja. Az ikont tartalmazó gomb kisebb vízszintes belső margót használ.
+A `default` méret 36 px magas. A kisebb méreteket sűrű eszköztárakhoz, a nagyobbakat kiemelt műveletekhez használd. Az ikont tartalmazó gomb kisebb vízszintes belső margót használ.
 
 <ExampleFrame :code="sizesExample">
   <div class="flex flex-wrap items-center gap-2">
@@ -225,7 +225,7 @@ A `shape` prop a sarkok lekerekítését határozza meg.
 
 ## Állapotok {#states}
 
-A betöltő gomb betöltésjelzőt jelenít meg, beállítja az `aria-busy` attribútumot, és a betöltés végéig letiltott. A `disabled` gomb nem kerülhet fókuszba. Ha a felhasználóknak el kell érniük egy nem elérhető gombot, például hogy elolvassák az okát magyarázó elemleírást, inkább az `ariaDisabled` propot állítsa be: a gomb fókuszálható marad, letiltottnak látszik, és figyelmen kívül hagyja a kattintásokat.
+A betöltő gomb megtartja a méretét: a betöltésjelző eltakarja a tartalmát. A gomb beállítja az `aria-busy` attribútumot, és a betöltés végéig letiltott. A `disabled` gomb nem kerülhet fókuszba. Ha a felhasználóknak el kell érniük egy nem elérhető gombot, például hogy elolvassák az okát magyarázó elemleírást, inkább az `ariaDisabled` propot állítsd be: a gomb fókuszálható marad, letiltottnak látszik, és figyelmen kívül hagyja a kattintásokat.
 
 <ExampleFrame :code="statesExample">
   <div class="flex flex-wrap items-center gap-2">
@@ -238,17 +238,17 @@ A betöltő gomb betöltésjelzőt jelenít meg, beállítja az `aria-busy` attr
 
 ## Kapcsológombok {#toggle-buttons}
 
-Ha beállítja a `pressed` propot, a gomb ezzel az értékkel rendereli az `aria-pressed` attribútumot, így a kisegítő technológiák kapcsológombként jelentik be. Ha nem állítja be, az `aria-pressed` nem renderelődik. Amíg a `pressed` értéke `true`, a gomb megtartja a méretét, és a fajtájának rámutatáskori színét mutatja. Be- és kikapcsolható vezérlőkből álló eszköztárhoz használja a [Toggle](./toggle) vagy a [Toggle group](./toggle-group) komponenst.
+Ha beállítod a `pressed` propot, a gomb ezzel az értékkel rendereli az `aria-pressed` attribútumot, így a kisegítő technológiák kapcsológombként jelentik be. Ha nem állítod be, az `aria-pressed` nem renderelődik. Amíg a `pressed` értéke `true`, a gomb megtartja a méretét, és a fajtájának rámutatáskori színét mutatja. Be- és kikapcsolható vezérlőkből álló eszköztárhoz használd a [Toggle](./toggle) vagy a [Toggle group](./toggle-group) komponenst.
 
 <ExampleFrame :code="pressedExample">
-  <bo-button kind="outline" variant="secondary" :pressed="pressed" @click="pressed = !pressed">
+  <bo-button kind="outline" variant="secondary" class="min-w-28" :pressed="pressed" @click="pressed = !pressed">
     {{ pressed ? 'Following' : 'Follow' }}
   </bo-button>
 </ExampleFrame>
 
 ## Ikonok {#icons}
 
-A `prefixIcon` és a `suffixIcon` proppal ikonokat jeleníthet meg a címke körül. A címke nélküli gomb négyzet alakú ikongombként jelenik meg. Adjon neki akadálymentes nevet az `ariaLabel` vagy az `ariaLabelledBy` proppal.
+A `prefixIcon` és a `suffixIcon` proppal ikonokat jeleníthetsz meg a címke körül. A címke nélküli gomb négyzet alakú ikongombként jelenik meg. Adj neki akadálymentes nevet az `ariaLabel` vagy az `ariaLabelledBy` proppal.
 
 <ExampleFrame :code="iconsExample">
   <div class="flex flex-wrap gap-2">
@@ -260,7 +260,7 @@ A `prefixIcon` és a `suffixIcon` proppal ikonokat jeleníthet meg a címke kör
 
 ## Elrendezés és egyéni színek {#layout-and-custom-colors}
 
-Az űrlapműveletekhez használja a `fullWidth` propot. A `customColor` propot csak akkor használja, ha egyik változat sem fejezi ki a kívánt színt.
+Az űrlapműveletekhez használd a `fullWidth` propot. A `customColor` propot csak akkor használd, ha egyik változat sem fejezi ki a kívánt színt.
 
 <ExampleFrame :code="layoutExample">
   <form class="grid w-full max-w-sm gap-3" @submit.prevent>
@@ -280,38 +280,38 @@ Az űrlapműveletekhez használja a `fullWidth` propot. A `customColor` propot c
 
 ## Gombok csoportban {#buttons-in-a-group}
 
-Egy [Button Group](./button-group) komponensen belül a gombok egyetlen vezérlővé kapcsolódnak össze, és a csoport `size` és `variant` értékét használják, hacsak nem állít be rajtuk sajátot.
+Egy [Button Group](./button-group) komponensen belül a gombok egyetlen vezérlővé kapcsolódnak össze, és a csoport `size` és `variant` értékét használják, hacsak nem állítasz be rajtuk sajátot.
 
 ## API-referencia {#api-reference}
 
 ### Propok {#props}
 
-| Prop                        | Típus                                                     | Alapértelmezett        | Leírás                                                                                                    |
-| --------------------------- | --------------------------------------------------------- | ---------------------- | --------------------------------------------------------------------------------------------------------- |
-| `id` / `dataTestId`         | `string`                                                  | Automatikusan generált | A gomb azonosítója és teszt azonosítója.                                                                  |
-| `variant`                   | `BoButtonVariant`                                         | `primary`              | A szín: `primary`, `secondary`, `success`, `warning`, `destructive`, `light` vagy `dark`.                 |
-| `kind`                      | `BoButtonKind`                                            | `default`              | A felület: `default`, `outline`, `ghost` vagy `link`.                                                     |
-| `shape`                     | `BoButtonShape`                                           | `default`              | A sarkok lekerekítése: `default`, `pill` vagy `flat`.                                                     |
-| `size`                      | `BoButtonSize`                                            | `default`              | A méret: `xs`, `sm`, `default`, `lg` vagy `xl`.                                                           |
-| `disabled`                  | `boolean`                                                 | `false`                | Ha `true`, a gomb nem kerülhet fókuszba, és nem aktiválható.                                              |
-| `ariaDisabled`              | `boolean \| 'true' \| 'false'`                            | -                      | Ha `true`, a gomb letiltottnak látszik, és figyelmen kívül hagyja a kattintásokat, de fókuszálható marad. |
-| `isLoading`                 | `boolean`                                                 | `false`                | Ha `true`, a gomb betöltésjelzőt jelenít meg, beállítja az `aria-busy` attribútumot, és letiltott.        |
-| `loaderType`                | `BoLoaderType`                                            | `spinner`              | A betöltés közben megjelenő betöltésjelző: `spinner` vagy `pulse`.                                        |
-| `pressed`                   | `boolean`                                                 | -                      | A kapcsológomb lenyomott állapota. Ha beállítja, a gomb rendereli az `aria-pressed` attribútumot.         |
-| `fullWidth`                 | `boolean`                                                 | `false`                | Ha `true`, a gomb kitölti a tárolója teljes szélességét.                                                  |
-| `type`                      | `'button' \| 'submit' \| 'reset'`                         | `button`               | A natív gomb típusa.                                                                                      |
-| `name`                      | `string`                                                  | -                      | Az űrlappal együtt elküldött név.                                                                         |
-| `prefixIcon` / `suffixIcon` | `Icon`                                                    | -                      | A címke előtti és utáni ikonok.                                                                           |
-| `customColor`               | `{ text?: string; border?: string; background?: string }` | -                      | A szöveg, a szegély és a háttér egyéni színe.                                                             |
-| `linkVariantWithShadow`     | `boolean`                                                 | `false`                | Ha `true`, a `link` fajtájú gomb árnyékot kap.                                                            |
-| `role`                      | `string`                                                  | -                      | Az ARIA-szerepkör. A natív gombnak nincs rá szüksége.                                                     |
-| `ariaLabel`                 | `string`                                                  | -                      | Az akadálymentes név. Állítsa be a csak ikont tartalmazó gombokon.                                        |
-| `ariaLabelledBy`            | `string`                                                  | -                      | A gombot megnevező elem azonosítója.                                                                      |
-| `ariaDescribedBy`           | `string`                                                  | -                      | A gombot leíró elemek azonosítói.                                                                         |
-| `ariaExpanded`              | `boolean \| 'true' \| 'false'`                            | -                      | A gomb által vezérelt tartalom kibontott állapota. Csak akkor renderelődik, ha beállítja.                 |
-| `ariaHasPopup`              | `boolean \| string`                                       | -                      | A gomb által megnyitott felugró elem típusa. Csak akkor renderelődik, ha beállítja.                       |
-| `ariaLive`                  | `'off' \| 'polite' \| 'assertive'`                        | -                      | Meghatározza, hogyan jelentik be a kisegítő technológiák a gomb tartalmának változásait.                  |
-| `tabIndex` / `accessKey`    | `number` / `string`                                       | -                      | A gomb tabulálási sorrendje és billentyűparancsa.                                                         |
+| Prop                        | Típus                                                     | Alapértelmezett        | Leírás                                                                                                        |
+| --------------------------- | --------------------------------------------------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `id` / `dataTestId`         | `string`                                                  | Automatikusan generált | A gomb azonosítója és teszt azonosítója.                                                                      |
+| `variant`                   | `BoButtonVariant`                                         | `primary`              | A szín: `primary`, `secondary`, `success`, `warning`, `destructive`, `light` vagy `dark`.                     |
+| `kind`                      | `BoButtonKind`                                            | `default`              | A felület: `default`, `outline`, `ghost` vagy `link`.                                                         |
+| `shape`                     | `BoButtonShape`                                           | `default`              | A sarkok lekerekítése: `default`, `pill` vagy `flat`.                                                         |
+| `size`                      | `BoButtonSize`                                            | `default`              | A méret: `xs`, `sm`, `default`, `lg` vagy `xl`.                                                               |
+| `disabled`                  | `boolean`                                                 | `false`                | Ha `true`, a gomb nem kerülhet fókuszba, és nem aktiválható.                                                  |
+| `ariaDisabled`              | `boolean \| 'true' \| 'false'`                            | -                      | Ha `true`, a gomb letiltottnak látszik, és figyelmen kívül hagyja a kattintásokat, de fókuszálható marad.     |
+| `isLoading`                 | `boolean`                                                 | `false`                | Ha `true`, a betöltésjelző eltakarja a tartalmat, a gomb beállítja az `aria-busy` attribútumot, és letiltott. |
+| `loaderType`                | `BoLoaderType`                                            | `spinner`              | A betöltés közben megjelenő betöltésjelző: `spinner` vagy `pulse`.                                            |
+| `pressed`                   | `boolean`                                                 | -                      | A kapcsológomb lenyomott állapota. Ha beállítod, a gomb rendereli az `aria-pressed` attribútumot.             |
+| `fullWidth`                 | `boolean`                                                 | `false`                | Ha `true`, a gomb kitölti a tárolója teljes szélességét.                                                      |
+| `type`                      | `'button' \| 'submit' \| 'reset'`                         | `button`               | A natív gomb típusa.                                                                                          |
+| `name`                      | `string`                                                  | -                      | Az űrlappal együtt elküldött név.                                                                             |
+| `prefixIcon` / `suffixIcon` | `Icon`                                                    | -                      | A címke előtti és utáni ikonok.                                                                               |
+| `customColor`               | `{ text?: string; border?: string; background?: string }` | -                      | A szöveg, a szegély és a háttér egyéni színe.                                                                 |
+| `linkVariantWithShadow`     | `boolean`                                                 | `false`                | Ha `true`, a `link` fajtájú gomb árnyékot kap.                                                                |
+| `role`                      | `string`                                                  | -                      | Az ARIA-szerepkör. A natív gombnak nincs rá szüksége.                                                         |
+| `ariaLabel`                 | `string`                                                  | -                      | Az akadálymentes név. Állítsd be a csak ikont tartalmazó gombokon.                                            |
+| `ariaLabelledBy`            | `string`                                                  | -                      | A gombot megnevező elem azonosítója.                                                                          |
+| `ariaDescribedBy`           | `string`                                                  | -                      | A gombot leíró elemek azonosítói.                                                                             |
+| `ariaExpanded`              | `boolean \| 'true' \| 'false'`                            | -                      | A gomb által vezérelt tartalom kibontott állapota. Csak akkor renderelődik, ha beállítod.                     |
+| `ariaHasPopup`              | `boolean \| string`                                       | -                      | A gomb által megnyitott felugró elem típusa. Csak akkor renderelődik, ha beállítod.                           |
+| `ariaLive`                  | `'off' \| 'polite' \| 'assertive'`                        | -                      | Meghatározza, hogyan jelentik be a kisegítő technológiák a gomb tartalmának változásait.                      |
+| `tabIndex` / `accessKey`    | `number` / `string`                                       | -                      | A gomb tabulálási sorrendje és billentyűparancsa.                                                             |
 
 ### Slotok és események {#slots-and-events}
 

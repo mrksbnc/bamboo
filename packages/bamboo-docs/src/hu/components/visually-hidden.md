@@ -10,7 +10,7 @@ outline: deep
 import { BoIcon, BoVisuallyHidden } from '@mrksbnc/bamboo-vue';
 
 const basicExample = `<bo-visually-hidden>Additional context for screen readers.</bo-visually-hidden>`;
-const labelExample = `<button type="button" class="inline-flex size-9 items-center justify-center rounded-md border border-bo-border">
+const labelExample = `<button type="button" class="inline-flex size-9 cursor-pointer items-center justify-center rounded-md border border-bo-border">
   <bo-visually-hidden>Close dialog</bo-visually-hidden>
   <bo-icon icon="x" aria-hidden="true" />
 </button>`;
@@ -18,7 +18,7 @@ const labelExample = `<button type="button" class="inline-flex size-9 items-cent
 
 # Visually Hidden
 
-A `bo-visually-hidden` komponenst olyan szöveghez használja, amelynek elérhetőnek kell maradnia a kisegítő technológiák számára, de nem foglalhat helyet a képernyőn.
+A `bo-visually-hidden` komponenst olyan szöveghez használd, amelynek elérhetőnek kell maradnia a kisegítő technológiák számára, de nem foglalhat helyet a képernyőn.
 
 ## Kiegészítő kontextus {#additional-context}
 
@@ -26,15 +26,15 @@ A `bo-visually-hidden` komponenst olyan szöveghez használja, amelynek elérhet
 
 ## Csak ikont tartalmazó vezérlők {#icon-only-controls}
 
-<ExampleFrame :code="labelExample"><button type="button" class="inline-flex size-9 items-center justify-center rounded-md border border-bo-border"><bo-visually-hidden>Close dialog</bo-visually-hidden><bo-icon icon="x" aria-hidden="true" /></button></ExampleFrame>
+<ExampleFrame :code="labelExample"><button type="button" class="inline-flex size-9 cursor-pointer items-center justify-center rounded-md border border-bo-border"><bo-visually-hidden>Close dialog</bo-visually-hidden><bo-icon icon="x" aria-hidden="true" /></button></ExampleFrame>
 
-Ne használjon vizuálisan rejtett szöveget a látható útmutatás helyett, ha az információra minden felhasználónak szüksége van.
+Ne használj vizuálisan rejtett szöveget a látható útmutatás helyett, ha az információra minden felhasználónak szüksége van.
 
 ## Akadálymentesség {#accessibility}
 
 - A szöveg az akadálymentességi fában és az olvasási sorrendben is megmarad.
-- Ne kombinálja ugyanazon a vezérlőn az `aria-label` attribútummal. Az `aria-label` lecseréli a szöveget.
-- Ne helyezzen bele fókuszálható elemeket, mert a fókusz nem látható.
+- Ne kombináld ugyanazon a vezérlőn az `aria-label` attribútummal. Az `aria-label` lecseréli a szöveget.
+- Ne helyezz bele fókuszálható elemeket, mert a fókusz nem látható.
 
 ## API-referencia {#api-reference}
 

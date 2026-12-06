@@ -79,9 +79,9 @@ Die Komponente `bo-accordion` rendert vertikal gestapelte, einklappbare Abschnit
 
 ## Grundlegende Verwendung {#basic-usage}
 
-Verwenden Sie `bo-accordion` mit einer oder mehreren `bo-accordion-item`-Komponenten. Setzen Sie `default-value`, um ein Element anfangs zu öffnen, ohne `v-model` zu verwenden:
+Verwende `bo-accordion` mit einer oder mehreren `bo-accordion-item`-Komponenten. Setze `default-value`, um ein Element anfangs zu öffnen, ohne `v-model` zu verwenden:
 
-<ExampleFrame :code="basicExample">
+<ExampleFrame align="start" :code="basicExample">
   <bo-accordion default-value="one">
     <bo-accordion-item value="one">
       <template #trigger>What is Bamboo?</template>
@@ -100,9 +100,9 @@ Verwenden Sie `bo-accordion` mit einer oder mehreren `bo-accordion-item`-Kompone
 
 ## Mehrere geöffnete Elemente {#multiple-opened-items}
 
-Setzen Sie `multiple`, damit mehr als ein Element geöffnet bleiben kann. Mit `multiple` ist der Model-Wert ein Array:
+Setze `multiple`, damit mehr als ein Element geöffnet bleiben kann. Mit `multiple` ist der Model-Wert ein Array:
 
-<ExampleFrame :code="multipleExample">
+<ExampleFrame align="start" :code="multipleExample">
   <div class="w-full">
     <bo-accordion v-model="openItems" multiple>
       <bo-accordion-item value="one">
@@ -124,13 +124,13 @@ Setzen Sie `multiple`, damit mehr als ein Element geöffnet bleiben kann. Mit `m
   </div>
 </ExampleFrame>
 
-Setzen Sie `collapsible` auf `false`, um zu verhindern, dass sich das letzte geöffnete Element schließt. Der Standardwert ist `true`.
+Setze `collapsible` auf `false`, um zu verhindern, dass sich das letzte geöffnete Element schließt. Der Standardwert ist `true`.
 
 ## Deaktivierte Elemente {#disabled-items}
 
-Setzen Sie `disabled` auf dem Accordion, um alle Elemente zu deaktivieren, oder auf einem einzelnen Element:
+Setze `disabled` auf dem Accordion, um alle Elemente zu deaktivieren, oder auf einem einzelnen Element:
 
-<ExampleFrame :code="disabledExample">
+<ExampleFrame align="start" :code="disabledExample">
   <bo-accordion default-value="one">
     <bo-accordion-item value="one">
       <template #trigger>Available section</template>
@@ -145,9 +145,9 @@ Setzen Sie `disabled` auf dem Accordion, um alle Elemente zu deaktivieren, oder 
 
 ## Elemente und Slots {#items-and-slots}
 
-Die Prop `value` identifiziert ein Element und akzeptiert einen String oder eine Zahl. Verwenden Sie den Slot `trigger` für die anklickbare Überschrift und den Slot `content` für den einklappbaren Inhalt. Der Default-Slot dient als Inhalt des Auslösers, wenn `trigger` nicht angegeben ist:
+Die Prop `value` identifiziert ein Element und akzeptiert einen String oder eine Zahl. Verwende den Slot `trigger` für die anklickbare Überschrift und den Slot `content` für den einklappbaren Inhalt. Der Default-Slot dient als Inhalt des Auslösers, wenn `trigger` nicht angegeben ist:
 
-<ExampleFrame :code="slotsExample">
+<ExampleFrame align="start" :code="slotsExample">
   <bo-accordion default-value="one">
     <bo-accordion-item value="one">
       Default slot as trigger
@@ -175,7 +175,7 @@ Die Prop `value` identifiziert ein Element und akzeptiert einen String oder eine
 ## Barrierefreiheit {#accessibility}
 
 - Jeder Auslöser ist eine Schaltfläche in einem `h3` mit `aria-expanded` und `aria-controls`. <kbd>Eingabetaste</kbd> und <kbd>Leertaste</kbd> schalten ihn um.
-- Der Inhalt hat `role="region"` und wird von seinem Auslöser benannt. Setzen Sie bei Accordions mit vielen Elementen eine andere `role`, damit nicht jedes Element zu einer Landmark wird.
+- Der Inhalt hat `role="region"` und wird von seinem Auslöser benannt. Setze bei Accordions mit vielen Elementen eine andere `role`, damit nicht jedes Element zu einer Landmark wird.
 
 ## API-Referenz {#api-reference}
 

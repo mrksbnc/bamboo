@@ -62,7 +62,7 @@ Die Komponente `bo-alert` zeigt kontextbezogenes Feedback mit einem kompakten La
 
 ## Varianten {#variants}
 
-Verwenden Sie `variant`, um den Schweregrad der Meldung zu vermitteln:
+Verwende `variant`, um den Schweregrad der Meldung zu vermitteln:
 
 <ExampleFrame :code="variantsExample">
   <div class="flex w-full flex-col gap-2">
@@ -75,7 +75,7 @@ Verwenden Sie `variant`, um den Schweregrad der Meldung zu vermitteln:
 
 ## Symbole und Slots {#icons-and-slots}
 
-Die Symbole der Varianten werden standardmäßig angezeigt, sofern eine Variante eines bereitstellt. Setzen Sie `:show-icon="false"`, um das Symbol auszublenden, oder übergeben Sie `icon`, um es zu überschreiben. Der Default-Slot ersetzt den generierten Titel und die Beschreibung durch eigenes Markup.
+Die Symbole der Varianten werden standardmäßig angezeigt, sofern eine Variante eines bereitstellt. Setze `:show-icon="false"`, um das Symbol auszublenden, oder übergib `icon`, um es zu überschreiben. Der Default-Slot ersetzt den generierten Titel und die Beschreibung durch eigenes Markup.
 
 <ExampleFrame :code="slotsExample">
   <bo-alert variant="primary">
@@ -95,7 +95,7 @@ Die Symbole der Varianten werden standardmäßig angezeigt, sofern eine Variante
 
 ## Benachrichtigungen auslösen {#dispatching-notifications}
 
-Binden Sie für jede Position, die Sie unterstützen möchten, einen `BoAlertContainer` ein, und verwenden Sie `useAlert()` in einer beliebigen Komponente, um eine temporäre Benachrichtigung auszulösen. Jede Benachrichtigung kann `top-left`, `top-center`, `top-right`, `bottom-left`, `bottom-center` oder `bottom-right` als Ziel haben:
+Binde für jede Position, die du unterstützen möchtest, einen `BoAlertContainer` ein, und verwende `useAlert()` in einer beliebigen Komponente, um eine temporäre Benachrichtigung auszulösen. Jede Benachrichtigung kann `top-left`, `top-center`, `top-right`, `bottom-left`, `bottom-center` oder `bottom-right` als Ziel haben:
 
 <ExampleFrame :code="dispatchExample">
   <div class="grid w-full gap-2 sm:grid-cols-2">
@@ -113,9 +113,9 @@ Binden Sie für jede Position, die Sie unterstützen möchten, einen `BoAlertCon
 
 ## Barrierefreiheit {#accessibility}
 
-- Die Standardrolle ist `alert`. Sie unterbricht assistive Technologien. Setzen Sie `role="status"` für Meldungen, die warten können.
+- Die Standardrolle ist `alert`. Sie unterbricht assistive Technologien. Setze `role="status"` für Meldungen, die warten können.
 - `BoAlertContainer` ist eine höfliche Live-Region mit dem Namen „Notifications“.
-- Das Symbol der Variante ist dekorativ. Nennen Sie den Schweregrad im Titel oder in der Beschreibung, weil Farbe und Symbol allein nicht alle Nutzer erreichen.
+- Das Symbol der Variante ist dekorativ. Nenne den Schweregrad im Titel oder in der Beschreibung, weil Farbe und Symbol allein nicht alle Nutzer erreichen.
 
 ## API-Referenz {#api-reference}
 

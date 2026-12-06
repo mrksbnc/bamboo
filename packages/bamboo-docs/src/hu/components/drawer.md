@@ -42,7 +42,7 @@ A `bo-drawer` részleteket, rövid űrlapot vagy műveleteket jelenít meg egy p
 
 ## Használat {#usage}
 
-A fiókpanelt a `v-model:open` kötéssel vezérelheti. A `title` és a `description` prop a fejlécet rendereli, az alapértelmezett slot a törzs, a `footer` slot pedig a műveleteket tartalmazza.
+A fiókpanelt a `v-model:open` kötéssel vezérelheted. A `title` és a `description` prop a fejlécet rendereli, az alapértelmezett slot a törzs, a `footer` slot pedig a műveleteket tartalmazza.
 
 <ExampleFrame :code="example">
   <bo-button @click="open = true">Open drawer</bo-button>
@@ -67,7 +67,7 @@ A `side` prop értéke `top`, `bottom`, `left` vagy `right` lehet. A felső és 
 
 ## Közös fiókpanel-állapot {#shared-drawer-state}
 
-Ha egy olyan komponensnek kell megnyitnia a fiókpanelt, amelyhez nem tartozik a fiókpanel sablonja, használja a `useDrawer` composable-t. A `bo-drawer-viewport` komponenst egyszer csatolja az alkalmazáskeretben. A `show` függvény a fiókpanel propjait és egy opcionális `content` komponenst fogad, és visszaadja az új fiókpanel azonosítóját.
+Ha egy olyan komponensnek kell megnyitnia a fiókpanelt, amelyhez nem tartozik a fiókpanel sablonja, használd a `useDrawer` composable-t. A `bo-drawer-viewport` komponenst egyszer csatold az alkalmazáskeretben. A `show` függvény a fiókpanel propjait és egy opcionális `content` komponenst fogad, és visszaadja az új fiókpanel azonosítóját.
 
 <ExampleFrame :code="managedExample">
   <div class="flex flex-wrap gap-2">
@@ -79,9 +79,9 @@ Ha egy olyan komponensnek kell megnyitnia a fiókpanelt, amelyhez nem tartozik a
 
 ## Akadálymentesség {#accessibility}
 
-- A panel `role="dialog"` és `aria-modal="true"` attribútummal rendelkezik. Ha beállítja a `title` vagy a `description` propot, a panel az `aria-labelledby` és az `aria-describedby` attribútummal hivatkozik rájuk.
+- A panel `role="dialog"` és `aria-modal="true"` attribútummal rendelkezik. Ha beállítod a `title` vagy a `description` propot, a panel az `aria-labelledby` és az `aria-describedby` attribútummal hivatkozik rájuk.
 - A Tab és a Shift+Tab körkörösen végighalad a panelen belüli fókuszálható elemeken.
-- A fogantyúsáv dekoratív, és rejtve marad a kisegítő technológiák elől. A fiókpanel nem támogatja a húzási kézmozdulatokat, ezért tartsa meg a bezárás gombot vagy a bezárás más módját.
+- A fogantyúsáv dekoratív, és rejtve marad a kisegítő technológiák elől. A fiókpanel nem támogatja a húzási kézmozdulatokat, ezért tartsd meg a bezárás gombot vagy a bezárás más módját.
 
 ## API {#api}
 
@@ -91,7 +91,7 @@ Ha egy olyan komponensnek kell megnyitnia a fiókpanelt, amelyhez nem tartozik a
 | ----------------- | ------------------------------------ | ---------------------- | ------------------------------------------------------------------------------------------------------------- |
 | `id`              | `string`                             | Automatikusan generált | A fiókpanel azonosítója.                                                                                      |
 | `dataTestId`      | `string`                             | Automatikusan generált | A fiókpanel `data-testid` attribútuma.                                                                        |
-| `open`            | `boolean`                            | `false`                | Ha `true`, a fiókpanel nyitva van. A `v-model:open` kötéssel használja.                                       |
+| `open`            | `boolean`                            | `false`                | Ha `true`, a fiókpanel nyitva van. A `v-model:open` kötéssel használd.                                        |
 | `title`           | `string`                             | -                      | A generált fejlécben megjelenő cím.                                                                           |
 | `description`     | `string`                             | -                      | A cím alatt megjelenő leírás.                                                                                 |
 | `side`            | `top \| bottom \| left \| right`     | `bottom`               | A képernyő széle, amelyről a fiókpanel becsúszik.                                                             |

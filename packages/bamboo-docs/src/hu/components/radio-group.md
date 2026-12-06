@@ -31,7 +31,7 @@ A `bo-radio-group` egyetlen kiválasztott értéket tárol a `bo-radio-group-ite
 
 ## Használat {#usage}
 
-Kösse a kiválasztott értéket a csoport `v-model` direktívájával, és adjon minden elemnek egy `value` értéket. Ha beállítja a `description` propot, a leírás a címke alatt jelenik meg, és a beviteli mezőhöz kapcsolódik.
+Kösd a kiválasztott értéket a csoport `v-model` direktívájával, és adj minden elemnek egy `value` értéket. Ha beállítod a `description` propot, a leírás a címke alatt jelenik meg, és a beviteli mezőhöz kapcsolódik.
 
 <ExampleFrame :code="basicExample">
   <bo-radio-group v-model="plan" aria-label="Plan">
@@ -43,7 +43,7 @@ Kösse a kiválasztott értéket a csoport `v-model` direktívájával, és adjo
 
 ## Tájolás és állapotok {#orientation-and-states}
 
-Az `orientation="horizontal"` beállításával az elemeket egy sorba rendezheti. Ha a csoporton beállítja a `disabled` propot, minden elem letiltott lesz; egyetlen elemet is letilthat.
+Az `orientation="horizontal"` beállításával az elemeket egy sorba rendezheted. Ha a csoporton beállítod a `disabled` propot, minden elem letiltott lesz; egyetlen elemet is letilthatsz.
 
 <ExampleFrame :code="horizontalExample">
   <bo-radio-group v-model="theme" orientation="horizontal" aria-label="Theme">
@@ -55,9 +55,9 @@ Az `orientation="horizontal"` beállításával az elemeket egy sorba rendezheti
 
 ## Akadálymentesség {#accessibility}
 
-- A csoport szerepköre `radiogroup`. Nevezze el az `aria-label` vagy az `aria-labelledby` attribútummal.
+- A csoport szerepköre `radiogroup`. Nevezd el az `aria-label` vagy az `aria-labelledby` attribútummal.
 - Az elemeknek közös a `name` értékük, így a Tab billentyű egyszer lép be a csoportba, a nyílbillentyűk pedig a kijelölést mozgatják.
-- Ha egy elemnek nincs látható címkéje, állítsa be rajta az `aria-label` attribútumot.
+- Ha egy elemnek nincs látható címkéje, állítsd be rajta az `aria-label` attribútumot.
 
 ## API-referencia {#api-reference}
 
@@ -67,7 +67,7 @@ Az `orientation="horizontal"` beállításával az elemeket egy sorba rendezheti
 | ----------------- | ---------------------------- | ---------------------- | ------------------------------------------------------------ |
 | `id`              | `string`                     | Automatikusan generált | A csoport azonosítója.                                       |
 | `dataTestId`      | `string`                     | Automatikusan generált | A csoport teszt azonosítója.                                 |
-| `modelValue`      | `string \| number`           | -                      | A kiválasztott érték. Kösse a `v-model` direktívával.        |
+| `modelValue`      | `string \| number`           | -                      | A kiválasztott érték. Kösd a `v-model` direktívával.         |
 | `orientation`     | `'horizontal' \| 'vertical'` | `'vertical'`           | Az elemek iránya.                                            |
 | `disabled`        | `boolean`                    | `false`                | Ha `true`, minden elem letiltott.                            |
 | `required`        | `boolean`                    | `false`                | Ha `true`, a csoport jelzi, hogy kötelező választani belőle. |
@@ -89,7 +89,7 @@ Az `orientation="horizontal"` beállításával az elemeket egy sorba rendezheti
 | `description`     | `string`           | -                      | A címke alatti kiegészítő szöveg. A beviteli mező leírásaként szolgál. |
 | `disabled`        | `boolean`          | `false`                | Ha `true`, az elem nem választható ki.                                 |
 | `role`            | `string`           | -                      | A választógomb ARIA-szerepköre.                                        |
-| `ariaLabel`       | `string`           | -                      | Az elem akadálymentes neve. Akkor használja, ha nincs látható címke.   |
+| `ariaLabel`       | `string`           | -                      | Az elem akadálymentes neve. Akkor használd, ha nincs látható címke.    |
 | `ariaDescribedBy` | `string`           | -                      | Az elemet leíró további elemek azonosítói.                             |
 
 ### Események {#events}

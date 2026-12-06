@@ -1,6 +1,6 @@
 ---
 title: Card
-description: Fassen Sie zusammengehörige Inhalte auf einer umrandeten Fläche zusammen.
+description: Fasse zusammengehörige Inhalte auf einer umrandeten Fläche zusammen.
 category: layout
 tags:
   - card
@@ -68,11 +68,11 @@ const contentExample = `<bo-card class="max-w-sm" title="Mountain retreat" descr
 
 # Card
 
-Verwenden Sie `bo-card` für einen in sich geschlossenen Block aus zusammengehörigen Inhalten, Metadaten, Medien oder Aktionen. Die Komponente liefert die Fläche und das Layout; über ihre Slots bestimmen Sie, wie viel Struktur Sie verwenden.
+Verwende `bo-card` für einen in sich geschlossenen Block aus zusammengehörigen Inhalten, Metadaten, Medien oder Aktionen. Die Komponente liefert die Fläche und das Layout; über ihre Slots bestimmst du, wie viel Struktur du verwendest.
 
 ## Grundlegende Verwendung {#basic-usage}
 
-Wenn Sie `title` und `description` übergeben, wird der Standard-Header erzeugt. Der Standard-Slot wird zum Hauptteil, und `footer` platziert Inhalt darunter.
+Wenn du `title` und `description` übergibst, wird der Standard-Header erzeugt. Der Standard-Slot wird zum Hauptteil, und `footer` platziert Inhalt darunter.
 
 <ExampleFrame :code="basicExample">
   <bo-card title="Project settings" description="Manage access and notifications.">
@@ -85,7 +85,7 @@ Wenn Sie `title` und `description` übergeben, wird der Standard-Header erzeugt.
 
 ## Card ohne Header {#headerless-card}
 
-Lassen Sie `title` und `description` weg, wenn der Inhalt für sich allein stehen kann. Der Header wird nur gerendert, wenn eine dieser Props oder der Slot `header` vorhanden ist.
+Lass `title` und `description` weg, wenn der Inhalt für sich allein stehen kann. Der Header wird nur gerendert, wenn eine dieser Props oder der Slot `header` vorhanden ist.
 
 <ExampleFrame :code="headerlessExample">
   <bo-card>
@@ -96,7 +96,7 @@ Lassen Sie `title` und `description` weg, wenn der Inhalt für sich allein stehe
 
 ## Card, deren oberer Bereich nur aus Medien besteht {#media-only-top-filling-card}
 
-Der Slot `media` wird vor dem Hauptteil gerendert und an die Fläche der Card zugeschnitten. Geben Sie der Card und dem Medieninhalt eine explizite Höhe, wenn das Medium den oberen Bereich füllen soll. Wenn der Standard-Slot leer ist, wird kein leerer Wrapper für den Hauptteil gerendert.
+Der Slot `media` wird vor dem Hauptteil gerendert und an die Fläche der Card zugeschnitten. Gib der Card und dem Medieninhalt eine explizite Höhe, wenn das Medium den oberen Bereich füllen soll. Wenn der Standard-Slot leer ist, wird kein leerer Wrapper für den Hauptteil gerendert.
 
 <ExampleFrame :code="mediaOnlyExample">
   <bo-card class="h-64">
@@ -108,7 +108,7 @@ Der Slot `media` wird vor dem Hauptteil gerendert und an die Fläche der Card zu
 
 ## Medien mit Inhalt {#media-with-content}
 
-Verwenden Sie Medien zusammen mit einem erzeugten Header und Inhalt im Hauptteil für Vorschauen, Zusammenfassungen und andere visuelle Cards.
+Verwende Medien zusammen mit einem erzeugten Header und Inhalt im Hauptteil für Vorschauen, Zusammenfassungen und andere visuelle Cards.
 
 <ExampleFrame :code="contentExample">
   <bo-card class="max-w-sm" title="Mountain retreat" description="Three nights in the Alps.">
@@ -121,7 +121,7 @@ Verwenden Sie Medien zusammen mit einem erzeugten Header und Inhalt im Hauptteil
 
 ## Header-Aktion {#header-action}
 
-Verwenden Sie den Slot `action` für ein Steuerelement in der oberen Ecke des Headers, neben dem Titel und der Beschreibung.
+Verwende den Slot `action` für ein Steuerelement in der oberen Ecke des Headers, neben dem Titel und der Beschreibung.
 
 <ExampleFrame :code="actionExample">
   <bo-card title="Sign in" description="Enter your email address.">
@@ -134,7 +134,7 @@ Verwenden Sie den Slot `action` für ein Steuerelement in der oberen Ecke des He
 
 ## Header-Slot {#header-slot}
 
-Der Slot `header` ersetzt den erzeugten Titel und die Beschreibung gemeinsam. Verwenden Sie ihn, wenn der Header Aktionen, eine eigene Hierarchie oder ein anderes Layout benötigt.
+Der Slot `header` ersetzt den erzeugten Titel und die Beschreibung gemeinsam. Verwende ihn, wenn der Header Aktionen, eine eigene Hierarchie oder ein anderes Layout benötigt.
 
 <ExampleFrame :code="headerExample">
   <bo-card>
@@ -153,7 +153,7 @@ Der Slot `header` ersetzt den erzeugten Titel und die Beschreibung gemeinsam. Ve
 
 ## Footer {#footer}
 
-Der Slot `footer` wird nur gerendert, wenn er angegeben ist. Halten Sie zusammengehörige Aktionen beieinander und vermitteln Sie ihre Priorität über Button-Varianten.
+Der Slot `footer` wird nur gerendert, wenn er angegeben ist. Halte zusammengehörige Aktionen beieinander und vermittle ihre Priorität über Button-Varianten.
 
 <ExampleFrame :code="footerExample">
   <bo-card title="Invite team">
@@ -171,15 +171,15 @@ Der Standard-Slot akzeptiert beliebigen Inhalt. Cards geben für den Hauptteil w
 
 ## Hinweise zur Verwendung {#usage-guidance}
 
-- Verwenden Sie einen knappen Titel, wenn die Card eine sichtbare Überschrift benötigt; verwenden Sie den Slot `header` für komplexere Überschriften.
-- Beschränken Sie den Standard-Slot auf ein zusammenhängendes Thema oder eine Aufgabe.
-- Verwenden Sie `media` für Inhalt, der an die Ränder der Card reichen soll, und `footer` für Aktionen unter dem Hauptteil.
-- Verwenden Sie eine Card nicht als Ersatz für einen Seitenabschnitt, wenn der Inhalt keine sinnvolle Abgrenzung hat.
+- Verwende einen knappen Titel, wenn die Card eine sichtbare Überschrift benötigt; verwendest du den Slot `header` für komplexere Überschriften.
+- Beschränke den Standard-Slot auf ein zusammenhängendes Thema oder eine Aufgabe.
+- Verwende `media` für Inhalt, der an die Ränder der Card reichen soll, und `footer` für Aktionen unter dem Hauptteil.
+- Verwende eine Card nicht als Ersatz für einen Seitenabschnitt, wenn der Inhalt keine sinnvolle Abgrenzung hat.
 
 ## Barrierefreiheit {#accessibility}
 
-- Eine Card hat standardmäßig keine Rolle. Setzen Sie `role="region"` und `aria-label`, wenn die Card ein Abschnitt ist, zu dem Benutzer navigieren.
-- Der Titel wird als Text gerendert, nicht als Überschrift. Verwenden Sie den Header-Slot, wenn die Gliederung der Seite eine Überschrift benötigt.
+- Eine Card hat standardmäßig keine Rolle. Setze `role="region"` und `aria-label`, wenn die Card ein Abschnitt ist, zu dem Benutzer navigieren.
+- Der Titel wird als Text gerendert, nicht als Überschrift. Verwende den Header-Slot, wenn die Gliederung der Seite eine Überschrift benötigt.
 
 ## API-Referenz {#api-reference}
 

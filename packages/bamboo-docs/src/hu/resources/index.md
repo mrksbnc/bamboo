@@ -6,7 +6,7 @@ description: Projekthivatkozások, kiadási információk és a közreműködés
 
 # Források
 
-Ezeket a hivatkozásokat akkor használja, ha az egyes komponensoldalakon kívül eső információra van szüksége.
+Ezeket a hivatkozásokat akkor használd, ha az egyes komponensoldalakon kívül eső információra van szükséged.
 
 ## Hivatkozások áttekintése {#reference-map}
 
@@ -26,4 +26,4 @@ Ezeket a hivatkozásokat akkor használja, ha az egyes komponensoldalakon kívü
 
 ## Licenc {#license}
 
-A Bamboo az MIT-licenc alatt érhető el. További információért tekintse meg a [LICENSE](https://github.com/mrksbnc/bamboo/blob/main/LICENSE) fájlt.
+A Bamboo az MIT-licenc alatt érhető el. További információért tekintsd meg a [LICENSE](https://github.com/mrksbnc/bamboo/blob/main/LICENSE) fájlt.

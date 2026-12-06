@@ -1,6 +1,6 @@
 ---
 title: Hover Card
-description: Zeigen Sie eine Vorschau an, wenn jemand auf einen Auslöser zeigt oder ihn fokussiert.
+description: Zeige eine Vorschau an, wenn jemand auf einen Auslöser zeigt oder ihn fokussiert.
 category: overlay
 tags:
   - hover card
@@ -56,13 +56,13 @@ const controlledExample = `<bo-hover-card v-model:open="open">
 
 # Hover Card
 
-Verwenden Sie `bo-hover-card`, um eine Vorschau dessen anzuzeigen, was sich hinter einem Link verbirgt, zum Beispiel ein Profil oder eine Datei. Der Inhalt öffnet sich nach einer Verzögerung, wenn jemand auf den Auslöser zeigt oder den Fokus darauf setzt.
+Verwende `bo-hover-card`, um eine Vorschau dessen anzuzeigen, was sich hinter einem Link verbirgt, zum Beispiel ein Profil oder eine Datei. Der Inhalt öffnet sich nach einer Verzögerung, wenn jemand auf den Auslöser zeigt oder den Fokus darauf setzt.
 
-Platzieren Sie in einer Hover Card keine Informationen oder Aktionen, die nicht auch an anderer Stelle verfügbar sind. Benutzer von Touch-Geräten sehen sie möglicherweise nie. Für Inhalt, der sich per Klick öffnet, verwenden Sie [Popover](./popover). Für eine kurze Textbeschriftung verwenden Sie [Tooltip](./tooltip).
+Platziere in einer Hover Card keine Informationen oder Aktionen, die nicht auch an anderer Stelle verfügbar sind. Benutzer von Touch-Geräten sehen sie möglicherweise nie. Für Inhalt, der sich per Klick öffnet, verwende [Popover](./popover). Für eine kurze Textbeschriftung verwendest du [Tooltip](./tooltip).
 
 ## Grundlegende Verwendung {#basic-usage}
 
-Umschließen Sie den Auslöser und den Inhalt mit `bo-hover-card`. Platzieren Sie im Auslöser ein fokussierbares Element, etwa einen Link oder einen Button.
+Umschließe den Auslöser und den Inhalt mit `bo-hover-card`. Platziere im Auslöser ein fokussierbares Element, etwa einen Link oder einen Button.
 
 <ExampleFrame :code="basicExample">
   <bo-hover-card>
@@ -78,7 +78,7 @@ Umschließen Sie den Auslöser und den Inhalt mit `bo-hover-card`. Platzieren Si
 
 ## Platzierung {#placement}
 
-Legen Sie mit `placement` die Seite fest und mit `offset` den Abstand in Pixeln. Der Inhalt bewegt sich mit dem Auslöser, wenn die Seite gescrollt oder ihre Größe geändert wird. Er wechselt nicht auf eine andere Seite, wenn nicht genug Platz vorhanden ist.
+Lege mit `placement` die Seite fest und mit `offset` den Abstand in Pixeln. Der Inhalt bewegt sich mit dem Auslöser, wenn die Seite gescrollt oder ihre Größe geändert wird. Er wechselt nicht auf eine andere Seite, wenn nicht genug Platz vorhanden ist.
 
 <ExampleFrame :code="placementExample">
   <div class="flex flex-wrap gap-3">
@@ -112,7 +112,7 @@ Legen Sie mit `placement` die Seite fest und mit `offset` den Abstand in Pixeln.
 
 ## Den geöffneten Zustand steuern {#control-the-open-state}
 
-Binden Sie `v-model:open`, um den geöffneten Zustand zu lesen oder zu ändern.
+Binde `v-model:open`, um den geöffneten Zustand zu lesen oder zu ändern.
 
 <ExampleFrame :code="controlledExample">
   <bo-hover-card v-model:open="open">
@@ -126,8 +126,8 @@ Binden Sie `v-model:open`, um den geöffneten Zustand zu lesen oder zu ändern.
 ## Barrierefreiheit {#accessibility}
 
 - Wenn der Auslöser den Fokus erhält, öffnet sich der Inhalt, und wenn der Fokus ihn verlässt, schließt er sich. <kbd>Escape</kbd> schließt ihn sofort.
-- Der Fokus wechselt nicht in den Inhalt. Platzieren Sie darin keine Links und Buttons.
-- Der Inhalt hat standardmäßig `role="dialog"` und keinen zugänglichen Namen. Setzen Sie eine andere `role` für `bo-hover-card-content`, wenn eine andere Rolle Ihren Inhalt besser beschreibt.
+- Der Fokus wechselt nicht in den Inhalt. Platziere darin keine Links und Buttons.
+- Der Inhalt hat standardmäßig `role="dialog"` und keinen zugänglichen Namen. Setze eine andere `role` für `bo-hover-card-content`, wenn eine andere Rolle deinen Inhalt besser beschreibt.
 
 ## API-Referenz {#api-reference}
 

@@ -1,6 +1,6 @@
 ---
 title: Drawer
-description: Zeigen Sie zugehörige Inhalte in einem Panel an, das vom Bildschirmrand hereingleitet.
+description: Zeige zugehörige Inhalte in einem Panel an, das vom Bildschirmrand hereingleitet.
 category: overlay
 tags: [drawer, overlay]
 ---
@@ -38,11 +38,11 @@ const managedExample = `<div class="flex flex-wrap gap-2">
 
 # Drawer
 
-`bo-drawer` zeigt Details, ein kurzes Formular oder Aktionen in einem Panel an, das von einem Bildschirmrand hereingleitet. Standardmäßig gleitet er von unten herein, zeigt einen Griff an und hat abgerundete obere Ecken. Solange er geöffnet ist, sperrt er das Scrollen der Seite, hält den Tastaturfokus im Panel und schließt sich, wenn Sie die Esc-Taste drücken. Wenn er sich schließt, kehrt der Fokus zu dem Element zurück, das ihn geöffnet hat.
+`bo-drawer` zeigt Details, ein kurzes Formular oder Aktionen in einem Panel an, das von einem Bildschirmrand hereingleitet. Standardmäßig gleitet er von unten herein, zeigt einen Griff an und hat abgerundete obere Ecken. Solange er geöffnet ist, sperrt er das Scrollen der Seite, hält den Tastaturfokus im Panel und schließt sich, wenn du die Esc-Taste drückst. Wenn er sich schließt, kehrt der Fokus zu dem Element zurück, das ihn geöffnet hat.
 
 ## Verwendung {#usage}
 
-Steuern Sie den Drawer mit `v-model:open`. Die Props `title` und `description` rendern die Kopfzeile, der Standard-Slot ist der Inhaltsbereich, und der Slot `footer` enthält die Aktionen.
+Steuere den Drawer mit `v-model:open`. Die Props `title` und `description` rendern die Kopfzeile, der Standard-Slot ist der Inhaltsbereich, und der Slot `footer` enthält die Aktionen.
 
 <ExampleFrame :code="example">
   <bo-button @click="open = true">Open drawer</bo-button>
@@ -56,7 +56,7 @@ Steuern Sie den Drawer mit `v-model:open`. Die Props `title` und `description` r
 
 ## Seite und Größe {#side-and-size}
 
-Setzen Sie `side` auf `top`, `bottom`, `left` oder `right`. Drawer oben und unten erstrecken sich über die Breite des Bildschirms und sind höchstens 80 % seiner Höhe hoch. Drawer links und rechts füllen die Höhe des Bildschirms. `size` legt ab dem Breakpoint `sm` ihre maximale Breite fest: `sm` ist 320 px, `default` ist 384 px, `lg` ist 512 px, und `full` füllt den Bildschirm.
+Setze `side` auf `top`, `bottom`, `left` oder `right`. Drawer oben und unten erstrecken sich über die Breite des Bildschirms und sind höchstens 80 % seiner Höhe hoch. Drawer links und rechts füllen die Höhe des Bildschirms. `size` legt ab dem Breakpoint `sm` ihre maximale Breite fest: `sm` ist 320 px, `default` ist 384 px, `lg` ist 512 px, und `full` füllt den Bildschirm.
 
 <ExampleFrame :code="leftExample">
   <bo-button variant="secondary" @click="leftOpen = true">Open left drawer</bo-button>
@@ -67,7 +67,7 @@ Setzen Sie `side` auf `top`, `bottom`, `left` oder `right`. Drawer oben und unte
 
 ## Gemeinsamer Drawer-Zustand {#shared-drawer-state}
 
-Wenn eine Komponente, der das Template des Drawers nicht gehört, ihn öffnen muss, verwenden Sie `useDrawer`. Binden Sie `bo-drawer-viewport` einmal in der Anwendungshülle ein. Die Funktion `show` nimmt die Props des Drawers sowie eine optionale `content`-Komponente entgegen und gibt die ID des neuen Drawers zurück.
+Wenn eine Komponente, der das Template des Drawers nicht gehört, ihn öffnen muss, verwende `useDrawer`. Binde `bo-drawer-viewport` einmal in der Anwendungshülle ein. Die Funktion `show` nimmt die Props des Drawers sowie eine optionale `content`-Komponente entgegen und gibt die ID des neuen Drawers zurück.
 
 <ExampleFrame :code="managedExample">
   <div class="flex flex-wrap gap-2">
@@ -79,9 +79,9 @@ Wenn eine Komponente, der das Template des Drawers nicht gehört, ihn öffnen mu
 
 ## Barrierefreiheit {#accessibility}
 
-- Das Panel hat `role="dialog"` und `aria-modal="true"`. Wenn Sie `title` oder `description` setzen, verweist das Panel mit `aria-labelledby` und `aria-describedby` darauf.
-- Mit der Tabulatortaste und Umschalt+Tabulatortaste wechseln Sie reihum zwischen den fokussierbaren Elementen im Panel.
-- Der Griff ist dekorativ und für assistive Technologien ausgeblendet. Der Drawer unterstützt keine Ziehgesten. Behalten Sie daher die Schließen-Schaltfläche oder eine andere Möglichkeit zum Schließen bei.
+- Das Panel hat `role="dialog"` und `aria-modal="true"`. Wenn du `title` oder `description` setzt, verweist das Panel mit `aria-labelledby` und `aria-describedby` darauf.
+- Mit der Tabulatortaste und Umschalt+Tabulatortaste wechselst du reihum zwischen den fokussierbaren Elementen im Panel.
+- Der Griff ist dekorativ und für assistive Technologien ausgeblendet. Der Drawer unterstützt keine Ziehgesten. Behalte daher die Schließen-Schaltfläche oder eine andere Möglichkeit zum Schließen bei.
 
 ## API {#api}
 
@@ -91,7 +91,7 @@ Wenn eine Komponente, der das Template des Drawers nicht gehört, ihn öffnen mu
 | ----------------- | ------------------------------------ | ------------------- | ---------------------------------------------------------------------------------------------- |
 | `id`              | `string`                             | Automatisch erzeugt | Die ID des Drawer-Panels.                                                                      |
 | `dataTestId`      | `string`                             | Automatisch erzeugt | Das `data-testid` des Drawer-Panels.                                                           |
-| `open`            | `boolean`                            | `false`             | Bei `true` ist der Drawer geöffnet. Verwenden Sie die Prop mit `v-model:open`.                 |
+| `open`            | `boolean`                            | `false`             | Bei `true` ist der Drawer geöffnet. Verwende die Prop mit `v-model:open`.                      |
 | `title`           | `string`                             | -                   | Der Titel in der erzeugten Kopfzeile.                                                          |
 | `description`     | `string`                             | -                   | Die Beschreibung unter dem Titel.                                                              |
 | `side`            | `top \| bottom \| left \| right`     | `bottom`            | Der Bildschirmrand, von dem der Drawer hereingleitet.                                          |

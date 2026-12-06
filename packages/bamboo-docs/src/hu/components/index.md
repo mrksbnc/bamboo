@@ -45,7 +45,7 @@ A `@mrksbnc/bamboo-vue` jelenleg a következő komponenscsaládokat exportálja.
 | [`bo-icon`](./icon)                       | SVG-ikon méret- és színtámogatással.                                                    |
 | [`bo-input`](./input)                     | Szöveg, jelszó, e-mail és más natív beviteli típusok.                                   |
 | [`bo-input-group`](./input-group)         | Ikonok, szöveg és gombok egy beviteli mezőben.                                          |
-| [`bo-input-otp`](./input-otp)             | Szegmentált beviteli mező egyszer használatos jelszóhoz.                                |
+| [`bo-input-otp`](./input-otp)             | Egyszer használatos jelszó megadása külön mezőkben.                                     |
 | [`bo-item`](./item)                       | Sor címmel, leírással, médiával és műveletekkel.                                        |
 | [`bo-kbd`](./kbd)                         | Egy billentyű vagy billentyűparancs.                                                    |
 | [`bo-label`](./label)                     | Akadálymentes címke egy űrlapvezérlőhöz.                                                |

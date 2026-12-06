@@ -28,7 +28,7 @@ maxDate.setDate(today.getDate() + 30);
 
 const basicExample = `<bo-date-picker v-model="date" placeholder="Pick a date" />`;
 
-const openExample = `<bo-button kind="outline" @click="pickerOpen = !pickerOpen">
+const openExample = `<bo-button kind="outline" class="min-w-44" @click="pickerOpen = !pickerOpen">
   {{ pickerOpen ? 'Close' : 'Open' }} the calendar
 </bo-button>
 <bo-date-picker v-model="controlledDate" v-model:open="pickerOpen" />`;
@@ -47,7 +47,7 @@ const rangeCalendarExample = `<bo-range-calendar
 
 # Date Picker
 
-Egy dátumhoz a `bo-date-picker`, dátumtartományhoz a `bo-date-range-picker` komponenst használja egy kompakt mezőben. Ha a tartománynaptárnak láthatónak kell maradnia, a `bo-range-calendar` komponenst használja. Mindegyik komponens `Date` értékekkel dolgozik, nem formázott karakterláncokkal.
+Egy dátumhoz a `bo-date-picker`, dátumtartományhoz a `bo-date-range-picker` komponenst használd egy kompakt mezőben. Ha a tartománynaptárnak láthatónak kell maradnia, a `bo-range-calendar` komponenst használd. Mindegyik komponens `Date` értékekkel dolgozik, nem formázott karakterláncokkal.
 
 ## Használat {#usage}
 
@@ -59,11 +59,11 @@ A `v-model` típusa `Date | undefined`. A kiváltó elem egy select kiváltó el
 
 ## Nyitott állapot {#open-state}
 
-Kösse hozzá a `v-model:open` direktívát, ha a naptárat saját kódból szeretné megnyitni vagy bezárni, illetve reagálni szeretne arra, amikor a felhasználó megnyitja.
+Kösd hozzá a `v-model:open` direktívát, ha a naptárat saját kódból szeretnéd megnyitni vagy bezárni, illetve reagálni szeretnél arra, amikor a felhasználó megnyitja.
 
 <ExampleFrame :code="openExample">
   <div class="flex flex-wrap items-center gap-3">
-    <bo-button kind="outline" @click="pickerOpen = !pickerOpen">
+    <bo-button kind="outline" class="min-w-44" @click="pickerOpen = !pickerOpen">
       {{ pickerOpen ? 'Close' : 'Open' }} the calendar
     </bo-button>
     <bo-date-picker v-model="controlledDate" v-model:open="pickerOpen" />
@@ -72,7 +72,7 @@ Kösse hozzá a `v-model:open` direktívát, ha a naptárat saját kódból szer
 
 ## Letiltott állapot és területi beállítás {#disabled-and-locale}
 
-Ha beállítja a `disabled` propot, a dátumválasztó nem nyitható meg. A `locale` határozza meg a hét napjainak nevét, a hónapfeliratokat és a kiváltó elemben megjelenő érték formátumát.
+Ha beállítod a `disabled` propot, a dátumválasztó nem nyitható meg. A `locale` határozza meg a hét napjainak nevét, a hónapfeliratokat és a kiváltó elemben megjelenő érték formátumát.
 
 <ExampleFrame :code="stateExample">
   <div class="flex flex-wrap items-center gap-3">
@@ -91,7 +91,7 @@ A `bo-date-range-picker` a tartományt `{ start?: Date; end?: Date }` formában 
 
 ## Tartománynaptár {#range-calendar}
 
-A `bo-range-calendar` a tartománynaptárat beágyazva jeleníti meg. Támogatja a `minDate` és a `maxDate` propot, a `numberOfMonths` pedig azt adja meg, hány hónapot jelenítsen meg egymás mellett.
+A `bo-range-calendar` a tartománynaptárat beágyazva jeleníti meg. Támogatja a `minDate` és a `maxDate` propot, a `numberOfMonths` pedig azt adja meg, hány hónapot jeleníts meg egymás mellett.
 
 <ExampleFrame :code="rangeCalendarExample">
   <bo-range-calendar
@@ -102,28 +102,28 @@ A `bo-range-calendar` a tartománynaptárat beágyazva jeleníti meg. Támogatja
 </ExampleFrame>
 
 :::warning
-A `bo-date-picker` és a `bo-date-range-picker` nem támogatja a `minDate` és a `maxDate` propot. Ha korlátokra van szükség, használja a `bo-range-calendar` komponenst, vagy egy [`Popover`](./popover) elemen belül a [`Calendar`](./calendar) komponenst.
+A `bo-date-picker` és a `bo-date-range-picker` nem támogatja a `minDate` és a `maxDate` propot. Ha korlátokra van szükség, használd a `bo-range-calendar` komponenst, vagy egy [`Popover`](./popover) elemen belül a [`Calendar`](./calendar) komponenst.
 :::
 
 ## Használati irányelvek {#usage-guidance}
 
-- A modellt `Date` értékekként tárolja, és csak megjelenítéskor vagy beküldéskor formázza.
-- Állítsa be a `locale` propot, ha az alkalmazás területi beállítása nem `en-US`.
-- Használja a [`Calendar`](./calendar) komponenst, ha egy dátumot egy folyamatosan látható naptárból kell kiválasztani.
+- A modellt `Date` értékekként tárold, és csak megjelenítéskor vagy beküldéskor formázza.
+- Állítsd be a `locale` propot, ha az alkalmazás területi beállítása nem `en-US`.
+- Használd a [`Calendar`](./calendar) komponenst, ha egy dátumot egy folyamatosan látható naptárból kell kiválasztani.
 
 ## API-referencia {#api-reference}
 
 ### `BoDatePicker` propok {#bodatepicker-props}
 
-| Prop          | Típus     | Alapértelmezett        | Leírás                                                                                     |
-| ------------- | --------- | ---------------------- | ------------------------------------------------------------------------------------------ |
-| `id`          | `string`  | Automatikusan generált | A gyökérelem azonosítója.                                                                  |
-| `dataTestId`  | `string`  | Automatikusan generált | A gyökérelem teszt azonosítója.                                                            |
-| `modelValue`  | `Date`    | `undefined`            | A kiválasztott dátum. A `v-model` direktívával kösse hozzá.                                |
-| `open`        | `boolean` | `false`                | Ha `true`, a naptár felugró panelje nyitva van. A `v-model:open` direktívával kösse hozzá. |
-| `placeholder` | `string`  | `Select date`          | A kiváltó elemben megjelenő szöveg, ha nincs kiválasztott dátum.                           |
-| `disabled`    | `boolean` | `false`                | Ha `true`, a dátumválasztó nem nyitható meg.                                               |
-| `locale`      | `string`  | `en-US`                | A kiváltó elem értékéhez és a naptár felirataihoz használt területi beállítás.             |
+| Prop          | Típus     | Alapértelmezett        | Leírás                                                                                    |
+| ------------- | --------- | ---------------------- | ----------------------------------------------------------------------------------------- |
+| `id`          | `string`  | Automatikusan generált | A gyökérelem azonosítója.                                                                 |
+| `dataTestId`  | `string`  | Automatikusan generált | A gyökérelem teszt azonosítója.                                                           |
+| `modelValue`  | `Date`    | `undefined`            | A kiválasztott dátum. A `v-model` direktívával kösd hozzá.                                |
+| `open`        | `boolean` | `false`                | Ha `true`, a naptár felugró panelje nyitva van. A `v-model:open` direktívával kösd hozzá. |
+| `placeholder` | `string`  | `Select date`          | A kiváltó elemben megjelenő szöveg, ha nincs kiválasztott dátum.                          |
+| `disabled`    | `boolean` | `false`                | Ha `true`, a dátumválasztó nem nyitható meg.                                              |
+| `locale`      | `string`  | `en-US`                | A kiváltó elem értékéhez és a naptár felirataihoz használt területi beállítás.            |
 
 ### `BoDatePicker` események {#bodatepicker-events}
 
@@ -134,15 +134,15 @@ A `bo-date-picker` és a `bo-date-range-picker` nem támogatja a `minDate` és a
 
 ### `BoDateRangePicker` propok {#bodaterangepicker-props}
 
-| Prop          | Típus                          | Alapértelmezett        | Leírás                                                                                     |
-| ------------- | ------------------------------ | ---------------------- | ------------------------------------------------------------------------------------------ |
-| `id`          | `string`                       | Automatikusan generált | A gyökérelem azonosítója.                                                                  |
-| `dataTestId`  | `string`                       | Automatikusan generált | A gyökérelem teszt azonosítója.                                                            |
-| `modelValue`  | `{ start?: Date; end?: Date }` | `{}`                   | A kiválasztott tartomány. A `v-model` direktívával kösse hozzá.                            |
-| `open`        | `boolean`                      | `false`                | Ha `true`, a naptár felugró panelje nyitva van. A `v-model:open` direktívával kösse hozzá. |
-| `placeholder` | `string`                       | `Select date range`    | A kiváltó elemben megjelenő szöveg, ha nincs teljes tartomány kiválasztva.                 |
-| `disabled`    | `boolean`                      | `false`                | Ha `true`, a dátumválasztó nem nyitható meg.                                               |
-| `locale`      | `string`                       | `en-US`                | A kiváltó elem értékéhez és a naptár felirataihoz használt területi beállítás.             |
+| Prop          | Típus                          | Alapértelmezett        | Leírás                                                                                    |
+| ------------- | ------------------------------ | ---------------------- | ----------------------------------------------------------------------------------------- |
+| `id`          | `string`                       | Automatikusan generált | A gyökérelem azonosítója.                                                                 |
+| `dataTestId`  | `string`                       | Automatikusan generált | A gyökérelem teszt azonosítója.                                                           |
+| `modelValue`  | `{ start?: Date; end?: Date }` | `{}`                   | A kiválasztott tartomány. A `v-model` direktívával kösd hozzá.                            |
+| `open`        | `boolean`                      | `false`                | Ha `true`, a naptár felugró panelje nyitva van. A `v-model:open` direktívával kösd hozzá. |
+| `placeholder` | `string`                       | `Select date range`    | A kiváltó elemben megjelenő szöveg, ha nincs teljes tartomány kiválasztva.                |
+| `disabled`    | `boolean`                      | `false`                | Ha `true`, a dátumválasztó nem nyitható meg.                                              |
+| `locale`      | `string`                       | `en-US`                | A kiváltó elem értékéhez és a naptár felirataihoz használt területi beállítás.            |
 
 ### `BoDateRangePicker` események {#bodaterangepicker-events}
 
@@ -157,7 +157,7 @@ A `bo-date-picker` és a `bo-date-range-picker` nem támogatja a `minDate` és a
 | ---------------- | ------------------------------ | ---------------------- | --------------------------------------------------------------------------------- |
 | `id`             | `string`                       | Automatikusan generált | A gyökérelem azonosítója. A napgombok azonosító-előtagként használják.            |
 | `dataTestId`     | `string`                       | Automatikusan generált | A gyökérelem teszt azonosítója.                                                   |
-| `modelValue`     | `{ start?: Date; end?: Date }` | `{}`                   | A kiválasztott tartomány. A `v-model` direktívával kösse hozzá.                   |
+| `modelValue`     | `{ start?: Date; end?: Date }` | `{}`                   | A kiválasztott tartomány. A `v-model` direktívával kösd hozzá.                    |
 | `numberOfMonths` | `number`                       | `2`                    | Az egymás mellett megjelenített hónapok száma.                                    |
 | `minDate`        | `Date`                         | -                      | A legkorábbi kiválasztható dátum.                                                 |
 | `maxDate`        | `Date`                         | -                      | A legkésőbbi kiválasztható dátum.                                                 |

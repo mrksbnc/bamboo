@@ -1,6 +1,6 @@
 ---
 title: Toggle
-description: Stellen Sie eine einzelne gedrückte oder nicht gedrückte Aktion dar.
+description: Stelle eine einzelne gedrückte oder nicht gedrückte Aktion dar.
 category: form
 tags:
   - toggle
@@ -57,11 +57,11 @@ const keyboardExample = `<div class="grid justify-items-start gap-2">
 
 # Toggle
 
-Verwenden Sie `bo-toggle` für eine einzelne umkehrbare Aktion mit einem Ein- und einem Aus-Zustand, zum Beispiel eine Formatierungsoption oder einen Anzeigemodus. Verwenden Sie [Toggle Group](./toggle-group), wenn sich mehrere Toggles eine Auswahl teilen.
+Verwende `bo-toggle` für eine einzelne umkehrbare Aktion mit einem Ein- und einem Aus-Zustand, zum Beispiel eine Formatierungsoption oder einen Anzeigemodus. Verwende [Toggle Group](./toggle-group), wenn sich mehrere Toggles eine Auswahl teilen.
 
 ## Grundlegende Verwendung {#basic-usage}
 
-Verwenden Sie `v-model`, um den gedrückten Zustand zu binden. Der Toggle löst `update:modelValue` aus, wenn Nutzer ihn aktivieren.
+Verwende `v-model`, um den gedrückten Zustand zu binden. Der Toggle löst `update:modelValue` aus, wenn Nutzer ihn aktivieren.
 
 <ExampleFrame :code="basicExample">
   <div class="grid justify-items-start gap-2">
@@ -101,7 +101,7 @@ Die Größen sind `sm` (32 px), `default` (36 px) und `lg` (40 px). Ein Toggle, 
 
 ## Zustände {#states}
 
-Verwenden Sie `disabled`, um die Aktivierung zu verhindern. Verwenden Sie `defaultValue`, um einen ungesteuerten Toggle im gedrückten Zustand zu starten. Wenn Sie `modelValue` übergeben, mit `v-model` oder einer einseitigen `:model-value`-Bindung, verwaltet die übergeordnete Komponente den Zustand, und der Toggle löst nur `update:modelValue` aus.
+Verwende `disabled`, um die Aktivierung zu verhindern. Verwende `defaultValue`, um einen ungesteuerten Toggle im gedrückten Zustand zu starten. Wenn du `modelValue` übergibst, mit `v-model` oder einer einseitigen `:model-value`-Bindung, verwaltet die übergeordnete Komponente den Zustand, und der Toggle löst nur `update:modelValue` aus.
 
 <ExampleFrame :code="statesExample">
   <div class="flex flex-wrap items-center gap-2">
@@ -113,7 +113,7 @@ Verwenden Sie `disabled`, um die Aktivierung zu verhindern. Verwenden Sie `defau
 
 ## Beschriftung und Default-Slot {#label-and-default-slot}
 
-Verwenden Sie `label` für einfachen Text. Wenn Sie den Default-Slot weglassen, zeigt der Toggle `label` an.
+Verwende `label` für einfachen Text. Wenn du den Default-Slot weglässt, zeigt der Toggle `label` an.
 
 <ExampleFrame :code="labelExample">
   <div class="flex flex-wrap gap-2">
@@ -135,32 +135,32 @@ Der Toggle rendert `aria-pressed="true"` oder `aria-pressed="false"` und `data-s
 
 ## Barrierefreiheit {#accessibility}
 
-Die Standardrolle ist `button`. Wenn Sie `ariaLabel` nicht setzen, verwendet der Toggle `label` als zugänglichen Namen. Wenn der Toggle nur ein Symbol enthält, setzen Sie `ariaLabel` oder `ariaLabelledBy`.
+Die Standardrolle ist `button`. Wenn du `ariaLabel` nicht setzt, verwendet der Toggle `label` als zugänglichen Namen. Wenn der Toggle nur ein Symbol enthält, setze `ariaLabel` oder `ariaLabelledBy`.
 
 ## Hinweise zur Verwendung {#usage-guidance}
 
-- Verwenden Sie einen Toggle nur, wenn die Aktion einen dauerhaften Ein- und Aus-Zustand hat.
-- Benennen Sie mit der Beschriftung die Einstellung, nicht die Implementierung.
-- Verwenden Sie `v-model`, wenn der Zustand andere Teile der Oberfläche beeinflusst.
-- Verwenden Sie keinen Toggle für sich gegenseitig ausschließende Optionen. Verwenden Sie eine Toggle Group oder eine Button Group.
+- Verwende einen Toggle nur, wenn die Aktion einen dauerhaften Ein- und Aus-Zustand hat.
+- Benenne mit der Beschriftung die Einstellung, nicht die Implementierung.
+- Verwende `v-model`, wenn der Zustand andere Teile der Oberfläche beeinflusst.
+- Verwende keinen Toggle für sich gegenseitig ausschließende Optionen. Verwende eine Toggle Group oder eine Button Group.
 
 ## API-Referenz {#api-reference}
 
 ### Props {#props}
 
-| Prop             | Typ                                 | Standardwert        | Beschreibung                                                                                       |
-| ---------------- | ----------------------------------- | ------------------- | -------------------------------------------------------------------------------------------------- |
-| `id`             | `string`                            | Automatisch erzeugt | Die ID des Toggles.                                                                                |
-| `dataTestId`     | `string`                            | Automatisch erzeugt | Die Test-ID des Toggles.                                                                           |
-| `modelValue`     | `boolean`                           | -                   | Der gedrückte Zustand. Wenn Sie ihn übergeben, verwaltet die übergeordnete Komponente den Zustand. |
-| `defaultValue`   | `boolean`                           | `false`             | Der anfängliche gedrückte Zustand, wenn Sie `modelValue` nicht übergeben.                          |
-| `disabled`       | `boolean`                           | `false`             | Bei `true` ignoriert der Toggle Klicks und Tasten.                                                 |
-| `variant`        | `BoToggleVariant`                   | `default`           | Die Oberfläche: `default` oder `outline`.                                                          |
-| `size`           | `BoToggleSize`                      | `default`           | Die Größe: `sm`, `default` oder `lg`.                                                              |
-| `label`          | `string`                            | -                   | Der Text, der angezeigt wird, wenn Sie den Default-Slot weglassen.                                 |
-| `ariaLabel`      | `HTMLAttributes['aria-label']`      | -                   | Der zugängliche Name. Er überschreibt `label`.                                                     |
-| `ariaLabelledBy` | `HTMLAttributes['aria-labelledby']` | -                   | Die ID des Elements, das den Toggle beschriftet.                                                   |
-| `role`           | `HTMLAttributes['role']`            | `button`            | Die ARIA-Rolle.                                                                                    |
+| Prop             | Typ                                 | Standardwert        | Beschreibung                                                                                      |
+| ---------------- | ----------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------- |
+| `id`             | `string`                            | Automatisch erzeugt | Die ID des Toggles.                                                                               |
+| `dataTestId`     | `string`                            | Automatisch erzeugt | Die Test-ID des Toggles.                                                                          |
+| `modelValue`     | `boolean`                           | -                   | Der gedrückte Zustand. Wenn du ihn übergibst, verwaltet die übergeordnete Komponente den Zustand. |
+| `defaultValue`   | `boolean`                           | `false`             | Der anfängliche gedrückte Zustand, wenn du `modelValue` nicht übergibst.                          |
+| `disabled`       | `boolean`                           | `false`             | Bei `true` ignoriert der Toggle Klicks und Tasten.                                                |
+| `variant`        | `BoToggleVariant`                   | `default`           | Die Oberfläche: `default` oder `outline`.                                                         |
+| `size`           | `BoToggleSize`                      | `default`           | Die Größe: `sm`, `default` oder `lg`.                                                             |
+| `label`          | `string`                            | -                   | Der Text, der angezeigt wird, wenn du den Default-Slot weglässt.                                  |
+| `ariaLabel`      | `HTMLAttributes['aria-label']`      | -                   | Der zugängliche Name. Er überschreibt `label`.                                                    |
+| `ariaLabelledBy` | `HTMLAttributes['aria-labelledby']` | -                   | Die ID des Elements, das den Toggle beschriftet.                                                  |
+| `role`           | `HTMLAttributes['role']`            | `button`            | Die ARIA-Rolle.                                                                                   |
 
 ### Events {#events}
 
@@ -168,7 +168,7 @@ Die Standardrolle ist `button`. Wenn Sie `ariaLabel` nicht setzen, verwendet der
 | ------------------- | --------- | ------------------------------------------------------- |
 | `update:modelValue` | `boolean` | Wird ausgelöst, wenn sich der gedrückte Zustand ändert. |
 
-Sie können außerdem auf native Button-Events wie `click`, `focus`, `blur` und `keydown` reagieren.
+Du kannst außerdem auf native Button-Events wie `click`, `focus`, `blur` und `keydown` reagieren.
 
 ### Slots {#slots}
 

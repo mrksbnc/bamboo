@@ -75,7 +75,7 @@ const dialogExample = `<bo-button kind="outline" @click="open = true">Open</bo-b
 
 # Command
 
-A `bo-command` komponenst olyan műveletlistához használja, amelyben a felhasználók keresnek, például egy parancspalettához. Ha egy űrlapértéket kell kiválasztani egy kereshető listából, használja a [`bo-combobox`](./combobox) komponenst.
+A `bo-command` komponenst olyan műveletlistához használd, amelyben a felhasználók keresnek, például egy parancspalettához. Ha egy űrlapértéket kell kiválasztani egy kereshető listából, használd a [`bo-combobox`](./combobox) komponenst.
 
 ## Alapvető használat {#basic-usage}
 
@@ -98,7 +98,7 @@ A `bo-command` komponenst olyan műveletlistához használja, amelyben a felhasz
 
 ## Párbeszédablak {#dialog}
 
-A menü oldal fölötti megjelenítéséhez használja a `bo-command-dialog` komponenst. A keresőmezőn állítsa be az `autofocus` attribútumot, hogy a felhasználók azonnal gépelhessenek. A párbeszédablakot az alkalmazás nyitja meg, például egy billentyűparancs hatására.
+A menü oldal fölötti megjelenítéséhez használd a `bo-command-dialog` komponenst. A keresőmezőn állítsd be az `autofocus` attribútumot, hogy a felhasználók azonnal gépelhessenek. A párbeszédablakot az alkalmazás nyitja meg, például egy billentyűparancs hatására.
 
 <ExampleFrame :code="dialogExample">
   <bo-button kind="outline" @click="open = true">Open</bo-button>
@@ -119,13 +119,13 @@ A menü oldal fölötti megjelenítéséhez használja a `bo-command-dialog` kom
 
 Egy elem akkor egyezik, ha a `value` és a `keywords` értéke tartalmazza a keresett szöveg minden szavát. A kis- és nagybetűk, valamint az ékezetek nem számítanak. Az egyezés nélküli csoportok rejtve maradnak, ahogy keresés közben az elválasztók is.
 
-Az egyezés módjának megváltoztatásához állítsa be a `filter` propot. Szerveroldali kereséshez állítsa be a `:should-filter="false"` értéket, kösse a `v-model:search` modellt, és renderelje a szerver által visszaadott elemeket.
+Az egyezés módjának megváltoztatásához állítsd be a `filter` propot. Szerveroldali kereséshez állítsd be a `:should-filter="false"` értéket, kösd a `v-model:search` modellt, és rendereld a szerver által visszaadott elemeket.
 
 ## Akadálymentesség {#accessibility}
 
 - A keresőmező `combobox` szerepkörű, és megtartja a fókuszt. Az `aria-activedescendant` a kiemelt elemre mutat.
 - A Fel és a Le nyílbillentyű az elemek között mozgat, a Home és az End az első, illetve az utolsó elemre ugrik, az Enter pedig futtatja az elemet.
-- A keresőmező és a lista elnevezéséhez állítsa be az `aria-label` attribútumot.
+- A keresőmező és a lista elnevezéséhez állítsd be az `aria-label` attribútumot.
 - A párbeszédablak a fókuszt magában tartja, az Esc billentyűvel bezárul, és visszaadja a fókuszt az őt megnyitó elemnek.
 
 ## API-referencia {#api-reference}

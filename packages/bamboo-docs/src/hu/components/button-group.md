@@ -97,17 +97,17 @@ const itemExample = `<div class="flex flex-wrap items-center gap-3">
     </bo-button-group-item>
     <bo-button-group-item value="disabled" disabled>Unavailable</bo-button-group-item>
   </bo-button-group>
-  <span class="text-sm text-bo-muted-foreground">{{ view }}</span>
+  <span class="w-12 text-sm text-bo-muted-foreground">{{ view }}</span>
 </div>`;
 </script>
 
 # Button Group
 
-A `bo-button-group` komponenssel összetartozó gombokat egyesíthet egyetlen vezérlővé, például eszköztárrá vagy osztott gombbá, vagy `bo-button-group-item` gyermekelemekből kompakt kiválasztó vezérlőt hozhat létre.
+A `bo-button-group` komponenssel összetartozó gombokat egyesíthetsz egyetlen vezérlővé, például eszköztárrá vagy osztott gombbá, vagy `bo-button-group-item` gyermekelemekből kompakt kiválasztó vezérlőt hozhatsz létre.
 
 ## Alapvető használat {#basic-usage}
 
-Helyezzen `bo-button` gyermekelemeket egy csoportba az összekapcsolásukhoz: közös szegélyük lesz, és csak a külső sarkaik lekerekítettek. A gombok a csoport `size` és `variant` értékét használják, hacsak nem állít be rajtuk sajátot.
+Helyezz `bo-button` gyermekelemeket egy csoportba az összekapcsolásukhoz: közös szegélyük lesz, és csak a külső sarkaik lekerekítettek. A gombok a csoport `size` és `variant` értékét használják, hacsak nem állítasz be rajtuk sajátot.
 
 <ExampleFrame :code="basicExample">
   <bo-button-group>
@@ -119,7 +119,7 @@ Helyezzen `bo-button` gyermekelemeket egy csoportba az összekapcsolásukhoz: k�
 
 ## Egyszeres kijelölés {#single-selection}
 
-Kiválasztó vezérlőhöz használjon `bo-button-group-item` gyermekelemeket és `v-model` direktívát. Alapértelmezés szerint a `v-model` egyetlen kiválasztott karakterláncot vagy számot tartalmaz. Ha ismét kiválasztja az aktuális elemet, a kijelölés törlődik, kivéve, ha beállította a `required` propot.
+Kiválasztó vezérlőhöz használj `bo-button-group-item` gyermekelemeket és `v-model` direktívát. Alapértelmezés szerint a `v-model` egyetlen kiválasztott karakterláncot vagy számot tartalmaz. Ha ismét kiválasztja az aktuális elemet, a kijelölés törlődik, kivéve, ha beállította a `required` propot.
 
 <ExampleFrame :code="singleExample">
   <div class="grid gap-2">
@@ -134,7 +134,7 @@ Kiválasztó vezérlőhöz használjon `bo-button-group-item` gyermekelemeket é
 
 ## Többszörös kijelölés {#multiple-selection}
 
-Ha beállítja a `multiple` propot, a `v-model` egy tömböt tartalmaz. Ha legalább egy elemnek kijelölve kell maradnia, állítsa be a `required` propot.
+Ha beállítod a `multiple` propot, a `v-model` egy tömböt tartalmaz. Ha legalább egy elemnek kijelölve kell maradnia, állítsd be a `required` propot.
 
 <ExampleFrame :code="multipleExample">
   <div class="grid gap-2">
@@ -149,7 +149,7 @@ Ha beállítja a `multiple` propot, a `v-model` egy tömböt tartalmaz. Ha legal
 
 ## Elrendezés és összekapcsolás {#layout-and-attachment}
 
-Az összekapcsolt csoportok elemeinek közös a szegélye, és csak a külső sarkok lekerekítettek. Különálló, térközzel elválasztott gombokhoz állítsa be a `:attached="false"` értéket. Egymás alá rendezett vezérlőkhöz használja az `orientation="vertical"` és a `fullWidth` beállítást.
+Az összekapcsolt csoportok elemeinek közös a szegélye, és csak a külső sarkok lekerekítettek. Különálló, térközzel elválasztott gombokhoz állítsd be a `:attached="false"` értéket. Egymás alá rendezett vezérlőkhöz használd az `orientation="vertical"` és a `fullWidth` beállítást.
 
 <ExampleFrame :code="layoutExample">
   <div class="grid w-full max-w-sm gap-4">
@@ -204,7 +204,7 @@ Minden elem a csoport méretét használja, hacsak nem állít be saját `size` 
 
 ## Ikonok és letiltott elemek {#icons-and-disabled-items}
 
-A csak ikont tartalmazó elem négyzet alakú. Adjon neki akadálymentes nevet az `ariaLabel` proppal. A letiltott elemek nem kerülhetnek fókuszba, és nem módosíthatják a modellt.
+A csak ikont tartalmazó elem négyzet alakú. Adj neki akadálymentes nevet az `ariaLabel` proppal. A letiltott elemek nem kerülhetnek fókuszba, és nem módosíthatják a modellt.
 
 <ExampleFrame :code="itemExample">
   <div class="flex flex-wrap items-center gap-3">
@@ -217,7 +217,7 @@ A csak ikont tartalmazó elem négyzet alakú. Adjon neki akadálymentes nevet a
       </bo-button-group-item>
       <bo-button-group-item value="disabled" disabled>Unavailable</bo-button-group-item>
     </bo-button-group>
-    <span class="text-sm text-bo-muted-foreground">{{ view }}</span>
+    <span class="w-12 text-sm text-bo-muted-foreground">{{ view }}</span>
   </div>
 </ExampleFrame>
 
@@ -247,7 +247,7 @@ A csak ikont tartalmazó elem négyzet alakú. Adjon neki akadálymentes nevet a
 | `disabled`          | `boolean`          | `false`                | Ha `true`, az elem nem kerülhet fókuszba, és nem jelölhető ki.     |
 | `variant`           | `BoButtonVariant`  | Örökölt                | Az elem színe kijelölt állapotban.                                 |
 | `size`              | `BoButtonSize`     | Örökölt                | Az elem mérete.                                                    |
-| `ariaLabel`         | `string`           | -                      | Az akadálymentes név. Állítsa be a csak ikont tartalmazó elemeken. |
+| `ariaLabel`         | `string`           | -                      | Az akadálymentes név. Állítsd be a csak ikont tartalmazó elemeken. |
 
 ### Események és slotok {#events-and-slots}
 

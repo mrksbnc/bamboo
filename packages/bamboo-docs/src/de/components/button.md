@@ -1,6 +1,6 @@
 ---
 title: Button
-description: Lösen Sie Aktionen mit kompakten, gestalteten Bedienelementen aus.
+description: Löse Aktionen mit kompakten, gestalteten Bedienelementen aus.
 category: form
 tags:
   - button
@@ -92,7 +92,7 @@ const statesExample = `<div class="flex flex-wrap items-center gap-2">
   </bo-button>
 </div>`;
 
-const pressedExample = `<bo-button kind="outline" variant="secondary" :pressed="pressed" @click="pressed = !pressed">
+const pressedExample = `<bo-button kind="outline" variant="secondary" class="min-w-28" :pressed="pressed" @click="pressed = !pressed">
   {{ pressed ? 'Following' : 'Follow' }}
 </bo-button>`;
 
@@ -117,11 +117,11 @@ const customColorExample = `<bo-button
 
 # Button
 
-Verwenden Sie `bo-button` für Aktionen, das Absenden von Formularen, Navigationsauslöser und andere ausdrückliche Befehle. Die Prop `variant` legt die Farbe fest, die Prop `kind` die Oberfläche.
+Verwende `bo-button` für Aktionen, das Absenden von Formularen, Navigationsauslöser und andere ausdrückliche Befehle. Die Prop `variant` legt die Farbe fest, die Prop `kind` die Oberfläche.
 
 ## Grundlegende Verwendung {#basic-usage}
 
-Ein Button rendert standardmäßig `type="button"`. Er sendet ein umgebendes Formular daher nur ab, wenn Sie `type="submit"` setzen.
+Ein Button rendert standardmäßig `type="button"`. Er sendet ein umgebendes Formular daher nur ab, wenn du `type="submit"` setzt.
 
 <ExampleFrame :code="basicExample">
   <bo-button>Save changes</bo-button>
@@ -129,7 +129,7 @@ Ein Button rendert standardmäßig `type="button"`. Er sendet ein umgebendes For
 
 ## Outline-Buttons {#outline-buttons}
 
-Verwenden Sie `kind="outline"` für einen Button mit sichtbarem Rahmen auf dem Seitenhintergrund. Wenn Sie `variant="secondary"` setzen, erhalten Sie den neutralen Outline-Button, den die meisten Toolbars und Dialoge verwenden. Andere Varianten färben Rahmen und Text.
+Verwende `kind="outline"` für einen Button mit sichtbarem Rahmen auf dem Seitenhintergrund. Wenn du `variant="secondary"` setzt, erhältst du den neutralen Outline-Button, den die meisten Toolbars und Dialoge verwenden. Andere Varianten färben Rahmen und Text.
 
 <ExampleFrame :code="outlineExample">
   <div class="flex flex-wrap gap-2">
@@ -141,7 +141,7 @@ Verwenden Sie `kind="outline"` für einen Button mit sichtbarem Rahmen auf dem S
 
 ## Ghost-Buttons {#ghost-buttons}
 
-Verwenden Sie `kind="ghost"` für Aktionen mit geringer Betonung, die nur beim Darüberfahren einen Hintergrund zeigen. Die Variante `secondary` verwendet die Vordergrundfarbe. Das passt zu Icon-Aktionen in Tabellenzeilen und zu Schließen-Buttons.
+Verwende `kind="ghost"` für Aktionen mit geringer Betonung, die nur beim Darüberfahren einen Hintergrund zeigen. Die Variante `secondary` verwendet die Vordergrundfarbe. Das passt zu Icon-Aktionen in Tabellenzeilen und zu Schließen-Buttons.
 
 <ExampleFrame :code="ghostExample">
   <div class="flex flex-wrap gap-2">
@@ -182,7 +182,7 @@ Arten ändern die Oberfläche, ohne die Variante zu ändern. Jede Art hat einen 
 
 ## Matrix aus Varianten und Arten {#variant-and-kind-matrix}
 
-Jede Variante funktioniert mit jeder Art. Vergleichen Sie mit dieser Matrix die Kombinationen im hellen und im dunklen Theme.
+Jede Variante funktioniert mit jeder Art. Vergleiche mit dieser Matrix die Kombinationen im hellen und im dunklen Theme.
 
 <ExampleFrame :code="matrixExample" align="start">
   <div class="w-full space-y-3">
@@ -199,7 +199,7 @@ Jede Variante funktioniert mit jeder Art. Vergleichen Sie mit dieser Matrix die 
 
 ## Größen {#sizes}
 
-Die Größe `default` ist 36px hoch. Verwenden Sie die kleineren Größen für dichte Toolbars und die größeren Größen für hervorgehobene Aktionen. Ein Button mit Icon verwendet einen kleineren horizontalen Innenabstand.
+Die Größe `default` ist 36px hoch. Verwende die kleineren Größen für dichte Toolbars und die größeren Größen für hervorgehobene Aktionen. Ein Button mit Icon verwendet einen kleineren horizontalen Innenabstand.
 
 <ExampleFrame :code="sizesExample">
   <div class="flex flex-wrap items-center gap-2">
@@ -225,7 +225,7 @@ Die Prop `shape` legt den Eckenradius fest.
 
 ## Zustände {#states}
 
-Ein Button im Ladezustand zeigt einen Loader, setzt `aria-busy` und ist deaktiviert, bis der Ladevorgang endet. Ein `disabled`-Button kann keinen Fokus erhalten. Wenn Benutzer einen nicht verfügbaren Button erreichen müssen, zum Beispiel um einen Tooltip zu lesen, der erklärt, warum er nicht verfügbar ist, setzen Sie stattdessen `ariaDisabled`: Der Button bleibt fokussierbar, sieht deaktiviert aus und ignoriert Klicks.
+Ein Button im Ladezustand behält seine Größe: Der Loader verdeckt seinen Inhalt. Der Button setzt `aria-busy` und ist deaktiviert, bis der Ladevorgang endet. Ein `disabled`-Button kann keinen Fokus erhalten. Wenn Benutzer einen nicht verfügbaren Button erreichen müssen, zum Beispiel um einen Tooltip zu lesen, der erklärt, warum er nicht verfügbar ist, setze stattdessen `ariaDisabled`: Der Button bleibt fokussierbar, sieht deaktiviert aus und ignoriert Klicks.
 
 <ExampleFrame :code="statesExample">
   <div class="flex flex-wrap items-center gap-2">
@@ -238,17 +238,17 @@ Ein Button im Ladezustand zeigt einen Loader, setzt `aria-busy` und ist deaktivi
 
 ## Umschalt-Buttons {#toggle-buttons}
 
-Wenn Sie `pressed` setzen, rendert der Button `aria-pressed` mit diesem Wert, sodass assistive Technologien ihn als Umschalt-Button ankündigen. Wenn Sie es nicht setzen, wird `aria-pressed` nicht gerendert. Solange `pressed` `true` ist, behält der Button seine Größe und zeigt die Hover-Farbe seiner Art. Für eine Toolbar mit Ein-/Aus-Bedienelementen verwenden Sie [Toggle](./toggle) oder [Toggle Group](./toggle-group).
+Wenn du `pressed` setzt, rendert der Button `aria-pressed` mit diesem Wert, sodass assistive Technologien ihn als Umschalt-Button ankündigen. Wenn du es nicht setzt, wird `aria-pressed` nicht gerendert. Solange `pressed` `true` ist, behält der Button seine Größe und zeigt die Hover-Farbe seiner Art. Für eine Toolbar mit Ein-/Aus-Bedienelementen verwendest du [Toggle](./toggle) oder [Toggle Group](./toggle-group).
 
 <ExampleFrame :code="pressedExample">
-  <bo-button kind="outline" variant="secondary" :pressed="pressed" @click="pressed = !pressed">
+  <bo-button kind="outline" variant="secondary" class="min-w-28" :pressed="pressed" @click="pressed = !pressed">
     {{ pressed ? 'Following' : 'Follow' }}
   </bo-button>
 </ExampleFrame>
 
 ## Icons {#icons}
 
-Verwenden Sie `prefixIcon` und `suffixIcon`, um Icons rund um die Beschriftung anzuzeigen. Ein Button ohne Beschriftung wird als quadratischer Icon-Button gerendert. Geben Sie ihm mit `ariaLabel` oder `ariaLabelledBy` einen zugänglichen Namen.
+Verwende `prefixIcon` und `suffixIcon`, um Icons rund um die Beschriftung anzuzeigen. Ein Button ohne Beschriftung wird als quadratischer Icon-Button gerendert. Gib ihm mit `ariaLabel` oder `ariaLabelledBy` einen zugänglichen Namen.
 
 <ExampleFrame :code="iconsExample">
   <div class="flex flex-wrap gap-2">
@@ -260,7 +260,7 @@ Verwenden Sie `prefixIcon` und `suffixIcon`, um Icons rund um die Beschriftung a
 
 ## Layout und eigene Farben {#layout-and-custom-colors}
 
-Verwenden Sie `fullWidth` für Formularaktionen. Verwenden Sie `customColor` nur, wenn keine Variante die benötigte Farbe ausdrückt.
+Verwende `fullWidth` für Formularaktionen. Verwende `customColor` nur, wenn keine Variante die benötigte Farbe ausdrückt.
 
 <ExampleFrame :code="layoutExample">
   <form class="grid w-full max-w-sm gap-3" @submit.prevent>
@@ -280,38 +280,38 @@ Verwenden Sie `fullWidth` für Formularaktionen. Verwenden Sie `customColor` nur
 
 ## Buttons in einer Gruppe {#buttons-in-a-group}
 
-Innerhalb einer [Button Group](./button-group) verbinden sich Buttons zu einem Bedienelement und verwenden `size` und `variant` der Gruppe, sofern Sie keine eigenen Werte setzen.
+Innerhalb einer [Button Group](./button-group) verbinden sich Buttons zu einem Bedienelement und verwenden `size` und `variant` der Gruppe, sofern du keine eigenen Werte setzt.
 
 ## API-Referenz {#api-reference}
 
 ### Props {#props}
 
-| Prop                        | Typ                                                       | Standardwert        | Beschreibung                                                                                              |
-| --------------------------- | --------------------------------------------------------- | ------------------- | --------------------------------------------------------------------------------------------------------- |
-| `id` / `dataTestId`         | `string`                                                  | Automatisch erzeugt | Die ID und die Test-ID des Buttons.                                                                       |
-| `variant`                   | `BoButtonVariant`                                         | `primary`           | Die Farbe: `primary`, `secondary`, `success`, `warning`, `destructive`, `light` oder `dark`.              |
-| `kind`                      | `BoButtonKind`                                            | `default`           | Die Oberfläche: `default`, `outline`, `ghost` oder `link`.                                                |
-| `shape`                     | `BoButtonShape`                                           | `default`           | Der Eckenradius: `default`, `pill` oder `flat`.                                                           |
-| `size`                      | `BoButtonSize`                                            | `default`           | Die Größe: `xs`, `sm`, `default`, `lg` oder `xl`.                                                         |
-| `disabled`                  | `boolean`                                                 | `false`             | Bei `true` kann der Button weder den Fokus erhalten noch aktiviert werden.                                |
-| `ariaDisabled`              | `boolean \| 'true' \| 'false'`                            | -                   | Bei `true` sieht der Button deaktiviert aus und ignoriert Klicks, bleibt aber fokussierbar.               |
-| `isLoading`                 | `boolean`                                                 | `false`             | Bei `true` zeigt der Button einen Loader, setzt `aria-busy` und ist deaktiviert.                          |
-| `loaderType`                | `BoLoaderType`                                            | `spinner`           | Der Loader, der während des Ladens angezeigt wird: `spinner` oder `pulse`.                                |
-| `pressed`                   | `boolean`                                                 | -                   | Der gedrückte Zustand eines Umschalt-Buttons. Wenn Sie ihn setzen, rendert der Button `aria-pressed`.     |
-| `fullWidth`                 | `boolean`                                                 | `false`             | Bei `true` nimmt der Button die volle Breite seines Containers ein.                                       |
-| `type`                      | `'button' \| 'submit' \| 'reset'`                         | `button`            | Der native Button-Typ.                                                                                    |
-| `name`                      | `string`                                                  | -                   | Der Name, der mit dem Formular gesendet wird.                                                             |
-| `prefixIcon` / `suffixIcon` | `Icon`                                                    | -                   | Die Icons vor und nach der Beschriftung.                                                                  |
-| `customColor`               | `{ text?: string; border?: string; background?: string }` | -                   | Die eigenen Farben für Text, Rahmen und Hintergrund.                                                      |
-| `linkVariantWithShadow`     | `boolean`                                                 | `false`             | Bei `true` hat ein `link`-Button einen Schatten.                                                          |
-| `role`                      | `string`                                                  | -                   | Die ARIA-Rolle. Ein nativer Button benötigt keine.                                                        |
-| `ariaLabel`                 | `string`                                                  | -                   | Der zugängliche Name. Setzen Sie ihn bei Buttons, die nur ein Icon zeigen.                                |
-| `ariaLabelledBy`            | `string`                                                  | -                   | Die ID des Elements, das den Button beschriftet.                                                          |
-| `ariaDescribedBy`           | `string`                                                  | -                   | Die IDs der Elemente, die den Button beschreiben.                                                         |
-| `ariaExpanded`              | `boolean \| 'true' \| 'false'`                            | -                   | Der aufgeklappte Zustand des Inhalts, den der Button steuert. Er wird nur gerendert, wenn Sie ihn setzen. |
-| `ariaHasPopup`              | `boolean \| string`                                       | -                   | Der Typ des Popups, das der Button öffnet. Er wird nur gerendert, wenn Sie ihn setzen.                    |
-| `ariaLive`                  | `'off' \| 'polite' \| 'assertive'`                        | -                   | Wie assistive Technologien Änderungen am Inhalt des Buttons ankündigen.                                   |
-| `tabIndex` / `accessKey`    | `number` / `string`                                       | -                   | Die Tab-Reihenfolge und das Tastenkürzel des Buttons.                                                     |
+| Prop                        | Typ                                                       | Standardwert        | Beschreibung                                                                                            |
+| --------------------------- | --------------------------------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------------- |
+| `id` / `dataTestId`         | `string`                                                  | Automatisch erzeugt | Die ID und die Test-ID des Buttons.                                                                     |
+| `variant`                   | `BoButtonVariant`                                         | `primary`           | Die Farbe: `primary`, `secondary`, `success`, `warning`, `destructive`, `light` oder `dark`.            |
+| `kind`                      | `BoButtonKind`                                            | `default`           | Die Oberfläche: `default`, `outline`, `ghost` oder `link`.                                              |
+| `shape`                     | `BoButtonShape`                                           | `default`           | Der Eckenradius: `default`, `pill` oder `flat`.                                                         |
+| `size`                      | `BoButtonSize`                                            | `default`           | Die Größe: `xs`, `sm`, `default`, `lg` oder `xl`.                                                       |
+| `disabled`                  | `boolean`                                                 | `false`             | Bei `true` kann der Button weder den Fokus erhalten noch aktiviert werden.                              |
+| `ariaDisabled`              | `boolean \| 'true' \| 'false'`                            | -                   | Bei `true` sieht der Button deaktiviert aus und ignoriert Klicks, bleibt aber fokussierbar.             |
+| `isLoading`                 | `boolean`                                                 | `false`             | Bei `true` verdeckt der Loader den Inhalt, der Button setzt `aria-busy` und ist deaktiviert.            |
+| `loaderType`                | `BoLoaderType`                                            | `spinner`           | Der Loader, der während des Ladens angezeigt wird: `spinner` oder `pulse`.                              |
+| `pressed`                   | `boolean`                                                 | -                   | Der gedrückte Zustand eines Umschalt-Buttons. Wenn du ihn setzt, rendert der Button `aria-pressed`.     |
+| `fullWidth`                 | `boolean`                                                 | `false`             | Bei `true` nimmt der Button die volle Breite seines Containers ein.                                     |
+| `type`                      | `'button' \| 'submit' \| 'reset'`                         | `button`            | Der native Button-Typ.                                                                                  |
+| `name`                      | `string`                                                  | -                   | Der Name, der mit dem Formular gesendet wird.                                                           |
+| `prefixIcon` / `suffixIcon` | `Icon`                                                    | -                   | Die Icons vor und nach der Beschriftung.                                                                |
+| `customColor`               | `{ text?: string; border?: string; background?: string }` | -                   | Die eigenen Farben für Text, Rahmen und Hintergrund.                                                    |
+| `linkVariantWithShadow`     | `boolean`                                                 | `false`             | Bei `true` hat ein `link`-Button einen Schatten.                                                        |
+| `role`                      | `string`                                                  | -                   | Die ARIA-Rolle. Ein nativer Button benötigt keine.                                                      |
+| `ariaLabel`                 | `string`                                                  | -                   | Der zugängliche Name. Setze ihn bei Buttons, die nur ein Icon zeigen.                                   |
+| `ariaLabelledBy`            | `string`                                                  | -                   | Die ID des Elements, das den Button beschriftet.                                                        |
+| `ariaDescribedBy`           | `string`                                                  | -                   | Die IDs der Elemente, die den Button beschreiben.                                                       |
+| `ariaExpanded`              | `boolean \| 'true' \| 'false'`                            | -                   | Der aufgeklappte Zustand des Inhalts, den der Button steuert. Er wird nur gerendert, wenn du ihn setzt. |
+| `ariaHasPopup`              | `boolean \| string`                                       | -                   | Der Typ des Popups, das der Button öffnet. Er wird nur gerendert, wenn du ihn setzt.                    |
+| `ariaLive`                  | `'off' \| 'polite' \| 'assertive'`                        | -                   | Wie assistive Technologien Änderungen am Inhalt des Buttons ankündigen.                                 |
+| `tabIndex` / `accessKey`    | `number` / `string`                                       | -                   | Die Tab-Reihenfolge und das Tastenkürzel des Buttons.                                                   |
 
 ### Slots und Events {#slots-and-events}
 

@@ -1,12 +1,12 @@
 ---
 title: Layout und Abstände
-description: Erstellen Sie vorhersehbare responsive Layouts mit Innenabständen, Lücken, Breiten und Überlaufregeln.
+description: Erstelle vorhersehbare responsive Layouts mit Innenabständen, Lücken, Breiten und Überlaufregeln.
 order: 2
 ---
 
 # Layout und Abstände
 
-Bamboo-Komponenten bringen ihre internen Abstände selbst mit, aber das Layout der Anwendung gehört nicht in die Komponente. Verwenden Sie konsequent eine kleine Anzahl von Grundbausteinen auf Seitenebene: einen zentrierten Container, eine gut lesbare Inhaltsbreite, einen Abstandsrhythmus und explizite responsive Breakpoints.
+Bamboo-Komponenten bringen ihre internen Abstände selbst mit, aber das Layout der Anwendung gehört nicht in die Komponente. Verwende konsequent eine kleine Anzahl von Grundbausteinen auf Seitenebene: einen zentrierten Container, eine gut lesbare Inhaltsbreite, einen Abstandsrhythmus und explizite responsive Breakpoints.
 
 ## Der Abstandsrhythmus {#the-spacing-rhythm}
 
@@ -22,7 +22,7 @@ Die Standard-Abstandsskala von Tailwind basiert auf Schritten von `0.25rem`:
 | `8`           |    `2rem` |         `32px` | Trennung von Seitenabschnitten                                        |
 | `12`          |    `3rem` |         `48px` | Hero-Bereiche und größere Layout-Umbrüche                             |
 
-Bevorzugen Sie `gap` für Beziehungen zwischen Geschwisterelementen und `p-*` für den inneren Freiraum eines Containers. Vermeiden Sie ausgleichende Außenabstände an jedem Kindelement. Sie machen responsive Änderungen und Slot-Inhalte schwerer nachvollziehbar.
+Bevorzuge `gap` für Beziehungen zwischen Geschwisterelementen und `p-*` für den inneren Freiraum eines Containers. Vermeide ausgleichende Außenabstände an jedem Kindelement. Sie machen responsive Änderungen und Slot-Inhalte schwerer nachvollziehbar.
 
 ## Ein Seitencontainer {#a-page-container}
 
@@ -47,7 +47,7 @@ Die Spuren mit `minmax(0, ...)` verhindern, dass langer Inhalt ein Grid breiter 
 
 ## Innenabstände und Touch-Ziele {#padding-and-touch-targets}
 
-Innenabstände sollen ein Ziel schaffen, das sich bequem bedienen lässt, und nicht nur Text vom Rahmen fernhalten. Halten Sie interaktive Steuerelemente nach Möglichkeit mindestens `44px` hoch oder breit, und verkleinern Sie die Trefferfläche einer Schaltfläche nicht nur, damit sie in eine dichte Zeile passt.
+Innenabstände sollen ein Ziel schaffen, das sich bequem bedienen lässt, und nicht nur Text vom Rahmen fernhalten. Halte interaktive Steuerelemente nach Möglichkeit mindestens `44px` hoch oder breit, und verkleinere die Trefferfläche einer Schaltfläche nicht nur, damit sie in eine dichte Zeile passt.
 
 ```html
 <div class="grid gap-4 rounded-lg border border-bo-border p-4 sm:p-6">
@@ -62,11 +62,11 @@ Innenabstände sollen ein Ziel schaffen, das sich bequem bedienen lässt, und ni
 </div>
 ```
 
-Verwenden Sie `p-4 sm:p-6`, wenn eine Karte auf größeren Bildschirmen mehr Platz benötigt. Verwenden Sie `px-*` und `py-*` unabhängig voneinander, wenn der horizontale und der vertikale Rhythmus unterschiedliche Aufgaben haben.
+Verwende `p-4 sm:p-6`, wenn eine Karte auf größeren Bildschirmen mehr Platz benötigt. Verwende `px-*` und `py-*` unabhängig voneinander, wenn der horizontale und der vertikale Rhythmus unterschiedliche Aufgaben haben.
 
 ## Formularlayouts {#form-layouts}
 
-Formulare sind in der Regel einspaltig besser lesbar. Verteilen Sie unabhängige Felder nur dann auf Spalten, wenn Beschriftungen und Fehlermeldungen weiterhin Platz zum Umbrechen haben.
+Formulare sind in der Regel einspaltig besser lesbar. Verteile unabhängige Felder nur dann auf Spalten, wenn Beschriftungen und Fehlermeldungen weiterhin Platz zum Umbrechen haben.
 
 ```html
 <form class="grid w-full max-w-2xl gap-4">
@@ -83,15 +83,15 @@ Formulare sind in der Regel einspaltig besser lesbar. Verteilen Sie unabhängige
 </form>
 ```
 
-Vermeiden Sie es, zwei Felder in eine Zeile zu setzen, wenn der Fehlerzustand eines Felds die Zeile höher machen kann als das andere Feld. Das Layout soll verständlich bleiben, wenn Fehler, Übersetzungen und Zoom seine Höhe ändern.
+Vermeide es, zwei Felder in eine Zeile zu setzen, wenn der Fehlerzustand eines Felds die Zeile höher machen kann als das andere Feld. Das Layout soll verständlich bleiben, wenn Fehler, Übersetzungen und Zoom seine Höhe ändern.
 
 ## Responsive Regeln {#responsive-rules}
 
-- Beginnen Sie mit einer Spalte, und fügen Sie bei `sm`, `md` oder `lg` nur dann Spalten hinzu, wenn der Inhalt dafür geeignet ist.
-- Bevorzugen Sie `flex-wrap` für Aktionszeilen, die wachsen oder übersetzt werden können.
-- Verwenden Sie `min-w-0` für Grid- und Flex-Kindelemente, die langen Text enthalten.
-- Setzen Sie horizontales Scrollen auf den kleinsten sinnvollen Bereich, zum Beispiel eine Datentabelle, nicht auf die ganze Seite.
-- Halten Sie fixierte Overlays mit Einschränkungen im Stil von `w-[calc(100%-2rem)]` und sicheren Randabständen innerhalb des Viewports.
+- Beginne mit einer Spalte, und füge bei `sm`, `md` oder `lg` nur dann Spalten hinzu, wenn der Inhalt dafür geeignet ist.
+- Bevorzuge `flex-wrap` für Aktionszeilen, die wachsen oder übersetzt werden können.
+- Verwende `min-w-0` für Grid- und Flex-Kindelemente, die langen Text enthalten.
+- Setze horizontales Scrollen auf den kleinsten sinnvollen Bereich, zum Beispiel eine Datentabelle, nicht auf die ganze Seite.
+- Halte fixierte Overlays mit Einschränkungen im Stil von `w-[calc(100%-2rem)]` und sicheren Randabständen innerhalb des Viewports.
 
 ## Überlauf und Kürzung {#overflow-and-truncation}
 
@@ -106,7 +106,7 @@ Kürzen eignet sich für sekundäre Beschriftungen, aber niemals für erforderli
 </div>
 ```
 
-Wenn der vollständige Wert wichtig ist, stellen Sie ihn über einen Tooltip, eine zugängliche Beschriftung, eine Detailansicht oder eine Kopieraktion bereit. Verlassen Sie sich bei wichtigen Informationen nicht allein auf Hover.
+Wenn der vollständige Wert wichtig ist, stelle ihn über einen Tooltip, eine zugängliche Beschriftung, eine Detailansicht oder eine Kopieraktion bereit. Verlass dich bei wichtigen Informationen nicht allein auf Hover.
 
 ## Text von rechts nach links {#right-to-left-text}
 
@@ -114,12 +114,12 @@ Bamboo-Komponenten werden gespiegelt, wenn ein Vorfahrenelement `dir="rtl"` setz
 
 Einige Werte behalten absichtlich ihre physische Seite:
 
-- `left` und `right` bei `text-align` von `BoText`. Verwenden Sie `start` oder `end`, um der Textrichtung zu folgen.
+- `left` und `right` bei `text-align` von `BoText`. Verwende `start` oder `end`, um der Textrichtung zu folgen.
 - Die Seiten `left` und `right` eines Sheets, eines Drawers oder einer Seitenleiste.
 - Die Positionen `left` und `right` von Alert- und Toast-Containern.
 - Die Platzierungen `left` und `right` eines Popovers oder eines Tooltips. Ihre Ausrichtungen `start` und `end` an der oberen und unteren Seite folgen dagegen der Textrichtung.
 
-Bevorzugen Sie in Ihren eigenen Layouts logische Utilities wie `ms-*`, `pe-*`, `start-*`, `text-start` und `rounded-s-*` gegenüber ihren physischen Formen.
+Bevorzuge in deinen eigenen Layouts logische Utilities wie `ms-*`, `pe-*`, `start-*`, `text-start` und `rounded-s-*` gegenüber ihren physischen Formen.
 
 ## Checkliste zur Layoutprüfung {#layout-audit-checklist}
 

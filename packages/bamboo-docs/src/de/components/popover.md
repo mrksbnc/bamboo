@@ -1,6 +1,6 @@
 ---
 title: Popover
-description: Positionieren Sie beliebigen Inhalt neben einem Auslöser.
+description: Positioniere beliebigen Inhalt neben einem Auslöser.
 category: overlay
 tags:
   - popover
@@ -65,11 +65,11 @@ const nestedExample = `<bo-popover v-model:open="parentOpen">
 
 # Popover
 
-Verwenden Sie `bo-popover` für kurze interaktive Inhalte, die mit einem Auslöser verbunden bleiben sollen. Anders als ein Dialog wird der Popover neben dem Auslöser positioniert und sperrt das Scrollen der Seite nicht. Anders als ein Dropdown kann sein Inhalt ein beliebiges Layout und beliebige Steuerelemente enthalten.
+Verwende `bo-popover` für kurze interaktive Inhalte, die mit einem Auslöser verbunden bleiben sollen. Anders als ein Dialog wird der Popover neben dem Auslöser positioniert und sperrt das Scrollen der Seite nicht. Anders als ein Dropdown kann sein Inhalt ein beliebiges Layout und beliebige Steuerelemente enthalten.
 
 ## Grundlegende Verwendung {#basic-usage}
 
-Verwenden Sie `bo-popover-trigger` im Slot `trigger` der Wurzelkomponente und `bo-popover-content` im Standard-Slot. Die Wurzelkomponente verwaltet den Öffnungszustand und den Positionierungskontext. `bo-popover-trigger` rendert eine Schaltfläche ohne eigene Styles. Geben Sie ihr deshalb Klassen oder Inhalte, die zeigen, dass sie anklickbar ist.
+Verwende `bo-popover-trigger` im Slot `trigger` der Wurzelkomponente und `bo-popover-content` im Standard-Slot. Die Wurzelkomponente verwaltet den Öffnungszustand und den Positionierungskontext. `bo-popover-trigger` rendert eine Schaltfläche ohne eigene Styles. Gib ihr deshalb Klassen oder Inhalte, die zeigen, dass sie anklickbar ist.
 
 <ExampleFrame :code="basicExample">
   <bo-popover v-model:open="open">
@@ -84,7 +84,7 @@ Verwenden Sie `bo-popover-trigger` im Slot `trigger` der Wurzelkomponente und `b
 
 ## Auslöser und Inhalt {#trigger-and-content}
 
-`bo-popover-trigger` rendert eine Schaltfläche und schaltet den Zustand der Wurzelkomponente um. `bo-popover-content` teleportiert seine Fläche in `body`, fügt die konfigurierte Rolle hinzu und enthält einen dekorativen Pfeil. Platzieren Sie bei Bedarf Formulare, Links oder andere interaktive Inhalte im Inhalts-Slot.
+`bo-popover-trigger` rendert eine Schaltfläche und schaltet den Zustand der Wurzelkomponente um. `bo-popover-content` teleportiert seine Fläche in `body`, fügt die konfigurierte Rolle hinzu und enthält einen dekorativen Pfeil. Platziere bei Bedarf Formulare, Links oder andere interaktive Inhalte im Inhalts-Slot.
 
 ## Platzierung und Abstand {#placement-and-offset}
 
@@ -130,7 +130,7 @@ Der Popover-Inhalt wird relativ zum Auslöser positioniert und nach dem Öffnen,
 
 ## Verschachtelter Inhalt {#nested-content}
 
-Ein Popover kann einen weiteren Popover enthalten. Geben Sie verschachteltem Inhalt eine explizite Platzierung, wenn die Standardposition die übergeordnete Fläche überdecken würde, und halten Sie verschachtelte Aktionen kurz.
+Ein Popover kann einen weiteren Popover enthalten. Gib verschachteltem Inhalt eine explizite Platzierung, wenn die Standardposition die übergeordnete Fläche überdecken würde, und halte verschachtelte Aktionen kurz.
 
 <ExampleFrame :code="nestedExample">
   <bo-popover v-model:open="parentOpen">
@@ -151,20 +151,20 @@ Ein Popover kann einen weiteren Popover enthalten. Geben Sie verschachteltem Inh
 
 ## Schließverhalten {#closing-behavior}
 
-Eine Zeigerinteraktion außerhalb und die Esc-Taste schließen den Popover standardmäßig. Setzen Sie `closeOnOutside` oder `closeOnEscape` auf `false`, wenn die umgebende Interaktion erfordert, dass die Fläche geöffnet bleibt. Die Wurzelkomponente löst `update:open` über `v-model:open` aus.
+Eine Zeigerinteraktion außerhalb und die Esc-Taste schließen den Popover standardmäßig. Setze `closeOnOutside` oder `closeOnEscape` auf `false`, wenn die umgebende Interaktion erfordert, dass die Fläche geöffnet bleibt. Die Wurzelkomponente löst `update:open` über `v-model:open` aus.
 
 ## Hinweise zur Verwendung {#usage-guidance}
 
-- Halten Sie den Popover-Inhalt so kurz, dass er sich überfliegen lässt, ohne den aktuellen Kontext zu verlassen.
-- Verwenden Sie einen Dialog für einen blockierenden Ablauf und ein Dropdown für eine Befehlsliste.
-- Geben Sie dem Auslöser eine klare Beschriftung, und stellen Sie sicher, dass interaktiver Inhalt per Tastatur erreichbar bleibt.
-- Verwenden Sie `role="dialog"` für allgemeine Inhalte, und wählen Sie nur dann eine spezifischere Rolle, wenn die Semantik des Inhalts es erfordert.
+- Halte den Popover-Inhalt so kurz, dass er sich überfliegen lässt, ohne den aktuellen Kontext zu verlassen.
+- Verwende einen Dialog für einen blockierenden Ablauf und ein Dropdown für eine Befehlsliste.
+- Gib dem Auslöser eine klare Beschriftung, und stelle sicher, dass interaktiver Inhalt per Tastatur erreichbar bleibt.
+- Verwende `role="dialog"` für allgemeine Inhalte, und wähle nur dann eine spezifischere Rolle, wenn die Semantik des Inhalts es erfordert.
 
 ## Barrierefreiheit {#accessibility}
 
 - Die <kbd>Escape</kbd>-Taste und eine Zeigerinteraktion außerhalb schließen den Popover.
 - Wenn sich der Popover öffnet, wird der Fokus auf das erste fokussierbare Element im Inhalt oder auf den Inhalt selbst verschoben. Wenn er sich schließt, während sich der Fokus darin befindet, kehrt der Fokus zum Auslöser zurück.
-- Der Auslöser benennt den Inhalt. Setzen Sie `aria-label` oder `aria-labelledby` auf `bo-popover-content`, um einen anderen Namen zu verwenden.
+- Der Auslöser benennt den Inhalt. Setze `aria-label` oder `aria-labelledby` auf `bo-popover-content`, um einen anderen Namen zu verwenden.
 
 ## API-Referenz {#api-reference}
 

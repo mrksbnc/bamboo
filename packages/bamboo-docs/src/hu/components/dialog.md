@@ -119,7 +119,7 @@ A `bo-dialog` fókuszált tartalmat, űrlapot vagy döntést jelenít meg egy, a
 
 ## Alapvető használat {#basic-usage}
 
-A párbeszédablakot a `v-model:open` direktívával vezérelheti. A `title` és a `description` prop a szabványos fejlécet jeleníti meg. Az alapértelmezett slot a törzs, a `footer` slot pedig a műveleteket tartalmazza. A fejlécet, a törzset és a láblécet 16 px-es térköz választja el egymástól.
+A párbeszédablakot a `v-model:open` direktívával vezérelheted. A `title` és a `description` prop a szabványos fejlécet jeleníti meg. Az alapértelmezett slot a törzs, a `footer` slot pedig a műveleteket tartalmazza. A fejlécet, a törzset és a láblécet 16 px-es térköz választja el egymástól.
 
 <ExampleFrame :code="basicExample">
   <bo-button size="sm" @click="open = true">Open dialog</bo-button>
@@ -134,7 +134,7 @@ A párbeszédablakot a `v-model:open` direktívával vezérelheti. A `title` és
 
 ## Változatok és megerősítés {#variants-and-confirmation}
 
-A `default` változat semleges felület. Az `info`, a `warning` és a `destructive` változat színezi a szegélyt, és ikont helyez el a cím előtt; a `destructive` a címet is színezi. A változatok nem adnak hozzá és nem indítanak el műveleteket, ezért a döntési gombokat a `footer` slotba helyezze. Ha a felhasználónak meg kell erősítenie vagy vissza kell vonnia egy jelentős következménnyel járó műveletet, állítsa be a `role="alertdialog"` attribútumot, vagy használja a [`bo-alert-dialog`](./alert-dialog) komponenst.
+A `default` változat semleges felület. Az `info`, a `warning` és a `destructive` változat színezi a szegélyt, és ikont helyez el a cím előtt; a `destructive` a címet is színezi. A változatok nem adnak hozzá és nem indítanak el műveleteket, ezért a döntési gombokat a `footer` slotba helyezd. Ha a felhasználónak meg kell erősítenie vagy vissza kell vonnia egy jelentős következménnyel járó műveletet, állítsd be a `role="alertdialog"` attribútumot, vagy használd a [`bo-alert-dialog`](./alert-dialog) komponenst.
 
 <ExampleFrame :code="variantExample">
   <div class="grid justify-items-start gap-3">
@@ -185,7 +185,7 @@ A `size` prop a panel maximális szélességét adja meg az `sm` töréspont fö
 
 ## Fejléc- és láblécslotok {#header-and-footer-slots}
 
-A `header` slot lecseréli a generált címet és ikont. Ha a `description` propot is beállítja, a leírás továbbra is megjelenik a slot tartalma alatt. A párbeszédablak csak akkor jeleníti meg a láblécet, ha megadja a `footer` slotot. Ha elrejti a bezárás gombot, biztosítson a felhasználónak egy másik egyértelmű módot a párbeszédablak bezárására.
+A `header` slot lecseréli a generált címet és ikont. Ha a `description` propot is beállítod, a leírás továbbra is megjelenik a slot tartalma alatt. A párbeszédablak csak akkor jeleníti meg a láblécet, ha megadod a `footer` slotot. Ha elrejted a bezárás gombot, biztosíts a felhasználónak egy másik egyértelmű módot a párbeszédablak bezárására.
 
 <ExampleFrame :code="slotsExample">
   <bo-button size="sm" kind="outline" @click="customOpen = true">Custom slots</bo-button>
@@ -202,7 +202,7 @@ A `header` slot lecseréli a generált címet és ikont. Ha a `description` prop
 
 ## Bezárási viselkedés {#closing-behavior}
 
-Alapértelmezés szerint a bezárás gomb, a háttérrétegre való kattintás és az Esc billentyű bezárja a párbeszédablakot. Ha a felhasználónak végig kell vinnie egy kötött folyamatot, állítsa a `closeOnBackdrop` vagy a `closeOnEscape` propot `false` értékre. A bezárás gomb elérhető marad, hacsak nem állítja a `showClose` propot `false` értékre.
+Alapértelmezés szerint a bezárás gomb, a háttérrétegre való kattintás és az Esc billentyű bezárja a párbeszédablakot. Ha a felhasználónak végig kell vinnie egy kötött folyamatot, állítsd a `closeOnBackdrop` vagy a `closeOnEscape` propot `false` értékre. A bezárás gomb elérhető marad, hacsak nem állítja a `showClose` propot `false` értékre.
 
 <ExampleFrame :code="behaviorExample">
   <bo-button size="sm" kind="outline" @click="behaviorOpen = true">Review changes</bo-button>
@@ -221,40 +221,40 @@ Alapértelmezés szerint a bezárás gomb, a háttérrétegre való kattintás �
 
 ## Akadálymentesség {#accessibility}
 
-- A panel `role="dialog"` és `aria-modal="true"` attribútummal rendelkezik. Ha beállítja a `title` vagy a `description` propot, a panel az `aria-labelledby` és az `aria-describedby` attribútummal hivatkozik rájuk.
-- Ha egyéni fejléc helyettesíti a címet, állítsa be az `ariaLabel` vagy az `ariaLabelledBy` propot, hogy a párbeszédablaknak megmaradjon az akadálymentes neve.
+- A panel `role="dialog"` és `aria-modal="true"` attribútummal rendelkezik. Ha beállítod a `title` vagy a `description` propot, a panel az `aria-labelledby` és az `aria-describedby` attribútummal hivatkozik rájuk.
+- Ha egyéni fejléc helyettesíti a címet, állítsd be az `ariaLabel` vagy az `ariaLabelledBy` propot, hogy a párbeszédablaknak megmaradjon az akadálymentes neve.
 - A párbeszédablak megnyitásakor a fókusz a panelre kerül. A Tab és a Shift+Tab a panelen belüli fókuszálható elemek között lépked körbe, és soha nem éri el a mögötte lévő oldalt.
 - A párbeszédablak bezárásakor a fókusz visszakerül arra az elemre, amelyen a megnyitás előtt volt.
 - Ha a párbeszédablak fölött egy második fedőréteget nyit meg, az Esc és a Tab billentyűt csak a legfelső fedőréteg kezeli, és az oldal mindaddig zárolva marad, amíg mindkettő be nem zárul.
 
 ## Használati irányelvek {#usage-guidance}
 
-- Párbeszédablakot olyan fókuszált munkához használjon, amely nem megerősítési lépés. Megerősítéshez a [`bo-alert-dialog`](./alert-dialog) komponenst használja.
-- Az elsődleges műveletet a láblécben helyezze el, és a visszavonás lehetőségét tegye könnyen megtalálhatóvá.
-- Ne kapcsolja ki egyszerre a háttérrétegre kattintással és az Esc billentyűvel történő bezárást, hacsak a folyamat nem követel meg kifejezett döntést.
+- Párbeszédablakot olyan fókuszált munkához használj, amely nem megerősítési lépés. Megerősítéshez a [`bo-alert-dialog`](./alert-dialog) komponenst használd.
+- Az elsődleges műveletet a láblécben helyezd el, és a visszavonás lehetőségét tedd könnyen megtalálhatóvá.
+- Ne kapcsold ki egyszerre a háttérrétegre kattintással és az Esc billentyűvel történő bezárást, hacsak a folyamat nem követel meg kifejezett döntést.
 - A cím legyen rövid.
 
 ## API-referencia {#api-reference}
 
 ### Propok {#props}
 
-| Prop              | Típus                                | Alapértelmezett        | Leírás                                                                           |
-| ----------------- | ------------------------------------ | ---------------------- | -------------------------------------------------------------------------------- |
-| `id`              | `string`                             | Automatikusan generált | A párbeszédablak paneljének azonosítója.                                         |
-| `dataTestId`      | `string`                             | Automatikusan generált | A párbeszédablak paneljének `data-testid` értéke.                                |
-| `open`            | `boolean`                            | `false`                | Ha `true`, a párbeszédablak nyitva van. A `v-model:open` direktívával használja. |
-| `title`           | `string`                             | -                      | A generált fejlécben megjelenő cím.                                              |
-| `description`     | `string`                             | -                      | A cím alatti leírás.                                                             |
-| `size`            | `BoDialogSize`                       | `default`              | A panel maximális szélessége: `sm`, `default`, `lg`, `xl` vagy `full`.           |
-| `variant`         | `BoDialogVariant`                    | `default`              | A vizuális hangsúly: `default`, `info`, `warning` vagy `destructive`.            |
-| `closeOnBackdrop` | `boolean`                            | `true`                 | Ha `true`, a háttérrétegre való kattintás bezárja a párbeszédablakot.            |
-| `closeOnEscape`   | `boolean`                            | `true`                 | Ha `true`, az Esc billentyű lenyomása bezárja a párbeszédablakot.                |
-| `showClose`       | `boolean`                            | `true`                 | Ha `true`, a párbeszédablak a jobb felső sarkában bezárás gombot jelenít meg.    |
-| `closeAriaLabel`  | `string`                             | `Close`                | A bezárás gomb akadálymentes neve.                                               |
-| `role`            | `HTMLAttributes['role']`             | `dialog`               | A panel ARIA-szerepköre.                                                         |
-| `ariaLabel`       | `HTMLAttributes['aria-label']`       | -                      | A panel akadálymentes neve, ha nincs látható cím, amely megnevezi.               |
-| `ariaLabelledBy`  | `HTMLAttributes['aria-labelledby']`  | -                      | A panelt megnevező elem azonosítója. Felülírja a generált cím azonosítóját.      |
-| `ariaDescribedBy` | `HTMLAttributes['aria-describedby']` | -                      | A panelt leíró elem azonosítója. Felülírja a generált leírás azonosítóját.       |
+| Prop              | Típus                                | Alapértelmezett        | Leírás                                                                          |
+| ----------------- | ------------------------------------ | ---------------------- | ------------------------------------------------------------------------------- |
+| `id`              | `string`                             | Automatikusan generált | A párbeszédablak paneljének azonosítója.                                        |
+| `dataTestId`      | `string`                             | Automatikusan generált | A párbeszédablak paneljének `data-testid` értéke.                               |
+| `open`            | `boolean`                            | `false`                | Ha `true`, a párbeszédablak nyitva van. A `v-model:open` direktívával használd. |
+| `title`           | `string`                             | -                      | A generált fejlécben megjelenő cím.                                             |
+| `description`     | `string`                             | -                      | A cím alatti leírás.                                                            |
+| `size`            | `BoDialogSize`                       | `default`              | A panel maximális szélessége: `sm`, `default`, `lg`, `xl` vagy `full`.          |
+| `variant`         | `BoDialogVariant`                    | `default`              | A vizuális hangsúly: `default`, `info`, `warning` vagy `destructive`.           |
+| `closeOnBackdrop` | `boolean`                            | `true`                 | Ha `true`, a háttérrétegre való kattintás bezárja a párbeszédablakot.           |
+| `closeOnEscape`   | `boolean`                            | `true`                 | Ha `true`, az Esc billentyű lenyomása bezárja a párbeszédablakot.               |
+| `showClose`       | `boolean`                            | `true`                 | Ha `true`, a párbeszédablak a jobb felső sarkában bezárás gombot jelenít meg.   |
+| `closeAriaLabel`  | `string`                             | `Close`                | A bezárás gomb akadálymentes neve.                                              |
+| `role`            | `HTMLAttributes['role']`             | `dialog`               | A panel ARIA-szerepköre.                                                        |
+| `ariaLabel`       | `HTMLAttributes['aria-label']`       | -                      | A panel akadálymentes neve, ha nincs látható cím, amely megnevezi.              |
+| `ariaLabelledBy`  | `HTMLAttributes['aria-labelledby']`  | -                      | A panelt megnevező elem azonosítója. Felülírja a generált cím azonosítóját.     |
+| `ariaDescribedBy` | `HTMLAttributes['aria-describedby']` | -                      | A panelt leíró elem azonosítója. Felülírja a generált leírás azonosítóját.      |
 
 ### Események {#events}
 

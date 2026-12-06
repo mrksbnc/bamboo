@@ -35,11 +35,11 @@ const validationExample = `<bo-dropzone
 
 # Dropzone
 
-A `bo-dropzone` komponenst akkor használja, ha a felhasználók egy nagy célterületre húzzák a fájlokat, vagy tallózáshoz rákattintanak. Kompakt vezérlőhöz az [`Input`](./input) komponenst használja `type="file"` értékkel.
+A `bo-dropzone` komponenst akkor használd, ha a felhasználók egy nagy célterületre húzzák a fájlokat, vagy tallózáshoz rákattintanak. Kompakt vezérlőhöz az [`Input`](./input) komponenst használd `type="file"` értékkel.
 
 ## Használat {#usage}
 
-A kiválasztott fájlok olvasásához kösse hozzá a `v-model` direktívát. Ha a `multiple` ki van kapcsolva, a modell típusa `File | null`. Ha a `multiple` be van kapcsolva, a típusa `File[]`. A kiválasztott fájlok az ejtési terület alatt jelennek meg listában, mindegyik egy eltávolítás gombbal.
+A kiválasztott fájlok olvasásához kösd hozzá a `v-model` direktívát. Ha a `multiple` ki van kapcsolva, a modell típusa `File | null`. Ha a `multiple` be van kapcsolva, a típusa `File[]`. A kiválasztott fájlok az ejtési terület alatt jelennek meg listában, mindegyik egy eltávolítás gombbal.
 
 <ExampleFrame :code="example">
   <div class="w-full max-w-xl">
@@ -58,7 +58,7 @@ A kiválasztott fájlok olvasásához kösse hozzá a `v-model` direktívát. Ha
 
 A modellbe helyezett fájlok azonnal megjelennek a listában. Ha a modell később megváltozik, a lista követi.
 
-<ExampleFrame :code="presetExample">
+<ExampleFrame align="start" :code="presetExample">
   <div class="w-full max-w-xl">
     <bo-dropzone v-model="presetFiles" label="Attachments" multiple />
   </div>
@@ -66,7 +66,7 @@ A modellbe helyezett fájlok azonnal megjelennek a listában. Ha a modell késő
 
 ## Súgószöveg és érvényesítés {#hint-and-validation}
 
-A `hint` kiegészítő szöveget jelenít meg az ejtési terület alatt. A korai, ügyféloldali visszajelzéshez használja az `accept`, a `max-files` és a `max-size` propot; a `max-size` értéke bájtban értendő. Ha egy kijelölés nem felel meg az érvényesítésnek, vagy ha beállítja az `error` propot, az üzenet a súgószöveg helyére kerül, és az ejtési terület érvénytelenként lesz megjelölve.
+A `hint` kiegészítő szöveget jelenít meg az ejtési terület alatt. A korai, ügyféloldali visszajelzéshez használd az `accept`, a `max-files` és a `max-size` propot; a `max-size` értéke bájtban értendő. Ha egy kijelölés nem felel meg az érvényesítésnek, vagy ha beállítod az `error` propot, az üzenet a súgószöveg helyére kerül, és az ejtési terület érvénytelenként lesz megjelölve.
 
 <ExampleFrame :code="validationExample">
   <div class="w-full max-w-xl">
@@ -88,7 +88,7 @@ A `hint` kiegészítő szöveget jelenít meg az ejtési terület alatt. A korai
 | ------------- | ------------------------ | ------------------------------------ | --------------------------------------------------------------------------------------------- |
 | `id`          | `string`                 | Automatikusan generált               | A gyökérelem azonosítója.                                                                     |
 | `dataTestId`  | `string`                 | Automatikusan generált               | A gyökérelem teszt azonosítója.                                                               |
-| `modelValue`  | `File \| File[] \| null` | `null`                               | A kiválasztott fájlok. A `v-model` direktívával kösse hozzá.                                  |
+| `modelValue`  | `File \| File[] \| null` | `null`                               | A kiválasztott fájlok. A `v-model` direktívával kösd hozzá.                                   |
 | `name`        | `string`                 | -                                    | A natív beviteli mező neve, amelyet az űrlap elküldésekor használ.                            |
 | `accept`      | `string`                 | -                                    | Az elfogadott MIME-típusok vagy fájlkiterjesztések.                                           |
 | `multiple`    | `boolean`                | `false`                              | Ha `true`, több fájl is kiválasztható, és a modell tömb.                                      |

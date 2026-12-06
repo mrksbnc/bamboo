@@ -28,7 +28,7 @@ const constrainedExample = `<bo-calendar
 
 # Calendar
 
-Akkor használja a `bo-calendar` komponenst, ha a dátumrácsnak láthatónak kell maradnia. Kompakt mezőhöz használja a [`Date picker`](./date-picker) komponenst.
+Akkor használd a `bo-calendar` komponenst, ha a dátumrácsnak láthatónak kell maradnia. Kompakt mezőhöz használd a [`Date picker`](./date-picker) komponenst.
 
 ## Használat {#usage}
 
@@ -48,7 +48,7 @@ A naptár a kiválasztott dátum hónapjánál nyílik meg. Ha a modell értéke
 
 ## Dátumkorlátok {#date-limits}
 
-A kiválasztás korlátozásához állítsa be a `min-date`, a `max-date` vagy a `disabled-dates` propot. A határokon a navigációs gombok letiltott állapotba kerülnek. Ha a mai nap kívül esik a határokon, és nincs kiválasztott dátum, a naptár a legközelebbi engedélyezett hónapnál nyílik meg.
+A kiválasztás korlátozásához állítsd be a `min-date`, a `max-date` vagy a `disabled-dates` propot. A határokon a navigációs gombok letiltott állapotba kerülnek. Ha a mai nap kívül esik a határokon, és nincs kiválasztott dátum, a naptár a legközelebbi engedélyezett hónapnál nyílik meg.
 
 <ExampleFrame :code="constrainedExample">
   <bo-calendar v-model="limitedDate" :min-date="minDate" :max-date="maxDate" />
@@ -78,7 +78,7 @@ A naptár helyi naptári napokkal dolgozik. A napok azonosítója `<id>-YYYY-MM-
 | --------------- | --------- | ---------------------- | -------------------------------------------------------------------------------------------- |
 | `id`            | `string`  | Automatikusan generált | A gyökérelem azonosítója. A napgombok azonosító-előtagként használják.                       |
 | `dataTestId`    | `string`  | Automatikusan generált | A gyökérelem teszt azonosítója.                                                              |
-| `modelValue`    | `Date`    | `undefined`            | A kiválasztott dátum. Kösse a `v-model` direktívával.                                        |
+| `modelValue`    | `Date`    | `undefined`            | A kiválasztott dátum. Kösd a `v-model` direktívával.                                         |
 | `minDate`       | `Date`    | -                      | A legkorábbi kiválasztható dátum.                                                            |
 | `maxDate`       | `Date`    | -                      | A legkésőbbi kiválasztható dátum.                                                            |
 | `disabledDates` | `Date[]`  | -                      | A nem kiválasztható dátumok.                                                                 |

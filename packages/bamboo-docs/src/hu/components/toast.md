@@ -20,10 +20,15 @@ const primaryToastOpen = ref(true);
 const successToastOpen = ref(true);
 const warningToastOpen = ref(true);
 const destructiveToastOpen = ref(true);
-const closeMessage = ref('The toast is open.');
+const closeMessage = ref('The toast is closed.');
 const lastToastId = ref('');
 
 const { show, dismiss, clear } = useToast();
+
+function openDismissibleToast(): void {
+  open.value = true;
+  closeMessage.value = 'The toast is open.';
+}
 
 function showBasicToast(): void {
   show({
@@ -83,7 +88,7 @@ const closeExample = `<bo-toast
   title="Dismissible toast"
   description="Close it with the button or programmatically."
   :duration="0"
-  @close="closeMessage = 'Toast closed'"
+  @close="closeMessage = 'The toast is closed.'"
 />`;
 
 const stackingExample = `<bo-button @click="addManagedToast">Add queued toast</bo-button>
@@ -94,11 +99,11 @@ const stackingExample = `<bo-button @click="addManagedToast">Add queued toast</b
 
 # Toast
 
-A `bo-toast` komponenst olyan rövid visszajelzéshez használja, amely nem szakítja meg az aktuális feladatot. Ha az értesítések az alkalmazás különböző részeiből származnak, vagy közös várólistára van szükségük, használja a `useToast` composable-t egy vagy több `bo-toast-viewport` komponenssel.
+A `bo-toast` komponenst olyan rövid visszajelzéshez használd, amely nem szakítja meg az aktuális feladatot. Ha az értesítések az alkalmazás különböző részeiből származnak, vagy közös várólistára van szükségük, használd a `useToast` composable-t egy vagy több `bo-toast-viewport` komponenssel.
 
 ## Alapvető használat {#basic-usage}
 
-A `bo-toast` egyetlen értesítés. Közvetlen renderelés esetén használja a `v-model:open` kötést; az alkalmazásszintű értesítésekhez a `useToast` composable-t használja egy nézetablakkal. Az alapértelmezett időtartam tíz másodperc, a `duration="0"` beállítás pedig egy bemutató célú toast értesítést addig nyitva tart, amíg be nem zárják.
+A `bo-toast` egyetlen értesítés. Közvetlen renderelés esetén használd a `v-model:open` kötést; az alkalmazásszintű értesítésekhez a `useToast` composable-t használd egy nézetablakkal. Az alapértelmezett időtartam tíz másodperc, a `duration="0"` beállítás pedig egy bemutató célú toast értesítést addig nyitva tart, amíg be nem zárják.
 
 <ExampleFrame :code="basicExample">
   <div class="flex w-full justify-start">
@@ -109,7 +114,7 @@ A `bo-toast` egyetlen értesítés. Közvetlen renderelés esetén használja a 
 
 ## Cím és leírás {#title-and-description}
 
-A rövid eredményhez a `title`, az opcionális kiegészítő részletekhez a `description` propot használja. Ha az alapértelmezett slot meg van adva, mindkét generált szövegblokkot lecseréli.
+A rövid eredményhez a `title`, az opcionális kiegészítő részletekhez a `description` propot használd. Ha az alapértelmezett slot meg van adva, mindkét generált szövegblokkot lecseréli.
 
 ## Változatok {#variants}
 
@@ -129,7 +134,7 @@ A támogatott változatok: `default`, `primary`, `success`, `warning` és `destr
 
 A `bo-toast-viewport` a várólistára kerülő értesítések tárolója. Egy rögzített, mutatóműveleteket kezelő régiót teleportál a `body` elembe, udvarias (polite) élő régióként jelenti be, és a várólistán lévő toast értesítéseket a `position` alapján szűri. Az alapértelmezett pozíció `top-right`. A támogatott pozíciók: `top-left`, `top-center`, `top-right`, `bottom-left`, `bottom-center` és `bottom-right`.
 
-Az alkalmazás által használt minden pozícióhoz csatoljon egy nézetablakot. A `useToast` segítségével megjelenített toast értesítést csak az egyező pozíciójú nézetablak rendereli.
+Az alkalmazás által használt minden pozícióhoz csatolj egy nézetablakot. A `useToast` segítségével megjelenített toast értesítést csak az egyező pozíciójú nézetablak rendereli.
 
 <ExampleFrame :code="positionsExample">
   <div class="flex max-w-xl flex-wrap gap-2">
@@ -148,19 +153,19 @@ Az alkalmazás által használt minden pozícióhoz csatoljon egy nézetablakot.
 
 ## Bezárás és elvetés {#close-and-dismiss}
 
-A toast értesítések alapértelmezés szerint bezárhatók. A bezárás gomb az `open` értékét `false` értékre állítja, és kibocsátja a `close` eseményt; állítsa a `closable` propot `false` értékre, ha az értesítés kizárólag az automatikus időtartam leteltével vagy programozott elvetéssel zárulhat be. A `useToast().dismiss(id)` egy várólistán lévő toast értesítést távolít el, a `clear()` pedig az összeset.
+A toast értesítések alapértelmezés szerint bezárhatók. A bezárás gomb az `open` értékét `false` értékre állítja, és kibocsátja a `close` eseményt; állítsd a `closable` propot `false` értékre, ha az értesítés kizárólag az automatikus időtartam leteltével vagy programozott elvetéssel zárulhat be. A `useToast().dismiss(id)` egy várólistán lévő toast értesítést távolít el, a `clear()` pedig az összeset.
 
-<ExampleFrame :code="closeExample">
-  <div class="grid max-w-xl gap-2">
-    <bo-button @click="open = true">Open dismissible toast</bo-button>
+<ExampleFrame align="start" :code="closeExample">
+  <div class="grid w-full max-w-sm justify-items-start gap-2">
+    <bo-button @click="openDismissibleToast">Open dismissible toast</bo-button>
     <bo-toast
       v-model:open="open"
       title="Dismissible toast"
       description="Close it with the button or programmatically."
       :duration="0"
-      @close="closeMessage = 'Toast closed'"
+      @close="closeMessage = 'The toast is closed.'"
     />
-    <span class="text-sm text-bo-muted-foreground">{{ closeMessage }}</span>
+    <span class="min-h-5 text-sm text-bo-muted-foreground">{{ closeMessage }}</span>
   </div>
 </ExampleFrame>
 
@@ -177,20 +182,20 @@ A `show` minden hívása egy toast értesítést fűz a közös várólistához,
   <bo-toast-viewport position="bottom-right" />
 </ExampleFrame>
 
-A `useToast` egy közös composable. Bármely komponensben meghívhatja, a megfelelő nézetablakot pedig egyszer csatolja az alkalmazáskeretben.
+A `useToast` egy közös composable. Bármely komponensben meghívhatod, a megfelelő nézetablakot pedig egyszer csatold az alkalmazáskeretben.
 
 ## Használati útmutató {#usage-guidance}
 
-- A toast értesítés legyen rövid és hasznos; ne helyezzen el benne kötelező döntéseket.
-- Az elvégzett munkához a `success`, a figyelemfelhíváshoz a `warning`, a sikertelen vagy veszélyes eredményekhez a `destructive` változatot használja.
-- Az alkalmazás egyes régióiban használjon állandó pozíciót, és kerülje, hogy ugyanahhoz a pozícióhoz több nézetablakot csatoljon.
-- A hosszan látható vagy tartós értesítésekhez biztosítson explicit bezárási lehetőséget.
+- A toast értesítés legyen rövid és hasznos; ne helyezz el benne kötelező döntéseket.
+- Az elvégzett munkához a `success`, a figyelemfelhíváshoz a `warning`, a sikertelen vagy veszélyes eredményekhez a `destructive` változatot használd.
+- Az alkalmazás egyes régióiban használj állandó pozíciót, és kerüld, hogy ugyanahhoz a pozícióhoz több nézetablakot csatolj.
+- A hosszan látható vagy tartós értesítésekhez biztosíts explicit bezárási lehetőséget.
 
 ## Akadálymentesség {#accessibility}
 
 - A toast értesítés `role="status"` szerepkörrel rendelkezik. A nézetablak udvarias (polite) élő régió.
 - Ne egy toast értesítés legyen egy művelet elvégzésének egyetlen módja, mert az értesítés eltűnik.
-- Ha az oldal nem angol nyelvű, állítsa be a `closeAriaLabel` propot.
+- Ha az oldal nem angol nyelvű, állítsd be a `closeAriaLabel` propot.
 
 ## API-referencia {#api-reference}
 

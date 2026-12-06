@@ -1,6 +1,6 @@
 ---
 title: Data Table
-description: Zeigen Sie Datenzeilen zum Durchsuchen, Sortieren, Auswählen und Paginieren an.
+description: Zeige Datenzeilen zum Durchsuchen, Sortieren, Auswählen und Paginieren an.
 category: display
 tags:
   - table
@@ -17,10 +17,10 @@ import { BoBadge, BoDataTable } from '@mrksbnc/bamboo-vue';
 const selected = ref<(string | number)[]>(['INV002']);
 
 const columns = [
-  { key: 'invoice', label: 'Invoice', hideable: false },
-  { key: 'status', label: 'Status' },
-  { key: 'method', label: 'Method', sortable: true },
-  { key: 'amount', label: 'Amount', align: 'end' as const, sortable: true },
+  { key: 'invoice', label: 'Invoice', hideable: false, width: 1 },
+  { key: 'status', label: 'Status', width: 1 },
+  { key: 'method', label: 'Method', sortable: true, width: 1.5 },
+  { key: 'amount', label: 'Amount', align: 'end' as const, sortable: true, width: 1 },
 ];
 const rows: Record<string, unknown>[] = [
   { invoice: 'INV001', status: 'Paid', method: 'Credit Card', amount: 250 },
@@ -39,10 +39,10 @@ function statusVariant(status: string) {
 const basicExample = `<bo-data-table
   v-model:selected="selected"
   :columns="[
-    { key: 'invoice', label: 'Invoice', hideable: false },
-    { key: 'status', label: 'Status' },
-    { key: 'method', label: 'Method', sortable: true },
-    { key: 'amount', label: 'Amount', align: 'end', sortable: true },
+    { key: 'invoice', label: 'Invoice', hideable: false, width: 1 },
+    { key: 'status', label: 'Status', width: 1 },
+    { key: 'method', label: 'Method', sortable: true, width: 1.5 },
+    { key: 'amount', label: 'Amount', align: 'end', sortable: true, width: 1 },
   ]"
   :rows="rows"
   row-key="invoice"
@@ -69,7 +69,7 @@ const cellExample = `<bo-data-table
 
 # Data Table
 
-Verwenden Sie `bo-data-table` für eine Liste von Datensätzen, die Benutzer durchsuchen, sortieren, auswählen oder seitenweise durchblättern. Die Komponente ordnet eine Toolbar und Seiten-Buttons um eine [`bo-table`](./table) an. Um wenige Zeilen ohne diese Teile anzuzeigen, verwenden Sie `bo-table`.
+Verwende `bo-data-table` für eine Liste von Datensätzen, die Benutzer durchsuchen, sortieren, auswählen oder seitenweise durchblättern. Die Komponente ordnet eine Toolbar und Seiten-Buttons um eine [`bo-table`](./table) an. Um wenige Zeilen ohne diese Teile anzuzeigen, verwende `bo-table`.
 
 ## Grundlegende Verwendung {#basic-usage}
 
@@ -86,6 +86,8 @@ Verwenden Sie `bo-data-table` für eine Liste von Datensätzen, die Benutzer dur
   />
 </ExampleFrame>
 
+Wenn sich die Seite ändert, behält die Datentabelle ihre Höhe, sodass die Schaltflächen zum Blättern auf einer Seite mit weniger Zeilen an ihrem Platz bleiben. Damit auch die Spalten an ihrem Platz bleiben, gib jeder Spalte eine `width`.
+
 ## Zellen und Aktionen {#cells-and-actions}
 
 Die Slots `cell-{key}`, `footer-{key}`, `actions`, `empty` und `loading` sowie die Prop `actions` funktionieren wie die von `bo-table`. Die Suche vergleicht die Werte der Zeilen, nicht den Inhalt der Slots.
@@ -99,7 +101,7 @@ Die Slots `cell-{key}`, `footer-{key}`, `actions`, `empty` und `loading` sowie d
 
 ## Daten von einem Server {#data-from-a-server}
 
-Setzen Sie `manual`, wenn ein Server die Daten durchsucht, sortiert und paginiert. Übergeben Sie die Zeilen der aktuellen Seite als `rows` und die Anzahl aller Zeilen als `total`, und laden Sie neue Zeilen, wenn sich `search`, `sort` oder `page` ändert.
+Setze `manual`, wenn ein Server die Daten durchsucht, sortiert und paginiert. Übergib die Zeilen der aktuellen Seite als `rows` und die Anzahl aller Zeilen als `total`, und lade neue Zeilen, wenn sich `search`, `sort` oder `page` ändert.
 
 ```vue
 <bo-data-table
@@ -117,10 +119,10 @@ Setzen Sie `manual`, wenn ein Server die Daten durchsucht, sortiert und paginier
 
 ## Barrierefreiheit {#accessibility}
 
-- Geben Sie der Tabelle mit `caption` oder `aria-label` einen Namen.
+- Gib der Tabelle mit `caption` oder `aria-label` einen Namen.
 - Das Suchfeld erhält seinen Namen durch die Beschriftung `search`. Die Seite und die Anzahl der ausgewählten Zeilen werden angekündigt, wenn sie sich ändern.
 - Das Spaltenmenü ist ein Menü aus Checkbox-Elementen. Die letzte sichtbare Spalte lässt sich nicht ausblenden.
-- Informationen zur Tabelle selbst finden Sie unter [Table](./table#accessibility).
+- Informationen zur Tabelle selbst findest du unter [Table](./table#accessibility).
 
 ## API-Referenz {#api-reference}
 
@@ -141,7 +143,7 @@ Setzen Sie `manual`, wenn ein Server die Daten durchsucht, sortiert und paginier
 | `v-model:sort`           | `BoTableSort \| null`           | `null`              | Die sortierte Spalte und die Richtung.                                             |
 | `selectable`             | `boolean`                       | `false`             | Fügt jeder Zeile eine Checkbox hinzu und zeigt die Anzahl der ausgewählten Zeilen. |
 | `v-model:selected`       | `(string \| number)[]`          | `[]`                | Die Schlüssel der ausgewählten Zeilen auf allen Seiten.                            |
-| `manual`                 | `boolean`                       | `false`             | Überlässt Ihnen das Durchsuchen, Sortieren und Paginieren.                         |
+| `manual`                 | `boolean`                       | `false`             | Überlässt dir das Durchsuchen, Sortieren und Paginieren.                           |
 | `total`                  | `number`                        | -                   | Die Anzahl der Zeilen auf allen Seiten, mit `manual`.                              |
 | `labels`                 | `BoDataTableLabels`             | Englisch            | Die Texte des Suchfelds, des Menüs, der Buttons und des Status.                    |
 | `loading`                | `boolean`                       | `false`             | Zeigt eine Ladezeile an.                                                           |

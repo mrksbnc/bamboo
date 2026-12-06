@@ -68,7 +68,7 @@ const contentExample = `<bo-card class="max-w-sm" title="Mountain retreat" descr
 
 # Card
 
-A `bo-card` komponenst kapcsolódó tartalmak, metaadatok, médiaelemek vagy műveletek önálló blokkjához használja. A komponens biztosítja a felületet és az elrendezést; a slotjai segítségével eldöntheti, mennyi struktúrát használ.
+A `bo-card` komponenst kapcsolódó tartalmak, metaadatok, médiaelemek vagy műveletek önálló blokkjához használd. A komponens biztosítja a felületet és az elrendezést; a slotjai segítségével eldöntheted, mennyi struktúrát használ.
 
 ## Alapvető használat {#basic-usage}
 
@@ -85,7 +85,7 @@ A `title` és a `description` megadásával létrejön a szabványos fejléc. Az
 
 ## Fejléc nélküli kártya {#headerless-card}
 
-Ha a tartalom önmagában is megállja a helyét, hagyja el a `title` és a `description` propot is. A fejléc csak akkor jelenik meg, ha e propok egyike vagy a `header` slot meg van adva.
+Ha a tartalom önmagában is megállja a helyét, hagyd el a `title` és a `description` propot is. A fejléc csak akkor jelenik meg, ha e propok egyike vagy a `header` slot meg van adva.
 
 <ExampleFrame :code="headerlessExample">
   <bo-card>
@@ -96,7 +96,7 @@ Ha a tartalom önmagában is megállja a helyét, hagyja el a `title` és a `des
 
 ## Csak médiát tartalmazó, felül kitöltött kártya {#media-only-top-filling-card}
 
-A `media` slot a törzs előtt jelenik meg, és a kártya felületéhez igazodva van levágva. Ha a médiának ki kell töltenie a felső területet, adjon meg explicit magasságot a kártyának és a médiatartalomnak. Ha az alapértelmezett slot üres, a komponens nem renderel üres burkoló elemet a törzs számára.
+A `media` slot a törzs előtt jelenik meg, és a kártya felületéhez igazodva van levágva. Ha a médiának ki kell töltenie a felső területet, adj meg explicit magasságot a kártyának és a médiatartalomnak. Ha az alapértelmezett slot üres, a komponens nem renderel üres burkoló elemet a törzs számára.
 
 <ExampleFrame :code="mediaOnlyExample">
   <bo-card class="h-64">
@@ -108,7 +108,7 @@ A `media` slot a törzs előtt jelenik meg, és a kártya felületéhez igazodva
 
 ## Média tartalommal {#media-with-content}
 
-Előnézetekhez, összefoglalókhoz és más vizuális kártyákhoz a médiát generált fejléccel és törzstartalommal együtt használja.
+Előnézetekhez, összefoglalókhoz és más vizuális kártyákhoz a médiát generált fejléccel és törzstartalommal együtt használd.
 
 <ExampleFrame :code="contentExample">
   <bo-card class="max-w-sm" title="Mountain retreat" description="Three nights in the Alps.">
@@ -121,7 +121,7 @@ Előnézetekhez, összefoglalókhoz és más vizuális kártyákhoz a médiát g
 
 ## Fejlécművelet {#header-action}
 
-A fejléc felső sarkában, a cím és a leírás mellett elhelyezett vezérlőhöz használja az `action` slotot.
+A fejléc felső sarkában, a cím és a leírás mellett elhelyezett vezérlőhöz használd az `action` slotot.
 
 <ExampleFrame :code="actionExample">
   <bo-card title="Sign in" description="Enter your email address.">
@@ -134,7 +134,7 @@ A fejléc felső sarkában, a cím és a leírás mellett elhelyezett vezérlőh
 
 ## Fejléc slot {#header-slot}
 
-A `header` slot együttesen felváltja a generált címet és leírást. Akkor használja, ha a fejlécnek műveletekre, egyéni hierarchiára vagy eltérő elrendezésre van szüksége.
+A `header` slot együttesen felváltja a generált címet és leírást. Akkor használd, ha a fejlécnek műveletekre, egyéni hierarchiára vagy eltérő elrendezésre van szüksége.
 
 <ExampleFrame :code="headerExample">
   <bo-card>
@@ -153,7 +153,7 @@ A `header` slot együttesen felváltja a generált címet és leírást. Akkor h
 
 ## Lábléc {#footer}
 
-A `footer` slot csak akkor jelenik meg, ha meg van adva. Tartsa együtt az összetartozó műveleteket, és a gombváltozatokkal jelezze a prioritásukat.
+A `footer` slot csak akkor jelenik meg, ha meg van adva. Tartsd együtt az összetartozó műveleteket, és a gombváltozatokkal jelezd a prioritásukat.
 
 <ExampleFrame :code="footerExample">
   <bo-card title="Invite team">
@@ -171,15 +171,15 @@ Az alapértelmezett slot tetszőleges tartalmat elfogad. A kártyák nem írnak 
 
 ## Használati irányelvek {#usage-guidance}
 
-- Ha a kártyának látható címsorra van szüksége, használjon tömör címet; összetettebb címsorokhoz használja a `header` slotot.
+- Ha a kártyának látható címsorra van szüksége, használj tömör címet; összetettebb címsorokhoz használd a `header` slotot.
 - Az alapértelmezett slot egyetlen összefüggő témára vagy feladatra összpontosítson.
-- A kártya széléig érő tartalomhoz használja a `media`, a törzs alatti műveletekhez a `footer` slotot.
-- Ne használjon kártyát egy oldalszakasz helyettesítésére, ha a tartalomnak nincs értelmes határa.
+- A kártya széléig érő tartalomhoz használd a `media`, a törzs alatti műveletekhez a `footer` slotot.
+- Ne használj kártyát egy oldalszakasz helyettesítésére, ha a tartalomnak nincs értelmes határa.
 
 ## Akadálymentesség {#accessibility}
 
-- A kártyának alapértelmezés szerint nincs szerepköre. Ha a kártya olyan szakasz, amelyre a felhasználók navigálnak, állítsa be a `role="region"` és az `aria-label` attribútumot.
-- A cím szövegként jelenik meg, nem címsorként. Ha az oldal vázlatában címsorra van szükség, használja a fejléc slotot.
+- A kártyának alapértelmezés szerint nincs szerepköre. Ha a kártya olyan szakasz, amelyre a felhasználók navigálnak, állítsd be a `role="region"` és az `aria-label` attribútumot.
+- A cím szövegként jelenik meg, nem címsorként. Ha az oldal vázlatában címsorra van szükség, használd a fejléc slotot.
 
 ## API-referencia {#api-reference}
 

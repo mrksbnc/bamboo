@@ -1,6 +1,6 @@
 ---
 title: Pagination
-description: Blättern Sie durch die Seiten einer Sammlung.
+description: Blättere durch die Seiten einer Sammlung.
 category: navigation
 tags: [pagination, navigation]
 ---
@@ -16,7 +16,7 @@ const largeExample = `<bo-pagination v-model:page="page" :total="240" :page-size
 
 # Pagination
 
-Verwenden Sie `bo-pagination`, wenn eine Sammlung auf einzelne Seiten aufgeteilt ist. Die Komponente berechnet die Seitenanzahl aus `total` und `page-size`.
+Verwende `bo-pagination`, wenn eine Sammlung auf einzelne Seiten aufgeteilt ist. Die Komponente berechnet die Seitenanzahl aus `total` und `page-size`.
 
 ## Grundlegende Verwendung {#basic-usage}
 
@@ -29,7 +29,7 @@ Verwenden Sie `bo-pagination`, wenn eine Sammlung auf einzelne Seiten aufgeteilt
 
 ## Benachbarte Seiten {#siblings}
 
-Erhöhen Sie `sibling-count`, um mehr Seiten um die aktuelle Seite herum anzuzeigen.
+Erhöhe `sibling-count`, um mehr Seiten um die aktuelle Seite herum anzuzeigen.
 
 <ExampleFrame :code="largeExample">
   <div class="grid gap-2">
@@ -40,13 +40,13 @@ Erhöhen Sie `sibling-count`, um mehr Seiten um die aktuelle Seite herum anzuzei
 
 ## Schaltflächen „Zurück“ und „Weiter“ {#previous-and-next-buttons}
 
-Verwenden Sie die Slots `previous` und `next`, um das Symbol und den Text der beiden Schaltflächen zu ersetzen, zum Beispiel um sie zu übersetzen.
+Verwende die Slots `previous` und `next`, um das Symbol und den Text der beiden Schaltflächen zu ersetzen, zum Beispiel um sie zu übersetzen.
 
 ## Barrierefreiheit {#accessibility}
 
-- Die Komponente rendert eine `nav`-Landmark mit dem Namen „Pagination“. Wenn eine Seite mehrere Paginierungen enthält, geben Sie jeder ein eigenes `aria-label`.
+- Die Komponente rendert eine `nav`-Landmark mit dem Namen „Pagination“. Wenn eine Seite mehrere Paginierungen enthält, gib jeder ein eigenes `aria-label`.
 - Die aktuelle Seite hat `aria-current="page"`.
-- Die Namen der Schaltflächen sind standardmäßig englisch. Setzen Sie `labels`, um sie zu übersetzen.
+- Die Namen der Schaltflächen sind standardmäßig englisch. Setze `labels`, um sie zu übersetzen.
 
 ## API-Referenz {#api-reference}
 
