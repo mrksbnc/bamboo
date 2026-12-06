@@ -80,3 +80,29 @@ export function getFloatingPosition(
 
 	return clampToViewport({ top, left }, content);
 }
+
+/** The distance in pixels that an arrow keeps from the corners of floating content. */
+const ARROW_PADDING = 12;
+
+/**
+ * Returns where the middle of the trigger falls on floating content, measured from the padding edge
+ * of the content. An arrow placed there points at the trigger, even when the content is aligned to
+ * one end of the trigger or moved to stay inside the viewport.
+ *
+ * @param trigger - The box of the trigger.
+ * @param element - The floating content.
+ * @param point - The top-left corner of the content, in viewport coordinates.
+ */
+export function getArrowOffset(
+	trigger: DOMRect,
+	element: HTMLElement,
+	point: FloatingPoint,
+): { x: number; y: number } {
+	const { width, height } = getLayoutSize(element);
+	const clamp = (value: number, size: number): number =>
+		Math.min(Math.max(value, ARROW_PADDING), Math.max(ARROW_PADDING, size - ARROW_PADDING));
+	return {
+		x: clamp(trigger.left + trigger.width / 2 - point.left, width) - element.clientLeft,
+		y: clamp(trigger.top + trigger.height / 2 - point.top, height) - element.clientTop,
+	};
+}

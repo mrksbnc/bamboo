@@ -61,8 +61,8 @@ export interface BoTooltipProps {
 	 */
 	hideDelay?: number;
 	/**
-	 * The offset distance from the trigger element.
-	 * @default 8
+	 * The gap in pixels between the trigger and the tooltip.
+	 * @default 10
 	 */
 	offset?: number;
 	/**

@@ -73,7 +73,7 @@ The default trigger is `hover`. Use `focus`, `click`, or `manual` with `visible`
 | `visible`                 | `boolean`                           | `false`       | Visibility for a manual trigger.      |
 | `disabled`                | `boolean`                           | `false`       | Prevents showing the tooltip.         |
 | `showDelay` / `hideDelay` | `number`                            | `100`         | Show and hide delays in milliseconds. |
-| `offset`                  | `number`                            | `8`           | Gap from the trigger.                 |
+| `offset`                  | `number`                            | `10`          | Gap from the trigger.                 |
 | `arrow`                   | `boolean`                           | `true`        | Shows the pointing arrow.             |
 | `role`                    | `HTMLAttributes['role']`            | `tooltip`     | Tooltip semantics.                    |
 | `show` / `hide`           | event                               | -             | Emitted when visibility changes.      |

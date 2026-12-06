@@ -9,7 +9,7 @@ import {
 	type Ref,
 } from 'vue';
 import { isRtl } from '#/composables/internal/direction.js';
-import { getFloatingPosition } from '#/composables/internal/floating.js';
+import { getArrowOffset, getFloatingPosition } from '#/composables/internal/floating.js';
 
 export interface UseFloatingOptions {
 	/** If `true`, the content is visible and follows its trigger. */
@@ -31,7 +31,10 @@ export interface UseFloatingOptions {
 }
 
 export interface UseFloatingReturn {
-	/** The inline style that places the content. */
+	/**
+	 * The inline style that places the content. It also sets `--bo-floating-arrow-x` and
+	 * `--bo-floating-arrow-y`, where the middle of the trigger falls on the content, for an arrow.
+	 */
 	floatingStyle: Ref<Record<string, string>>;
 	/** Measures the trigger and the content, and places the content again. */
 	updatePosition: () => void;
@@ -50,8 +53,9 @@ export function useFloating(options: UseFloatingOptions): UseFloatingReturn {
 		if (!trigger || !content) {
 			return;
 		}
+		const box = trigger.getBoundingClientRect();
 		const point = getFloatingPosition(
-			trigger.getBoundingClientRect(),
+			box,
 			content,
 			toValue(options.placement),
 			toValue(options.offset),
@@ -60,9 +64,12 @@ export function useFloating(options: UseFloatingOptions): UseFloatingReturn {
 		const isAbsolute = options.strategy === 'absolute';
 		const scrollTop = isAbsolute ? window.scrollY || document.documentElement.scrollTop || 0 : 0;
 		const scrollLeft = isAbsolute ? window.scrollX || document.documentElement.scrollLeft || 0 : 0;
+		const arrow = getArrowOffset(box, content, point);
 		floatingStyle.value = {
 			top: `${point.top + scrollTop}px`,
 			left: `${point.left + scrollLeft}px`,
+			'--bo-floating-arrow-x': `${arrow.x}px`,
+			'--bo-floating-arrow-y': `${arrow.y}px`,
 		};
 	}
 

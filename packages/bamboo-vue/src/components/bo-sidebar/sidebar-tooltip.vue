@@ -47,7 +47,7 @@ const { floatingStyle } = useFloating({
 	trigger: () => props.target,
 	content: contentRef,
 	placement,
-	offset: 8,
+	offset: TOOLTIP_MANIFEST.defaults.offset,
 });
 
 function show(event: Event): void {

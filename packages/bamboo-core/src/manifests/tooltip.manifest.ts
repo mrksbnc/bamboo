@@ -43,7 +43,7 @@ export const TOOLTIP_MANIFEST: TooltipManifest = {
 		trigger: 'hover',
 		showDelay: 100,
 		hideDelay: 100,
-		offset: 8,
+		offset: 10,
 		arrow: true,
 		role: 'tooltip',
 	},
