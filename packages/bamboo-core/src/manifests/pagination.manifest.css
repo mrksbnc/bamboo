@@ -1,6 +1,6 @@
 @layer components {
 	.bo-pagination {
-		@apply flex items-center justify-center;
+		@apply flex items-center justify-center-safe;
 	}
 
 	.bo-pagination__list {
