@@ -1,47 +1,49 @@
 import { HTMLAttributes } from 'vue';
 import { BoLoaderSize, BoLoaderTextPosition, BoLoaderVariant } from '#/definitions/bo-loader.js';
-import { BoFontSize } from '#/definitions/bo-text.js';
+import { BoFontSize, BoTextVariant } from '#/definitions/bo-text.js';
 import { ComponentManifest } from '#/manifests/types.js';
 
 export interface BoLoadingSpinnerProps {
-	/** Unique id for the loading spinner */
+	/** The id of the loader element. */
 	id?: HTMLAttributes['id'];
-	/** Unique data-test-id for the spinner container */
+	/** The `data-testid` of the loader element. */
 	dataTestId?: string;
 	/**
-	 * The size of the loading spinner
+	 * The size of the spinner. The text next to it grows with it.
 	 * @default 'default'
 	 */
 	size?: BoLoaderSize;
-	/** Color variant of the loading spinner. */
+	/**
+	 * The color of the spinner. The text keeps the foreground color, except with `white` and
+	 * `current`, where it takes the same color as the spinner.
+	 * @default 'primary'
+	 */
 	variant?: BoLoaderVariant;
-	/** Optional loader text to display */
+	/** A visible text next to the spinner, for example `Loading`. */
 	loaderText?: string;
 	/**
-	 * Position of the text relative to the spinner
+	 * Where the text sits relative to the spinner.
 	 * @default 'after'
 	 */
 	textPosition?: BoLoaderTextPosition;
-	/** Custom color of the loading spinner in CSS compatible format */
+	/** A CSS color for the spinner, which replaces the color of `variant`. The text keeps its color. */
 	customColor?: string;
 	/**
-	 * Accessibility role of the spinner
+	 * The ARIA role of the loader element.
 	 * @default 'status'
 	 */
 	role?: HTMLAttributes['role'];
-	/** Indicates that an element will be updated, and describes the types of updates the user agents,
-	 * assistive technologies, and user can expect from the live region.
-	 *
-	 * - off: The element is not exposed to an assistive technology.
-	 * - polite: The element is exposed to an assistive technology that "actively" indicates that user input will occur.
-	 * - assertive: The element is exposed to an assistive technology that "passively" indicates that user input will occur.
-	 *
-	 * @default 'polite'
+	/**
+	 * How a screen reader announces changes to the loader. Without it, the `status` role makes the
+	 * region `polite`: the screen reader waits until the user is idle.
 	 */
 	ariaLive?: HTMLAttributes['aria-live'];
-	/** Accessible label describing the spinner state */
+	/**
+	 * The accessible name of the loader.
+	 * @default 'Loading'
+	 */
 	ariaLabel?: HTMLAttributes['aria-label'];
-	/** Mark the region as busy while the spinner is visible */
+	/** Marks the region as busy while the loader is shown. */
 	ariaBusy?: HTMLAttributes['aria-busy'];
 }
 
@@ -59,9 +61,16 @@ export interface BoLoadingSpinnerStyleManifest {
 	container: string;
 	text: string;
 	size: BoLoadingSpinnerSizeStyleMap;
+	/**
+	 * The color of the ring for each variant. It goes on the ring, not on the loader element, so
+	 * that a custom color of `currentColor` takes the color around the loader.
+	 */
 	variant: BoLoadingSpinnerVariantStyleMap;
 	textPosition: BoLoadingSpinnerTextPositionStyleMap;
+	/** The font size of the text for each size of the loader. */
 	labelFontSize: Record<BoLoaderSize, BoFontSize>;
+	/** The color of the text for each variant of the loader. */
+	labelVariant: Record<BoLoaderVariant, BoTextVariant>;
 }
 
 export type LoadingSpinnerManifest = ComponentManifest<

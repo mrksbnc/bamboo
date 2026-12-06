@@ -8,7 +8,15 @@ export const LOADING_PULSE_MANIFEST = {
 	styles: {
 		base: 'bo-loading-pulse__dots',
 		container: 'bo-loading-pulse',
+		text: 'bo-loading-pulse__text',
 		dot: 'bo-loading-pulse__dot',
+		dots: {
+			xs: 'bo-loading-pulse__dots--xs',
+			sm: 'bo-loading-pulse__dots--sm',
+			default: 'bo-loading-pulse__dots--default',
+			lg: 'bo-loading-pulse__dots--lg',
+			xl: 'bo-loading-pulse__dots--xl',
+		},
 		variant: {
 			primary: 'bo-loading-pulse--primary',
 			secondary: 'bo-loading-pulse--secondary',
@@ -33,10 +41,19 @@ export const LOADING_PULSE_MANIFEST = {
 		},
 		labelFontSize: {
 			xs: 'xs',
-			sm: 'sm',
-			default: 'default',
-			lg: 'lg',
-			xl: 'xl',
+			sm: 'xs',
+			default: 'sm',
+			lg: 'sm',
+			xl: 'default',
+		},
+		labelVariant: {
+			primary: 'default',
+			secondary: 'default',
+			success: 'default',
+			warning: 'default',
+			destructive: 'default',
+			white: 'white',
+			current: 'inherit',
 		},
 		animation: [
 			'bo-loading-pulse__dot--delay-0',

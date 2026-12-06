@@ -23,6 +23,30 @@
 		@apply flex items-center justify-center gap-1;
 	}
 
+	/* The dots take the font size of the text, so that the shift below is a share of the text size. */
+	.bo-loading-pulse__dots--xs,
+	.bo-loading-pulse__dots--sm {
+		@apply text-xs;
+	}
+
+	.bo-loading-pulse__dots--default,
+	.bo-loading-pulse__dots--lg {
+		@apply text-sm;
+	}
+
+	.bo-loading-pulse__dots--xl {
+		@apply text-base;
+	}
+
+	/*
+	 * Beside a text, the dots line up with the middle of the lowercase letters, 0.09em below the
+	 * middle of the line. The translation moves only the dots, so nothing around them shifts.
+	 */
+	.bo-loading-pulse--before:has(> .bo-loading-pulse__text) > .bo-loading-pulse__dots,
+	.bo-loading-pulse--after:has(> .bo-loading-pulse__text) > .bo-loading-pulse__dots {
+		translate: 0 0.09em;
+	}
+
 	.bo-loading-pulse__dot {
 		@apply rounded-full bg-current animate-pulse;
 	}
