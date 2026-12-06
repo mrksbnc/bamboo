@@ -121,7 +121,7 @@ A `bo-button` komponenst műveletekhez, űrlapok elküldéséhez, navigációt i
 
 ## Alapvető használat {#basic-usage}
 
-A gomb alapértelmezés szerint `type="button"` attribútummal renderelődik, így nem küldi el a körülötte lévő űrlapot, hacsak nem állítja be a `type="submit"` értéket.
+A gomb alapértelmezés szerint `type="button"` attribútummal renderelődik, így nem küldi el a körülötte lévő űrlapot, hacsak nem állítod be a `type="submit"` értéket.
 
 <ExampleFrame :code="basicExample">
   <bo-button>Save changes</bo-button>

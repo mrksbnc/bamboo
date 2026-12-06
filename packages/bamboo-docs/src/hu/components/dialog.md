@@ -225,7 +225,7 @@ Alapértelmezés szerint a bezárás gomb, a háttérrétegre való kattintás �
 - Ha egyéni fejléc helyettesíti a címet, állítsd be az `ariaLabel` vagy az `ariaLabelledBy` propot, hogy a párbeszédablaknak megmaradjon az akadálymentes neve.
 - A párbeszédablak megnyitásakor a fókusz a panelre kerül. A Tab és a Shift+Tab a panelen belüli fókuszálható elemek között lépked körbe, és soha nem éri el a mögötte lévő oldalt.
 - A párbeszédablak bezárásakor a fókusz visszakerül arra az elemre, amelyen a megnyitás előtt volt.
-- Ha a párbeszédablak fölött egy második fedőréteget nyit meg, az Esc és a Tab billentyűt csak a legfelső fedőréteg kezeli, és az oldal mindaddig zárolva marad, amíg mindkettő be nem zárul.
+- Ha a párbeszédablak fölött egy második fedőréteget nyitsz meg, az Esc és a Tab billentyűt csak a legfelső fedőréteg kezeli, és az oldal mindaddig zárolva marad, amíg mindkettő be nem zárul.
 
 ## Használati irányelvek {#usage-guidance}
 
