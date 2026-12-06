@@ -4,6 +4,8 @@ export const DROPDOWN_MANIFEST = {
 	styles: {
 		base: 'bo-dropdown',
 		trigger: 'bo-dropdown__trigger',
+		value: 'bo-dropdown__value',
+		valueSizer: 'bo-dropdown__value-sizer',
 		content: 'bo-dropdown__content',
 		item: 'bo-dropdown__item',
 		itemDestructive: 'bo-dropdown__item--destructive',

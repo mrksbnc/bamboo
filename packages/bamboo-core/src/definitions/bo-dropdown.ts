@@ -1,10 +1,20 @@
 import type { ComponentManifest } from '#/manifests/types.js';
 export interface BoDropdownProps {
+	/** The id of the root element. If you don't set it, Bamboo generates one. */
 	id?: string;
+	/** The test id of the root element. If you don't set it, Bamboo generates one. */
 	dataTestId?: string;
+	/** The accessible name of the trigger. Set it when the trigger shows only an icon. */
 	ariaLabel?: string;
+	/** If `true`, the menu can't be opened. */
 	disabled?: boolean;
+	/** If `true`, the menu is open. Use it with `v-model:open`. */
 	open?: boolean;
+	/**
+	 * If `true`, the trigger doesn't show the selected item of the radio group. By default, the
+	 * trigger shows it after its own content.
+	 */
+	hideSelection?: boolean;
 }
 export interface BoDropdownItemProps {
 	/** If `true`, the item can't be activated or focused. */
@@ -49,6 +59,10 @@ export interface BoDropdownSubProps {
 export interface BoDropdownStyleManifest {
 	base: string;
 	trigger: string;
+	/** The label of the selected radio item in the trigger. */
+	value: string;
+	/** The hidden labels of the other radio items, which keep the width of the trigger. */
+	valueSizer: string;
 	content: string;
 	item: string;
 	itemDestructive: string;

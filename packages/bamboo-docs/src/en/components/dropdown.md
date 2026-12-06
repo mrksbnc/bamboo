@@ -26,14 +26,15 @@ import {
   BoIcon,
 } from '@mrksbnc/bamboo-vue';
 
-const selected = ref('No action selected');
+const lastAction = ref('None');
+const sort = ref('newest');
 const controlledOpen = ref(false);
 const showAdvanced = ref(false);
 const showGrid = ref(true);
 const density = ref('comfortable');
 
 function selectAction(action: string): void {
-  selected.value = action;
+  lastAction.value = action;
 }
 
 const basicExample = `<bo-dropdown>
@@ -96,6 +97,26 @@ const choicesExample = `<bo-dropdown>
   </bo-dropdown-radio-group>
 </bo-dropdown>`;
 
+const selectionExample = `<bo-dropdown>
+  <template #trigger>Sort</template>
+  <bo-dropdown-radio-group v-model:value="sort" aria-label="Sort">
+    <bo-dropdown-radio-item value="newest">Newest</bo-dropdown-radio-item>
+    <bo-dropdown-radio-item value="oldest">Oldest</bo-dropdown-radio-item>
+    <bo-dropdown-radio-item value="popular">Most popular</bo-dropdown-radio-item>
+  </bo-dropdown-radio-group>
+</bo-dropdown>`;
+
+const hideSelectionExample = `<bo-dropdown aria-label="Sort" hide-selection>
+  <template #trigger>
+    <bo-icon icon="more_horizontal" aria-hidden="true" />
+  </template>
+  <bo-dropdown-radio-group v-model:value="sort" aria-label="Sort">
+    <bo-dropdown-radio-item value="newest">Newest</bo-dropdown-radio-item>
+    <bo-dropdown-radio-item value="oldest">Oldest</bo-dropdown-radio-item>
+    <bo-dropdown-radio-item value="popular">Most popular</bo-dropdown-radio-item>
+  </bo-dropdown-radio-group>
+</bo-dropdown>`;
+
 const variableExample = `<bo-button size="sm" kind="outline" @click="showAdvanced = !showAdvanced">
   Toggle advanced action
 </bo-button>
@@ -126,7 +147,7 @@ Use `bo-dropdown` for a compact set of related commands that does not need persi
 
 ## Basic usage
 
-`bo-dropdown-item` emits `select` when it is activated and closes the menu afterward.
+`bo-dropdown-item` emits `select` when it is activated and closes the menu afterward. An item is a command, not a choice, so the menu doesn't keep it selected. To show a choice in the trigger, use a radio group, as [Selected item](#selected-item) describes.
 
 <ExampleFrame :code="basicExample">
   <div class="grid justify-items-start gap-3">
@@ -138,7 +159,7 @@ Use `bo-dropdown` for a compact set of related commands that does not need persi
       <bo-dropdown-separator />
       <bo-dropdown-item destructive @select="selectAction('Delete')">Delete</bo-dropdown-item>
     </bo-dropdown>
-    <span class="text-sm text-bo-muted-foreground">{{ selected }}</span>
+    <span class="text-sm text-bo-muted-foreground">Last action: {{ lastAction }}</span>
   </div>
 </ExampleFrame>
 
@@ -224,8 +245,41 @@ Use `bo-dropdown-checkbox-item` for a setting that is on or off, and `bo-dropdow
         <bo-dropdown-radio-item value="comfortable">Comfortable</bo-dropdown-radio-item>
       </bo-dropdown-radio-group>
     </bo-dropdown>
-    <span class="text-sm text-bo-muted-foreground">Grid: {{ showGrid ? 'shown' : 'hidden' }}. Density: {{ density }}</span>
   </div>
+</ExampleFrame>
+
+## Selected item {#selected-item}
+
+When the menu has a `bo-dropdown-radio-group`, the trigger shows the label of its selected item after the trigger content, in a muted color. The label follows `v-model:value`, so the trigger always shows the current choice. The trigger keeps the width of the longest item, so it doesn't change size when the choice changes.
+
+The trigger shows the first radio group of the menu. A radio group inside a `bo-dropdown-sub` doesn't count. The label is the text of the item, without its icons. When you write your own `BoDropdownTrigger`, put the selected value in it yourself.
+
+<ExampleFrame :code="selectionExample">
+  <bo-dropdown>
+    <template #trigger>Sort</template>
+    <bo-dropdown-radio-group v-model:value="sort" aria-label="Sort">
+      <bo-dropdown-radio-item value="newest">Newest</bo-dropdown-radio-item>
+      <bo-dropdown-radio-item value="oldest">Oldest</bo-dropdown-radio-item>
+      <bo-dropdown-radio-item value="popular">Most popular</bo-dropdown-radio-item>
+    </bo-dropdown-radio-group>
+  </bo-dropdown>
+</ExampleFrame>
+
+### Hide the selected item {#hide-the-selected-item}
+
+Set `hideSelection` when the trigger shows only an icon, or when the radio group is a minor part of the menu. Give an icon-only trigger an `aria-label`.
+
+<ExampleFrame :code="hideSelectionExample">
+  <bo-dropdown aria-label="Sort" hide-selection>
+    <template #trigger>
+      <bo-icon icon="more_horizontal" aria-hidden="true" />
+    </template>
+    <bo-dropdown-radio-group v-model:value="sort" aria-label="Sort">
+      <bo-dropdown-radio-item value="newest">Newest</bo-dropdown-radio-item>
+      <bo-dropdown-radio-item value="oldest">Oldest</bo-dropdown-radio-item>
+      <bo-dropdown-radio-item value="popular">Most popular</bo-dropdown-radio-item>
+    </bo-dropdown-radio-group>
+  </bo-dropdown>
 </ExampleFrame>
 
 ## Variable content
@@ -289,6 +343,7 @@ The trigger and menu support keyboard navigation:
 - Use `destructive` only for actions that need strong visual emphasis.
 - Keep disabled items in the menu only when showing their unavailable context is useful.
 - Use a menu for commands, not for long-form content or a persistent navigation list.
+- To let people choose a value in a form, use [`bo-select`](./select). A menu is for commands and view options.
 
 ## Accessibility
 
@@ -296,17 +351,20 @@ The trigger and menu support keyboard navigation:
 - The menu is one tab stop. <kbd>Tab</kbd> closes it and moves focus on from the trigger.
 - The trigger has `aria-haspopup`, `aria-expanded`, and `aria-controls`, and it names the menu.
 - Give an icon-only trigger an `aria-label`.
+- The label of the selected item is part of the name of the trigger, so a screen reader announces the current choice, such as "Sort Newest".
 
 ## API reference
 
 ### `BoDropdown` props
 
-| Prop         | Type      | Default       | Description                              |
-| ------------ | --------- | ------------- | ---------------------------------------- |
-| `id`         | `string`  | Autogenerated | The dropdown root id.                    |
-| `dataTestId` | `string`  | Autogenerated | The test id attribute.                   |
-| `disabled`   | `boolean` | `false`       | Disables the root trigger.               |
-| `open`       | `boolean` | `false`       | Visibility state used by `v-model:open`. |
+| Prop            | Type      | Default       | Description                                                                     |
+| --------------- | --------- | ------------- | ------------------------------------------------------------------------------- |
+| `id`            | `string`  | Autogenerated | The dropdown root id.                                                           |
+| `dataTestId`    | `string`  | Autogenerated | The test id attribute.                                                          |
+| `ariaLabel`     | `string`  | -             | The accessible name of the trigger. Set it when the trigger shows only an icon. |
+| `hideSelection` | `boolean` | `false`       | Hides the selected radio item in the trigger.                                   |
+| `disabled`      | `boolean` | `false`       | Disables the root trigger.                                                      |
+| `open`          | `boolean` | `false`       | Visibility state used by `v-model:open`.                                        |
 
 ### `BoDropdown` events and slots
 

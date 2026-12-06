@@ -26,14 +26,15 @@ import {
   BoIcon,
 } from '@mrksbnc/bamboo-vue';
 
-const selected = ref('No action selected');
+const lastAction = ref('None');
+const sort = ref('newest');
 const controlledOpen = ref(false);
 const showAdvanced = ref(false);
 const showGrid = ref(true);
 const density = ref('comfortable');
 
 function selectAction(action: string): void {
-  selected.value = action;
+  lastAction.value = action;
 }
 
 const basicExample = `<bo-dropdown>
@@ -96,6 +97,26 @@ const choicesExample = `<bo-dropdown>
   </bo-dropdown-radio-group>
 </bo-dropdown>`;
 
+const selectionExample = `<bo-dropdown>
+  <template #trigger>Sort</template>
+  <bo-dropdown-radio-group v-model:value="sort" aria-label="Sort">
+    <bo-dropdown-radio-item value="newest">Newest</bo-dropdown-radio-item>
+    <bo-dropdown-radio-item value="oldest">Oldest</bo-dropdown-radio-item>
+    <bo-dropdown-radio-item value="popular">Most popular</bo-dropdown-radio-item>
+  </bo-dropdown-radio-group>
+</bo-dropdown>`;
+
+const hideSelectionExample = `<bo-dropdown aria-label="Sort" hide-selection>
+  <template #trigger>
+    <bo-icon icon="more_horizontal" aria-hidden="true" />
+  </template>
+  <bo-dropdown-radio-group v-model:value="sort" aria-label="Sort">
+    <bo-dropdown-radio-item value="newest">Newest</bo-dropdown-radio-item>
+    <bo-dropdown-radio-item value="oldest">Oldest</bo-dropdown-radio-item>
+    <bo-dropdown-radio-item value="popular">Most popular</bo-dropdown-radio-item>
+  </bo-dropdown-radio-group>
+</bo-dropdown>`;
+
 const variableExample = `<bo-button size="sm" kind="outline" @click="showAdvanced = !showAdvanced">
   Toggle advanced action
 </bo-button>
@@ -126,7 +147,7 @@ Verwende `bo-dropdown` für eine kompakte Gruppe zusammengehöriger Befehle, die
 
 ## Grundlegende Verwendung {#basic-usage}
 
-`bo-dropdown-item` löst `select` aus, wenn es aktiviert wird, und schließt danach das Menü.
+`bo-dropdown-item` löst `select` aus, wenn es aktiviert wird, und schließt danach das Menü. Ein Element ist ein Befehl, keine Auswahl, daher bleibt es im Menü nicht ausgewählt. Um eine Auswahl im Auslöser zu zeigen, verwende eine Radio-Gruppe, wie [Ausgewähltes Element](#selected-item) beschreibt.
 
 <ExampleFrame :code="basicExample">
   <div class="grid justify-items-start gap-3">
@@ -138,7 +159,7 @@ Verwende `bo-dropdown` für eine kompakte Gruppe zusammengehöriger Befehle, die
       <bo-dropdown-separator />
       <bo-dropdown-item destructive @select="selectAction('Delete')">Delete</bo-dropdown-item>
     </bo-dropdown>
-    <span class="text-sm text-bo-muted-foreground">{{ selected }}</span>
+    <span class="text-sm text-bo-muted-foreground">Last action: {{ lastAction }}</span>
   </div>
 </ExampleFrame>
 
@@ -224,8 +245,41 @@ Verwende `bo-dropdown-checkbox-item` für eine Einstellung, die ein- oder ausges
         <bo-dropdown-radio-item value="comfortable">Comfortable</bo-dropdown-radio-item>
       </bo-dropdown-radio-group>
     </bo-dropdown>
-    <span class="text-sm text-bo-muted-foreground">Grid: {{ showGrid ? 'shown' : 'hidden' }}. Density: {{ density }}</span>
   </div>
+</ExampleFrame>
+
+## Ausgewähltes Element {#selected-item}
+
+Wenn das Menü eine `bo-dropdown-radio-group` enthält, zeigt der Auslöser die Beschriftung ihres ausgewählten Elements nach seinem Inhalt in einer gedämpften Farbe. Die Beschriftung folgt `v-model:value`, sodass der Auslöser immer die aktuelle Auswahl zeigt. Der Auslöser behält die Breite des längsten Elements und ändert seine Größe nicht, wenn sich die Auswahl ändert.
+
+Der Auslöser zeigt die erste Radio-Gruppe des Menüs. Eine Radio-Gruppe in einem `bo-dropdown-sub` zählt nicht. Die Beschriftung ist der Text des Elements ohne seine Icons. Wenn du einen eigenen `BoDropdownTrigger` schreibst, setze den ausgewählten Wert selbst hinein.
+
+<ExampleFrame :code="selectionExample">
+  <bo-dropdown>
+    <template #trigger>Sort</template>
+    <bo-dropdown-radio-group v-model:value="sort" aria-label="Sort">
+      <bo-dropdown-radio-item value="newest">Newest</bo-dropdown-radio-item>
+      <bo-dropdown-radio-item value="oldest">Oldest</bo-dropdown-radio-item>
+      <bo-dropdown-radio-item value="popular">Most popular</bo-dropdown-radio-item>
+    </bo-dropdown-radio-group>
+  </bo-dropdown>
+</ExampleFrame>
+
+### Ausgewähltes Element ausblenden {#hide-the-selected-item}
+
+Setze `hideSelection`, wenn der Auslöser nur ein Icon zeigt oder die Radio-Gruppe ein Nebenteil des Menüs ist. Gib einem Auslöser, der nur aus einem Icon besteht, ein `aria-label`.
+
+<ExampleFrame :code="hideSelectionExample">
+  <bo-dropdown aria-label="Sort" hide-selection>
+    <template #trigger>
+      <bo-icon icon="more_horizontal" aria-hidden="true" />
+    </template>
+    <bo-dropdown-radio-group v-model:value="sort" aria-label="Sort">
+      <bo-dropdown-radio-item value="newest">Newest</bo-dropdown-radio-item>
+      <bo-dropdown-radio-item value="oldest">Oldest</bo-dropdown-radio-item>
+      <bo-dropdown-radio-item value="popular">Most popular</bo-dropdown-radio-item>
+    </bo-dropdown-radio-group>
+  </bo-dropdown>
 </ExampleFrame>
 
 ## Veränderlicher Inhalt {#variable-content}
@@ -289,6 +343,7 @@ Der Auslöser und das Menü unterstützen die Tastaturnavigation:
 - Verwende `destructive` nur für Aktionen, die eine starke visuelle Hervorhebung benötigen.
 - Behalte deaktivierte Elemente nur dann im Menü, wenn es hilfreich ist, den Kontext ihrer Nichtverfügbarkeit zu zeigen.
 - Verwende ein Menü für Befehle, nicht für längere Inhalte oder eine dauerhafte Navigationsliste.
+- Damit Nutzer in einem Formular einen Wert auswählen, verwende [`bo-select`](./select). Ein Menü ist für Befehle und Ansichtsoptionen da.
 
 ## Barrierefreiheit {#accessibility}
 
@@ -296,17 +351,20 @@ Der Auslöser und das Menü unterstützen die Tastaturnavigation:
 - Das Menü ist ein einziger Tabstopp. Die <kbd>Tab</kbd>-Taste schließt es und verschiebt den Fokus vom Auslöser weiter.
 - Der Auslöser hat `aria-haspopup`, `aria-expanded` und `aria-controls` und benennt das Menü.
 - Gib einem Auslöser, der nur aus einem Icon besteht, ein `aria-label`.
+- Die Beschriftung des ausgewählten Elements ist Teil des Namens des Auslösers, daher sagt ein Screenreader die aktuelle Auswahl an, zum Beispiel „Sort Newest“.
 
 ## API-Referenz {#api-reference}
 
 ### Props von `BoDropdown` {#bodropdown-props}
 
-| Prop         | Typ       | Standardwert        | Beschreibung                                   |
-| ------------ | --------- | ------------------- | ---------------------------------------------- |
-| `id`         | `string`  | Automatisch erzeugt | Die ID der Dropdown-Wurzelkomponente.          |
-| `dataTestId` | `string`  | Automatisch erzeugt | Das Test-ID-Attribut.                          |
-| `disabled`   | `boolean` | `false`             | Deaktiviert den Auslöser der Wurzelkomponente. |
-| `open`       | `boolean` | `false`             | Sichtbarkeitszustand für `v-model:open`.       |
+| Prop            | Typ       | Standardwert        | Beschreibung                                                                           |
+| --------------- | --------- | ------------------- | -------------------------------------------------------------------------------------- |
+| `id`            | `string`  | Automatisch erzeugt | Die ID der Dropdown-Wurzelkomponente.                                                  |
+| `dataTestId`    | `string`  | Automatisch erzeugt | Das Test-ID-Attribut.                                                                  |
+| `ariaLabel`     | `string`  | -                   | Der barrierefreie Name des Auslösers. Setze ihn, wenn der Auslöser nur ein Icon zeigt. |
+| `hideSelection` | `boolean` | `false`             | Blendet das ausgewählte Radio-Element im Auslöser aus.                                 |
+| `disabled`      | `boolean` | `false`             | Deaktiviert den Auslöser der Wurzelkomponente.                                         |
+| `open`          | `boolean` | `false`             | Sichtbarkeitszustand für `v-model:open`.                                               |
 
 ### Events und Slots von `BoDropdown` {#bodropdown-events-and-slots}
 
