@@ -12,11 +12,31 @@ outline: deep
 <script setup lang="ts">
 import { BoSeparator } from '@mrksbnc/bamboo-vue';
 
-const basicExample = `<div class="grid gap-3"><span>Section one</span><bo-separator /><span>Section two</span></div>`;
-const labeledExample = `<div class="flex items-center gap-4">
-  <span>Navigation</span>
-  <bo-separator orientation="vertical" label="or" />
-  <span>Settings</span>
+const basicExample = `<div class="grid w-full max-w-sm gap-4">
+  <div class="grid gap-1">
+    <span class="text-sm font-medium">Profile</span>
+    <span class="text-sm text-bo-muted-foreground">Your name, photo, and bio.</span>
+  </div>
+  <bo-separator />
+  <div class="grid gap-1">
+    <span class="text-sm font-medium">Notifications</span>
+    <span class="text-sm text-bo-muted-foreground">Email and push preferences.</span>
+  </div>
+</div>`;
+const verticalExample = `<div class="flex h-5 items-center gap-4 text-sm">
+  <span>Blog</span>
+  <bo-separator orientation="vertical" />
+  <span>Docs</span>
+  <bo-separator orientation="vertical" />
+  <span>Source</span>
+</div>`;
+const labeledExample = `<div class="grid w-full max-w-sm gap-6">
+  <bo-separator label="or continue with" />
+  <div class="flex h-16 items-center justify-center gap-4 text-sm">
+    <span>Sign in</span>
+    <bo-separator orientation="vertical" label="or" />
+    <span>Create an account</span>
+  </div>
 </div>`;
 </script>
 
@@ -26,16 +46,49 @@ const labeledExample = `<div class="flex items-center gap-4">
 
 ## Horizontal separator
 
+By default, the separator is a 1px horizontal line that fills the width of its container. Use it between groups of related content, such as the sections of a settings page.
+
 <ExampleFrame :code="basicExample">
-  <div class="grid gap-3"><span>Section one</span><bo-separator /><span>Section two</span></div>
+  <div class="grid w-full max-w-sm gap-4">
+    <div class="grid gap-1">
+      <span class="text-sm font-medium">Profile</span>
+      <span class="text-sm text-bo-muted-foreground">Your name, photo, and bio.</span>
+    </div>
+    <bo-separator />
+    <div class="grid gap-1">
+      <span class="text-sm font-medium">Notifications</span>
+      <span class="text-sm text-bo-muted-foreground">Email and push preferences.</span>
+    </div>
+  </div>
 </ExampleFrame>
 
-## Orientation and label
+## Vertical separator
 
-`orientation` accepts `horizontal` and `vertical`. A `label` places visible text at the center of the separator.
+Set `orientation="vertical"` to separate items in a row. A vertical separator takes the full height of its container, so give the row a height, such as `h-5`.
+
+<ExampleFrame :code="verticalExample">
+  <div class="flex h-5 items-center gap-4 text-sm">
+    <span>Blog</span>
+    <bo-separator orientation="vertical" />
+    <span>Docs</span>
+    <bo-separator orientation="vertical" />
+    <span>Source</span>
+  </div>
+</ExampleFrame>
+
+## Label
+
+A `label` places visible text at the center of the separator, with a line on each side. It works in both orientations. A vertical separator with a label needs a container that is tall enough for the text and both lines.
 
 <ExampleFrame :code="labeledExample">
-  <div class="flex items-center gap-4"><span>Navigation</span><bo-separator orientation="vertical" label="or" /><span>Settings</span></div>
+  <div class="grid w-full max-w-sm gap-6">
+    <bo-separator label="or continue with" />
+    <div class="flex h-16 items-center justify-center gap-4 text-sm">
+      <span>Sign in</span>
+      <bo-separator orientation="vertical" label="or" />
+      <span>Create an account</span>
+    </div>
+  </div>
 </ExampleFrame>
 
 ## Accessibility

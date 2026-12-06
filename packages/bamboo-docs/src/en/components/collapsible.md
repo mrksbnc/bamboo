@@ -7,16 +7,25 @@ tags: [collapsible, disclosure]
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { BoCollapsible } from '@mrksbnc/bamboo-vue';
+import { BoCollapsible, BoIcon } from '@mrksbnc/bamboo-vue';
 
 const open = ref(false);
 const customOpen = ref(false);
-const basicExample = `<bo-collapsible v-model:open="open" label="Account details">
-  <p>Additional account information.</p>
+
+const basicExample = `<bo-collapsible v-model:open="open" label="Shipping details">
+  <p>Orders ship within two business days.</p>
 </bo-collapsible>`;
 const customExample = `<bo-collapsible v-model:open="customOpen">
-  <template #trigger>Advanced settings</template>
+  <template #trigger>
+    <span class="flex items-center gap-2">
+      <bo-icon icon="settings" size="sm" aria-hidden="true" />
+      Advanced settings
+    </span>
+  </template>
   <p>Optional settings.</p>
+</bo-collapsible>`;
+const disabledExample = `<bo-collapsible label="Billing history" disabled>
+  <p>Billing history is available after the first invoice.</p>
 </bo-collapsible>`;
 </script>
 
@@ -26,20 +35,37 @@ Use `bo-collapsible` for one independent disclosure. Use [Accordion](./accordion
 
 ## Basic usage
 
+Bind `v-model:open` to the open state, and set `label` for the text of the trigger. The chevron turns when the content opens.
+
 <ExampleFrame align="start" :code="basicExample">
-  <bo-collapsible v-model:open="open" label="Account details">
-    <p>Additional account information.</p>
+  <bo-collapsible v-model:open="open" label="Shipping details">
+    <p>Orders ship within two business days.</p>
   </bo-collapsible>
 </ExampleFrame>
 
 ## Custom trigger
 
-Replace the default label with the `trigger` slot. Use `disabled` to prevent toggling.
+Replace the default label with the `trigger` slot, for example to add an icon. The chevron stays. The slot renders inside the trigger button, so don't put links or other buttons in it.
 
 <ExampleFrame align="start" :code="customExample">
   <bo-collapsible v-model:open="customOpen">
-    <template #trigger>Advanced settings</template>
+    <template #trigger>
+      <span class="flex items-center gap-2">
+        <bo-icon icon="settings" size="sm" aria-hidden="true" />
+        Advanced settings
+      </span>
+    </template>
     <p>Optional settings.</p>
+  </bo-collapsible>
+</ExampleFrame>
+
+## Disabled
+
+Set `disabled` to prevent toggling. The trigger is dimmed and shows the not-allowed cursor, and the content keeps its current state.
+
+<ExampleFrame align="start" :code="disabledExample">
+  <bo-collapsible label="Billing history" disabled>
+    <p>Billing history is available after the first invoice.</p>
   </bo-collapsible>
 </ExampleFrame>
 

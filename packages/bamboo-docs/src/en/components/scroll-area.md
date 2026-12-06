@@ -9,13 +9,24 @@ tags: [scroll-area, scrolling, layout]
 import { BoScrollArea } from '@mrksbnc/bamboo-vue';
 
 const items = Array.from({ length: 18 }, (_, index) => `Notification ${index + 1}`);
+const weeks = Array.from({ length: 12 }, (_, index) => `Week ${index + 1}`);
+
 const basicExample = `<bo-scroll-area :max-height="160" class="max-w-sm rounded-md border border-bo-border" aria-label="Notifications">
   <div class="grid gap-2 p-3">
     <p v-for="item in items" :key="item">{{ item }}</p>
   </div>
 </bo-scroll-area>`;
-const horizontalExample = `<bo-scroll-area :max-height="120" masked class="w-full max-w-md rounded-md border border-bo-border" aria-label="Wide content">
-  <div class="min-w-[36rem] p-3">Content wider than the viewport.</div>
+const horizontalExample = `<bo-scroll-area class="w-full max-w-md rounded-md border border-bo-border" aria-label="Weekly reports">
+  <div class="flex w-max gap-3 p-3">
+    <div v-for="week in weeks" :key="week" class="flex h-20 w-32 shrink-0 items-center justify-center rounded-md bg-bo-muted text-sm">
+      {{ week }}
+    </div>
+  </div>
+</bo-scroll-area>`;
+const maskedExample = `<bo-scroll-area :max-height="160" masked class="max-w-sm rounded-md border border-bo-border" aria-label="Recent activity">
+  <div class="grid gap-2 p-3 pb-6">
+    <p v-for="item in items" :key="item">{{ item }}</p>
+  </div>
 </bo-scroll-area>`;
 </script>
 
@@ -24,6 +35,8 @@ const horizontalExample = `<bo-scroll-area :max-height="120" masked class="w-ful
 Use `bo-scroll-area` when content needs a bounded viewport with custom scrollbars.
 
 ## Basic usage
+
+Set `max-height` in pixels. The area takes that height, and a scrollbar appears when the content is taller. Without `max-height`, the area follows the height of its parent.
 
 <ExampleFrame :code="basicExample">
   <bo-scroll-area :max-height="160" class="max-w-sm rounded-md border border-bo-border" aria-label="Notifications">
@@ -35,11 +48,27 @@ Use `bo-scroll-area` when content needs a bounded viewport with custom scrollbar
 
 ## Horizontal content
 
-Set `masked` for the masked style. The viewport supports both vertical and horizontal overflow.
+The viewport scrolls in both directions. When the content is wider than the area, a horizontal scrollbar appears at the bottom. Give the content a width, such as `w-max`, so that it doesn't wrap.
 
 <ExampleFrame :code="horizontalExample">
-  <bo-scroll-area :max-height="120" masked class="w-full max-w-md rounded-md border border-bo-border" aria-label="Wide content">
-    <div class="min-w-[36rem] p-3">Content wider than the viewport.</div>
+  <bo-scroll-area class="w-full max-w-md rounded-md border border-bo-border" aria-label="Weekly reports">
+    <div class="flex w-max gap-3 p-3">
+      <div v-for="week in weeks" :key="week" class="flex h-20 w-32 shrink-0 items-center justify-center rounded-md bg-bo-muted text-sm">
+        {{ week }}
+      </div>
+    </div>
+  </bo-scroll-area>
+</ExampleFrame>
+
+## Faded edge
+
+Set `masked` to fade out the bottom 24px of the content, which hints that the list continues. The fade covers the content only, so the scrollbars stay fully visible. Add at least 24px of bottom padding, so that the last item is readable at the end of the list.
+
+<ExampleFrame :code="maskedExample">
+  <bo-scroll-area :max-height="160" masked class="max-w-sm rounded-md border border-bo-border" aria-label="Recent activity">
+    <div class="grid gap-2 p-3 pb-6">
+      <p v-for="item in items" :key="item">{{ item }}</p>
+    </div>
   </bo-scroll-area>
 </ExampleFrame>
 

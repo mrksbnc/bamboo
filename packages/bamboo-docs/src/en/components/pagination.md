@@ -5,13 +5,54 @@ category: navigation
 tags: [pagination, navigation]
 ---
 
+<!-- cspell:words Zurück Weiter Vorherige Nächste Seite Seitennummerierung -->
+
 <script setup lang="ts">
 import { ref } from 'vue';
-import { BoPagination } from '@mrksbnc/bamboo-vue';
+import { BoIcon, BoPagination } from '@mrksbnc/bamboo-vue';
 
 const page = ref(1);
-const example = `<bo-pagination v-model:page="page" :total="42" :page-size="10" />`;
-const largeExample = `<bo-pagination v-model:page="page" :total="240" :page-size="10" :sibling-count="2" />`;
+const siblingPage = ref(12);
+const postsPage = ref(2);
+const translatedPage = ref(1);
+
+const example = `<div class="grid gap-2">
+  <bo-pagination v-model:page="page" :total="42" :page-size="10" />
+  <span class="text-sm text-bo-muted-foreground">Page {{ page }}</span>
+</div>`;
+const largeExample = `<div class="grid gap-2">
+  <div class="-m-1 overflow-x-auto p-1">
+    <bo-pagination v-model:page="siblingPage" :total="240" :page-size="10" :sibling-count="2" />
+  </div>
+  <span class="text-sm text-bo-muted-foreground">Page {{ siblingPage }} of 24</span>
+</div>`;
+const slotsExample = `<bo-pagination
+  v-model:page="postsPage"
+  :total="60"
+  :labels="{ previousPage: 'Newer posts', nextPage: 'Older posts' }"
+>
+  <template #previous>
+    <bo-icon icon="arrow_left" size="sm" variant="inherit" />
+    <span>Newer</span>
+  </template>
+  <template #next>
+    <span>Older</span>
+    <bo-icon icon="arrow_right" size="sm" variant="inherit" />
+  </template>
+</bo-pagination>`;
+const translatedExample = `<bo-pagination
+  v-model:page="translatedPage"
+  :total="42"
+  :labels="{
+    previous: 'Zurück',
+    next: 'Weiter',
+    previousPage: 'Vorherige Seite',
+    nextPage: 'Nächste Seite',
+    page: (value) => 'Seite ' + value,
+  }"
+  aria-label="Seitennummerierung"
+/>`;
+const disabledExample = `<bo-pagination :page="3" :total="60" disabled />`;
 </script>
 
 # Pagination
@@ -19,6 +60,8 @@ const largeExample = `<bo-pagination v-model:page="page" :total="240" :page-size
 Use `bo-pagination` when a collection is split into discrete pages. It calculates the page count from `total` and `page-size`.
 
 ## Basic usage
+
+Bind `v-model:page` to the current page and set `total` to the number of items. With a `page-size` of 10, 42 items make five pages.
 
 <ExampleFrame :code="example">
   <div class="grid gap-2">
@@ -29,20 +72,64 @@ Use `bo-pagination` when a collection is split into discrete pages. It calculate
 
 ## Siblings
 
-Increase `sibling-count` for more visible pages around the current page.
+Increase `sibling-count` for more visible pages around the current page. The first and the last page always stay visible, and an ellipsis replaces the pages in between.
 
 <ExampleFrame :code="largeExample">
   <div class="grid gap-2">
     <div class="-m-1 overflow-x-auto p-1">
-      <bo-pagination v-model:page="page" :total="240" :page-size="10" :sibling-count="2" />
+      <bo-pagination v-model:page="siblingPage" :total="240" :page-size="10" :sibling-count="2" />
     </div>
-    <span class="text-sm text-bo-muted-foreground">Page {{ page }} of 24</span>
+    <span class="text-sm text-bo-muted-foreground">Page {{ siblingPage }} of 24</span>
   </div>
 </ExampleFrame>
 
 ## Previous and next buttons
 
-Use the `previous` and `next` slots to replace the icon and the text of the two buttons, for example to translate them.
+Use the `previous` and `next` slots to replace the icon and the text of the two buttons. The slots change only the visible content, so also set `previousPage` and `nextPage` in `labels` to match the accessible names.
+
+<ExampleFrame :code="slotsExample">
+  <bo-pagination
+    v-model:page="postsPage"
+    :total="60"
+    :labels="{ previousPage: 'Newer posts', nextPage: 'Older posts' }"
+  >
+    <template #previous>
+      <bo-icon icon="arrow_left" size="sm" variant="inherit" />
+      <span>Newer</span>
+    </template>
+    <template #next>
+      <span>Older</span>
+      <bo-icon icon="arrow_right" size="sm" variant="inherit" />
+    </template>
+  </bo-pagination>
+</ExampleFrame>
+
+## Translated labels
+
+Set `labels` to translate the buttons. `previous` and `next` are the visible texts, `previousPage` and `nextPage` are the accessible names of the two buttons, and `page` returns the accessible name of a page button. Also translate the `aria-label` of the navigation.
+
+<ExampleFrame :code="translatedExample">
+  <bo-pagination
+    v-model:page="translatedPage"
+    :total="42"
+    :labels="{
+      previous: 'Zurück',
+      next: 'Weiter',
+      previousPage: 'Vorherige Seite',
+      nextPage: 'Nächste Seite',
+      page: (value) => 'Seite ' + value,
+    }"
+    aria-label="Seitennummerierung"
+  />
+</ExampleFrame>
+
+## Disabled
+
+Set `disabled` to turn off every button, for example while the next page loads.
+
+<ExampleFrame :code="disabledExample">
+  <bo-pagination :page="3" :total="60" disabled />
+</ExampleFrame>
 
 ## Accessibility
 

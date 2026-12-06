@@ -7,13 +7,30 @@ outline: deep
 ---
 
 <script setup lang="ts">
-import { BoIcon, BoVisuallyHidden } from '@mrksbnc/bamboo-vue';
+import { ref } from 'vue';
+import { BoButton, BoIcon, BoVisuallyHidden } from '@mrksbnc/bamboo-vue';
 
-const basicExample = `<bo-visually-hidden>Additional context for screen readers.</bo-visually-hidden>`;
+const invoices = ['INV001', 'INV002', 'INV003'];
+const added = ref(0);
+
+const contextExample = `<ul class="grid w-full max-w-xs gap-2">
+  <li v-for="invoice in invoices" :key="invoice" class="flex items-center justify-between gap-4">
+    <span class="text-sm">{{ invoice }}</span>
+    <bo-button kind="outline" size="sm">
+      Download
+      <bo-visually-hidden>{{ invoice }}</bo-visually-hidden>
+    </bo-button>
+  </li>
+</ul>`;
 const labelExample = `<button type="button" class="inline-flex size-9 cursor-pointer items-center justify-center rounded-md border border-bo-border">
   <bo-visually-hidden>Close dialog</bo-visually-hidden>
   <bo-icon icon="x" aria-hidden="true" />
 </button>`;
+const statusExample = `<div class="flex items-center gap-3">
+  <bo-button kind="outline" @click="added++">Add to cart</bo-button>
+  <span class="min-w-6 text-sm tabular-nums" aria-hidden="true">{{ added }}</span>
+  <bo-visually-hidden role="status">{{ added }} items in the cart</bo-visually-hidden>
+</div>`;
 </script>
 
 # Visually Hidden
@@ -22,13 +39,44 @@ Use `bo-visually-hidden` for text that should remain available to assistive tech
 
 ## Additional context
 
-<ExampleFrame :code="basicExample"><bo-visually-hidden>Additional context for screen readers.</bo-visually-hidden><span aria-hidden="true">The text is visually hidden.</span></ExampleFrame>
+Add hidden text when a visible label only makes sense in its surroundings. Each button in this list shows Download, and screen readers announce Download INV001, Download INV002, and so on.
+
+<ExampleFrame :code="contextExample">
+  <ul class="grid w-full max-w-xs gap-2">
+    <li v-for="invoice in invoices" :key="invoice" class="flex items-center justify-between gap-4">
+      <span class="text-sm">{{ invoice }}</span>
+      <bo-button kind="outline" size="sm">
+        Download
+        <bo-visually-hidden>{{ invoice }}</bo-visually-hidden>
+      </bo-button>
+    </li>
+  </ul>
+</ExampleFrame>
 
 ## Icon-only controls
 
-<ExampleFrame :code="labelExample"><button type="button" class="inline-flex size-9 cursor-pointer items-center justify-center rounded-md border border-bo-border"><bo-visually-hidden>Close dialog</bo-visually-hidden><bo-icon icon="x" aria-hidden="true" /></button></ExampleFrame>
+A button that shows only an icon still needs a name. Put the name in `bo-visually-hidden`, and hide the icon with `aria-hidden="true"`.
+
+<ExampleFrame :code="labelExample">
+  <button type="button" class="inline-flex size-9 cursor-pointer items-center justify-center rounded-md border border-bo-border">
+    <bo-visually-hidden>Close dialog</bo-visually-hidden>
+    <bo-icon icon="x" aria-hidden="true" />
+  </button>
+</ExampleFrame>
 
 Do not use visually hidden text as a substitute for visible instructions when all users need the information.
+
+## Status messages
+
+Pair a visible change with a hidden status message. In this example, the count next to the button is hidden from assistive technology, and the hidden text with `role="status"` announces the new total after each click. Render the status element before its text changes, so that screen readers notice the update.
+
+<ExampleFrame :code="statusExample">
+  <div class="flex items-center gap-3">
+    <bo-button kind="outline" @click="added++">Add to cart</bo-button>
+    <span class="min-w-6 text-sm tabular-nums" aria-hidden="true">{{ added }}</span>
+    <bo-visually-hidden role="status">{{ added }} items in the cart</bo-visually-hidden>
+  </div>
+</ExampleFrame>
 
 ## Accessibility
 

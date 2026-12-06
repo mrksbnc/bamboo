@@ -12,14 +12,27 @@ outline: deep
 <script setup lang="ts">
 import { BoAspectRatio } from '@mrksbnc/bamboo-vue';
 
-const basicExample = `<bo-aspect-ratio :ratio="16 / 9">
-  <div class="flex h-full items-center justify-center bg-bo-muted">
-    16:9 content
-  </div>
-</bo-aspect-ratio>`;
-const squareExample = `<bo-aspect-ratio :ratio="1">
-  <img class="h-full w-full object-cover" src="/assets/logo.webp" alt="Bamboo mark" />
-</bo-aspect-ratio>`;
+const basicExample = `<div class="w-full max-w-lg">
+  <bo-aspect-ratio :ratio="16 / 9">
+    <div class="flex h-full items-center justify-center rounded-md bg-bo-muted text-sm">16:9</div>
+  </bo-aspect-ratio>
+</div>`;
+const ratiosExample = `<div class="grid w-full max-w-lg grid-cols-3 items-start gap-4">
+  <bo-aspect-ratio :ratio="16 / 9">
+    <div class="flex h-full items-center justify-center rounded-md bg-bo-muted text-sm">16:9</div>
+  </bo-aspect-ratio>
+  <bo-aspect-ratio :ratio="4 / 3">
+    <div class="flex h-full items-center justify-center rounded-md bg-bo-muted text-sm">4:3</div>
+  </bo-aspect-ratio>
+  <bo-aspect-ratio :ratio="1">
+    <div class="flex h-full items-center justify-center rounded-md bg-bo-muted text-sm">1:1</div>
+  </bo-aspect-ratio>
+</div>`;
+const imageExample = `<div class="w-full max-w-48">
+  <bo-aspect-ratio :ratio="1">
+    <img class="h-full w-full rounded-md bg-bo-muted object-cover" src="/assets/logo.webp" alt="Bamboo mark" />
+  </bo-aspect-ratio>
+</div>`;
 </script>
 
 # Aspect Ratio
@@ -33,17 +46,37 @@ const squareExample = `<bo-aspect-ratio :ratio="1">
 <ExampleFrame :code="basicExample">
   <div class="w-full max-w-lg">
     <bo-aspect-ratio :ratio="16 / 9">
-      <div class="flex h-full items-center justify-center bg-bo-muted">
-        16:9 content
-      </div>
+      <div class="flex h-full items-center justify-center rounded-md bg-bo-muted text-sm">16:9</div>
     </bo-aspect-ratio>
   </div>
 </ExampleFrame>
 
-<ExampleFrame :code="squareExample">
-  <div class="w-full max-w-sm">
+## Gängige Verhältnisse {#common-ratios}
+
+Das Verhältnis ist die Breite geteilt durch die Höhe. Schreibe es als Division, zum Beispiel `16 / 9` für Videos, `4 / 3` für Fotos oder `1` für ein Quadrat. Die Breite kommt vom Container, und die Höhe ergibt sich aus dem Verhältnis.
+
+<ExampleFrame :code="ratiosExample">
+  <div class="grid w-full max-w-lg grid-cols-3 items-start gap-4">
+    <bo-aspect-ratio :ratio="16 / 9">
+      <div class="flex h-full items-center justify-center rounded-md bg-bo-muted text-sm">16:9</div>
+    </bo-aspect-ratio>
+    <bo-aspect-ratio :ratio="4 / 3">
+      <div class="flex h-full items-center justify-center rounded-md bg-bo-muted text-sm">4:3</div>
+    </bo-aspect-ratio>
     <bo-aspect-ratio :ratio="1">
-      <img class="h-full w-full rounded-md object-cover" src="/assets/logo.webp" alt="Bamboo mark" />
+      <div class="flex h-full items-center justify-center rounded-md bg-bo-muted text-sm">1:1</div>
+    </bo-aspect-ratio>
+  </div>
+</ExampleFrame>
+
+## Bilder {#images}
+
+Platziere ein Bild mit `h-full w-full object-cover` im Slot. Der Platz ist reserviert, bevor das Bild lädt, sodass sich der Inhalt darunter nicht verschiebt. `object-cover` schneidet das Bild zu, damit es das Verhältnis ausfüllt.
+
+<ExampleFrame :code="imageExample">
+  <div class="w-full max-w-48">
+    <bo-aspect-ratio :ratio="1">
+      <img class="h-full w-full rounded-md bg-bo-muted object-cover" src="/assets/logo.webp" alt="Bamboo mark" />
     </bo-aspect-ratio>
   </div>
 </ExampleFrame>
