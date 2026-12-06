@@ -26,14 +26,15 @@ import {
   BoIcon,
 } from '@mrksbnc/bamboo-vue';
 
-const selected = ref('No action selected');
+const lastAction = ref('None');
+const sort = ref('newest');
 const controlledOpen = ref(false);
 const showAdvanced = ref(false);
 const showGrid = ref(true);
 const density = ref('comfortable');
 
 function selectAction(action: string): void {
-  selected.value = action;
+  lastAction.value = action;
 }
 
 const basicExample = `<bo-dropdown>
@@ -96,6 +97,26 @@ const choicesExample = `<bo-dropdown>
   </bo-dropdown-radio-group>
 </bo-dropdown>`;
 
+const selectionExample = `<bo-dropdown>
+  <template #trigger>Sort</template>
+  <bo-dropdown-radio-group v-model:value="sort" aria-label="Sort">
+    <bo-dropdown-radio-item value="newest">Newest</bo-dropdown-radio-item>
+    <bo-dropdown-radio-item value="oldest">Oldest</bo-dropdown-radio-item>
+    <bo-dropdown-radio-item value="popular">Most popular</bo-dropdown-radio-item>
+  </bo-dropdown-radio-group>
+</bo-dropdown>`;
+
+const hideSelectionExample = `<bo-dropdown aria-label="Sort" hide-selection>
+  <template #trigger>
+    <bo-icon icon="more_horizontal" aria-hidden="true" />
+  </template>
+  <bo-dropdown-radio-group v-model:value="sort" aria-label="Sort">
+    <bo-dropdown-radio-item value="newest">Newest</bo-dropdown-radio-item>
+    <bo-dropdown-radio-item value="oldest">Oldest</bo-dropdown-radio-item>
+    <bo-dropdown-radio-item value="popular">Most popular</bo-dropdown-radio-item>
+  </bo-dropdown-radio-group>
+</bo-dropdown>`;
+
 const variableExample = `<bo-button size="sm" kind="outline" @click="showAdvanced = !showAdvanced">
   Toggle advanced action
 </bo-button>
@@ -126,7 +147,7 @@ A `bo-dropdown` komponenst egymáshoz kapcsolódó parancsok tömör készletéh
 
 ## Alapvető használat {#basic-usage}
 
-A `bo-dropdown-item` aktiváláskor kibocsátja a `select` eseményt, majd bezárja a menüt.
+A `bo-dropdown-item` aktiváláskor kibocsátja a `select` eseményt, majd bezárja a menüt. Az elem parancs, nem választás, ezért a menü nem tartja kijelölve. Ha a választást a kiváltó elemen szeretnéd megjeleníteni, használj választógomb-csoportot, ahogy a [Kijelölt elem](#selected-item) szakasz leírja.
 
 <ExampleFrame :code="basicExample">
   <div class="grid justify-items-start gap-3">
@@ -138,7 +159,7 @@ A `bo-dropdown-item` aktiváláskor kibocsátja a `select` eseményt, majd bezá
       <bo-dropdown-separator />
       <bo-dropdown-item destructive @select="selectAction('Delete')">Delete</bo-dropdown-item>
     </bo-dropdown>
-    <span class="text-sm text-bo-muted-foreground">{{ selected }}</span>
+    <span class="text-sm text-bo-muted-foreground">Last action: {{ lastAction }}</span>
   </div>
 </ExampleFrame>
 
@@ -224,8 +245,41 @@ Be- vagy kikapcsolható beállításhoz a `bo-dropdown-checkbox-item`, néhány 
         <bo-dropdown-radio-item value="comfortable">Comfortable</bo-dropdown-radio-item>
       </bo-dropdown-radio-group>
     </bo-dropdown>
-    <span class="text-sm text-bo-muted-foreground">Grid: {{ showGrid ? 'shown' : 'hidden' }}. Density: {{ density }}</span>
   </div>
+</ExampleFrame>
+
+## Kijelölt elem {#selected-item}
+
+Ha a menüben van `bo-dropdown-radio-group`, a kiváltó elem a tartalma után, halványabb színnel megjeleníti a csoport kijelölt elemének címkéjét. A címke követi a `v-model:value` értékét, így a kiváltó elem mindig az aktuális választást mutatja. A kiváltó elem a leghosszabb elem szélességét tartja, ezért nem változik a mérete, amikor a választás változik.
+
+A kiváltó elem a menü első választógomb-csoportját mutatja. A `bo-dropdown-sub` komponensen belüli választógomb-csoport nem számít. A címke az elem szövege, az ikonjai nélkül. Ha saját `BoDropdownTrigger` komponenst írsz, a kijelölt értéket magad tedd bele.
+
+<ExampleFrame :code="selectionExample">
+  <bo-dropdown>
+    <template #trigger>Sort</template>
+    <bo-dropdown-radio-group v-model:value="sort" aria-label="Sort">
+      <bo-dropdown-radio-item value="newest">Newest</bo-dropdown-radio-item>
+      <bo-dropdown-radio-item value="oldest">Oldest</bo-dropdown-radio-item>
+      <bo-dropdown-radio-item value="popular">Most popular</bo-dropdown-radio-item>
+    </bo-dropdown-radio-group>
+  </bo-dropdown>
+</ExampleFrame>
+
+### A kijelölt elem elrejtése {#hide-the-selected-item}
+
+Állítsd be a `hideSelection` propot, ha a kiváltó elem csak ikont mutat, vagy ha a választógomb-csoport a menü mellékes része. A csak ikont tartalmazó kiváltó elemnek adj `aria-label` attribútumot.
+
+<ExampleFrame :code="hideSelectionExample">
+  <bo-dropdown aria-label="Sort" hide-selection>
+    <template #trigger>
+      <bo-icon icon="more_horizontal" aria-hidden="true" />
+    </template>
+    <bo-dropdown-radio-group v-model:value="sort" aria-label="Sort">
+      <bo-dropdown-radio-item value="newest">Newest</bo-dropdown-radio-item>
+      <bo-dropdown-radio-item value="oldest">Oldest</bo-dropdown-radio-item>
+      <bo-dropdown-radio-item value="popular">Most popular</bo-dropdown-radio-item>
+    </bo-dropdown-radio-group>
+  </bo-dropdown>
 </ExampleFrame>
 
 ## Változó tartalom {#variable-content}
@@ -289,6 +343,7 @@ A kiváltó elem és a menü támogatja a billentyűzetes navigációt:
 - A `destructive` propot csak olyan műveletekhez használd, amelyeknek erős vizuális hangsúlyra van szükségük.
 - A letiltott elemeket csak akkor hagyd a menüben, ha hasznos megmutatni, hogy milyen környezetben nem érhetők el.
 - A menüt parancsokhoz használd, ne hosszú tartalomhoz vagy állandó navigációs listához.
+- Ha űrlapon kell értéket választani, használd a [`bo-select`](./select) komponenst. A menü parancsokhoz és nézetbeállításokhoz való.
 
 ## Akadálymentesség {#accessibility}
 
@@ -296,17 +351,20 @@ A kiváltó elem és a menü támogatja a billentyűzetes navigációt:
 - A menü egyetlen tabulátorállomás. A <kbd>Tab</kbd> bezárja, és a fókuszt a kiváltó elemről továbbviszi.
 - A kiváltó elem rendelkezik `aria-haspopup`, `aria-expanded` és `aria-controls` attribútummal, és ez adja a menü nevét.
 - A csak ikont tartalmazó kiváltó elemnek adj `aria-label` attribútumot.
+- A kijelölt elem címkéje a kiváltó elem nevének része, így a képernyőolvasó felolvassa az aktuális választást, például: „Sort Newest”.
 
 ## API-referencia {#api-reference}
 
 ### `BoDropdown` propok {#bodropdown-props}
 
-| Prop         | Típus     | Alapértelmezett        | Leírás                                               |
-| ------------ | --------- | ---------------------- | ---------------------------------------------------- |
-| `id`         | `string`  | Automatikusan generált | A legördülő menü gyökérelemének azonosítója.         |
-| `dataTestId` | `string`  | Automatikusan generált | A teszt azonosító attribútum.                        |
-| `disabled`   | `boolean` | `false`                | Letiltja a gyökérkomponens kiváltó elemét.           |
-| `open`       | `boolean` | `false`                | A `v-model:open` által használt láthatósági állapot. |
+| Prop            | Típus     | Alapértelmezett        | Leírás                                                                             |
+| --------------- | --------- | ---------------------- | ---------------------------------------------------------------------------------- |
+| `id`            | `string`  | Automatikusan generált | A legördülő menü gyökérelemének azonosítója.                                       |
+| `dataTestId`    | `string`  | Automatikusan generált | A teszt azonosító attribútum.                                                      |
+| `ariaLabel`     | `string`  | -                      | A kiváltó elem akadálymentes neve. Állítsd be, ha a kiváltó elem csak ikont mutat. |
+| `hideSelection` | `boolean` | `false`                | Elrejti a kijelölt választógombos elemet a kiváltó elemen.                         |
+| `disabled`      | `boolean` | `false`                | Letiltja a gyökérkomponens kiváltó elemét.                                         |
+| `open`          | `boolean` | `false`                | A `v-model:open` által használt láthatósági állapot.                               |
 
 ### `BoDropdown` események és slotok {#bodropdown-events-and-slots}
 
