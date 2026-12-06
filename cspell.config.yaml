@@ -16,6 +16,7 @@ ignorePaths:
   - '**/node_modules/**'
   - '**/config/cspell/**'
   - '**/pnpm-workspace.yaml'
+  - 'docs/assets/diagrams/icons.json'
   - 'packages/bamboo-docs/src/de/**'
   - 'packages/bamboo-docs/src/hu/**'
 

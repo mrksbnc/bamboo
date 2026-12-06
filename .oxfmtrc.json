@@ -16,6 +16,7 @@
 		"packages/bamboo-vue/CHANGELOG.md",
 		"**/static/",
 		"**/.vitepress/cache/",
-		"**/__snapshots__/"
+		"**/__snapshots__/",
+		"docs/assets/diagrams/icons.json"
 	]
 }
