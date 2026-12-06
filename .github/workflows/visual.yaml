@@ -21,12 +21,35 @@ permissions:
   contents: read
 
 jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      playwright: ${{ steps.version.outputs.playwright }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          sparse-checkout: packages/bamboo-vue/package.json
+          sparse-checkout-cone-mode: false
+      # The image must match the installed Playwright, which pins its browser builds.
+      - name: Read the Playwright version
+        id: version
+        run: |
+          version="$(node -p "require('./packages/bamboo-vue/package.json').devDependencies['@playwright/test']")"
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::@playwright/test must be pinned to an exact version, not '$version'"
+            exit 1
+          fi
+          echo "playwright=$version" >> "$GITHUB_OUTPUT"
+
   playwright:
+    needs: image
     runs-on: ubuntu-latest
     timeout-minutes: 30
     # The same image renders the committed baselines, so fonts and anti-aliasing match.
     container:
-      image: mcr.microsoft.com/playwright:v1.64.1-noble
+      image: mcr.microsoft.com/playwright:v${{ needs.image.outputs.playwright }}-noble
       options: --ipc=host --shm-size=2g
     steps:
       - name: Checkout
